@@ -18,11 +18,13 @@ python3 build.py                      # app/ -> dist/ (one self-contained index.
 python3 tests/run_all.py              # all browser tests against dist/ (Playwright + Chromium)
 python3 tests/run_all.py shark_goal   # one test
 python3 tests/ledger.py               # DECISIONS.md check only (no browser): duplicate IDs, bad rows, stale citations
+python3 tests/lint.py                 # ESLint on dist/ (build first), reported at app/ file:line; part of the suite (TECH-14)
 python3 -m http.server -d dist 8000   # preview at http://localhost:8000 (service worker needs http, not file://)
 python3 tools/make_test_copy.py       # private/test_index.html: the app with the swimmer's real data preloaded (never publish)
 ```
 
-Test setup, once: `pip install playwright && python -m playwright install chromium`.
+Test setup, once: `pip install playwright && python -m playwright install chromium`. The lint needs Node; it runs
+`npm ci --ignore-scripts` itself the first time (ESLint is pinned in `package-lock.json`, `node_modules/` is gitignored).
 Tests write screenshots to `tests/out/`. **Look at them** after visual changes; the tests check
 behavior and layout overlap, not whether a drawing looks right.
 
@@ -41,6 +43,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
   says so** ("merge it"). Merging to `main` deploys to the live site. After merging, wait for the Pages run and say it's live.
 - **Mock up first for big visual changes** (new screens, layout reworks); for small fixes, build it and show screenshots.
   Look at the screenshots yourself before saying something works (phone 390px wide and computer 1280px).
+- **Review before opening a PR:** run `/code-review` on the branch, fix what's real, and say in the PR what it found.
 - **Run the full suite before opening a PR**, with `private/` moved out of the repo while it runs, then put it back:
   `mv private /tmp/private_hold && python3 tests/run_all.py; mv /tmp/private_hold private` (check `private/` is back,
   even if the run is interrupted). A test passes when its last line is `[]`. Add or update tests for what you change.
@@ -130,6 +133,7 @@ app/sharks/          "your own cuts": named sets pasted from anywhere, paste par
 app/launch/          comic launch scene generator + its CSS/animation keyframes
 icons/               app icons (committed) + icons/tools to regenerate them
 tests/               Playwright scripts (see run_all.py for the list), fixtures/ (made-up sample data)
+eslint.config.mjs    ESLint rules (bugs only, TECH-14); package.json/package-lock.json pin it (dev only, never shipped)
 tools/changelog.py   reads CHANGELOG.md for build.py; `python3 tools/changelog.py <PR>` is the PR check
 tools/make_seed.py   rebuilds private/em_seed.json from private/em_rows.json + old board's schedule
 private/             the swimmer's real data (gitignored). Tests use it if present, else tests/fixtures/sample_*.json
@@ -215,6 +219,8 @@ Sync files and backups carry `v` (data format, `FORMAT` = 2 in news.js; a file w
 - The beast page (`#avpage`, a plain section) would open *under* a modal dialog, so `showAv()` moves it into the open
   dialog (the pick sheet) and `closeAv()` moves it back.
 - Layout audit (`tests/layout_audit.py`) skips controls scrolled out of view inside a sideways scroller (the catch cards).
+- Lint (TECH-14): a function a test or main.js calls through `window.x=` (like onb.js's `onbUpd`) must be listed in
+  `eslint.config.mjs` globals, or `no-undef` fails. Don't silence a real `no-undef` that way: it's usually a typo.
 - Only network use: Google Fonts (Barlow, Barlow Condensed), until TECH-11 ships them inside the app. Everything else is inline.
 
 ## Look, voice and product decisions
