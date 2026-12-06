@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 3 · 2026-12-06 · silent
+- Repo moved to swim-dad/shark-chase: CLAUDE.md and README.md point at https://swim-dad.github.io/shark-chase/. First PR through the new repo, to check the PR check and the Pages publish.
+
 ## 35 · 2026-12-06 · normal
 - App: Parents and coaches, there's a new grown-up view: goals, meets and results without the game. Switch to it in More.
 - App: Swimmers, nothing changes on your phone. The chase is right where you left it.
