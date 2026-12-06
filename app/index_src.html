@@ -201,7 +201,12 @@ __LAUNCH_STAGE__
     <div class="su-have"><p class="su-h">Already use Shark Chase?</p>
     <details class="joinbox" id="join-box"><summary><b>Joining from another phone?</b> Load their file instead of setting up.</summary>
       <p class="hint">On the phone that already has Shark Chase, go to <b>More → Sync</b> and tap <b>Send my changes</b>. Send the file to this phone by Messages or AirDrop, save it to Files, then load it here.</p>
-      <label class="btn pri" for="f-restore" style="display:flex;align-items:center;justify-content:center">Load their file</label>
+      <div class="field whofield" role="radiogroup" aria-labelledby="l-jwho"><span class="legend" id="l-jwho">Who uses this phone?</span>
+      <label class="who"><input type="radio" name="jwho" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
+      <label class="who"><input type="radio" name="jwho" value="parent"><span><b><i class="heat-ic"></i>Grown-up</b>The same app, plainer: goals, meets and results, without the game.</span></label>
+      <p class="hint">You can do everything in either view and switch anytime in More.</p>
+      <p class="err" id="e-jwho"></p></div>
+      <label class="btn pri" for="f-restore" id="f-joinfile" style="display:flex;align-items:center;justify-content:center">Load their file</label>
       <div class="field" style="margin-top:12px"><label for="f-joincode">Or paste the text they sent</label><textarea id="f-joincode" rows="2" placeholder="Starts with SHARKCHASE…" autocomplete="off"></textarea></div>
       <button class="btn" type="button" id="f-joingo">Load pasted text</button>
       <p class="err" id="e-join" role="alert"></p>
@@ -247,6 +252,12 @@ __CSFIELD__
     <details><summary>More options</summary>
       <div class="field"><label for="f-course">Pool</label><select id="f-course"><option value="SCY" selected>Short course yards (SCY)</option><option value="LCM" disabled>Long course meters (coming later)</option></select></div>
     </details>
+    <p class="su-sec">3 · This phone</p>
+    <div class="field whofield" role="radiogroup" aria-labelledby="l-who"><span class="legend" id="l-who">Who uses this phone?</span>
+      <label class="who"><input type="radio" name="who" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
+      <label class="who"><input type="radio" name="who" value="parent"><span><b><i class="heat-ic"></i>Grown-up</b>The same app, plainer: goals, meets and results, without the game.</span></label>
+      <p class="hint">You can do everything in either view and switch anytime in More.</p>
+      <p class="err" id="e-who"></p></div>
     <button class="btn pri" type="submit">Start chasing</button>
     </div>
   </form>
@@ -320,6 +331,7 @@ $('f-state').addEventListener('change',stateUI);document.querySelectorAll('input
 __AVJS__
 buildGrid({});csLoad({});stateUI();
 function fill(p){$('f-name').value=p.name||'';$('f-birth').value=p.birth||'';birthUI();document.querySelectorAll('input[name=sex]').forEach(r=>r.checked=r.value===p.sex);
+  document.querySelectorAll('input[name=who]').forEach(r=>r.checked=!!p.name&&typeof DEV!=='undefined'&&r.value===(DEV.view||'swimmer'));   // VIEW-04
   $('f-state').value=p.state||'none';$('f-cutname').value=p.customCuts?.label||'';buildGrid(p.customCuts?.cuts||{});csLoad(p);stateUI()}
 function showReady(s){const p=s.profile,a=ageAt(p.birth,T),nb=nextBday(p.birth),na=ageAt(p.birth,nb),d=new Date(nb);
   $('r-hi').textContent=`You're set, ${p.name}!`;
@@ -339,6 +351,7 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   if(!/^\d{4}-\d{2}$/.test(birth)){err('e-birth','Pick the month and year they were born.');ok=false}
   else{const a=ageAt(birth,T);if(a<5||a>19){err('e-birth',`That makes them ${a}. Shark Chase is set up for swimmers aged 5 to 19.`);ok=false}}
   if(!sex){err('e-sex','Choose boys or girls standards.');ok=false}
+  const who=(document.querySelector('input[name=who]:checked')||{}).value;err('e-who');if(!who){err('e-who','Pick Swimmer or Grown-up.');ok=false}   // VIEW-04
   let customCuts=null;err('e-cuts');
   if($('f-state').value==='custom'){const cuts={},bad=[];$('cut-grid').querySelectorAll('input').forEach(i=>{const n=normTime(i.value);i.classList.toggle('bad',!n.ok);if(!n.ok)bad.push(i.dataset.ev);else if(n.t){i.value=n.t;cuts[i.dataset.ev]=n.t}});
     if(bad.length){err('e-cuts',`Check the time for ${bad.join(', ')}. Use minutes:seconds.hundredths, like 1:05.20, or seconds like 27.40.`);ok=false}
@@ -348,7 +361,7 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   const prev=load()||{rows:[],goals:[],schedule:[]};
   const s={...prev,v:1,profile:{name,birth,sex,state:$('f-state').value,customCuts:customCuts||prev.profile?.customCuts||null,course:'SCY',target:$('f-target').value,sharks:CS.map(c=>({id:c.id,label:c.label,cuts:{...c.cuts}})),beastPct:prev.profile?.beastPct||3,created:prev.profile?.created||new Date().toISOString(),u:Date.now()}};
   if(!save(s))err('e-restore','This browser is blocking storage, so the setup could not be saved. Try turning off private browsing.');
-  afterSetup(s)});
+  DEV.view=who;saveDev();applyView();afterSetup(s)});
 // a backup, or a sync file / text from the other phone: both carry the profile and everything else
 function restoreFrom(s){if(s&&Number(s.v)>FORMAT)throw new Error('newer');   // REL-18
     if(!s||!s.profile||!s.profile.name||!/^\d{4}-\d{2}$/.test(s.profile.birth||''))throw new Error();

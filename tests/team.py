@@ -53,6 +53,17 @@ with sync_playwright() as p:
     check('name line hidden (the chip says it)',pg.is_hidden('#m-who'))
     pg.goto(URL+'#home');pg.wait_for_timeout(500);pg.screenshot(path=OUT+'/team_header_390.png')
 
+    # grown-up view with 2+ swimmers: the pill keeps only its heat-sheet icon, and the bar doesn't overlap (TEAM-06)
+    BOX="[...document.querySelectorAll('.ab-name,#ab-team,#ab-par,#ab-sync')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom]})"
+    def apart(bx):return all(a[1]<=b[0]+0.5 or b[1]<=a[0]+0.5 or a[3]<=b[2]+0.5 or b[3]<=a[2]+0.5 for i,a in enumerate(bx) for b in bx[i+1:])
+    pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.click('#mv-par');pg.goto(URL+'#home');pg.wait_for_timeout(400)
+    check('grown-up pill is icon only',pg.is_visible('#ab-par .heat-ic') and pg.is_hidden('#ab-par span') and pg.get_attribute('#ab-par','aria-label').startswith('Grown-up view'))
+    for w in (390,320,1280):
+        pg.set_viewport_size({'width':w,'height':844});pg.wait_for_timeout(200)
+        check(f'title, chip, pill and Sync apart at {w}px',apart(pg.evaluate(BOX)),pg.evaluate(BOX))
+    pg.set_viewport_size({'width':390,'height':844});pg.wait_for_timeout(200);pg.screenshot(path=OUT+'/team_header_grownup_390.png')
+    pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.click('#mv-sw');pg.goto(URL+'#home');pg.wait_for_timeout(400)
+
     # the Team screen switches (TEAM-09: swimmer view shows the switcher)
     pg.click('#ab-team');pg.wait_for_timeout(300)
     check('chip opens Team',pg.url.endswith('#team') and pg.locator('.tm-row').count()==2)

@@ -91,7 +91,7 @@ const evsWith=rows=>{const h=new Set(rows.filter(r=>!r.relay&&r.s!=null&&r.d).ma
 const FIN='<svg class="fin" viewBox="0 0 60 40" aria-hidden="true"><path d="M2 24 C14 14 30 12 44 16 L52 6 L54 18 C57 19 59 21 59 24 C52 30 30 32 14 30 L4 36 L7 27 Z" fill="#5f768b" stroke="#0a1220" stroke-width="2.5" stroke-linejoin="round"/><circle cx="48" cy="22" r="2" fill="#0a1220"/></svg>';
 
 // ----- home -----
-function renderHome(){const rows=D(),p=P(),evs=evsWith(rows);
+function renderHome(){if(PAR()){renderParHome();return}$('par-home').hidden=true;const rows=D(),p=P(),evs=evsWith(rows);
   $('h-home').textContent=`Hi ${p.name}`;
   $('home-empty').hidden=!!evs.length;{const ng=evs.filter(ev=>goalFor(ev)).length,open=evs.length-ng;$('home-goals').hidden=!evs.length;
     $('home-goals').innerHTML=ng?`<b>Goals</b> ${ng} set${open?` · ${open} on the default`:''}<span>›</span>`:`<b>Set your season goals</b> Pick a shark for every event at once<span>›</span>`}
@@ -204,7 +204,9 @@ function burst(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   b.innerHTML=Array.from({length:18},(_,i)=>{const a=(i/18)*Math.PI*2+Math.random()*.3,r=70+Math.random()*70;return`<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r-40)}px;--r:${Math.round(Math.random()*540)}deg;background:${C[i%6]}"></i>`}).join('');
   el.append(b);setTimeout(()=>b.remove(),1400)}
 let RESGOATS=[];
-function showResults(ids,before){const rows=D(),set=new Set(ids),added=rows.filter(r=>set.has(r.id));if(!added.length)return;
+function showResults(ids,before){if(!ids.length)return;if(PAR())return parResults(ids);   // VIEW-14
+  $('res').classList.remove('plain');$('res-goals').textContent='Set my next goals';
+  const rows=D(),set=new Set(ids),added=rows.filter(r=>set.has(r.id));if(!added.length)return;
   const out=[],goats=[],heroes=[];let pbs=0,beasts=0;
   const byEv=new Map();added.forEach(r=>{if(!byEv.has(r.event))byEv.set(r.event,[]);byEv.get(r.event).push(r)});
   byEv.forEach((list,ev)=>{const was=before[ev],fast=bestOf(list.filter(r=>r.s!=null&&r.d&&!r.relay)),b=bestOf(good(rows,ev)),x=b&&!isRelay(ev)?statusOf(ev,b):{k:'none'};
@@ -270,15 +272,15 @@ $('a-ev').addEventListener('change',evChips);$('a-meet').addEventListener('input
 function renderAdd(){renderRecent();meetChips();evChips()}
 
 // ----- Goals: every goal in one list, and season goals for every event on one screen -----
-function renderGoals(){const rows=D(),gs=(S.goals||[]).filter(g=>g.shark!=='def').sort((a,b)=>(ORDER.indexOf(a.event)+1||99)-(ORDER.indexOf(b.event)+1||99));
+function renderGoals(){$('h-goals').textContent=W('Your goals',`${poss(P().name)} goals`);const rows=D(),gs=(S.goals||[]).filter(g=>g.shark!=='def').sort((a,b)=>(ORDER.indexOf(a.event)+1||99)-(ORDER.indexOf(b.event)+1||99));
   $('g-list').innerHTML=gs.length?gs.map(g=>{const b=bestOf(good(rows,g.event)),q=goalProgress(g,b),t=target(g.event);
     return`<a class="goalrow${q.hit?' hit':''}" href="${evHash(g.event)}"><span class="gl-top"><b class="gl-ev">${esc(g.event)}</b><b class="gl-t">${esc(fmt(t?.s||secs(g.target)))}</b></span>
       <span class="gl-m">${esc(t?t.label:'Your own time')}${g.by?` · by ${esc(byName(g))}`:' · no date'}</span><span class="gbar"><i style="width:${Math.round(q.prog*100)}%"></i></span>
-      <span class="gl-s">${q.hit?`<b class="up">GOAT</b> · caught the ${esc(g.event)} shark`:`<b>${gapTxt(q.now-q.st)}</b> left to cut${q.days==null?'':` · ${q.days<0?'date passed':q.days===0?'today':`${q.days} day${q.days===1?'':'s'} left`}`}`}${b?` · best ${esc(fmt(b.s))}`:''}</span></a>`}).join(''):
-    `<div class="empty"><p><b>No goals yet.</b> Every event chases its default shark until you pick one. Set them all at once below, or one at a time on any event.</p></div>`;
-  $('g-open').hidden=!$('g-season').hidden||!evsWith(rows).length;$('g-open').textContent=gs.length?'Set season goals for more events':'Set your season goals'}
+      <span class="gl-s">${q.hit?W(`<b class="up">GOAT</b> · caught the ${esc(g.event)} shark`,'<b class="up">✓ Made it</b>'):`<b>${gapTxt(q.now-q.st)}</b> left to cut${q.days==null?'':` · ${q.days<0?'date passed':q.days===0?'today':`${q.days} day${q.days===1?'':'s'} left`}`}`}${b?` · best ${esc(fmt(b.s))}`:''}</span></a>`}).join(''):
+    `<div class="empty"><p><b>No goals yet.</b> ${W('Every event chases its default shark until you pick one.','Every event uses its default cut until you pick a goal.')} Set them all at once below, or one at a time on any event.</p></div>`;
+  $('g-open').hidden=!$('g-season').hidden||!evsWith(rows).length;$('g-open').textContent=gs.length?'Set season goals for more events':W('Set your season goals','Set season goals')}
 function champMeet(){const up=upcomingMeets().filter(m=>m.t>T+13*DAY&&m.t<T+200*DAY);return up.filter(m=>/champ|sectional|state|final|conference|league meet/i.test(m.meet)).pop()||up.filter(m=>m.t<T+120*DAY).pop()||null}
-function openSeason(){location.hash='goals';$('g-season').hidden=false;const opts=[],cm=champMeet();
+function openSeason(){location.hash='goals';$('g-season').hidden=false;$('g-season-h').textContent=W('Set your season goals',`Set ${poss(P().name)} season goals`);const opts=[],cm=champMeet();
   if(cm)opts.push([`${cm.meet} · ${shortDate(cm.t)}`,isoOf(cm.t)]);
   upcomingMeets().filter(m=>m.t>T+13*DAY&&m!==cm&&(!cm||m.id!==cm.id)).slice(0,2).forEach(m=>opts.push([`${m.meet} · ${shortDate(m.t)}`,isoOf(m.t)]));
   [['8 weeks',56],['12 weeks',84]].forEach(([l,d])=>opts.push([l,isoOf(T+d*DAY)]));opts.push(['No date',''])
@@ -286,7 +288,7 @@ function openSeason(){location.hash='goals';$('g-season').hidden=false;const opt
   const rows=D();$('g-rows').innerHTML=evsWith(rows).filter(ev=>latestOf(good(rows,ev)).d.t>=T-365*DAY).map(ev=>{const b=bestOf(good(rows,ev)),g=goalFor(ev),fast=sharkOpts(ev).filter(o=>o.s<b.s-.004).sort((a,c)=>c.s-a.s),n=fast[0];
     const has=g&&!goalProgress(g,b).hit;
     return`<div class="sgr${n?'':' none'}" data-ev="${esc(ev)}"><label class="sg-l"><input type="checkbox"${n&&!has?' checked':''}${n?'':' disabled'}><span><b>${esc(ev)}</b><small>Best ${esc(fmt(b.s))}${has?` · goal now ${esc(g.target)}`:''}</small></span></label>
-      ${n?`<select aria-label="Shark for ${esc(ev)}">${fast.map(o=>`<option value="${esc(o.key)}">${esc(o.label)} ${esc(o.t)} · cut ${gapTxt(b.s-o.s)}</option>`).join('')}</select>`:`<p class="hint">You've beaten every cut we have. Pick your own time on the event page.</p>`}</div>`}).join('');
+      ${n?`<select aria-label="${W('Shark','Goal')} for ${esc(ev)}">${fast.map(o=>`<option value="${esc(o.key)}">${esc(o.label)} ${esc(o.t)} · cut ${gapTxt(b.s-o.s)}</option>`).join('')}</select>`:`<p class="hint">You've beaten every cut we have. Pick your own time on the event page.</p>`}</div>`}).join('');
   renderGoals();setTimeout(()=>{$('g-season').scrollIntoView({block:'start'});$('g-season-h').focus({preventScroll:true})},30)}
 $('g-open').addEventListener('click',openSeason);
 $('g-cancel').addEventListener('click',()=>{$('g-season').hidden=true;renderGoals()});
@@ -298,7 +300,7 @@ $('g-save').addEventListener('click',()=>{const by=$('g-by').value;if(by&&Date.p
   $('g-season').hidden=true;
   commit(()=>{S.goals=S.goals||[];picks.forEach(({ev,o})=>{const old=goalFor(ev),rec=goalOf(ev);S.goals=S.goals.filter(g=>g.event!==ev);
     S.goals.push({id:uid(),event:ev,shark:o.key,sharkLabel:o.label,target:o.t,by,start:fmt(bestOf(good(rows,ev)).s),focus:old?.focus||'',beast:beastFor(ev),beastPct:pctFor(ev),created:isoToday(),...(rec&&rec.dream?{dream:rec.dream}:{})})})},
-    `Saved ${picks.length} goal${picks.length>1?'s':''}. Each one is a new shark to chase.`,true);window.scrollTo(0,0)});
+    `Saved ${picks.length} goal${picks.length>1?'s':''}.${W(' Each one is a new shark to chase.','')}`,true);window.scrollTo(0,0)});
 
 // ----- Home hero: a big rotating message with the beast, shark or GOAT. Minimize per phone (DEV.heroMin).
 // For 2 days after a scheduled meet with no times yet, the "How did <meet> go?" panel (#home-meet) takes its place. -----
@@ -457,7 +459,7 @@ function renderPrev(){classify();const n=PREV.filter(p=>p.on).length,dups=PREV.f
   const rows=D(),fast={};PREV.forEach(p=>{const s=secs(p.row.time);if(p.on&&s!=null&&!isRelay(p.row.event)&&(!fast[p.row.event]||s<fast[p.row.event].s))fast[p.row.event]={p,s}});
   const flags=p=>{const f=fast[p.row.event];if(!f||f.p!==p)return'';const b=bestOf(good(rows,p.row.event)),t=target(p.row.event),out=[];
     if(b&&f.s<b.s-.004)out.push(`<i class="tg tg-pb">New best · ${gapTxt(b.s-f.s)} faster</i>`);else if(!b)out.push('<i class="tg tg-first">First swim in this event</i>');
-    if(t&&f.s<=t.s&&(!b||b.s>t.s))out.push('<i class="tg tg-goat">Beats the shark!</i>');return out.join('')};
+    if(t&&f.s<=t.s&&(!b||b.s>t.s))out.push('<i class="tg tg-goat">'+W('Beats the shark!','Makes the goal')+'</i>');return out.join('')};
   const groups=[];PREV.forEach((p,i)=>{let g=groups.find(x=>x.k===p.g);if(!g)groups.push(g={k:p.g,items:[]});g.items.push([p,i])});
   $('b-rows').innerHTML=groups.map(g=>{const r0=g.items[0][0].row;
     return`<div class="pgrp"><div class="pg-h" data-g="${esc(g.k)}"><input data-gk="meet" value="${esc(r0.meet)}" aria-label="Meet for these swims" placeholder="Meet name" list="meets"><input data-gk="date" value="${esc(r0.date)}" aria-label="Date for these swims" placeholder="Jan 31, 2026"><span class="pg-n">${g.items.length} swim${g.items.length>1?'s':''}</span></div>`+
@@ -501,7 +503,7 @@ function renderStd(){const p=P(),ag=$('m-ag').value,lv=$('m-lv').value,sc=p.stat
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 const fileTag=()=>`${P().name.replace(/[^A-Za-z0-9]+/g,'-')}-${isoToday()}`;
 // ----- routing -----
-function renderAll(){if(!S||$('main').hidden)return;meetsList();sideNext();teamUI();
+function renderAll(){if(!S||$('main').hidden)return;applyView();meetsList();sideNext();teamUI();
   ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
 function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}if(v!=='event'&&v!=='home')stopPool();
   if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}

@@ -1,16 +1,16 @@
 // ================= strengths, backup reminder, install =================
 const STROKES=[['Free','Freestyle'],['Back','Backstroke'],['Breast','Breaststroke'],['Fly','Butterfly'],['IM','IM']];
-function renderStrengths(rows,st){const box=$('home-str'),cut=T-365*DAY,p=P();
+function renderStrengths(rows,st,box=$('home-str')){const cut=T-365*DAY,p=P();
   const live=st.filter(o=>o.l.d.t>=cut),use=live.length?live:st,withT=use.filter(o=>o.x.t);
   const parts=[];
   // 1. closest to the shark
   const close=withT.slice().sort((a,b)=>a.x.pct-b.x.pct).slice(0,3);
-  if(close.length)parts.push(`<div class="panel"><h3 class="sh">Closest to the shark</h3>${close.map(o=>{const ahead=o.x.k==='goat';
+  if(close.length)parts.push(`<div class="panel"><h3 class="sh">${W('Closest to the shark','Closest to the goal')}</h3>${close.map(o=>{const ahead=o.x.k==='goat';
     return`<a class="srow" href="${evHash(o.ev)}"><span class="sn">${esc(o.ev)}</span><span class="sv ${ahead?'good':''}">${ahead?`ahead by ${gapTxt(o.x.gap)}`:`${gapTxt(o.x.gap)} to go`}</span></a>`}).join('')}</div>`);
   // 2. best stroke
   const by=STROKES.map(([k,name])=>{const xs=withT.filter(o=>STROKE(o.ev)===k);return xs.length?{k,name,n:xs.length,avg:xs.reduce((s,o)=>s+o.x.pct,0)/xs.length}:null}).filter(Boolean).sort((a,b)=>a.avg-b.avg);
   if(by.length>1){const worst=Math.max(...by.map(b=>b.avg),1);
-    parts.push(`<div class="panel"><h3 class="sh">Your strongest stroke: ${esc(by[0].name)}</h3><p class="hint">On average, how far each stroke is from the shark. Shorter is better.</p>${by.map((b,i)=>`<div class="sbar"><span class="sn">${esc(b.name)}</span><span class="track"><i style="width:${Math.max(3,Math.round(Math.max(0,b.avg)/worst*100))}%" class="${i===0?'top':''}"></i></span><span class="sv">${b.avg<=0?'ahead':b.avg.toFixed(1)+'%'}</span></div>`).join('')}</div>`)}
+    parts.push(`<div class="panel"><h3 class="sh">${W('Your strongest stroke','Strongest stroke')}: ${esc(by[0].name)}</h3><p class="hint">On average, how far each stroke is from the ${W('shark','goal')}. Shorter is better.</p>${by.map((b,i)=>`<div class="sbar"><span class="sn">${esc(b.name)}</span><span class="track"><i style="width:${Math.max(3,Math.round(Math.max(0,b.avg)/worst*100))}%" class="${i===0?'top':''}"></i></span><span class="sv">${b.avg<=0?'ahead':b.avg.toFixed(1)+'%'}</span></div>`).join('')}</div>`)}
   // 3. most improved in the last year
   const imp=st.map(o=>{const before=bestOf(o.a.filter(r=>r.d.t<cut)),now=bestOf(o.a.filter(r=>r.d.t>=cut));
       if(before&&now&&now.s<before.s)return{ev:o.ev,drop:before.s-now.s,pct:(before.s-now.s)/before.s*100,from:before.s,to:now.s};

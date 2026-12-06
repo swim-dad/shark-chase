@@ -1,11 +1,11 @@
 <section id="main" hidden>
   <header class="appbar">
-    <div class="ab-in"><b class="ab-name">Shark <span>Chase</span></b><a class="ab-team" id="ab-team" href="#team" hidden></a><a class="ab-sync" id="ab-sync" href="#sync" aria-label="Sync with another phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sync</span><i class="ab-dot" id="ab-dot" hidden></i></a><span class="ab-who" id="m-who"></span></div>
+    <div class="ab-in"><b class="ab-name">Shark <span>Chase</span></b><a class="ab-team" id="ab-team" href="#team" hidden></a><a class="ab-par" id="ab-par" href="#more" aria-label="Grown-up view. Switch views in More"><i class="heat-ic"></i><span>Grown-up view</span></a><a class="ab-sync" id="ab-sync" href="#sync" aria-label="Sync with another phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sync</span><i class="ab-dot" id="ab-dot" hidden></i></a><span class="ab-who" id="m-who"></span></div>
     <div class="side-next" id="side-next" hidden></div>
   </header>
   <div class="samplebar" id="samplebar" role="note" hidden>
     <p><b>Sample swimmer.</b> Nitro is made up. Try adding a race or changing a goal. It all stays on this <span id="sb-where">phone</span>.</p>
-    <div class="sb-btns"><button type="button" id="sb-reset">Reset sample</button><button type="button" id="sb-erase" aria-label="Erase sample and set up your swimmer">Erase sample</button></div>
+    <div class="sb-btns"><button type="button" id="sb-reset">Reset sample</button><button type="button" id="sb-view">Try grown-up view</button><button type="button" id="sb-erase" aria-label="Erase sample and set up your swimmer">Erase sample</button></div>
   </div>
 
   <div class="views">
@@ -36,6 +36,7 @@
   </section>
   <section class="view" id="v-home" aria-labelledby="h-home">
     <h2 id="h-home" class="vh sr"></h2>
+    <div class="ph" id="par-home" hidden></div>
     <div class="hero" id="home-hero" hidden>
       <img class="hero-art" id="hero-art" alt=""><button type="button" class="hero-go" id="hero-go" aria-label="Show the next message"></button>
       <div class="hero-txt"><span class="hero-stk" id="hero-stk" hidden></span><span class="hero-pre" id="hero-pre"></span><b class="hero-big" id="hero-big"></b><span class="hero-post" id="hero-post"></span><button type="button" class="hero-act" id="hero-act" hidden></button></div>
@@ -137,7 +138,7 @@
     <div class="ev-title"><h2 id="h-event" class="vh"></h2><button type="button" class="e-fav" id="e-fav" aria-pressed="false"></button></div>
     <p class="e-best" id="e-best"></p>
     <p class="e-status" id="e-status"></p>
-    <div class="seg2" role="group" aria-label="View">
+    <div class="seg2" id="e-seg" role="group" aria-label="View">
       <button type="button" id="e-vchase" aria-pressed="true">Shark chase</button>
       <button type="button" id="e-vchart" aria-pressed="false">Times chart</button>
     </div>
@@ -170,12 +171,12 @@
   <!-- GOALS -->
   <section class="view" id="v-goals" aria-labelledby="h-goals" hidden>
     <h2 id="h-goals" class="vh">Your goals</h2>
-    <p class="bridge">Your goal is the shark. Catch it and you're the GOAT.</p>
+    <p class="bridge sw-only">Your goal is the shark. Catch it and you're the GOAT.</p>
     <div id="g-list"></div>
     <button class="btn pri edit-only" type="button" id="g-open">Set season goals</button>
     <div class="panel edit-only" id="g-season" hidden>
       <h3 class="sh" id="g-season-h" tabindex="-1">Set your season goals</h3>
-      <p class="bridge">Your goal is the shark. Catch it and you're the GOAT.</p>
+      <p class="bridge sw-only">Your goal is the shark. Catch it and you're the GOAT.</p>
       <p class="hint">Each event starts with the closest cut faster than your best. Change any of them, untick the ones to skip, then save them all at once.</p>
       <div class="field"><span class="legend">Goal date</span><div class="chips" id="g-dates"></div><input id="g-by" type="date" aria-label="Goal date"></div>
       <div id="g-rows"></div>
@@ -282,11 +283,22 @@
         <label class="acc"><input type="radio" name="acc" value="full"><span><b>Everything</b>Add, edit and delete races, goals and meets.</span></label>
         <label class="acc"><input type="radio" name="acc" value="goals"><span><b>Goals and notes</b>Set goals and add notes to races. Race times come from the other phone.</span></label>
         <label class="acc"><input type="radio" name="acc" value="view"><span><b>View only</b>See everything, including the shark chase. Change nothing.</span></label></div>
+      <div class="field" role="radiogroup" aria-labelledby="l-view"><span class="legend" id="l-view">View on this phone</span>
+        <label class="acc"><input type="radio" name="dview" value="swimmer"><span><b>Swimmer view</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
+        <label class="acc"><input type="radio" name="dview" value="parent"><span><b>Grown-up view</b>The same app, plainer: goals, meets and results, without the game.</span></label>
+        <p class="hint" id="d-view"></p></div>
       <p class="hint" id="d-ver"></p>
     </div>
   </section>
   <section class="view" id="v-more" aria-labelledby="h-more" hidden>
     <h2 id="h-more" class="vh">More</h2>
+    <div class="panel" id="m-view">
+      <h3 class="sh" id="mv-h">View</h3>
+      <div class="seg2 mv-seg" role="group" aria-labelledby="mv-h"><button type="button" id="mv-sw" aria-pressed="true">Swimmer</button><button type="button" id="mv-par" aria-pressed="false"><i class="heat-ic"></i>Grown-up</button></div>
+      <p class="hint">Grown-up view: plain numbers, no chase. Same data, same buttons.</p>
+      <p class="mv-joke"><i class="heat-ic"></i><span>Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span></p>
+      <p class="hint">Syncing works the same in either view: phones share everything, whichever view each one uses.</p>
+    </div>
     <div class="panel">
       <h3 class="sh">Swimmer</h3>
       <div class="facts"><dl id="m-facts"></dl></div>
@@ -386,9 +398,10 @@
       </div>
       <div class="field"><span class="legend">Goal date <span class="opt">(optional)</span></span><div class="chips" id="e-dates"></div><input id="e-by" type="date" aria-label="Goal date"></div>
       <div class="field" id="gs-rate"><span class="legend">How hard?</span><p id="e-grate" class="grate"></p></div>
-      <details class="moreopt" id="e-more"><summary>More options: focus and beast</summary>
+      <details class="moreopt" id="e-more"><summary id="e-more-s">More options: focus and beast</summary>
         <div class="field"><span class="legend">One thing to focus on <span class="opt">(optional)</span></span><div class="chips" id="e-focus"></div><p class="fine tight" id="e-focus-note">Ideas to try. Your coach knows your stroke best.</p></div>
 __GBEAST__
+        <p class="hint par-only" id="gbp-par"></p>
       </details>
       <p class="err" id="e-gs" role="alert"></p>
       <div class="edbtns"><button class="btn pri" type="button" id="e-gsave">Chase it</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div>

@@ -26,7 +26,7 @@ with sync_playwright() as p:
         pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(200)
         res['setup']=pg.evaluate(JS)
         pg.select_option('#f-state','custom');pg.wait_for_timeout(100);pg.evaluate("document.querySelectorAll('#setup details').forEach(d=>d.open=true)");res['setup+custom']=pg.evaluate(JS)
-        pg.select_option('#f-state','ny');pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.click('button[type=submit]');pg.wait_for_timeout(300)
+        pg.select_option('#f-state','ny');pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');pg.wait_for_timeout(300)
         pg.evaluate("document.getElementById('r-usa').open=true");res['ready']=pg.evaluate(JS)
         pg.click('#r-add');pg.wait_for_timeout(300);res['add-one']=pg.evaluate(JS)
         pg.fill('#a-time','zz');pg.click('#a-add');pg.wait_for_timeout(100);res['add-one-errors']=pg.evaluate(JS)

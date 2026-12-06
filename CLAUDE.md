@@ -82,7 +82,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+sample.js |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+sample.js+parent.js |
 | `__AVPAGE__` | avatars/avpage.html (single beast page dialog) + avatars/onb.html (walkthrough) |
 | `__AVJS__` | avatars/avatars.js + avatars/onb.js + sharks/custom.js, with the full-body SVGs inlined as JS strings |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
@@ -115,6 +115,8 @@ app/strengths.js     Strengths view, backup reminder, install help
 app/sync.js          two-phone sync (send/merge files), per-phone access levels, goal-date repair
 app/team.js          several swimmers (TEAM): switchTo(), roster(), Team screen, add/remove a swimmer, which swimmer a file is for
 app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
+app/parent.js        grown-up view (VIEW; the code says "parent"): PAR()/W() for parent words, renderParHome(), parResults(), parGoalCard(), parSheet(), the switch,
+                     the heat-sheet icon (HEAT, filled into every .heat-ic); parent.css hides swimmer-only parts with body[data-view=parent]
 app/sample.js        sample swimmer "Nitro" (made-up 13-year-old boy) loaded from setup, yellow sample bar, erase back to setup
 app/chase_assets.js  top-down lane SVGs: swimmer, shark, BEAST (bear), ORCA, GOAT
 app/avatars/         full-body beast art + generators (gen.py bear+orca, gen_shark.py, gen_goat.py → goat.svg + goat_cel.svg, topdown.py lane orca,
@@ -138,7 +140,8 @@ private/             the swimmer's real data (gitignored). Tests use it if prese
 open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets through `meetsSorted()`/`meetFor()`).
 `sharkchase.team` = `{order, col, next, name?, removed?}`: swimmer order, avatar colors, team name, swimmers removed here (TEAM-12)
 (`sample: true` only while the sample swimmer is loaded; sample row ids start with `smp-`)
-`sharkchase.device` = `{id, name, access: full|goals|view, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
+`sharkchase.device` = `{id, name, access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
+`view` = swimmer or grown-up view (VIEW-01; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made that parent view's To do already closed;
 `sentAt` = last time this phone sent its changes, for the "N new swims aren't on Mom's phone yet" reminder)
 `sharkchase.goats` = `{event: shark seconds}`: GOATs this phone already celebrated (per phone, never synced)
 `sharkchase.news` = `{seen, first?, firstFor?}`: the version this phone has caught up to, and when the What's new card
@@ -185,6 +188,10 @@ Sync files and backups carry `v` (data format, `FORMAT` = 2 in news.js; a file w
 - **Several swimmers:** `S` is always the open swimmer, so code that reads `S` keeps working; anything per swimmer that lives
   outside `S` (like `sharkchase.goats`) must move in `switchTo()`. Sync files and backups must never carry `others`
   except the whole-phone backup (`#m-export`).
+
+- **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`
+  for words, `.sw-only` to hide a block, or a `PAR()` branch. Grown-up view never marks GOATs celebrated (VIEW-12) and never
+  opens the big What's new page (VIEW-13). Tests that submit setup must pick `input[name=who]` (VIEW-04).
 
 - **Duplicate SVG ids paint uncolored.** If the same inline SVG appears twice and the first copy is inside a
   hidden element, the visible copy's `url(#gradient)` resolves to the hidden one and renders without fills.

@@ -1,0 +1,80 @@
+/* ---------- swimmer view and parent view (VIEW-01–24) ---------- */
+.ab-par,.par-only{display:none}
+body[data-view=parent] .sw-only{display:none!important}
+body[data-view=parent] .par-only{display:block}
+/* VIEW-22: the "Parent view" pill next to the logo */
+body[data-view=parent] .ab-par{display:inline-flex;align-items:center;gap:4px;align-self:center;background:#ffd166;color:#06090f;border:2px solid #06090f;border-radius:999px;padding:1px 10px 1px 3px;font:700 13px/1 Barlow,sans-serif;text-decoration:none;box-shadow:2px 2px 0 #06090f;white-space:nowrap;min-height:30px;box-sizing:border-box}
+.ab-par .heat-ic svg{width:24px;height:24px;display:block}
+.ab-par:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ab-in{align-items:center}
+@media(max-width:420px){body[data-view=parent] .ab-who{display:none}
+  body[data-view=parent] .ab-in{gap:8px}body[data-view=parent] .ab-name{font-size:23px;white-space:nowrap}
+  body[data-view=parent] .ab-par{font-size:12px;padding:1px 8px 1px 2px}body[data-view=parent] .ab-par .heat-ic svg{width:22px;height:22px}}
+.heat-ic{flex:none;display:inline-block;font-style:normal;line-height:0;vertical-align:middle}
+.heat-ic svg{width:22px;height:22px}
+/* parent Home replaces everything else on Home (VIEW-09) */
+body[data-view=parent] #v-home>:not(#par-home):not(h2){display:none!important}
+body[data-view=parent] #v-event #e-seg,body[data-view=parent] #v-event #e-chase,body[data-view=parent] #v-event #e-bridge{display:none!important}
+body[data-view=parent] #v-event #e-chart{display:block!important}
+.ph-cols{display:block}
+.ph-card{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.ph-h{font:700 13px/1.2 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 8px}
+details.ph-card>summary.ph-h{cursor:pointer;margin:0;list-style:none;font-size:15px;color:var(--deep);text-transform:none;letter-spacing:0}
+details.ph-card>summary::-webkit-details-marker{display:none}
+details.ph-card[open]>summary{margin-bottom:8px}
+#ph-str-in .panel{background:var(--bg);margin:10px 0}
+.ph-sub{margin:-4px 0 6px;font-size:14px;color:var(--mute)}
+.ph-todo,.ph-swims{list-style:none;margin:0;padding:0}
+.ph-todo li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.3}
+.ph-todo li:first-child{border-top:0;padding-top:2px}
+.ph-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#f08a24}
+.ph-tx{flex:1;min-width:0}
+.ph-go{flex:none;font:600 15px Barlow,sans-serif;color:var(--blue,#0a4f8f);background:none;border:0;padding:8px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
+.ph-x{flex:none;font:600 20px/1 Barlow,sans-serif;color:var(--mute);background:none;border:0;min-width:36px;min-height:44px;cursor:pointer}
+.ph-x.ph-xt{font-size:13px;min-width:0;padding:0 4px}
+.ph-none{margin:0;color:var(--mute);font-size:15px}
+.ph-intro{display:flex;gap:10px;align-items:flex-start;background:#fff6d6;color:#06090f;border:2px solid #06090f;border-radius:12px;padding:10px 4px 10px 12px;margin:0 0 14px;font-size:14px;line-height:1.35;box-shadow:3px 3px 0 #06090f}
+.ph-intro b{display:block;margin-bottom:3px;font-size:15px}
+.ph-intro .heat-ic svg{width:40px;height:40px}
+.ph-intro .ph-x{color:#06090f;margin-left:auto}
+.ph-meet a{display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}
+.ph-meet b{font-size:17px}.ph-meet span{font-size:14px;color:var(--mute)}
+.ph-swims li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:15px}
+.ph-swims li:first-child a{border-top:0}
+.ps-t{font-variant-numeric:tabular-nums;text-align:right}
+.ps-tg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.ps-tg:empty{display:none}
+.pt{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--bg);color:var(--ink)}
+.pt-pb{background:light-dark(#e3f5ea,#123222);color:light-dark(#16703d,#7fd8a4)}
+.pt-made{background:light-dark(#e6eefb,#14243d);color:light-dark(#0a4f8f,#9cc4ff)}
+.ph-more{display:inline-block;margin-top:6px;font-weight:600;color:var(--blue,#0a4f8f);text-decoration:none;min-height:32px}
+.ph-tab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.ph-tab th,.ph-tab td{text-align:left;padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+.ph-tab thead th{font-size:11px;font-weight:600;color:var(--mute);border-top:0;padding-top:0;text-transform:uppercase;letter-spacing:.03em}
+.ph-tab tbody th{font-weight:600}
+.ph-tab tbody th a{color:inherit;text-decoration:none}
+.ph-tab tbody tr{cursor:pointer}
+.ph-tab tbody tr:hover{background:var(--bg)}
+.ph-tab td:nth-child(4),.ph-tab td:nth-child(5){white-space:nowrap}
+.ph-tab small{display:block;font-size:11px;color:var(--mute);white-space:nowrap}
+.ph-tab tr.nog td:nth-child(3){color:var(--mute)}
+.ph-tab .gap{color:light-dark(#b4570a,#ffb066);font-weight:600}
+.ok{color:light-dark(#16703d,#7fd8a4);font-weight:700}
+.ph-foot{margin:8px 0 0;font-size:13px;color:var(--mute)}
+/* VIEW-24: two columns on a computer */
+@media(min-width:1024px){body[data-view=parent] .views:has(#par-home:not([hidden])){max-width:1080px}
+  .ph-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+  .ph-tab{font-size:15px}}
+/* VIEW-05/23: the switch at the top of More */
+.mv-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mv-joke{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;line-height:1.35;color:var(--ink)}
+.mv-joke .heat-ic svg{width:34px;height:34px}
+/* VIEW-04: who uses this phone (setup and joining) */
+.field>label.who,.who{display:flex;font-weight:400;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:0 0 8px;cursor:pointer}
+.who input{margin:2px 0 0;flex:none;width:20px;height:20px;min-height:0;padding:0;accent-color:var(--blue,#0a4f8f)}
+.who span{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mute)}
+.who b{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--ink)}
+.who:has(input:checked){border-color:var(--blue,#0a4f8f);background:light-dark(#eef4fb,#13263b)}
+/* VIEW-14: plain results */
+.res.plain .res-burst{display:none}
+/* VIEW-16: the pick sheet keeps the beast % only */
+body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data-view=parent] #gs #l-av{display:none!important}

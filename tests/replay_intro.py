@@ -4,7 +4,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':390,'height':844});pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(URL);pg.wait_for_timeout(1700);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(200)
-    pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.click('button[type=submit]');pg.wait_for_timeout(600)
+    pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');pg.wait_for_timeout(600)
     pg.goto(URL+'#more');pg.wait_for_timeout(500)
     print('replay btn visible',pg.is_visible('#m-replay'))
     pg.click('#m-replay');pg.wait_for_timeout(9000);print('launch shown',pg.is_visible('#launch'));pg.screenshot(path=OUT+'/replay_launch.png')

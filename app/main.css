@@ -384,6 +384,9 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .ab-team:hover{background:rgba(255,255,255,.22)}.ab-team[aria-current]{background:#ffd166;color:#06090f}
 .ab-team:focus-visible{outline:3px solid #fff;outline-offset:2px}
 body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* TEAM-06: icon only with 2+ swimmers */
+body.multi .ab-name{flex:none}body.multi .ab-team{flex:0 1 auto}
+body.multi[data-view=parent] .ab-par{flex:none;padding:1px 3px;gap:0}body.multi .ab-par span{display:none}   /* TEAM-06: grown-up view keeps only the heat-sheet icon */
+@media(max-width:420px){body.multi[data-view=parent] .ab-team{margin-left:0}}
 .tm-list{margin:6px 0 18px}
 .tm-row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}.tm-row:last-child{border-bottom:1px solid var(--line)}
 .tm-row.open{background:var(--card);border-radius:10px;border-color:transparent}.tm-row.open+.tm-row{border-top-color:transparent}
@@ -399,6 +402,8 @@ body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* 
 .a-who{max-width:320px}
 @media(min-width:1024px){
   .ab-team{display:flex;width:max-content;max-width:150px;margin:10px 0 0}
+  body.multi[data-view=parent] .ab-team{display:inline-flex;vertical-align:middle;max-width:112px}
+  body.multi[data-view=parent] .ab-par{vertical-align:middle;margin:10px 0 0 8px}
   .ab-team[hidden]{display:none}
   #v-team{max-width:820px}
 }

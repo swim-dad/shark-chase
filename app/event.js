@@ -44,13 +44,13 @@ function renderEvent(){const ev=EV,rows=D(),a=good(rows,ev),b=bestOf(a);
   const x=statusOf(ev,b),lv=levelOf(ev,b.s);
   $('e-best').innerHTML=`<b>${fmt(b.s)}</b><span>Best · ${esc(b.date)} · ${esc(b.meet)}${lv?` · USA ${lv} time`:''}</span>`;
   // LOOK-09: the shark carries its event's name
-  const sh=x.t?`the ${ev} shark (${x.t.label} ${fmt(x.t.s)})`:'';
-  $('e-status').textContent=x.k==='goat'?`You're ahead of ${sh} by ${gapTxt(x.gap)}. GOAT.`:x.k==='beast'?`Beast mode: ${gapTxt(x.gap)} to catch ${sh}.`:x.k==='shark'?`${gapTxt(x.gap)} behind ${sh}. That's ${x.pct.toFixed(1)}%.`:'No shark time for this event in this age group.';
+  const sh=x.t?`the ${ev} shark (${x.t.label} ${fmt(x.t.s)})`:'',gl=x.t?`the goal (${x.t.label} ${fmt(x.t.s)})`:'';
+  $('e-status').textContent=PAR()?(x.k==='goat'?`Made ${gl}, by ${gapTxt(x.gap)}.`:x.k==='none'?'No cut for this event in this age group.':`${gapTxt(x.gap)} to go to ${gl}. That's ${x.pct.toFixed(1)}%.`):x.k==='goat'?`You're ahead of ${sh} by ${gapTxt(x.gap)}. GOAT.`:x.k==='beast'?`Beast mode: ${gapTxt(x.gap)} to catch ${sh}.`:x.k==='shark'?`${gapTxt(x.gap)} behind ${sh}. That's ${x.pct.toFixed(1)}%.`:'No shark time for this event in this age group.';
   // on a computer the lane and the chart show together, so no switch
-  const wide=WIDE.matches,showChase=wide||$('e-vchase').getAttribute('aria-pressed')==='true';
+  const wide=WIDE.matches,showChase=!PAR()&&(wide||$('e-vchase').getAttribute('aria-pressed')==='true');   // parent view: chart only (VIEW-15)
   $('e-chase').hidden=!showChase;$('e-chart').hidden=showChase&&!wide;
   if(showChase){renderPool($('e-pool'),x.t?[{e:ev,p:b,t:x.t}]:[]);$('e-chase-note').textContent=x.t?`The gap in the lane grows with how far behind the shark you are. Within ${pctFor(ev)}% the swimmer turns into the ${beastFor(ev)==='orca'?'orca':'grizzly'}. Ahead of the shark, GOAT.`:''}
-  if(wide)drawChart();else if(!showChase){stopPool();drawChart()}
+  if(wide&&showChase)drawChart();else if(!showChase){stopPool();drawChart()}
   renderGoal(a,b);
   const list=a.concat(rows.filter(r=>r.event===ev&&r.s==null)).sort((p,q)=>(q.d?q.d.t:0)-(p.d?p.d.t:0));
   $('e-list').innerHTML=list.map(r=>`<button type="button" class="race" data-id="${r.id}"><span class="ev">${esc(r.meet)}<span class="nt">${esc(r.date)}${r.note?' · '+esc(r.note):''}</span></span>${r===b?'<span class="tag">Best</span>':''}<span class="tm">${esc(r.time)}</span></button>`).join('')}
@@ -69,8 +69,8 @@ function drawChart(){const svg=$('e-svg'),tip=$('e-tip'),W=svg.clientWidth,H=svg
   const ticks=[];for(let y=new Date(x0).getUTCFullYear();y<=new Date(x1).getUTCFullYear()+1;y++)for(const m of(x1-x0>500*DAY?[0]:x1-x0>150*DAY?[0,3,6,9]:[0,1,2,3,4,5,6,7,8,9,10,11])){const v=Date.UTC(y,m,1);if(v>=x0&&v<=x1)ticks.push(v)}
   ticks.forEach(v=>{const d=new Date(v);const lab=x1-x0>500*DAY?d.getUTCFullYear():MN[d.getUTCMonth()]+(narrow?" '"+String(d.getUTCFullYear()).slice(2):' '+d.getUTCFullYear());g+=`<text x="${X(v)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${lab}</text>`});
   g+=`<text x="${M.l}" y="13" font-size="12" fill="var(--mute)">▲ faster</text>`;
-  if(t&&!far){const y=Y(t.s);g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y}" y2="${y}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${narrow?W-M.r:W-M.r+6}" y="${narrow?y-6:y+4}" text-anchor="${narrow?'end':'start'}" font-size="12" fill="var(--mute)">Shark ${fmt(t.s)}</text>`}
-  if(far)g+=`<text x="${W-M.r}" y="${M.t+12}" text-anchor="end" font-size="12" fill="var(--mute)">Shark ${fmt(far.s)}: off the top of the chart</text>`;
+  if(t&&!far){const y=Y(t.s);g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y}" y2="${y}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${narrow?W-M.r:W-M.r+6}" y="${narrow?y-6:y+4}" text-anchor="${narrow?'end':'start'}" font-size="12" fill="var(--mute)">${PAR()?(pickOf(EV)?'':'Default cut '+fmt(t.s)):'Shark '+fmt(t.s)}</text>`}
+  if(far)g+=`<text x="${W-M.r}" y="${M.t+12}" text-anchor="end" font-size="12" fill="var(--mute)">${W('Shark','Goal')} ${fmt(far.s)}: off the top of the chart</text>`;
   if(pts.length>1)g+=`<polyline fill="none" stroke="var(--blue)" stroke-opacity=".35" stroke-width="2" points="${pts.map(p=>X(p.d.t)+','+Y(p.s)).join(' ')}"/>`;
   gs.forEach(q=>{const x=X(q.t),y=Y(q.s);g+=`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2"/><text x="${Math.min(x,W-8)}" y="${y-14}" text-anchor="${x>W-50?'end':'middle'}" font-size="12" font-weight="700" fill="var(--gold)">Goal ${fmt(q.s)}</text>`;
     if(best)g+=`<line x1="${X(best.d.t)}" y1="${Y(best.s)}" x2="${x}" y2="${y}" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="2 4"/>`});
@@ -110,11 +110,12 @@ function pickKey(ev){const b=bestOf(good(D(),ev));if(!b)return'time';const sn=sh
 function dreamWhen(a,s){const{paths}=project(a),r=paths[1].find(x=>x.s<=s)||paths[2].find(x=>x.s<=s);return r?`around ${MN[new Date(r.t).getUTCMonth()]} ${new Date(r.t).getUTCFullYear()}`:'a long way off'}
 let LALL=false,LADD=false,LEV=null;
 function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,sn=sharkNow(ev),x=statusOf(ev,b),g=goalOf(ev),pk=pickOf(ev),can=DEV.access!=='view',caught=x.k==='goat';
-  $('e-gh').textContent=`Your ${ev} goal`;
+  const par=PAR(),nm=P().name;$('e-gh').textContent=par?`${poss(nm)} ${ev} goal`:`Your ${ev} goal`;$('e-bridge').hidden=par;
   $('e-bridge').textContent=`Your goal is the ${ev} shark. Catch it and you're the GOAT.`;  // GOAL-08
   // the card above the ladder: default (GOAL-12), picked (date, progress, back to the default), caught (GOAL-13)
   let m='';
-  if(!sn)m=`<p class="gm-copy">There's no cut for the ${esc(ev)} in this age group yet.${can?' Pick your own time as your shark.':''}</p>${can?`<button type="button" class="btn pri gm-pick" data-pick="time">Pick your shark</button>`:''}`;
+  if(par)m=parGoalCard(ev,sn,x,b,can);
+  else if(!sn)m=`<p class="gm-copy">There's no cut for the ${esc(ev)} in this age group yet.${can?' Pick your own time as your shark.':''}</p>${can?`<button type="button" class="btn pri gm-pick" data-pick="time">Pick your shark</button>`:''}`;
   else if(caught){const n=nextShark(ev,b.s);m=`<div class="gm-caught"><p><b>You caught the ${esc(ev)} shark</b> · You're the GOAT</p></div>${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(n?n.key:'time')}">Pick your next shark ›</button>`:''}${n?`<p class="gm-small">Next up: ${esc(n.label)} ${esc(n.t)} · ${gapTxt(b.s-n.s)} to go</p>`:''}`}
   else if(!sn.picked){const f=sharkOpts(ev).filter(o=>o.s<sn.s-.004).sort((p,q)=>q.s-p.s)[0];
     m=`<p class="gm-copy">${esc(sn.label)} is your starting ${esc(ev)} shark. ${f?`Ready for a faster one? ${esc(f.label)} is ${gapTxt(b.s-f.s)} away.`:'Ready to pick your own?'}</p>${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(pickKey(ev))}">Pick your shark</button>`:''}`}
@@ -128,7 +129,7 @@ function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,s
   $('e-gmeta').innerHTML=m;
   if($('e-newby'))$('e-newby').onchange=e=>{const v=e.target.value;if(!v||Date.parse(v)<=T){toast('Pick a date in the future.');return}commit(()=>{pk.by=v},`New ${ev} goal date: ${normDate(v)}.`,true)};
   if($('e-gdef'))$('e-gdef').onclick=()=>{const d=sharkTime(ev,defKey(ev));
-    commit(()=>{const r=goalOf(ev);if(r&&r.dream)Object.assign(r,{shark:'def',sharkLabel:'',target:'',by:'',start:'',focus:''});else S.goals=S.goals.filter(z=>z.event!==ev)},`Back to the default ${ev} shark: ${d.label} ${d.t}.`,true)};
+    commit(()=>{const r=goalOf(ev);if(r&&r.dream)Object.assign(r,{shark:'def',sharkLabel:'',target:'',by:'',start:'',focus:''});else S.goals=S.goals.filter(z=>z.event!==ev)},`Back to the default ${ev} ${W('shark','cut')}: ${d.label} ${d.t}.`,true)};
   // the ladder (GOAL-09): + Add a shark, the dream, the next faster cuts, the shark, you, the caught cuts folded
   const opts=sharkOpts(ev).map(o=>({...o}));if(sn&&sn.key==='time')opts.push({key:'time',s:sn.s,t:sn.t,label:'Your own time'});
   const isSh=o=>sn&&o.key===sn.key,done=o=>o.s>=b.s-.004,asc=(p,q)=>p.s-q.s;
@@ -137,15 +138,15 @@ function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,s
   const shB=beaten.find(isSh),showB=LALL?beaten:shB?[shB]:[],fold=beaten.length-showB.length,more=faster.length-showF.length;
   const tag=(el,cls,inner,attrs='')=>can&&el==='button'?`<button type="button" class="${cls}" ${attrs}>${inner}</button>`:`<div class="${cls}">${inner}</div>`;
   const rung=o=>{const sh=isSh(o),dn=done(o);
-    return tag('button',`rung${sh?' sh':''}${dn?' done':''}`,`<span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}${esc(o.label)}${sh&&!sn.picked?' <i class="tag">default</i>':''}${sh?`<small> · ${dn?'caught':gapTxt(b.s-o.s)+' to go'}</small>`:''}</span><b class="rt">${esc(o.t)}</b>`,
-      `data-key="${esc(o.key)}"${sh?' aria-current="true"':''} aria-label="${esc(o.label)} ${esc(o.t)}${sh?', your shark':''}"`)};
+    return tag('button',`rung${sh?' sh':''}${dn?' done':''}`,`<span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}${esc(o.label)}${sh&&!sn.picked?' <i class="tag">default</i>':''}${sh?`<small> · ${dn?(par?'made':'caught'):gapTxt(b.s-o.s)+' to go'}</small>`:''}</span><b class="rt">${esc(o.t)}</b>`,
+      `data-key="${esc(o.key)}"${sh?' aria-current="true"':''} aria-label="${esc(o.label)} ${esc(o.t)}${sh?(par?', the goal':', your shark'):''}"`)};
   let L='';
-  if(can)L+=`<button type="button" class="rung add" id="e-ladd" aria-expanded="${LADD}"><span class="dot" aria-hidden="true">+</span><span class="rl">Add a shark</span></button>`
+  if(can)L+=`<button type="button" class="rung add" id="e-ladd" aria-expanded="${LADD}"><span class="dot" aria-hidden="true">+</span><span class="rl">${par?'Add a goal':'Add a shark'}</span></button>`
     +(LADD?`<div class="rung-add"><button type="button" class="btn" data-pick="time">My own time</button><button type="button" class="btn" id="e-acut">Cuts from a club or state</button></div>`:'');
   if(g&&g.dream){const ds=secs(g.dream),dn=ds&&b.s<=ds;L+=tag('button',`rung dream${dn?' done':''}`,`<span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}Dream<small> · ${dn?'caught':esc(dreamWhen(a,ds))}</small></span><b class="rt">${esc(g.dream)}</b>`,'data-dream="1"')}
-  L+=showF.map(rung).join('')+`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">You · best${caught?' · GOAT':''}</span><b class="rt">${esc(fmt(b.s))}</b></div>`
+  L+=showF.map(rung).join('')+`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">${par?'Best':`You · best${caught?' · GOAT':''}`}</span><b class="rt">${esc(fmt(b.s))}</b></div>`
     +showB.map(rung).join('');
-  if(fold)L+=`<button type="button" class="rung fold" data-all="1">✓ ${fold} caught · show</button>`;
+  if(fold)L+=`<button type="button" class="rung fold" data-all="1">✓ ${fold} ${par?'made':'caught'} · show</button>`;
   else if(more)L+=`<button type="button" class="linkbtn rung-all" data-all="1">Show all cuts</button>`;
   else if(LALL&&faster.length+beaten.length>4)L+=`<button type="button" class="linkbtn rung-all" data-all="0">Show fewer</button>`;
   $('e-ladder').innerHTML=L;
@@ -158,11 +159,11 @@ function openSheet(key,pre={}){if(DEV.access==='view')return;LADD=false;const ev
   GSHARK=key;GSEL=pre.s!=null?pre.s:o?o.s:pk&&(pk.shark||'time')==='time'?secs(pk.target):null;
   $('e-gtime').value=key==='time'&&GSEL?fmt(GSEL):'';GFOCUS=pk?.focus||'';
   $('e-by').value=pre.by!=null?pre.by:pk&&pk.by&&Date.parse(pk.by)>T?pk.by:'';
-  setAvatar(beastFor(ev));$('e-gbp').value=String(pctFor(ev));$('f-avatar').dataset.ev=ev;beastHint();$('e-more').open=false;$('e-gs').textContent='';
+  setAvatar(beastFor(ev));parSheet(ev);$('e-gbp').value=String(pctFor(ev));$('f-avatar').dataset.ev=ev;beastHint();$('e-more').open=false;$('e-gs').textContent='';
   sheet();$('gs').showModal();$('gs-h').focus()}
 function sheet(){const ev=EV,a=good(D(),ev),b=bestOf(a),pk=pickOf(ev),o=GSHARK==='time'?null:sharkOpts(ev).find(x=>x.key===GSHARK);
   const n=normTime($('e-gtime').value);if(GSHARK==='time')GSEL=n.ok&&n.t?secs(n.t):null;
-  $('gs-h').textContent=o?`Make ${o.label} (${o.t}) your ${ev} goal?`:`Make ${GSEL?fmt(GSEL):'your own time'} your ${ev} goal?`;
+  const yr=PAR()?`${poss(P().name)} ${ev} goal`:`your ${ev} goal`;$('gs-h').textContent=o?`Make ${o.label} (${o.t}) ${yr}?`:`Make ${GSEL?fmt(GSEL):W('your own time','an own time')} ${yr}?`;
   const s=o?o.s:GSEL,cur=sharkNow(ev),same=cur&&cur.picked&&cur.key===GSHARK&&(GSHARK!=='time'||Math.abs(cur.s-(s||0))<.006);
   $('gs-sub').textContent=`Best now: ${fmt(b.s)}.`+(s?s<b.s-.004?` That's ${gapTxt(b.s-s)} to cut.`:' You\'ve already beaten that time.':'')
     +(cur&&!same?` This replaces your ${cur.picked?'':'default '}${cur.label==='Your own time'?'own time':cur.label} (${cur.t}).`:'');
@@ -183,7 +184,7 @@ function saveSheet(){const ev=EV,b=bestOf(good(D(),ev)),by=$('e-by').value,o=GSH
   $('gs').close();NEXT=null;
   commit(()=>{S.goals=(S.goals||[]).filter(g=>g.event!==ev);
     S.goals.push({id:uid(),event:ev,shark:sk,sharkLabel:lab,target:t,by,start:same?cur.start:fmt(b.s),focus:GFOCUS,beast:$('f-avatar').value,beastPct:+$('e-gbp').value,created:same?cur.created:isoToday(),...(old&&old.dream?{dream:old.dream}:{})})},
-    same?`Saved your ${ev} goal.`:`New ${ev} shark: ${o?lab+' '+t:'your own time '+t}.`,true)}
+    same?W(`Saved your ${ev} goal.`,`Saved the ${ev} goal.`):`New ${ev} ${W('shark','goal')}: ${o?lab+' '+t:W('your own time ','own time ')+t}.`,true)}
 function openCuts(){$('ac-name').value='';$('ac-paste').value='';$('ac-msg').textContent='';$('e-ac').textContent='';$('acut').showModal();$('acut-h').focus()}
 
 // ----- big goal (long-term) -----
