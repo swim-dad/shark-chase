@@ -27,7 +27,7 @@ Tests write screenshots to `tests/out/`. **Look at them** after visual changes; 
 behavior and layout overlap, not whether a drawing looks right.
 
 Deploying is automatic: `.github/workflows/pages.yml` builds, runs the tests, and publishes `dist/` to
-GitHub Pages (https://csjudy.github.io/shark-chase/) on every push to `main`. Pull requests run the build and
+GitHub Pages (https://swim-dad.github.io/shark-chase/) on every push to `main`. Pull requests run the build and
 tests as a check without deploying. `dist/` stays out of git. `index.html` and `sw.js` always ship together
 (`sw.js` carries the version hash that makes phones fetch the new page, plus `APPVER`, the version number). Phones update
 the next time the app opens online; an app left open gets a "New version ready" bar when it comes back (REL-19).
