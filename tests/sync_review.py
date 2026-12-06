@@ -31,7 +31,9 @@ ALEXPH={'kind':'sharkchase','v':3,'ver':1,'from':{'id':'dAlex','name':"Alex's ph
      'swimmers':[json.loads(json.dumps(samMom)),{'sid':'sB','profile':ALEX['profile'],'rows':ALEX['rows']+[row('a2','100 Free','1:04.00','Dec 5, 2026','dAlex',T0+700)],'goals':[],'dismissed':[],'tomb':{}}],
      'schedule':[meet],'mtomb':{}}
 DEVD={'id':'dDad','name':"Dad's phone",'access':'full','view':'swimmer','parIntro':2,'peers':{'dMom':{'name':"Mom's phone",'got':T0,'mergedAt':T0,'ack':T0},'dAlex':{'name':"Alex's phone",'got':T0,'mergedAt':T0,'ack':T0}}}
-fm,fa=OUT+'/_rv_mom.json',OUT+'/_rv_alex.json';open(fm,'w').write(json.dumps(MOM));open(fa,'w').write(json.dumps(ALEXPH))
+# files go to the page from memory, never written to disk
+def jf(name,o):return{'name':name,'mimeType':'application/json','buffer':json.dumps(o).encode()}
+fm,fa=jf('mom.json',MOM),jf('alex.json',ALEXPH)
 V1="JSON.parse(localStorage.getItem('sharkchase.v1'))";OTH="JSON.parse(localStorage.getItem('sharkchase.others')||'{}')"
 def seed(pg,v1,others,dev,team):
     pg.goto(URL);pg.evaluate("""([a,b,c,d])=>{localStorage.clear();localStorage.setItem('sharkchase.v1',a);if(b)localStorage.setItem('sharkchase.others',b);localStorage.setItem('sharkchase.device',c);localStorage.setItem('sharkchase.team',d)}""",
@@ -103,7 +105,7 @@ with sync_playwright() as p:
     check('peers remember what they have',dv['peers']['dMom']['got']==T0+1000 and dv['peers']['dAlex']['ack']==T0)
     check('orange dot: phones are behind',pg.is_visible('#ab-dot'))
     with pg.expect_download() as d:pg.click('#s-sendback')
-    dadfile=json.loads(open(d.value.path()).read());fd=OUT+'/_rv_dad.json';open(fd,'w').write(json.dumps(dadfile))
+    dadfile=json.loads(open(d.value.path()).read());fd=jf('dad.json',dadfile)
     check('after sending to both, nobody is behind',pg.is_hidden('#ab-dot') and pg.inner_text('#s-phones').count('has your changes')==2,pg.inner_text('#s-phones'))
     # Undo
     pg.click('#s-undo');pg.wait_for_timeout(400)
@@ -131,7 +133,7 @@ with sync_playwright() as p:
     check('bulk choice for 6 removals',pg.is_visible('.rv-bulk') and 'deletes 6 swims' in pg.inner_text('.rv-bulk'),pg.inner_text('#rv-body')[:200])
     pg.click('.rv-bulk [data-bulk="1"]');pg.wait_for_timeout(150);pg.click('#rv-save');pg.wait_for_timeout(400)
     check('Keep them keeps all six',sum(1 for r in pg.evaluate(V1)['rows'] if r['id'].startswith('x'))==6)
-    nf=OUT+'/_rv_newer.json';open(nf,'w').write(json.dumps({**rm,'v':4}))
+    nf=jf('newer.json',{**rm,'v':4})
     pg.set_input_files('#s-file',nf);pg.wait_for_timeout(300)
     check('newer format refused','newer Shark Chase' in pg.inner_text('#e-sync') and pg.locator('#s-flist li').count()==0,pg.inner_text('#e-sync'))
     b.close()
