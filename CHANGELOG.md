@@ -25,6 +25,14 @@ on top of anything that merged meanwhile and set the date to the merge day.
 - Decisions: security (SEC-01–14, TECH-11–13, HOME-25, SYNC-17, SYNC-18, REL-21), SECURITY.md checklist, security rules in CLAUDE.md. No app changes.
 - First version on the new repo: numbering continues from the old repo (REL-21).
 
+## 3 · 2026-12-06 · silent
+- First PR through swim-dad/shark-chase, to check that a PR runs the check and a merge publishes to Pages on its own. (The new address in CLAUDE.md and README.md came in with #1.)
+
+## 1 · 2026-12-06 · normal
+- App: More than one swimmer? Add a brother, sister or teammate in More, then switch with a tap on their name at the top.
+- App: Meets can say who's swimming, so each swimmer sees just their own.
+- Several swimmers, stage 1: storage, header chip, Team screen, add (new or from a file) and remove, Add's swimmer picker, meets Who's swimming, changes files land in the right swimmer, whole-phone backup (TEAM-01–06, 09–15, grown-up pill goes icon-only with 2+ swimmers, ADD-06, MEETS-07, SYNC-07/08/16, MORE-06). Home with no races no longer shows an empty chase box.
+
 ## 35 · 2026-12-06 · normal
 - App: Parents and coaches, there's a new grown-up view: goals, meets and results without the game. Switch to it in More.
 - App: Swimmers, nothing changes on your phone. The chase is right where you left it.
