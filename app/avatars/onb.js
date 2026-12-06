@@ -9,14 +9,23 @@ AV.goat={name:'The GOAT',kind:'Ahead of the shark',tag:'You beat the shark. Now 
   bestTitle:'How to unlock',best:['Beat your shark','Any event','Any stroke'],
   powTitle:'GOAT powers',pow:[['Out in front','your lane shows the GOAT ahead of the shark.'],['Level up','pick a faster shark and start a new chase.'],['Rare air','goats climb where nothing else can. So can your times.']],
   fact:'Mountain goats climb cliffs so steep they look straight up, and their babies can stand within minutes of being born.',art:'__GOATART__'};
+// beasts 3 and 4 (mockup): only in the walkthrough for now
+AV.badger={name:'Honey Badger',kind:'The Fearless Sprinter',tag:'All-out from the first stroke. Zero fear, all fight.',
+  stats:[['Intensity',5],['Start',5],['Power',5],['Endurance',1]],best:['50 Free','50 Fly','100 Fly','100 Back'],
+  pow:[['All gas','no pacing, just go from the first stroke.'],['Fearless','bigger, faster swimmers in the next lane? Doesn\'t care.'],['Never backs down','fights for every hundredth all the way to the wall.']],
+  fact:'Honey badgers raid beehives for honey and shrug off stings that would stop almost anything else.',art:'__BADGERART__'};
+AV.turtle={name:'Sea Turtle',kind:'The Long Hauler',tag:'Steady and strong. Swims for days and never quits.',
+  stats:[['Endurance',5],['Pacing',5],['Strength',4],['Top speed',2]],best:['500 Free','1000 Free','1650 Free','400 IM'],
+  pow:[['Steady stroke','the same pace on the last lap as the first.'],['Built strong','armored shell and flippers made for the long haul.'],['Goes the distance','the longer the race, the better it gets.']],
+  fact:'Green sea turtles swim more than 1,000 miles across the ocean to get back to the beach where they hatched.',art:'__TURTLEART__'};
 const ONB_ORDER=['shark','goat'],ONB_INTRO=3;let ONB_DONE=null,ONB_I=0;
 // each character hands off to the next one (faces filled in from ART when the walkthrough opens)
-const ONB_HAND={shark:['Catch me and your beast becomes the <b>GOAT</b>.',['goat']],bear:['Longer races? Meet the Orca.',['orca']],
-  orca:['Sprints? Meet the Grizzly.',['bear']],goat:['Then pick a faster shark. The chase starts again ↺',['shark']]};
-const ONB_TAG={bear:['beast','Beast mode','The sprinter · within 3%'],orca:['beast','Beast mode','The distance hunter · within 3%'],goat:['goat','GOAT','Caught it · ahead of the shark']};
+const ONB_HAND={shark:['Catch me and your beast becomes the <b>GOAT</b>.',['goat']],bear:['Another sprinter? Meet the Honey Badger.',['badger']],badger:['Longer races? Meet the Orca.',['orca']],
+  orca:['Even longer? Meet the Sea Turtle.',['turtle']],turtle:['Back to sprints? Meet the Grizzly.',['bear']],goat:['Then pick a faster shark. The chase starts again ↺',['shark']]};
+const ONB_TAG={bear:['beast','Beast mode','The sprinter · within 3%'],orca:['beast','Beast mode','The distance hunter · within 3%'],badger:['beast','Beast mode','The fearless sprinter · within 3%'],turtle:['beast','Beast mode','The long hauler · within 3%'],goat:['goat','GOAT','Caught it · ahead of the shark']};
 // the Next button names the next screen; the short half shows on phones
 const ONB_NEXT=[['See the chase','Next'],['Pick your beast','Beasts'],['Meet the shark','Shark'],['Meet the GOAT','GOAT'],['Set up your swimmer','Set up']];
-function onbSlide(k,i){const a=AV[k],n=ONB_ORDER.length+ONB_INTRO,beast=k==='bear'||k==='orca',tg=ONB_TAG[k],[ht,hf]=ONB_HAND[k];
+function onbSlide(k,i){const a=AV[k],n=ONB_ORDER.length+ONB_INTRO,beast=k in ONB_HAND&&k!=='shark'&&k!=='goat',tg=ONB_TAG[k],[ht,hf]=ONB_HAND[k];
   return`<article class="onb-slide avslide" data-k="${k}" aria-roledescription="slide" aria-label="${i+1} of ${n}: ${a.name}">
   <div class="av-art">${a.art.replace(/id="/g,`id="o${k}`).replace(/url\(#/g,`url(#o${k}`)}</div><div class="av-body">
   <p class="av-kind">${tg?`<span class="av-badge ${tg[0]}">${tg[1]}</span>${tg[2]}`:a.kind}</p><h2 class="av-h" tabindex="-1">${a.name}</h2><p class="av-tag">${a.tag}</p>
@@ -28,10 +37,10 @@ function onbSlide(k,i){const a=AV[k],n=ONB_ORDER.length+ONB_INTRO,beast=k==='bea
   <button type="button" class="onb-hand"><span class="oh-faces">${hf.map(f=>`<img data-face="${f}" alt="">`).join('')}</span><span class="oh-t">${ht}</span><span class="oh-go" aria-hidden="true">›</span></button>
   </div></article>`}
 // Pick your beast: an overview card per beast; a card opens its full page over the walkthrough (mockup: two placeholders)
-const ONB_BEASTS=[['bear','#e8590c','50s and 100s'],['orca','#1971c2','200s and up'],[null,'#3b4a66'],[null,'#3b4a66']];
+const ONB_BEASTS=[['bear','#e8590c','50s and 100s'],['badger','#f5a300','50s'],['orca','#1971c2','200s to 500s'],['turtle','#14a0a6','the 1000 and the mile']];
 function onbBeastCards(){return ONB_BEASTS.map(([k,c,b],i)=>k?`<button type="button" class="bk-card" data-k="${k}" style="--bk:${c}">
   <span class="bk-art"><img data-art="${k}" alt=""></span><span class="bk-txt"><b class="bk-name">${AV[k].name}</b><span class="bk-kind">${AV[k].kind}</span>
-  <span class="bk-tag">${AV[k].tag}</span><span class="bk-best">Best for ${b}</span><span class="bk-go">Meet the ${AV[k].name} ›</span></span></button>`
+  <span class="bk-tag">${AV[k].tag}</span><span class="bk-best">Best for ${b}</span><span class="bk-go">Meet it ›</span></span></button>`
   :`<div class="bk-card bk-soon" style="--bk:${c}"><span class="bk-art"><span class="bk-q" aria-hidden="true">?</span></span><span class="bk-txt"><b class="bk-name">Beast ${i+1}</b><span class="bk-kind">Coming soon</span>
   <span class="bk-tag">A new beast is on the way.</span></span></div>`).join('')}
 function onbDet(k){const d=$('onb-det');if(!k){d.hidden=true;d.innerHTML='';const c=document.querySelector('.bk-card[data-k="'+onbDet.k+'"]');c&&c.focus({preventScroll:true});return}
@@ -40,7 +49,7 @@ function onbDet(k){const d=$('onb-det');if(!k){d.hidden=true;d.innerHTML='';cons
   d.hidden=false;const sl=d.querySelector('.onb-slide');sl.scrollTop=0;d.querySelector('.av-h').focus({preventScroll:true})}
 function onbSync(){document.querySelectorAll('.onb-choose').forEach(b=>{const k=b.dataset.av,on=$('f-avatar').value===k;b.textContent=on?`✓ The ${AV[k].name} is your beast`:`Choose the ${AV[k].name}`;b.setAttribute('aria-pressed',on)})}
 (function(){const tr=$('onb-track');$('onb-bk-grid').innerHTML=onbBeastCards();
-  $('onb-det').addEventListener('click',e=>{if(e.target.closest('#bk-back'))onbDet();else if(e.target.closest('.onb-hand'))onbDet(onbDet.k==='bear'?'orca':'bear')});
+  $('onb-det').addEventListener('click',e=>{if(e.target.closest('#bk-back'))onbDet();else if(e.target.closest('.onb-hand'))onbDet(ONB_HAND[onbDet.k][1][0])});
   tr.addEventListener('click',e=>{const c=e.target.closest('.bk-card[data-k]');if(c)onbDet(c.dataset.k)});
   tr.insertAdjacentHTML('beforeend',ONB_ORDER.map((k,i)=>onbSlide(k,i+ONB_INTRO)).join(''));
   const n=tr.children.length;$('onb-dots').innerHTML=[...Array(n)].map((_,i)=>`<button type="button" aria-label="Page ${i+1}"></button>`).join('');
