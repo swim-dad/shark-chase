@@ -5,6 +5,9 @@ body[data-view=parent] .par-only{display:block}
 /* VIEW-22: the "Parent view" pill next to the logo */
 body[data-view=parent] .ab-par{display:inline-flex;align-items:center;gap:4px;align-self:center;background:#ffd166;color:#06090f;border:2px solid #06090f;border-radius:999px;padding:1px 10px 1px 3px;font:700 13px/1 Barlow,sans-serif;text-decoration:none;box-shadow:2px 2px 0 #06090f;white-space:nowrap;min-height:30px;box-sizing:border-box}
 .ab-par .heat-ic svg{width:24px;height:24px;display:block}
+/* TEAM-06: with 2+ swimmers the pill is the heat-sheet icon only (its aria-label still says Grown-up view) */
+body.multi[data-view=parent] .ab-par{padding:1px 3px}body.multi[data-view=parent] .ab-par span{display:none}
+@media(min-width:1024px){body.multi[data-view=parent] .ab-team{display:inline-flex;vertical-align:middle;margin:0 0 0 8px;max-width:118px}}
 .ab-par:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ab-in{align-items:center}
 @media(max-width:420px){body[data-view=parent] .ab-who{display:none}

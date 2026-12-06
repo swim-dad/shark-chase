@@ -15,7 +15,8 @@ function stamp(before){const now=Date.now();S.tomb=S.tomb||{};
       x.fu=x.fu||{};if(!old)x.c=x.c||now;if(old){const o=JSON.parse(old),n=body(x);new Set([...Object.keys(o),...Object.keys(n)]).forEach(k=>{if(JSON.stringify(o[k])!==JSON.stringify(n[k]))x.fu[k]=now})}
       x.u=now;x.dev=DEV.id;delete S.tomb[x.id]});
     b.forEach((_,id)=>{if(!seen.has(id))S.tomb[id]=now})})}
-function payload(){return{kind:'sharkchase',v:FORMAT,ver:VER,from:{id:DEV.id,name:DEV.name||'the other phone'},sent:Date.now(),profile:S.profile,rows:S.rows,goals:S.goals||[],schedule:S.schedule||[],dismissed:S.dismissed||[],tomb:S.tomb||{}}}
+// a changes file carries the open swimmer and the meets they swim (SYNC-07); a backup carries every meet (MORE-06)
+function payload(all){return{kind:'sharkchase',v:FORMAT,ver:VER,from:{id:DEV.id,name:DEV.name||'the other phone'},sent:Date.now(),sid:S.sid,profile:S.profile,rows:S.rows,goals:S.goals||[],schedule:(S.schedule||[]).filter(m=>all||meetFor(m)),dismissed:S.dismissed||[],tomb:S.tomb||{}}}
 const label=(c,x)=>c==='rows'?`${x.event} at ${x.meet}`:c==='goals'?`${x.event} goal`:`${x.meet} meet`;
 
 function mergeIn(inc){
@@ -56,7 +57,10 @@ function describe(res,from){const p=[],n=(k,w)=>k?`${k} ${w}${k>1?'s':''}`:'',bi
   const conf=[...new Map(res.conf.map(q=>[q.x.id,q])).values()];
   if(conf.length)s+=` Changed on both phones, so the newer change was kept: `+conf.slice(0,4).map(q=>`${label(q.c,q.x)} (kept ${q.k==='time'?q.x.time:q.k==='note'?'the note':q.k} from ${q.from})`).join('; ')+(conf.length>4?`; and ${conf.length-4} more`:'')+'.';
   return s}
-function handleIncoming(obj){const from=(obj&&obj.from&&obj.from.name)||'the file';const res=mergeIn(obj),msg=describe(res,from);
+function handleIncoming(obj){const from=(obj&&obj.from&&obj.from.name)||'the file';
+  if(obj&&!Array.isArray(obj)&&Number(obj.v)>FORMAT)throw new Error('newer');
+  const away=routeIncoming(obj);if(away){$('s-result').hidden=false;$('s-result').textContent=away;toast(away);return null}   // SYNC-08: never into the wrong swimmer
+  const res=mergeIn(obj),msg=(multi()?`${P().name}: `:'')+describe(res,from);
   $('s-result').hidden=false;$('s-result').textContent=msg;toast(msg.length>90?'Changes loaded. Details are on the More tab.':msg);return res}
 
 // ----- send / receive -----

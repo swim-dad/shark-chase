@@ -1,6 +1,6 @@
 <section id="main" hidden>
   <header class="appbar">
-    <div class="ab-in"><b class="ab-name">Shark <span>Chase</span></b><a class="ab-par" id="ab-par" href="#more" aria-label="Grown-up view. Switch views in More"><i class="heat-ic"></i><span>Grown-up view</span></a><a class="ab-sync" id="ab-sync" href="#sync" aria-label="Sync with another phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sync</span><i class="ab-dot" id="ab-dot" hidden></i></a><span class="ab-who" id="m-who"></span></div>
+    <div class="ab-in"><b class="ab-name">Shark <span>Chase</span></b><a class="ab-par" id="ab-par" href="#more" aria-label="Grown-up view. Switch views in More"><i class="heat-ic"></i><span>Grown-up view</span></a><a class="ab-team" id="ab-team" href="#team" hidden></a><a class="ab-sync" id="ab-sync" href="#sync" aria-label="Sync with another phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sync</span><i class="ab-dot" id="ab-dot" hidden></i></a><span class="ab-who" id="m-who"></span></div>
     <div class="side-next" id="side-next" hidden></div>
   </header>
   <div class="samplebar" id="samplebar" role="note" hidden>
@@ -73,6 +73,7 @@
   <!-- ADD -->
   <section class="view" id="v-add" aria-labelledby="h-add" hidden>
     <h2 id="h-add" class="vh">Add results</h2>
+    <div class="field a-who" id="a-whobox" hidden><label for="a-who">Swimmer</label><select id="a-who"></select></div>
     <div class="seg2" role="tablist" aria-label="How to add">
       <button type="button" role="tab" id="t-one" aria-selected="true" aria-controls="p-one">One race</button>
       <button type="button" role="tab" id="t-paste" aria-selected="false" aria-controls="p-paste">Paste results</button>
@@ -198,6 +199,7 @@
       <div id="mt-p1" role="tabpanel" aria-labelledby="mt-t1">
         <div class="row2"><div class="field"><label for="mt-date">Date</label><input id="mt-date" type="date"></div><div class="field"><label for="mt-name">Meet</label><input id="mt-name" autocomplete="off" placeholder="e.g. Sectionals"></div></div>
         <div class="field"><label for="mt-where">Where <span class="opt">(optional)</span></label><input id="mt-where" autocomplete="off"></div>
+        <div class="field" id="mt-whobox" hidden><span class="legend">Who's swimming</span><div class="wchks" id="mt-who"></div></div>
         <button class="btn pri" type="button" id="mt-add">Add meet</button>
       </div>
       <div id="mt-p2" role="tabpanel" aria-labelledby="mt-t2" hidden>
@@ -224,12 +226,45 @@
     <p class="hint" id="news-ver"></p>
     <div id="news-list"></div>
   </section>
+  <!-- TEAM: switch swimmers, add one, remove one (TEAM-05, TEAM-09, TEAM-12, TEAM-13) -->
+  <section class="view" id="v-team" aria-labelledby="h-team" hidden>
+    <h2 id="h-team" class="vh">Team</h2>
+    <p class="hint" id="tm-sub"></p>
+    <div class="tm-list" id="tm-list"></div>
+    <p class="notice tm-note" id="tm-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but phones share by passing files, so a big team means a lot of sending.</p>
+    <button class="btn mt-addbtn full-only" type="button" id="tm-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a swimmer</button>
+    <div class="mt-form full-only" id="tm-form" hidden>
+      <div class="mt-fhead"><h3 class="sh" id="tm-fh" tabindex="-1">Add a swimmer</h3><button class="mt-close" type="button" id="tm-close">Close <span aria-hidden="true">✕</span></button></div>
+      <div class="seg2" role="tablist" aria-label="How to add a swimmer">
+        <button type="button" role="tab" id="tm-t1" aria-selected="true" aria-controls="tm-p1">New swimmer</button>
+        <button type="button" role="tab" id="tm-t2" aria-selected="false" aria-controls="tm-p2">From a file</button>
+      </div>
+      <div id="tm-p1" role="tabpanel" aria-labelledby="tm-t1">
+        <div class="field"><label for="tm-name">Name</label><input id="tm-name" maxlength="30" autocomplete="off" placeholder="First name or nickname"></div>
+        <div class="field"><span class="legend" id="l-tmborn">Born</span><div class="row2"><select id="tm-bmon" aria-labelledby="l-tmborn"><option value="">Month</option></select><select id="tm-byear" aria-label="Year born"><option value="">Year</option></select></div></div>
+        <div class="field" role="radiogroup" aria-labelledby="l-tmsex"><span class="legend" id="l-tmsex">Time standards</span><div class="seg"><label><input type="radio" name="tmsex" value="boys"><span>Boys</span></label><label><input type="radio" name="tmsex" value="girls"><span>Girls</span></label></div></div>
+        <p class="hint" id="tm-every"></p>
+        <p class="err" id="e-tm" role="alert"></p>
+        <button class="btn pri" type="button" id="tm-add">Add swimmer</button>
+      </div>
+      <div id="tm-p2" role="tabpanel" aria-labelledby="tm-t2" hidden>
+        <p class="hint" style="margin-top:0">Got a backup or changes file from another phone with this swimmer on it? Choose it to add them here, with their races, goals and meets.</p>
+        <input id="tm-file" class="vis-hide" type="file" accept=".json,application/json">
+        <label class="btn pri" for="tm-file">Choose the file</label>
+        <p class="hint">On iPhone, save the file from Messages or AirDrop to Files first, then choose it here.</p>
+        <p class="err" id="e-tmfile" role="alert"></p>
+      </div>
+    </div>
+    <button class="btn tm-del full-only" type="button" id="tm-del" hidden></button>
+    <p class="hint" id="tm-delhint" hidden>Removing a swimmer takes them off this phone only. Their races stay on any other phone that has them.</p>
+  </section>
   <section class="view" id="v-sync" aria-labelledby="h-sync" hidden>
     <h2 id="h-sync" class="vh">Sync</h2>
     <div class="panel" id="m-sync">
       <h3 class="sh">Sync with another phone</h3>
       <p class="hint">For a parent and swimmer who both use Shark Chase. After a meet, tap <b>Send my changes</b> and share the file by Messages or AirDrop; open it on the other phone. It works both ways: the newer change to each race, goal or meet wins, and nothing is lost when you each change different things.</p>
       <p class="bkstat" id="d-peers"></p>
+      <p class="hint full-only">Another swimmer in the family? <a class="tm-addlink" href="#team">+ Add a swimmer</a></p>
       <button class="btn pri" type="button" id="s-send">Send my changes</button>
       <button class="btn" type="button" id="s-copy" style="margin-top:10px">Copy my changes as text</button>
       <textarea id="s-codeout" rows="3" readonly hidden aria-label="Changes as text"></textarea>
@@ -268,6 +303,8 @@
       <h3 class="sh">Swimmer</h3>
       <div class="facts"><dl id="m-facts"></dl></div>
       <button class="btn full-only" type="button" id="m-edit">Edit setup</button>
+      <a class="btn full-only tm-addlink" href="#team" id="m-addsw">+ Add a swimmer</a>
+      <div class="field" id="m-teambox" hidden style="margin-top:14px"><label for="m-team">Team name <span class="opt">(optional)</span></label><input id="m-team" maxlength="40" autocomplete="off" placeholder="e.g. Lane 4 Sharks"></div>
     </div>
     <a class="panel golink" id="m-synclink" href="#sync"><b>Sync with another phone</b><span id="m-syncst">Send and receive changes, name this phone</span></a>
     <div class="panel">
@@ -392,6 +429,7 @@ __GBEAST__
       </div>
       <div class="field"><label for="mted-name">Meet</label><input id="mted-name" autocomplete="off" maxlength="80"></div>
       <div class="field"><label for="mted-where">Where <span class="opt">(optional)</span></label><input id="mted-where" autocomplete="off" maxlength="80"><p class="err" id="e-mted" role="alert"></p></div>
+      <div class="field" id="mted-whobox" hidden><span class="legend">Who's swimming</span><div class="wchks" id="mted-who"></div></div>
       <p class="hint" id="mted-ics" hidden>This meet came from your team calendar. Importing that calendar again will replace these changes.</p>
       <div class="edbtns"><button class="btn pri" value="save" id="mted-save">Save</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div>
       <button class="btn bad" type="button" id="mted-del" style="margin-top:14px">Delete this meet</button>

@@ -1,7 +1,7 @@
 // ================= main app: home, add races, races list, more =================
 const ORDER=['50 Free','100 Free','200 Free','500 Free','1000 Free','1650 Free','50 Back','100 Back','200 Back','50 Breast','100 Breast','200 Breast','50 Fly','100 Fly','200 Fly','100 IM','200 IM','400 IM'];
 const RELAYS=['200 FR-R (Split)','200 FR-R (Anchor)','200 MED-R (Back)','200 MED-R (Breast)','200 MED-R (Fly)','200 MED-R (Free)','200 MED-R (Anchor)','400 FR-R (Split)','400 FR-R (Anchor)','100 FR-R (Split)','100 FR-R (Anchor)','100 MED-R (Back)','100 MED-R (Breast)','100 MED-R (Fly)','100 MED-R (Free)','100 MED-R (Anchor)','400 MED-R (Back)','400 MED-R (Breast)','400 MED-R (Fly)','400 MED-R (Free)'];
-const VIEWS=['home','add','races','meets','more','event','goals','sync','news'],DAY=864e5,MON=Object.fromEntries(MN.map((m,i)=>[m,i]));
+const VIEWS=['home','add','races','meets','more','event','goals','sync','news','team'],DAY=864e5,MON=Object.fromEntries(MN.map((m,i)=>[m,i]));
 const secs=t=>{const m=String(t??'').trim().match(/^(?:(\d+):)?(\d{1,2}\.\d{2})$/);return m?(m[1]?+m[1]*60:0)+ +m[2]:null};
 const fmt=s=>{if(s==null)return'—';s=Math.round(s*100)/100;const m=Math.floor(s/60),r=(s-m*60).toFixed(2);return m?m+':'+r.padStart(5,'0'):r};
 const gapTxt=s=>(Math.round(Math.abs(s)*100)/100).toFixed(2)+'s';
@@ -125,7 +125,7 @@ $('cards').innerHTML='';
     (l.d.t<cutoff?olderBox.querySelector('.cards'):$('cards')).append(c)});
   if(olderBox)$('cards').after(olderBox);document.querySelectorAll('#v-home .older').forEach(d=>d!==olderBox&&d.remove());
   const ck=checks().length;$('home-chk').hidden=!ck;if(ck)$('home-chk').textContent=`${ck} thing${ck>1?'s':''} to check in your races. Tap to review.`;
-  const chase=$('h-vchase').getAttribute('aria-pressed')==='true',strv=$('h-vstr').getAttribute('aria-pressed')==='true';$('cards').hidden=chase||strv;$('home-pool').hidden=!chase;$('home-str').hidden=!strv;document.querySelectorAll('#v-home .older').forEach(d=>d.hidden=chase||strv);if(strv)renderStrengths(rows,st);
+  const chase=$('h-vchase').getAttribute('aria-pressed')==='true',strv=$('h-vstr').getAttribute('aria-pressed')==='true';$('cards').hidden=chase||strv;$('home-pool').hidden=!chase||!evs.length;$('home-str').hidden=!strv;document.querySelectorAll('#v-home .older').forEach(d=>d.hidden=chase||strv);if(strv)renderStrengths(rows,st);
   backupNotice();goatNotice(st);meetNotice();newsNotice();syncNotice();oneNotice();newsShown();renderHero(st,rows);renderCatch(st,cutoff);favNote(chase||!strv);
   if(chase)renderPool($('home-pool'),st.filter(o=>o.x.t&&o.l.d.t>=cutoff&&(!favOn()||isFav(o.ev))).map(o=>({e:o.ev,p:o.b,t:o.x.t})));else stopPool();
   $('home-seg').hidden=!evs.length;
@@ -503,14 +503,14 @@ function renderStd(){const p=P(),ag=$('m-ag').value,lv=$('m-lv').value,sc=p.stat
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 const fileTag=()=>`${P().name.replace(/[^A-Za-z0-9]+/g,'-')}-${isoToday()}`;
 // ----- routing -----
-function renderAll(){if(!S||$('main').hidden)return;applyView();meetsList();sideNext();
-  ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews})[TAB]();syncDot()}
+function renderAll(){if(!S||$('main').hidden)return;applyView();meetsList();sideNext();teamUI();
+  ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
 function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}if(v!=='event'&&v!=='home')stopPool();
-  if($('main').hidden){if(!S)S=load();if(!S)return;showMain(location.hash.slice(1));return}
+  if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}
   if(v==='home'&&TAB!=='home')HI=0;   // Home opens on the first hero slide, alerts first (HOME-16)
-  TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const tv=v==='event'||v==='goals'?'home':v==='news'?'more':v;$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const tv=v==='event'||v==='goals'?'home':v==='news'?'more':v==='team'?'':v;if(v!=='team'){TMOPEN=false;TMDEL=false}$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   renderAll();window.scrollTo(0,0)}
-function showMain(v){S=load();if(!S)return;sampleUI();$('launch').hidden=true;document.body.style.overflow='';$('app').hidden=true;$('main').hidden=false;$('m-who').textContent=`${P().name} · ${agNow()}`;
+function showMain(v){S=teamFix(load());if(!S)return;sampleUI();$('launch').hidden=true;document.body.style.overflow='';$('app').hidden=true;$('main').hidden=false;$('m-who').textContent=`${P().name} · ${agNow()}`;
   if(!$('a-date').value)$('a-date').value=isoToday();if(!$('a-ev').options.length)$('a-ev').innerHTML=evOptions('50 Free');
   if(location.hash.slice(1)!==v)location.hash=v;else route()}
 function afterSetup(s){S=s;const hv=location.hash.slice(1);if(s.rows&&s.rows.length)showMain(VIEWS.includes(hv)||hv.startsWith('event/')?hv:'home');else{$('main').hidden=true;$('app').hidden=false;showReady(s)}}
@@ -546,11 +546,12 @@ $('ed-f').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value!=='sav
 $('ed-del').addEventListener('click',()=>{const id=EDIT,r=S.rows.find(x=>x.id===id);$('ed').close();S.goals=S.goals||[];commit(()=>{S.rows=S.rows.filter(x=>x.id!==id)},`Deleted ${r.event} ${r.time}.`,true)});
 $('m-ag').addEventListener('change',()=>{$('m-ag').dataset.touched=1;renderStd()});$('m-lv').addEventListener('change',()=>{$('m-ag').dataset.touched=1;renderStd()});
 $('m-edit').addEventListener('click',()=>{fill(P());$('main').hidden=true;$('app').hidden=false;$('ready').hidden=true;$('setup').hidden=false;history.replaceState(null,'',location.pathname);window.scrollTo(0,0);$('f-name').focus()});
-$('m-export').addEventListener('click',()=>{download(`shark-chase-backup-${fileTag()}.json`,JSON.stringify({...payload(),exported:new Date().toISOString()}),'application/json');S.lastBackup=new Date().toISOString();S.dirty=0;S.backupSnooze=null;persist();renderAll();toast('Backup saved. Keep the file somewhere safe, like iCloud Drive or Google Drive.')});
+$('m-export').addEventListener('click',()=>{const bk={...payload(true),exported:new Date().toISOString()};if(multi()){bk.others=othersGet();bk.team=teamGet();bk.goats=goatsRaw()}
+  download(`shark-chase-backup-${multi()?slugify(teamGet().name||'team'):''}${multi()?'-':''}${fileTag()}.json`,JSON.stringify(bk),'application/json');S.lastBackup=new Date().toISOString();S.dirty=0;S.backupSnooze=null;persist();renderAll();toast('Backup saved. Keep the file somewhere safe, like iCloud Drive or Google Drive.')});
 $('m-csv').addEventListener('click',()=>{const q=v=>/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;
   download(`shark-chase-races-${fileTag()}.csv`,[['Date','Swim Event','Name of Match','Time','Flag / Notes'],...S.rows.map(r=>[r.date,r.event,r.meet,r.time,r.note||''])].map(a=>a.map(q).join(',')).join('\n'),'text/csv')});
 $('m-wipe').addEventListener('click',()=>{$('m-wipe2').hidden=false;$('m-wipe-yes').focus()});
-$('m-wipe-yes').addEventListener('click',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('sharkchase.device')}catch(x){}location.replace(location.pathname)});
+$('m-wipe-yes').addEventListener('click',()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('sharkchase.device');localStorage.removeItem(GKEY);teamForget()}catch(x){}location.replace(location.pathname)});
 
 // iPhone home-screen app (navigator.standalone is iOS-only): see the full-height rule in main.css
 if(navigator.standalone===true)document.documentElement.classList.add('ios-app');

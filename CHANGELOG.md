@@ -22,7 +22,12 @@ The PR check fails without an entry for the PR's number (REL-15). Put the entry 
 on top of anything that merged meanwhile and set the date to the merge day.
 
 ## 3 · 2026-12-06 · silent
-- Repo moved to swim-dad/shark-chase: CLAUDE.md and README.md point at https://swim-dad.github.io/shark-chase/. First PR through the new repo, to check the PR check and the Pages publish.
+- First PR through swim-dad/shark-chase, to check that a PR runs the check and a merge publishes to Pages on its own. (The new address in CLAUDE.md and README.md came in with #1.)
+
+## 1 · 2026-12-06 · normal
+- App: More than one swimmer? Add a brother, sister or teammate in More, then switch with a tap on their name at the top.
+- App: Meets can say who's swimming, so each swimmer sees just their own.
+- Several swimmers, stage 1: storage, header chip, Team screen, add (new or from a file) and remove, Add's swimmer picker, meets Who's swimming, changes files land in the right swimmer, whole-phone backup (TEAM-01–06, 09–15, grown-up pill goes icon-only with 2+ swimmers, ADD-06, MEETS-07, SYNC-07/08/16, MORE-06). Home with no races no longer shows an empty chase box.
 
 ## 35 · 2026-12-06 · normal
 - App: Parents and coaches, there's a new grown-up view: goals, meets and results without the game. Switch to it in More.
