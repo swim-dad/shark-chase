@@ -1,4 +1,4 @@
-# Beasts 3 and 4: Honey Badger (fearless sprinter) and Sea Turtle (the long hauler). Same comic style as gen.py (LOOK-03).
+# Beasts 3 and 4 (no goggles; Grizzly and Honey wear a cap): Honey Badger (fearless sprinter) and Sea Turtle (the long hauler). Same comic style as gen.py (LOOK-03).
 import os,math
 from gen import defs,rays,ST,O
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -16,6 +16,7 @@ badger=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
   <radialGradient id="hbg" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#fff07a"/><stop offset=".42" stop-color="#f5a300"/><stop offset="1" stop-color="#5a2200"/></radialGradient>
   <linearGradient id="hfur" x1="0" x2="1"><stop offset="0" stop-color="#0b0b10"/><stop offset=".4" stop-color="#2b2b36"/><stop offset=".6" stop-color="#383846"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
   <linearGradient id="hsil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0cc"/></linearGradient>
+  <linearGradient id="hcap" x1="0" x2="1"><stop offset="0" stop-color="#3a0d6e"/><stop offset=".5" stop-color="#8f3be0"/><stop offset="1" stop-color="#3a0d6e"/></linearGradient>
   <radialGradient id="heye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ff7a1f"/><stop offset="1" stop-color="#d0101f"/></radialGradient>
 </defs>
 <rect width="400" height="560" fill="url(#hbg)"/>
@@ -55,10 +56,9 @@ badger=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
 <!-- the silver cap -->
 <path d="M121 176 C118 138 150 106 200 104 C250 106 282 138 279 176 C262 158 236 148 200 148 C164 148 138 158 121 176Z" fill="url(#hsil)" {ST}/>
 <path d="M126 168 C128 140 150 118 176 110 C160 124 150 140 148 156Z" fill="url(#hhx)" opacity=".35"/>
-<!-- goggles pushed up into the cap -->
-<path d="M126 140 C160 128 240 128 274 140" fill="none" stroke="#7b2cbf" stroke-width="9"/>
-<g {ST.replace('6"','4.5"')}><ellipse cx="176" cy="132" rx="19" ry="11" fill="#ffd23f"/><ellipse cx="224" cy="132" rx="19" ry="11" fill="#ffd23f"/></g>
-<path d="M168 128 l10 -2 M216 128 l10 -2" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<!-- swim cap over the stripe -->
+<path d="M126 160 C126 122 158 98 200 98 C242 98 274 122 274 160 C244 146 156 146 126 160Z" fill="url(#hcap)" {ST}/>
+<path d="M156 118 C172 108 200 104 224 108" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
 <!-- furious eyes -->
 <path d="M150 172 L186 184 L180 196 L156 192Z" fill="url(#heye)" stroke="{O}" stroke-width="4" stroke-linejoin="round"/>
 <path d="M250 172 L214 184 L220 196 L244 192Z" fill="url(#heye)" stroke="{O}" stroke-width="4" stroke-linejoin="round"/>
@@ -106,9 +106,6 @@ turtle_body=f'''
   <path d="M152 -10 C158 -20 176 -20 182 -8 C176 2 158 2 152 -10Z" fill="#fff6d8" stroke="{O}" stroke-width="3.5"/>
   <circle cx="171" cy="-8" r="5" fill="{O}"/><circle cx="173" cy="-10" r="1.8" fill="#fff"/>
   <path d="M150 -12 C158 -18 176 -18 184 -10 L184 -14 C176 -24 156 -24 150 -14Z" fill="#4f7d24" stroke="{O}" stroke-width="3"/>
-  <path d="M144 -30 C140 -10 140 12 146 30" fill="none" stroke="{O}" stroke-width="10" stroke-linecap="round"/><path d="M144 -30 C140 -10 140 12 146 30" fill="none" stroke="#ff8a3d" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M144 -10 L150 -10" stroke="{O}" stroke-width="5"/>
-  <ellipse cx="167" cy="-9" rx="19" ry="14" fill="#bff0ff" fill-opacity=".4" stroke="{O}" stroke-width="5"/><path d="M158 -16 l8 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   <path d="M148 -16 L186 -12" stroke="{O}" stroke-width="5" stroke-linecap="round"/>
   <!-- shell -->
   <ellipse cx="-10" cy="0" rx="114" ry="88" fill="#3a2410" {ST}/>
@@ -181,66 +178,11 @@ badger_b=f'''{_hd}
 <g fill="#fff" stroke="{O}" stroke-width="3.5"><path d="M150 350 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M252 356 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M110 372 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/><path d="M292 372 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/></g>
 </svg>'''
 
-# ---------- option C: the roar (big head-and-shoulders, goggles on) ----------
-cpaw=f'''<path d="M30 560 C26 520 40 486 62 470 C84 456 116 462 124 486 C132 510 124 540 116 560Z" fill="url(#cfur)" {ST}/>
-<path d="M44 470 C40 440 62 424 84 430 C104 436 110 458 98 474 C84 484 56 486 44 470Z" fill="#121218" {ST}/>
-{claws("M50 446 C40 420 40 394 50 370 M66 436 C62 408 66 382 78 360 M84 436 C88 408 98 386 112 370 M98 450 C110 432 124 422 140 418")}'''
-badger_c=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="avfull">
-{defs('c')}
-  <radialGradient id="cbg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#ffd23f"/><stop offset=".35" stop-color="#d4580a"/><stop offset=".75" stop-color="#5a0f3a"/><stop offset="1" stop-color="#1a0620"/></radialGradient>
-  <linearGradient id="cfur" x1="0" x2="1"><stop offset="0" stop-color="#0b0b10"/><stop offset=".4" stop-color="#2b2b36"/><stop offset=".6" stop-color="#383846"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
-  <linearGradient id="csil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0cc"/></linearGradient>
-  <radialGradient id="ceye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".4" stop-color="#ffb21f"/><stop offset="1" stop-color="#e0301f"/></radialGradient>
-  <pattern id="ccomb" width="30" height="52" patternUnits="userSpaceOnUse"><path d="M15 0 L30 8.7 L30 26 L15 34.7 L0 26 L0 8.7Z M15 34.7 V52" fill="none" stroke="#ffd23f" stroke-width="2"/></pattern>
-</defs>
-<rect width="400" height="560" fill="url(#cbg)"/>
-{rays(200,230,26,'#ffe9a0',.2)}
-<rect width="400" height="560" fill="url(#ccomb)" opacity=".14"/>
-<rect width="400" height="560" fill="url(#cdots)" opacity=".18"/>
-<!-- shoulders, silver stripe down both sides -->
-<path d="M0 560 C10 450 90 384 200 380 C310 384 390 450 400 560Z" fill="url(#cfur)" {ST}/>
-<path d="M2 560 C10 462 60 404 126 384 C98 424 86 486 88 560Z" fill="url(#csil)" {ST}/>
-<path d="M398 560 C390 462 340 404 274 384 C302 424 314 486 312 560Z" fill="url(#csil)" {ST}/>
-<!-- ears -->
-<circle cx="84" cy="168" r="28" fill="url(#csil)" {ST}/><circle cx="316" cy="168" r="28" fill="url(#csil)" {ST}/>
-<circle cx="88" cy="172" r="12" fill="{O}"/><circle cx="312" cy="172" r="12" fill="{O}"/>
-<!-- head -->
-<path d="M70 252 C60 172 120 112 200 110 C280 112 340 172 330 252 C326 314 270 356 200 358 C130 356 74 314 70 252Z" fill="url(#cfur)" {ST}/>
-<path d="M75 232 C68 160 128 100 200 98 C272 100 332 160 325 232 C300 198 254 180 200 180 C146 180 100 198 75 232Z" fill="url(#csil)" {ST}/>
-<path d="M84 214 C88 160 120 128 160 114 C134 140 120 168 118 196Z" fill="url(#chx)" opacity=".35"/>
-<!-- goggles ON, eyes blazing through the lenses -->
-<path d="M72 240 C130 226 270 226 328 240" fill="none" stroke="{O}" stroke-width="16"/><path d="M72 240 C130 226 270 226 328 240" fill="none" stroke="#7b2cbf" stroke-width="9"/>
-<path d="M118 232 L190 248 L184 270 L126 262Z" fill="url(#ceye)" stroke="{O}" stroke-width="6" stroke-linejoin="round"/>
-<path d="M282 232 L210 248 L216 270 L274 262Z" fill="url(#ceye)" stroke="{O}" stroke-width="6" stroke-linejoin="round"/>
-<path d="M186 252 C194 246 206 246 214 252" fill="none" stroke="{O}" stroke-width="7"/>
-<circle cx="160" cy="254" r="5" fill="{O}"/><circle cx="240" cy="254" r="5" fill="{O}"/>
-<path d="M130 238 l22 4 M248 242 l22 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-<path d="M108 214 L194 240 M292 214 L206 240" stroke="{O}" stroke-width="13" stroke-linecap="round"/>
-<!-- the roar -->
-<ellipse cx="200" cy="306" rx="74" ry="44" fill="#30303c" stroke="{O}" stroke-width="4"/>
-<path d="M180 276 C180 266 220 266 220 276 C220 288 200 294 200 294 C200 294 180 288 180 276Z" fill="{O}"/>
-<path d="M150 302 C172 294 188 296 200 302 C212 296 228 294 250 302 C244 372 156 372 150 302Z" fill="#7a0d18" {ST}/>
-<path d="M170 342 C186 332 214 332 230 342 C222 354 178 354 170 342Z" fill="#e8607a"/>
-<path d="M156 303 L164 326 L172 302 M228 302 L236 326 L244 303" fill="#fff" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>
-<path d="M170 354 L178 336 L186 356 M214 356 L222 336 L230 354" fill="#fff" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>
-<path d="M120 300 c-20 4 -30 -2 -40 -10 M280 300 c20 4 30 -2 40 -10 M124 318 c-18 10 -30 10 -42 6 M276 318 c18 10 30 10 42 6" fill="none" stroke="#c9ccd6" stroke-width="3.5" stroke-linecap="round"/>
-<!-- claws up, front and center -->
-{cpaw}
-<g transform="translate(400 0) scale(-1 1)">{cpaw}</g>
-<!-- shout lines -->
-<g stroke="#fff6c0" stroke-width="6" stroke-linecap="round"><path d="M30 90 l40 30 M370 90 l-40 30 M200 30 v34 M110 46 l18 30 M290 46 l-18 30"/></g>
-</svg>'''
-
 # ---------- Grizzly swimming: freestyle, side on, breathing toward you ----------
 import gen
 _b=gen.bear
 _bd=_b[:_b.index('</defs>')]
-_bh=_b[_b.index('<!-- head -->'):_b.index('<!-- goggles pushed up')]
-_bh+=f"""<!-- goggles on, over the eyes -->
-<path d="M136 142 C160 136 240 136 264 142" fill="none" stroke="{O}" stroke-width="8"/>
-<rect x="148" y="129" width="40" height="24" rx="11" fill="#ffd166" fill-opacity=".5" stroke="{O}" stroke-width="5"/><rect x="212" y="129" width="40" height="24" rx="11" fill="#ffd166" fill-opacity=".5" stroke="{O}" stroke-width="5"/>
-<path d="M156 135 l10 -2 M220 135 l10 -2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-<path d="M144 124 L188 136 M256 124 L212 136" stroke="{O}" stroke-width="10"/>"""
+_bh=_b[_b.index('<!-- head -->'):_b.index('<!-- speed flecks -->')]
 _drop=lambda x,y,r=1:f'<path d="M{x} {y} c{-6*r:.0f} {9*r:.0f} {-6*r:.0f} {15*r:.0f} 0 {15*r:.0f} c{6*r:.0f} 0 {6*r:.0f} {-6*r:.0f} 0 {-15*r:.0f}Z"/>'
 _under=f"""<path d="M30 352 C60 334 200 330 300 346 C330 360 330 384 300 394 C200 410 60 404 30 388Z" fill="#3b2312"/>
 <path d="M280 372 C320 374 360 378 410 382 L410 398 C360 396 320 394 280 392Z" fill="#3b2312"/>
@@ -280,30 +222,6 @@ bear_swim=f"""{_bd}
 <path d="M20 200 l60 10 M10 240 l50 6 M24 280 l40 4 M30 60 l50 14" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" opacity=".8"/>
 </svg>"""
 
-# ---------- Orca swimming: backstroke, side on, belly up ----------
-_o=gen.orca;_od=_o[:_o.index('</defs>')]
-orca_swim=f"""{_od}
-</defs>
-<rect width="400" height="560" fill="url(#obg)"/>
-{gen.rays(200,180,22,'#bfe9ff',.16)}
-<rect width="400" height="560" fill="url(#odots)" opacity=".18"/>
-<clipPath id="osup"><rect x="-10" y="-10" width="420" height="346"/></clipPath><clipPath id="osdn"><rect x="-10" y="336" width="420" height="240"/></clipPath>
-<path d="M-10 340 C60 330 120 348 200 338 C280 328 340 344 410 336 L410 570 L-10 570Z" fill="url(#owater)" {ST}/>
-<rect x="-10" y="340" width="420" height="230" fill="url(#ohx)" opacity=".18"/>
-<g clip-path="url(#osdn)" opacity=".35"><g transform="translate(-30 384) rotate(-14) scale(.95 -.95)">{gen.orca_body}</g></g>
-<path d="M-10 420 C80 410 160 428 260 416 C320 408 360 420 410 414" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
-<g clip-path="url(#osup)"><g transform="translate(-30 384) rotate(-14) scale(.95 -.95)">{gen.orca_body}</g></g>
-<!-- backstroke arm: the far flipper swings up and over -->
-<path d="M228 326 C206 284 170 214 168 152 C166 102 204 76 228 96 C252 118 254 196 250 254 C248 288 252 310 258 322Z" fill="url(#ofin)" {ST}/>
-<path d="M200 270 C184 220 178 170 186 126" fill="none" stroke="#5d7488" stroke-width="5" stroke-linecap="round"/>
-<g fill="#fff" stroke="{O}" stroke-width="3.5">{_drop(186,60,.8)}{_drop(236,70,.7)}{_drop(160,120,.7)}{_drop(250,130,.6)}{_drop(140,200,.6)}</g>
-<!-- tail kick + wake -->
-<path d="M-10 344 C-6 312 14 300 24 324 C32 294 58 290 62 320 C72 304 92 310 96 342 C60 354 20 354 -10 344Z" fill="#fff" {ST}/>
-<path d="M110 346 C116 328 136 324 142 338 C152 322 176 324 180 342 C188 332 208 336 214 350 C180 358 140 358 110 346Z" fill="#fff" {ST}/>
-<g fill="#fff" stroke="{O}" stroke-width="3.5">{_drop(20,262)}{_drop(54,244,.8)}{_drop(82,276,.7)}</g>
-<path d="M30 120 l60 10 M18 160 l50 6 M40 80 l40 8" stroke="#bfe9ff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
-</svg>"""
-
 # ---------- Turtle swimming: head on, underwater, flippers mid-sweep ----------
 _t=turtle;_td=_t[:_t.index('</defs>')]
 tflip=f"""<path d="M126 286 C90 300 50 330 20 380 C10 398 26 410 40 398 C76 362 110 334 146 318Z" fill="url(#tskin)" {ST}/>
@@ -332,13 +250,10 @@ turtle_swim=f"""{_td}
 <!-- head, straight at you -->
 <path d="M152 300 C148 250 172 226 200 226 C228 226 252 250 248 300 C246 330 226 352 200 352 C174 352 154 330 152 300Z" fill="url(#tskin)" {ST}/>
 <path d="M170 236 L186 250 L200 238 L214 250 L230 236 M186 250 L180 270 M214 250 L220 270" fill="none" stroke="#3e6a1e" stroke-width="3"/>
-<!-- goggles on, calm and locked in -->
-<path d="M152 286 C180 280 220 280 248 286" fill="none" stroke="{O}" stroke-width="10"/><path d="M152 286 C180 280 220 280 248 286" fill="none" stroke="#ff8a3d" stroke-width="4.5"/>
 <ellipse cx="177" cy="288" rx="17" ry="13" fill="#fff6d8" stroke="{O}" stroke-width="3.5"/><ellipse cx="223" cy="288" rx="17" ry="13" fill="#fff6d8" stroke="{O}" stroke-width="3.5"/>
 <circle cx="179" cy="291" r="5" fill="{O}"/><circle cx="221" cy="291" r="5" fill="{O}"/>
-<path d="M161 285 C170 278 186 278 193 285 L193 280 C186 274 168 274 161 280Z M239 285 C230 278 214 278 207 285 L207 280 C214 274 232 274 239 280Z" fill="#4f7d24" stroke="{O}" stroke-width="2.5"/>
-<ellipse cx="177" cy="288" rx="20" ry="16" fill="#bff0ff" fill-opacity=".35" stroke="{O}" stroke-width="5"/><ellipse cx="223" cy="288" rx="20" ry="16" fill="#bff0ff" fill-opacity=".35" stroke="{O}" stroke-width="5"/>
-<path d="M168 280 l8 -3 M214 280 l8 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M159 290 C162 272 192 272 195 290 C186 285 168 285 159 290Z M241 290 C238 272 208 272 205 290 C214 285 232 285 241 290Z" fill="#4f7d24" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M156 276 L194 284 M244 276 L206 284" stroke="{O}" stroke-width="5" stroke-linecap="round"/>
 <!-- beak -->
 <path d="M184 324 C188 344 212 344 216 324 C210 334 190 334 184 324Z" fill="#c9b36a" stroke="{O}" stroke-width="4" stroke-linejoin="round"/>
 <path d="M196 330 L200 344 L204 330" fill="none" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>
@@ -349,7 +264,56 @@ turtle_swim=f"""{_td}
 <path d="M14 220 l40 0 M346 220 l40 0 M20 250 l30 0 M350 250 l30 0" stroke="#e6fffb" stroke-width="4" stroke-linecap="round" opacity=".55"/>
 </svg>"""
 
+# ---------- Turtle swimming, option 2: at the surface for a breath, long wake, low sun ----------
+_tu=f"""<path d="M70 380 C80 450 170 478 240 474 C300 470 330 430 326 380Z" fill="url(#tbelly)"/>
+<path d="M90 420 C50 444 20 470 4 498 C34 494 64 472 96 446Z" fill="url(#tskin)"/>
+<path d="M270 410 C300 440 320 480 322 526 C300 496 276 466 248 440Z" fill="url(#tskin)"/>"""
+turtle_swim2=f"""{_td}
+  <radialGradient id="tbelly" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9b866"/></radialGradient>
+  <linearGradient id="tsky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0b5d73"/><stop offset=".6" stop-color="#3fb8a8"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
+  <linearGradient id="tsea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2bb3b0"/><stop offset=".4" stop-color="#0f7f8f"/><stop offset="1" stop-color="#03263f"/></linearGradient>
+</defs>
+<rect width="400" height="560" fill="url(#tsky)"/>
+<!-- low sun on the horizon: it's been a long swim -->
+{gen.rays(286,232,24,'#fff3c4',.18)}
+<circle cx="286" cy="232" r="54" fill="#ffd24a" {ST}/><circle cx="286" cy="232" r="54" fill="url(#tdots)" opacity=".12"/>
+<rect width="400" height="560" fill="url(#tdots)" opacity=".1"/>
+<path d="M-10 236 L410 236 L410 570 L-10 570Z" fill="url(#tsea)" {ST}/>
+<rect x="-10" y="236" width="420" height="340" fill="url(#thx)" opacity=".14"/>
+<g stroke="#fff3c4" stroke-linecap="round" opacity=".8"><path d="M262 252 h48 M252 268 h66 M268 284 h40 M244 300 h80" stroke-width="5"/></g>
+<!-- the long wake, all the way back to the horizon -->
+<path d="M66 372 C30 330 4 292 -10 266 M100 392 C40 340 6 300 -10 280" fill="none" stroke="#e6fffb" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+<path d="M120 300 c14 -4 28 -4 42 0 M150 270 c10 -3 20 -3 30 0" fill="none" stroke="#e6fffb" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+<clipPath id="tsup"><rect x="-10" y="-10" width="420" height="388"/></clipPath><clipPath id="tsdn"><rect x="-10" y="378" width="420" height="200"/></clipPath>
+<g transform="translate(-24 0)">
+<g clip-path="url(#tsdn)" opacity=".4">{_tu}</g>
+<g clip-path="url(#tsup)">
+  <!-- shell, dome up -->
+  <path d="M60 384 C70 296 156 258 228 262 C292 266 324 314 332 384Z" fill="url(#tshell)" {ST}/>
+  <path d="M60 384 C64 368 70 356 78 346 L316 346 C322 356 328 368 332 384Z" fill="#3a2410" {ST}/>
+  <path d="M84 350 l-4 30 M112 348 l-2 32 M140 348 v32 M170 348 v32 M200 348 v32 M230 348 v32 M260 348 v32 M290 348 l2 32" stroke="#a07a3a" stroke-width="3.5"/>
+  <path d="M92 346 C110 314 140 290 170 280 M150 346 C156 312 176 286 204 274 M220 346 C222 310 240 286 262 278 M286 346 C290 320 300 302 312 292" fill="none" stroke="{O}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 300 C160 278 200 270 240 274" fill="none" stroke="#ffe7a8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <g fill="#e7c477" opacity=".7"><circle cx="140" cy="320" r="5"/><circle cx="196" cy="300" r="4"/><circle cx="256" cy="318" r="5"/></g>
+</g>
+<!-- head up for a breath -->
+<path d="M300 384 C310 350 330 322 354 308 C374 296 404 300 408 320 C410 338 392 350 370 352 C350 354 334 366 328 384Z" fill="url(#tskin)" {ST}/>
+<path d="M330 340 C340 330 352 326 362 326 M318 362 C330 352 342 348 354 348" fill="none" stroke="#3e6a1e" stroke-width="3"/>
+<path d="M402 312 C414 314 418 324 410 332 C404 336 396 334 392 330Z" fill="#c9b36a" stroke="{O}" stroke-width="4" stroke-linejoin="round"/>
+<path d="M392 330 C398 334 404 336 410 332" fill="none" stroke="{O}" stroke-width="3"/>
+<path d="M362 312 C368 304 384 304 388 314 C382 322 368 322 362 312Z" fill="#fff6d8" stroke="{O}" stroke-width="3.5"/>
+<circle cx="378" cy="313" r="4.5" fill="{O}"/><circle cx="380" cy="311" r="1.6" fill="#fff"/>
+<path d="M360 310 C366 302 384 302 390 312 L390 308 C384 298 364 298 360 306Z" fill="#4f7d24" stroke="{O}" stroke-width="3"/>
+<!-- breath -->
+<g fill="#fff" fill-opacity=".85" stroke="{O}" stroke-width="3"><circle cx="420" cy="286" r="7"/><circle cx="404" cy="268" r="5"/></g>
+</g>
+<!-- ripples round the shell -->
+<path d="M14 392 C80 402 150 404 210 400 M250 400 C300 404 360 398 410 390" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<path d="M40 412 C100 420 170 424 230 420 M260 420 C310 424 360 418 400 410" fill="none" stroke="#e6fffb" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+<g fill="#e6fffb" fill-opacity=".35" stroke="{O}" stroke-width="3"><circle cx="160" cy="470" r="6"/><circle cx="190" cy="500" r="4"/><circle cx="330" cy="460" r="5"/></g>
+</svg>"""
+
 if __name__=='__main__':
-    for n,s in(('badger',badger),('badger_b',badger_b),('badger_c',badger_c),('bear_swim',bear_swim),('orca_swim',orca_swim),('turtle_swim',turtle_swim),('turtle',turtle)):
+    for n,s in(('badger',badger),('badger_b',badger_b),('bear_swim',bear_swim),('turtle_swim',turtle_swim),('turtle_swim2',turtle_swim2),('turtle',turtle)):
         open(os.path.join(HERE,n+'.svg'),'w').write(s.replace('class="avfull">','class="avfull" preserveAspectRatio="xMidYMid slice">',1))
     print('ok')

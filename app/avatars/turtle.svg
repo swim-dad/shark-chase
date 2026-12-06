@@ -44,9 +44,6 @@
   <path d="M152 -10 C158 -20 176 -20 182 -8 C176 2 158 2 152 -10Z" fill="#fff6d8" stroke="#06090f" stroke-width="3.5"/>
   <circle cx="171" cy="-8" r="5" fill="#06090f"/><circle cx="173" cy="-10" r="1.8" fill="#fff"/>
   <path d="M150 -12 C158 -18 176 -18 184 -10 L184 -14 C176 -24 156 -24 150 -14Z" fill="#4f7d24" stroke="#06090f" stroke-width="3"/>
-  <path d="M144 -30 C140 -10 140 12 146 30" fill="none" stroke="#06090f" stroke-width="10" stroke-linecap="round"/><path d="M144 -30 C140 -10 140 12 146 30" fill="none" stroke="#ff8a3d" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M144 -10 L150 -10" stroke="#06090f" stroke-width="5"/>
-  <ellipse cx="167" cy="-9" rx="19" ry="14" fill="#bff0ff" fill-opacity=".4" stroke="#06090f" stroke-width="5"/><path d="M158 -16 l8 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   <path d="M148 -16 L186 -12" stroke="#06090f" stroke-width="5" stroke-linecap="round"/>
   <!-- shell -->
   <ellipse cx="-10" cy="0" rx="114" ry="88" fill="#3a2410" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>

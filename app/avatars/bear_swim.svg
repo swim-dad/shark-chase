@@ -52,11 +52,7 @@
 <path d="M248 140 C238 132 224 132 216 142 C226 150 240 150 248 140Z" fill="#06090f"/><ellipse cx="232" cy="141" rx="9" ry="5" fill="url(#geye)"/><circle cx="230" cy="141" r="2.4" fill="#06090f"/>
 <path d="M144 124 L188 136 M256 124 L212 136" stroke="#06090f" stroke-width="10"/>
 <path d="M236 110 L226 162" stroke="#e8b48a" stroke-width="4"/><path d="M228 122 l10 2 M226 134 l10 2 M224 146 l10 2" stroke="#e8b48a" stroke-width="3"/>
-<!-- goggles on, over the eyes -->
-<path d="M136 142 C160 136 240 136 264 142" fill="none" stroke="#06090f" stroke-width="8"/>
-<rect x="148" y="129" width="40" height="24" rx="11" fill="#ffd166" fill-opacity=".5" stroke="#06090f" stroke-width="5"/><rect x="212" y="129" width="40" height="24" rx="11" fill="#ffd166" fill-opacity=".5" stroke="#06090f" stroke-width="5"/>
-<path d="M156 135 l10 -2 M220 135 l10 -2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-<path d="M144 124 L188 136 M256 124 L212 136" stroke="#06090f" stroke-width="10"/></g>
+</g>
 <path d="M164 116 C226 104 300 120 360 156 L348 196 C292 172 232 156 176 152Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M190 124 C240 118 300 132 344 156" fill="none" stroke="#c99a66" stroke-width="4" opacity=".8"/>
 <path d="M344 158 C358 144 386 148 392 166 C398 184 382 202 362 200 C346 198 338 174 344 158Z" fill="#3b2312" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>

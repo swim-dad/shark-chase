@@ -37,7 +37,7 @@ bear=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="av
 <path d="M112 492 C110 478 130 470 150 472 C170 470 188 478 186 492Z M214 492 C212 478 230 470 250 472 C270 470 290 478 288 492Z" fill="#2c180a" {ST}/>
 <path d="M122 488 l-4 10 M136 486 l-2 11 M150 486 l0 11 M164 486 l2 11 M236 486 l-2 11 M250 486 l0 11 M264 486 l2 11 M278 488 l4 10" stroke="#f4ecdb" stroke-width="5"/>
 <path d="M158 440 C150 460 146 474 144 486 M242 440 C250 460 254 474 256 486" fill="none" stroke="{O}" stroke-width="3" opacity=".6"/>
-<!-- hips: just fur, no clothes (beasts wear only cap and goggles) -->
+<!-- hips: just fur, no clothes (the beasts wear only a cap) -->
 <path d="M126 340 C122 380 132 414 146 438 L196 442 L200 424 L204 442 L254 438 C268 414 278 380 274 340Z" fill="url(#gfur)" {ST}/>
 <path d="M132 360 C130 394 138 420 150 436 L168 438 C152 414 146 386 150 356Z" fill="url(#ghx)" opacity=".55"/>
 <path d="M268 360 C270 394 262 420 250 436 L232 438 C248 414 254 386 250 356Z" fill="url(#ghx2)" opacity=".55"/>
@@ -85,9 +85,6 @@ bear=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="av
 <path d="M248 140 C238 132 224 132 216 142 C226 150 240 150 248 140Z" fill="{O}"/><ellipse cx="232" cy="141" rx="9" ry="5" fill="url(#geye)"/><circle cx="230" cy="141" r="2.4" fill="{O}"/>
 <path d="M144 124 L188 136 M256 124 L212 136" stroke="{O}" stroke-width="10"/>
 <path d="M236 110 L226 162" stroke="#e8b48a" stroke-width="4"/><path d="M228 122 l10 2 M226 134 l10 2 M224 146 l10 2" stroke="#e8b48a" stroke-width="3"/>
-<!-- goggles pushed up on the cap -->
-<path d="M146 118 C170 110 230 110 254 118" fill="none" stroke="{O}" stroke-width="7"/>
-<rect x="166" y="104" width="28" height="16" rx="8" fill="#ffd166" {ST}/><rect x="206" y="104" width="28" height="16" rx="8" fill="#ffd166" {ST}/>
 <!-- speed flecks -->
 <path d="M24 420 l40 -10 M18 448 l56 -12 M330 412 l46 10 M322 440 l58 12" stroke="#fff3d6" stroke-width="5" opacity=".8"/>
 </svg>'''
@@ -120,8 +117,6 @@ orca_body=f'''
   <path d="M412 -26 C392 -46 352 -50 324 -38 C338 -20 376 -12 410 -16 C416 -18 416 -22 412 -26Z" fill="#f2f6f8" {ST}/>
   <path d="M418 -6 C410 -16 394 -16 388 -6 C394 2 410 2 418 -6Z" fill="url(#oeye)" stroke="{O}" stroke-width="3.5"/>
   <circle cx="405" cy="-6" r="3.2" fill="{O}"/><circle cx="401" cy="-9" r="1.6" fill="#fff"/>
-  <path d="M386 -34 C380 -10 384 14 394 30" fill="none" stroke="{O}" stroke-width="11" stroke-linecap="round"/><path d="M386 -34 C380 -10 384 14 394 30" fill="none" stroke="#1c7ed6" stroke-width="5" stroke-linecap="round"/>
-  <ellipse cx="404" cy="-6" rx="17" ry="12" fill="#bff0ff" fill-opacity=".45" stroke="{O}" stroke-width="5"/><path d="M396 -12 l8 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   <path d="M380 -22 L424 -10" stroke="{O}" stroke-width="9" stroke-linecap="round"/>
   <path d="M352 6 C366 12 380 14 394 12" fill="none" stroke="{O}" stroke-width="3" opacity=".6"/>
   <!-- near pectoral fin -->

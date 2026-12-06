@@ -36,13 +36,10 @@
 <!-- head, straight at you -->
 <path d="M152 300 C148 250 172 226 200 226 C228 226 252 250 248 300 C246 330 226 352 200 352 C174 352 154 330 152 300Z" fill="url(#tskin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M170 236 L186 250 L200 238 L214 250 L230 236 M186 250 L180 270 M214 250 L220 270" fill="none" stroke="#3e6a1e" stroke-width="3"/>
-<!-- goggles on, calm and locked in -->
-<path d="M152 286 C180 280 220 280 248 286" fill="none" stroke="#06090f" stroke-width="10"/><path d="M152 286 C180 280 220 280 248 286" fill="none" stroke="#ff8a3d" stroke-width="4.5"/>
 <ellipse cx="177" cy="288" rx="17" ry="13" fill="#fff6d8" stroke="#06090f" stroke-width="3.5"/><ellipse cx="223" cy="288" rx="17" ry="13" fill="#fff6d8" stroke="#06090f" stroke-width="3.5"/>
 <circle cx="179" cy="291" r="5" fill="#06090f"/><circle cx="221" cy="291" r="5" fill="#06090f"/>
-<path d="M161 285 C170 278 186 278 193 285 L193 280 C186 274 168 274 161 280Z M239 285 C230 278 214 278 207 285 L207 280 C214 274 232 274 239 280Z" fill="#4f7d24" stroke="#06090f" stroke-width="2.5"/>
-<ellipse cx="177" cy="288" rx="20" ry="16" fill="#bff0ff" fill-opacity=".35" stroke="#06090f" stroke-width="5"/><ellipse cx="223" cy="288" rx="20" ry="16" fill="#bff0ff" fill-opacity=".35" stroke="#06090f" stroke-width="5"/>
-<path d="M168 280 l8 -3 M214 280 l8 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M159 290 C162 272 192 272 195 290 C186 285 168 285 159 290Z M241 290 C238 272 208 272 205 290 C214 285 232 285 241 290Z" fill="#4f7d24" stroke="#06090f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M156 276 L194 284 M244 276 L206 284" stroke="#06090f" stroke-width="5" stroke-linecap="round"/>
 <!-- beak -->
 <path d="M184 324 C188 344 212 344 216 324 C210 334 190 334 184 324Z" fill="#c9b36a" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
 <path d="M196 330 L200 344 L204 330" fill="none" stroke="#06090f" stroke-width="3" stroke-linejoin="round"/>
