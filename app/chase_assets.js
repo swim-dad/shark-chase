@@ -50,3 +50,40 @@ const ORCA=`<svg class="beast" viewBox="0 -14 60 144"><defs><radialGradient id="
 <path d="M24 1.5 C27 4 33 4 36 1.5 C34 6 26 6 24 1.5Z" fill="#7a0d18"/><path d="M25 2 l1 1.8 l1 -1.6 l1 1.9 l1 -1.8 l1 1.9 l1 -1.8 l1 1.9 l1 -1.8 l1 1.6 l1 -1.8" fill="none" stroke="#fff" stroke-width=".7"/>
 <path d="M30 6 C30 20 30 30 30 34" stroke="#56707f" stroke-width="1.2" opacity=".7" fill="none"/>
 </svg>`;
+// Honey (top-down): black with the badger's silver stripe down the back, purple cap, long claws, glowing eyes
+const HONEY=`<svg class="beast" viewBox="0 -14 60 144"><defs><radialGradient id="heyeglow"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+<linearGradient id="hstripe" x1="0" x2="1"><stop offset="0" stop-color="#9aa3b2"/><stop offset=".5" stop-color="#f4f6f9"/><stop offset="1" stop-color="#9aa3b2"/></linearGradient></defs>
+<g class="cl c3"><path d="M21 84 L11 99" stroke="#15151c" stroke-width="8" stroke-linecap="round"/><path d="M8 102 q-3 1 -4 4 M10 103 q-1 2 -1 5 M12 103 q1 2 1 5" stroke="#efe6d3" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+<g class="cl c4"><path d="M39 84 L49 99" stroke="#15151c" stroke-width="8" stroke-linecap="round"/><path d="M52 102 q3 1 4 4 M50 103 q1 2 1 5 M48 103 q-1 2 -1 5" stroke="#efe6d3" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
+<g class="cl c1"><path d="M17 45 L4 33" stroke="#15151c" stroke-width="9" stroke-linecap="round"/><path d="M0 30 q-4 -4 -4 -10 M2 28 q-2 -5 0 -10 M5 28 q1 -5 4 -9 M7 30 q3 -3 7 -5" stroke="#f4ecdb" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>
+<g class="cl c2"><path d="M43 45 L56 33" stroke="#15151c" stroke-width="9" stroke-linecap="round"/><path d="M60 30 q4 -4 4 -10 M58 28 q2 -5 0 -10 M55 28 q-1 -5 -4 -9 M53 30 q-3 -3 -7 -5" stroke="#f4ecdb" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>
+<g class="ctail"><path d="M30 90 L30 103" stroke="#15151c" stroke-width="4.5" stroke-linecap="round"/></g>
+<path d="M11 46 Q10 34 22 32 L38 32 Q50 34 49 46 Q47 70 40 88 Q30 96 20 88 Q13 70 11 46Z" fill="#17171f"/>
+<path d="M18 36 Q30 30 42 36 Q41 64 34 91 L26 91 Q19 64 18 36Z" fill="url(#hstripe)"/>
+<path d="M24 46 q6 -3 12 0 M24 58 q6 -3 12 0 M25 70 q5 -3 10 0" stroke="#8a93a2" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<circle cx="19.5" cy="23" r="2.6" fill="#dfe3ea"/><circle cx="40.5" cy="23" r="2.6" fill="#dfe3ea"/>
+<ellipse cx="30" cy="21" rx="11" ry="10" fill="#1d1d26"/>
+<path d="M19.5 25 Q20 15 30 14.5 Q40 15 40.5 25 Q36 31 30 31 Q24 31 19.5 25Z" fill="#8f3be0"/><path d="M24 19 q5 -3 11 -1" stroke="#c9a2f2" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M21.5 15.5 L28 18.5 M38.5 15.5 L32 18.5" stroke="#05050a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="25.6" cy="17.2" r="3.4" fill="url(#heyeglow)"/><circle cx="34.4" cy="17.2" r="3.4" fill="url(#heyeglow)"/><circle cx="25.6" cy="17.2" r="1" fill="#fff3c4"/><circle cx="34.4" cy="17.2" r="1" fill="#fff3c4"/>
+<ellipse cx="30" cy="10" rx="5.4" ry="5.6" fill="#2c2c36"/><ellipse cx="30" cy="6.8" rx="2.6" ry="1.8" fill="#05050a"/>
+<ellipse cx="30" cy="3" rx="4.2" ry="2.5" fill="#3a0d08"/><path d="M26.8 2 l1 2.6 l1 -2.6z M33.2 2 l-1 2.6 l-1 -2.6z" fill="#fbf7ea"/>
+</svg>`;
+// Turtle (top-down): shell with scutes, long front flippers, steady glowing gold eyes, no cap
+const TURTLE=`<svg class="beast" viewBox="0 -14 60 144"><defs><radialGradient id="teyeglow"><stop offset="0" stop-color="#fff6c0"/><stop offset=".45" stop-color="#ffc83d"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+<radialGradient id="tshellg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#d7a95a"/><stop offset=".6" stop-color="#9a6a2a"/><stop offset="1" stop-color="#5c3a14"/></radialGradient></defs>
+<g class="cl c3"><path d="M20 70 C14 76 10 82 9 90 C14 88 19 82 23 76Z" fill="#7ea23a" stroke="#2e4a14" stroke-width=".9"/></g>
+<g class="cl c4"><path d="M40 70 C46 76 50 82 51 90 C46 88 41 82 37 76Z" fill="#7ea23a" stroke="#2e4a14" stroke-width=".9"/></g>
+<g class="cl c1"><path d="M17 36 C8 38 0 46 -6 60 C2 58 10 52 19 46Z" fill="#8fb444" stroke="#2e4a14" stroke-width=".9"/><path d="M14 40 C8 44 3 50 0 56" stroke="#e9f0b8" stroke-width="1" fill="none" stroke-linecap="round"/></g>
+<g class="cl c2"><path d="M43 36 C52 38 60 46 66 60 C58 58 50 52 41 46Z" fill="#8fb444" stroke="#2e4a14" stroke-width=".9"/><path d="M46 40 C52 44 57 50 60 56" stroke="#e9f0b8" stroke-width="1" fill="none" stroke-linecap="round"/></g>
+<g class="ctail"><path d="M27 80 L30 90 L33 80Z" fill="#7ea23a" stroke="#2e4a14" stroke-width=".8"/></g>
+<ellipse cx="30" cy="20" rx="7" ry="9" fill="#8fb444" stroke="#2e4a14" stroke-width=".9"/>
+<path d="M25 18 L30 21 L35 18 M30 21 L30 26" stroke="#4e7a22" stroke-width=".9" fill="none"/>
+<circle cx="25.8" cy="16.5" r="3" fill="url(#teyeglow)"/><circle cx="34.2" cy="16.5" r="3" fill="url(#teyeglow)"/><circle cx="25.8" cy="16.5" r=".9" fill="#2a1a05"/><circle cx="34.2" cy="16.5" r=".9" fill="#2a1a05"/>
+<path d="M27 11.5 q3 -2 6 0" stroke="#c9b36a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="30" cy="52" rx="18" ry="27" fill="#3a2410"/><ellipse cx="30" cy="52" rx="15.5" ry="24" fill="url(#tshellg)"/>
+<path d="M30 30 L24 38 L24 48 L30 54 L36 48 L36 38Z M24 48 L24 60 L30 66 L36 60 L36 48 M30 66 L30 74 M24 38 L16 40 M36 38 L44 40 M24 56 L15 58 M36 56 L45 58 M26 64 L20 72 M34 64 L40 72" stroke="#2a1806" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
+<path d="M20 36 Q26 30 34 30" stroke="#ffe7a8" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
+</svg>`;
+// which lane art each beast swims with (CHASE-04)
+const LANEBEAST={bear:BEAST,orca:ORCA,badger:HONEY,turtle:TURTLE};

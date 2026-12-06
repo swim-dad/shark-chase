@@ -15,7 +15,7 @@ bear,orca,shark,goat,badger,turtle=(rd('avatars',f+'.svg') for f in ('bear','orc
 js_str=lambda t:'`'+t.replace('`','\\`')+'`'
 # each inline copy of an SVG needs its own ids, or it borrows gradients from a hidden copy and paints uncolored
 prefix=lambda svg,p:re.sub(r'url\(#',f'url(#{p}',re.sub(r'id="',f'id="{p}',svg))
-GBEAST=rd('avatars','avatars.html').replace('__BEARART__',prefix(bear,'pb')).replace('__ORCAART__',prefix(orca,'po'))
+GBEAST=rd('avatars','avatars.html').replace('__BEARART__',prefix(bear,'pb')).replace('__ORCAART__',prefix(orca,'po')).replace('__BADGERART__',prefix(badger,'pa')).replace('__TURTLEART__',prefix(turtle,'pt'))
 # new-best art (gen_train.py) and the full beasts, as data: URIs for <img>, so repeated copies never share ids
 import json
 from urllib.parse import quote

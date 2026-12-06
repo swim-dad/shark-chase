@@ -181,13 +181,15 @@ function snapBests(rows=D()){const m={};evsWith(rows).forEach(ev=>{const b=bestO
 const ART=__TRAINART__;   // data: URIs (built from app/avatars/gen_train.py output), so copies never share SVG ids
 {const ab=document.querySelector('.appbar'),abh=()=>document.documentElement.style.setProperty('--abh',(innerWidth>=1024?0:ab.offsetHeight)+'px');new ResizeObserver(abh).observe(ab);addEventListener('resize',abh)}
 document.querySelectorAll('.su-faces img[data-face]').forEach(i=>{i.src=ART[i.dataset.face+'_face']||ART[i.dataset.face]});
-const BNAME=ev=>beastFor(ev)==='orca'?'Orca':'Grizzly';
+const BNAME=ev=>AV[beastFor(ev)].name;
+// Honey and Turtle don't have training or hunt art yet: they use their full picture for training and the plain sweating shark for the hunt
+['badger','turtle'].forEach(k=>{ART[k+'_train']=ART[k+'_train']||ART[k];ART['nerv3_'+k]=ART['nerv3_'+k]||ART.nerv2});
 function nerves(ev,x){if(!x||x.k!=='beast')return 0;const p=pctFor(ev);return x.pct<=p/6?3:x.pct<=p/3?2:1}
 const toBeast=(ev,x)=>x&&x.k==='shark'?x.gap-x.t.s*pctFor(ev)/100:0;   // seconds still to cut for beast mode
 function seasonPBs(a){const ss=seasonStart();let n=0;a.slice().sort((p,q)=>p.d.t-q.d.t).forEach((r,i,s)=>{if(r.d.t<ss)return;const prior=bestOf(s.slice(0,i));if(prior&&r.s<prior.s-.004)n++});return n}
 const NERVE=['','The shark glanced back!','The shark is sweating!','You\'re on its tail!'];
 function resHero(h){const box=$('res-hero'),m=$('res-meter');box.hidden=m.hidden=!h;if(!h)return null;
-  const{k,ev,r,was,x}=h,N=BNAME(ev),bk=beastFor(ev)==='orca'?'orca':'bear',p=pctFor(ev),wx=was&&was.x&&was.x.k!=='none'?was.x:null;
+  const{k,ev,r,was,x}=h,N=BNAME(ev),bk=beastFor(ev),p=pctFor(ev),wx=was&&was.x&&was.x.k!=='none'?was.x:null;
   box.className='res-hero rh-'+k+(k==='hunt'&&h.l===3?' rh-hunt3':'');$('res-art').src=k==='training'?ART[bk+'_train']:k==='unlocked'?ART[bk]:h.l===3?ART['nerv3_'+bk]:ART['nerv'+h.l];
   $('res-art').alt=k==='training'?`Your ${N} training`:k==='unlocked'?`Your ${N} in beast mode`:h.l===3?`The shark panicking, your ${N}'s shadow behind it`:'The shark looking nervous';
   $('res-stk').textContent=k==='training'?'New best!':`${N} mode`;
@@ -304,7 +306,7 @@ $('g-save').addEventListener('click',()=>{const by=$('g-by').value;if(by&&Date.p
 
 // ----- Home hero: a big rotating message with the beast, shark or GOAT. Minimize per phone (DEV.heroMin).
 // For 2 days after a scheduled meet with no times yet, the "How did <meet> go?" panel (#home-meet) takes its place. -----
-const HCOL={goat:'#4b1d7a',nerv1:'#0e6e74',nerv2:'#0e6e74',nerv3_bear:'#0e6e74',nerv3_orca:'#0e6e74',shark:'#0e6e74',bear:'#b4500a',orca:'#0a4f8f',bear_train:'#b4500a',orca_train:'#0a4f8f'};
+const HCOL={goat:'#4b1d7a',nerv1:'#0e6e74',nerv2:'#0e6e74',nerv3_bear:'#0e6e74',nerv3_orca:'#0e6e74',shark:'#0e6e74',bear:'#b4500a',orca:'#0a4f8f',bear_train:'#b4500a',orca_train:'#0a4f8f',badger:'#8a5a00',badger_train:'#8a5a00',turtle:'#0b6b70',turtle_train:'#0b6b70',nerv3_badger:'#0e6e74',nerv3_turtle:'#0e6e74'};
 let HLINES=[],HI=0,HTIMER=null,HSIG='';
 const andList=a=>a.length===1?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // alert slides go first: new GOATs (until opened), then new bests from the last 7 days (one per event, newest first)

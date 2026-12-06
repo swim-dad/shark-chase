@@ -109,3 +109,20 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
 }
 .oh-faces img[data-face=badger]{background:#f5a300}.oh-faces img[data-face=turtle]{background:#14a0a6}
 .bk-art img[data-art=turtle]{object-position:70% 30%}
+
+/* ---------- shark and GOAT overview pages: a card + what it means ---------- */
+.ov-grid{display:grid;gap:16px;margin-top:6px}
+.bk-wide{flex-direction:row;min-height:0}.bk-wide .bk-art{flex:0 0 40%;aspect-ratio:auto;border-bottom:0;border-right:3px solid #06090f}
+.bk-wide .bk-art img{object-position:50% 30%}.bk-wide img[data-art=goat]{object-position:55% 20%}
+.ov-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ov-list li{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14)}
+.ov-list b{display:block;font:700 italic 19px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd166;margin-bottom:3px}
+.ov-list span{font-size:15px;line-height:1.35;color:#e8f1f8}
+@media(min-width:900px){
+  .onb-ov .onb-in{max-width:1180px;min-height:100%;padding:40px 60px 110px}
+  .onb-ov .onb-lede{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}.onb-ov .onb-lede>div{flex:none}
+  .onb-ov .onb-h{font-size:clamp(56px,6vw,80px)}.onb-ov .onb-lead{max-width:520px;margin-bottom:10px}
+  .ov-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin-top:14px}
+  .bk-wide{flex-direction:column}.bk-wide .bk-art{flex:none;aspect-ratio:4/3;border-right:0;border-bottom:3px solid #06090f}
+  .ov-list li{padding:16px 18px}.ov-list b{font-size:23px}.ov-list span{font-size:17px}
+}
