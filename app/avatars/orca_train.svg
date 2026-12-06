@@ -55,6 +55,8 @@
   <path d="M412 -26 C392 -46 352 -50 324 -38 C338 -20 376 -12 410 -16 C416 -18 416 -22 412 -26Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M418 -6 C410 -16 394 -16 388 -6 C394 2 410 2 418 -6Z" fill="url(#oeye)" stroke="#06090f" stroke-width="3.5"/>
   <circle cx="405" cy="-6" r="3.2" fill="#06090f"/><circle cx="401" cy="-9" r="1.6" fill="#fff"/>
+  <path d="M386 -34 C380 -10 384 14 394 30" fill="none" stroke="#06090f" stroke-width="11" stroke-linecap="round"/><path d="M386 -34 C380 -10 384 14 394 30" fill="none" stroke="#1c7ed6" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="404" cy="-6" rx="17" ry="12" fill="#bff0ff" fill-opacity=".45" stroke="#06090f" stroke-width="5"/><path d="M396 -12 l8 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   <path d="M380 -22 L424 -10" stroke="#06090f" stroke-width="9" stroke-linecap="round"/>
   <path d="M352 6 C366 12 380 14 394 12" fill="none" stroke="#06090f" stroke-width="3" opacity=".6"/>
   <!-- near pectoral fin -->

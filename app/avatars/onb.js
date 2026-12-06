@@ -10,18 +10,18 @@ AV.goat={name:'The GOAT',kind:'Ahead of the shark',tag:'You beat the shark. Now 
   powTitle:'GOAT powers',pow:[['Out in front','your lane shows the GOAT ahead of the shark.'],['Level up','pick a faster shark and start a new chase.'],['Rare air','goats climb where nothing else can. So can your times.']],
   fact:'Mountain goats climb cliffs so steep they look straight up, and their babies can stand within minutes of being born.',art:'__GOATART__'};
 // beasts 3 and 4 (mockup): only in the walkthrough for now
-AV.badger={name:'Honey Badger',kind:'The Fearless Sprinter',tag:'All-out from the first stroke. Zero fear, all fight.',
+AV.badger={name:'Honey',kind:'The Fearless Sprinter',tag:'All-out from the first stroke. Zero fear, all fight.',
   stats:[['Intensity',5],['Start',5],['Power',5],['Endurance',1]],best:['50 Free','50 Fly','100 Fly','100 Back'],
   pow:[['All gas','no pacing, just go from the first stroke.'],['Fearless','bigger, faster swimmers in the next lane? Doesn\'t care.'],['Never backs down','fights for every hundredth all the way to the wall.']],
   fact:'Honey badgers raid beehives for honey and shrug off stings that would stop almost anything else.',art:'__BADGERART__'};
-AV.turtle={name:'Sea Turtle',kind:'The Long Hauler',tag:'Steady and strong. Swims for days and never quits.',
+AV.turtle={name:'Turtle',kind:'The Long Hauler',tag:'Steady and strong. Swims for days and never quits.',
   stats:[['Endurance',5],['Pacing',5],['Strength',4],['Top speed',2]],best:['500 Free','1000 Free','1650 Free','400 IM'],
   pow:[['Steady stroke','the same pace on the last lap as the first.'],['Built strong','armored shell and flippers made for the long haul.'],['Goes the distance','the longer the race, the better it gets.']],
   fact:'Green sea turtles swim more than 1,000 miles across the ocean to get back to the beach where they hatched.',art:'__TURTLEART__'};
 const ONB_ORDER=['shark','goat'],ONB_INTRO=3;let ONB_DONE=null,ONB_I=0;
 // each character hands off to the next one (faces filled in from ART when the walkthrough opens)
-const ONB_HAND={shark:['Catch me and your beast becomes the <b>GOAT</b>.',['goat']],bear:['Another sprinter? Meet the Honey Badger.',['badger']],badger:['Longer races? Meet the Orca.',['orca']],
-  orca:['Even longer? Meet the Sea Turtle.',['turtle']],turtle:['Back to sprints? Meet the Grizzly.',['bear']],goat:['Then pick a faster shark. The chase starts again ↺',['shark']]};
+const ONB_HAND={shark:['Catch me and your beast becomes the <b>GOAT</b>.',['goat']],bear:['Another sprinter? Meet Honey.',['badger']],badger:['Longer races? Meet Orca.',['orca']],
+  orca:['Even longer? Meet Turtle.',['turtle']],turtle:['Back to sprints? Meet Grizzly.',['bear']],goat:['Then pick a faster shark. The chase starts again ↺',['shark']]};
 const ONB_TAG={bear:['beast','Beast mode','The sprinter · within 3%'],orca:['beast','Beast mode','The distance hunter · within 3%'],badger:['beast','Beast mode','The fearless sprinter · within 3%'],turtle:['beast','Beast mode','The long hauler · within 3%'],goat:['goat','GOAT','Caught it · ahead of the shark']};
 // the Next button names the next screen; the short half shows on phones
 const ONB_NEXT=[['See the chase','Next'],['Pick your beast','Beasts'],['Meet the shark','Shark'],['Meet the GOAT','GOAT'],['Set up your swimmer','Set up']];

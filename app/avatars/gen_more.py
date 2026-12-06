@@ -16,7 +16,6 @@ badger=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
   <radialGradient id="hbg" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#fff07a"/><stop offset=".42" stop-color="#f5a300"/><stop offset="1" stop-color="#5a2200"/></radialGradient>
   <linearGradient id="hfur" x1="0" x2="1"><stop offset="0" stop-color="#0b0b10"/><stop offset=".4" stop-color="#2b2b36"/><stop offset=".6" stop-color="#383846"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
   <linearGradient id="hsil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0cc"/></linearGradient>
-  <linearGradient id="hjam" x1="0" x2="1"><stop offset="0" stop-color="#3a0d6e"/><stop offset=".5" stop-color="#8f3be0"/><stop offset="1" stop-color="#3a0d6e"/></linearGradient>
   <radialGradient id="heye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ff7a1f"/><stop offset="1" stop-color="#d0101f"/></radialGradient>
 </defs>
 <rect width="400" height="560" fill="url(#hbg)"/>
@@ -34,9 +33,10 @@ badger=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
 <path d="M254 430 C266 452 276 474 284 492 L216 492 C214 474 210 452 206 436Z" fill="url(#hfur)" {ST}/>
 <path d="M110 492 C108 478 128 470 150 472 C170 470 190 478 188 492Z M212 492 C210 478 230 470 250 472 C272 470 292 478 290 492Z" fill="#121218" {ST}/>
 <path d="M120 488 l-4 10 M134 486 l-2 11 M148 486 l0 11 M162 486 l2 11 M238 486 l-2 11 M252 486 l0 11 M266 486 l2 11 M280 488 l4 10" stroke="#f4ecdb" stroke-width="5"/>
-<!-- jammers -->
-<path d="M132 364 L268 364 L260 440 L206 446 L200 414 L194 446 L140 440Z" fill="url(#hjam)" {ST}/>
-<path d="M138 380 L142 436 M262 380 L258 436" stroke="#ffd23f" stroke-width="7"/>
+<!-- hips: just fur -->
+<path d="M128 356 C124 390 134 418 146 440 L196 444 L200 426 L204 444 L254 440 C266 418 276 390 272 356Z" fill="url(#hfur)" {ST}/>
+<path d="M134 372 C132 400 140 424 150 438 L166 440 C152 418 148 392 150 368Z" fill="url(#hhx)" opacity=".5"/>
+<path d="M266 372 C268 400 260 424 250 438 L234 440 C248 418 252 392 250 368Z" fill="url(#hhx2)" opacity=".5"/>
 <!-- torso: black, with the silver mantle down both sides -->
 <path d="M120 250 C100 290 108 336 132 368 L268 368 C292 336 300 290 280 250 C262 232 236 226 200 226 C164 226 138 232 120 250Z" fill="url(#hfur)" {ST}/>
 <path d="M120 250 C138 236 160 230 174 232 C152 262 142 300 142 366 L132 368 C108 336 100 290 120 250Z" fill="url(#hsil)" {ST}/>
@@ -106,6 +106,9 @@ turtle_body=f'''
   <path d="M152 -10 C158 -20 176 -20 182 -8 C176 2 158 2 152 -10Z" fill="#fff6d8" stroke="{O}" stroke-width="3.5"/>
   <circle cx="171" cy="-8" r="5" fill="{O}"/><circle cx="173" cy="-10" r="1.8" fill="#fff"/>
   <path d="M150 -12 C158 -18 176 -18 184 -10 L184 -14 C176 -24 156 -24 150 -14Z" fill="#4f7d24" stroke="{O}" stroke-width="3"/>
+  <path d="M144 -30 C140 -10 140 12 146 30" fill="none" stroke="{O}" stroke-width="10" stroke-linecap="round"/><path d="M144 -30 C140 -10 140 12 146 30" fill="none" stroke="#ff8a3d" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M144 -10 L150 -10" stroke="{O}" stroke-width="5"/>
+  <ellipse cx="167" cy="-9" rx="19" ry="14" fill="#bff0ff" fill-opacity=".4" stroke="{O}" stroke-width="5"/><path d="M158 -16 l8 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   <path d="M148 -16 L186 -12" stroke="{O}" stroke-width="5" stroke-linecap="round"/>
   <!-- shell -->
   <ellipse cx="-10" cy="0" rx="114" ry="88" fill="#3a2410" {ST}/>
@@ -143,7 +146,92 @@ turtle=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
 <path d="M30 452 l70 -40 M60 478 l56 -32 M14 420 l46 -26" stroke="#e6fffb" stroke-width="4" stroke-linecap="round" opacity=".55"/>
 </svg>'''
 
+# ---------- option B: the butterfly (bursting out of the water, arms wide, face on) ----------
+_hd=badger[:badger.index('</defs>')]
+_head=badger[badger.index('<!-- ears -->'):badger.index('<!-- rage puffs')]
+flyarm=f'''<path d="M130 316 C98 306 66 288 40 258 C28 244 40 226 56 236 C82 254 110 268 140 278Z" fill="url(#hfur)" {ST}/>
+<path d="M60 246 C84 262 108 274 132 282" fill="none" stroke="#5a5a68" stroke-width="4" opacity=".8"/>
+<path d="M20 252 C14 236 28 222 44 226 C60 230 64 248 54 258 C44 266 26 266 20 252Z" fill="#121218" {ST}/>
+{claws("M24 234 C14 220 10 204 12 188 M34 226 C30 208 32 192 40 178 M46 226 C50 210 58 198 70 190 M18 248 C6 246 -4 240 -12 232")}
+<g fill="#fff" stroke="{O}" stroke-width="3.5"><path d="M70 300 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M40 284 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/><path d="M100 318 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/></g>'''
+badger_b=f'''{_hd}
+  <linearGradient id="hwater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
+</defs>
+<rect width="400" height="560" fill="url(#hbg)"/>
+{rays(200,230,22,'#fff6c0',.25)}
+<rect width="400" height="560" fill="url(#hcomb)" opacity=".1"/>
+<rect width="400" height="560" fill="url(#hdots)" opacity=".16"/>
+<g fill="#fff6c2" {ST}><path d="M40 40 L76 40 L60 84 L84 84 L36 150 L50 102 L26 102Z"/><path d="M360 48 L328 48 L342 88 L320 88 L362 148 L350 104 L370 104Z"/></g>
+<!-- torso rising out of the water -->
+<path d="M120 300 C104 330 104 380 112 430 L288 430 C296 380 296 330 280 300 C262 284 236 278 200 278 C164 278 138 284 120 300Z" fill="url(#hfur)" {ST}/>
+<path d="M120 300 C138 286 160 280 174 282 C152 312 144 360 146 430 L112 430 C104 380 104 330 120 300Z" fill="url(#hsil)" {ST}/>
+<path d="M280 300 C262 286 240 280 226 282 C248 312 256 360 254 430 L288 430 C296 380 296 330 280 300Z" fill="url(#hsil)" {ST}/>
+<path d="M200 310 L200 400 M178 336 L222 336 M176 362 L224 362 M178 388 L222 388" stroke="#4c4c5c" stroke-width="3.5"/>
+<!-- arms flung wide: butterfly recovery -->
+{flyarm}
+<g transform="translate(400 0) scale(-1 1)">{flyarm}</g>
+<g transform="translate(0 52)">{_head}</g>
+<!-- the pool -->
+<path d="M-10 412 C60 400 120 420 200 408 C280 396 340 416 410 404 L410 570 L-10 570Z" fill="url(#hwater)" {ST}/>
+<path d="M-10 452 C80 442 160 460 260 448 C320 440 360 452 410 446" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
+<rect x="-10" y="410" width="420" height="160" fill="url(#hhx)" opacity=".18"/>
+<!-- splash crown round the body -->
+<path d="M84 420 C86 388 104 376 114 398 C118 366 140 360 146 392 C160 380 176 386 178 410 L222 410 C224 386 240 380 254 392 C260 360 282 366 286 398 C296 376 314 388 316 420 C250 436 150 436 84 420Z" fill="#fff" {ST}/>
+<path d="M104 418 C160 428 240 428 296 418" fill="none" stroke="#bfe0f0" stroke-width="5"/>
+<g fill="#fff" stroke="{O}" stroke-width="3.5"><path d="M150 350 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M252 356 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M110 372 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/><path d="M292 372 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/></g>
+</svg>'''
+
+# ---------- option C: the roar (big head-and-shoulders, goggles on) ----------
+cpaw=f'''<path d="M30 560 C26 520 40 486 62 470 C84 456 116 462 124 486 C132 510 124 540 116 560Z" fill="url(#cfur)" {ST}/>
+<path d="M44 470 C40 440 62 424 84 430 C104 436 110 458 98 474 C84 484 56 486 44 470Z" fill="#121218" {ST}/>
+{claws("M50 446 C40 420 40 394 50 370 M66 436 C62 408 66 382 78 360 M84 436 C88 408 98 386 112 370 M98 450 C110 432 124 422 140 418")}'''
+badger_c=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="avfull">
+{defs('c')}
+  <radialGradient id="cbg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#ffd23f"/><stop offset=".35" stop-color="#d4580a"/><stop offset=".75" stop-color="#5a0f3a"/><stop offset="1" stop-color="#1a0620"/></radialGradient>
+  <linearGradient id="cfur" x1="0" x2="1"><stop offset="0" stop-color="#0b0b10"/><stop offset=".4" stop-color="#2b2b36"/><stop offset=".6" stop-color="#383846"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
+  <linearGradient id="csil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0cc"/></linearGradient>
+  <radialGradient id="ceye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".4" stop-color="#ffb21f"/><stop offset="1" stop-color="#e0301f"/></radialGradient>
+  <pattern id="ccomb" width="30" height="52" patternUnits="userSpaceOnUse"><path d="M15 0 L30 8.7 L30 26 L15 34.7 L0 26 L0 8.7Z M15 34.7 V52" fill="none" stroke="#ffd23f" stroke-width="2"/></pattern>
+</defs>
+<rect width="400" height="560" fill="url(#cbg)"/>
+{rays(200,230,26,'#ffe9a0',.2)}
+<rect width="400" height="560" fill="url(#ccomb)" opacity=".14"/>
+<rect width="400" height="560" fill="url(#cdots)" opacity=".18"/>
+<!-- shoulders, silver stripe down both sides -->
+<path d="M0 560 C10 450 90 384 200 380 C310 384 390 450 400 560Z" fill="url(#cfur)" {ST}/>
+<path d="M2 560 C10 462 60 404 126 384 C98 424 86 486 88 560Z" fill="url(#csil)" {ST}/>
+<path d="M398 560 C390 462 340 404 274 384 C302 424 314 486 312 560Z" fill="url(#csil)" {ST}/>
+<!-- ears -->
+<circle cx="84" cy="168" r="28" fill="url(#csil)" {ST}/><circle cx="316" cy="168" r="28" fill="url(#csil)" {ST}/>
+<circle cx="88" cy="172" r="12" fill="{O}"/><circle cx="312" cy="172" r="12" fill="{O}"/>
+<!-- head -->
+<path d="M70 252 C60 172 120 112 200 110 C280 112 340 172 330 252 C326 314 270 356 200 358 C130 356 74 314 70 252Z" fill="url(#cfur)" {ST}/>
+<path d="M75 232 C68 160 128 100 200 98 C272 100 332 160 325 232 C300 198 254 180 200 180 C146 180 100 198 75 232Z" fill="url(#csil)" {ST}/>
+<path d="M84 214 C88 160 120 128 160 114 C134 140 120 168 118 196Z" fill="url(#chx)" opacity=".35"/>
+<!-- goggles ON, eyes blazing through the lenses -->
+<path d="M72 240 C130 226 270 226 328 240" fill="none" stroke="{O}" stroke-width="16"/><path d="M72 240 C130 226 270 226 328 240" fill="none" stroke="#7b2cbf" stroke-width="9"/>
+<path d="M118 232 L190 248 L184 270 L126 262Z" fill="url(#ceye)" stroke="{O}" stroke-width="6" stroke-linejoin="round"/>
+<path d="M282 232 L210 248 L216 270 L274 262Z" fill="url(#ceye)" stroke="{O}" stroke-width="6" stroke-linejoin="round"/>
+<path d="M186 252 C194 246 206 246 214 252" fill="none" stroke="{O}" stroke-width="7"/>
+<circle cx="160" cy="254" r="5" fill="{O}"/><circle cx="240" cy="254" r="5" fill="{O}"/>
+<path d="M130 238 l22 4 M248 242 l22 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M108 214 L194 240 M292 214 L206 240" stroke="{O}" stroke-width="13" stroke-linecap="round"/>
+<!-- the roar -->
+<ellipse cx="200" cy="306" rx="74" ry="44" fill="#30303c" stroke="{O}" stroke-width="4"/>
+<path d="M180 276 C180 266 220 266 220 276 C220 288 200 294 200 294 C200 294 180 288 180 276Z" fill="{O}"/>
+<path d="M150 302 C172 294 188 296 200 302 C212 296 228 294 250 302 C244 372 156 372 150 302Z" fill="#7a0d18" {ST}/>
+<path d="M170 342 C186 332 214 332 230 342 C222 354 178 354 170 342Z" fill="#e8607a"/>
+<path d="M156 303 L164 326 L172 302 M228 302 L236 326 L244 303" fill="#fff" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M170 354 L178 336 L186 356 M214 356 L222 336 L230 354" fill="#fff" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M120 300 c-20 4 -30 -2 -40 -10 M280 300 c20 4 30 -2 40 -10 M124 318 c-18 10 -30 10 -42 6 M276 318 c18 10 30 10 42 6" fill="none" stroke="#c9ccd6" stroke-width="3.5" stroke-linecap="round"/>
+<!-- claws up, front and center -->
+{cpaw}
+<g transform="translate(400 0) scale(-1 1)">{cpaw}</g>
+<!-- shout lines -->
+<g stroke="#fff6c0" stroke-width="6" stroke-linecap="round"><path d="M30 90 l40 30 M370 90 l-40 30 M200 30 v34 M110 46 l18 30 M290 46 l-18 30"/></g>
+</svg>'''
+
 if __name__=='__main__':
-    for n,s in(('badger',badger),('turtle',turtle)):
+    for n,s in(('badger',badger),('badger_b',badger_b),('badger_c',badger_c),('turtle',turtle)):
         open(os.path.join(HERE,n+'.svg'),'w').write(s.replace('class="avfull">','class="avfull" preserveAspectRatio="xMidYMid slice">',1))
     print('ok')

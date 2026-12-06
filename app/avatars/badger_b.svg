@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="avfull" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <pattern id="hhx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V7" stroke="#06090f" stroke-width="1.6"/></pattern>
+  <pattern id="hhx2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path d="M0 0V7" stroke="#06090f" stroke-width="1.4"/></pattern>
+  <pattern id="hdots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="1.9" fill="#06090f"/></pattern>
+
+  <pattern id="hcomb" width="30" height="52" patternUnits="userSpaceOnUse"><path d="M15 0 L30 8.7 L30 26 L15 34.7 L0 26 L0 8.7Z M15 34.7 V52" fill="none" stroke="#06090f" stroke-width="2"/></pattern>
+  <radialGradient id="hbg" cx=".5" cy=".36" r=".78"><stop offset="0" stop-color="#fff07a"/><stop offset=".42" stop-color="#f5a300"/><stop offset="1" stop-color="#5a2200"/></radialGradient>
+  <linearGradient id="hfur" x1="0" x2="1"><stop offset="0" stop-color="#0b0b10"/><stop offset=".4" stop-color="#2b2b36"/><stop offset=".6" stop-color="#383846"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
+  <linearGradient id="hsil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0cc"/></linearGradient>
+  <radialGradient id="heye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ff7a1f"/><stop offset="1" stop-color="#d0101f"/></radialGradient>
+
+  <linearGradient id="hwater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
+</defs>
+<rect width="400" height="560" fill="url(#hbg)"/>
+<path d="M200 230 L1100 230 L1091 358Z M200 230 L1064 484 L1019 604Z M200 230 L957 717 L880 819Z M200 230 L789 910 L687 987Z M200 230 L574 1049 L454 1094Z M200 230 L328 1121 L200 1130Z M200 230 L72 1121 L-54 1094Z M200 230 L-174 1049 L-287 987Z M200 230 L-389 910 L-480 819Z M200 230 L-557 717 L-619 604Z M200 230 L-664 484 L-691 358Z M200 230 L-700 230 L-691 102Z M200 230 L-664 -24 L-619 -144Z M200 230 L-557 -257 L-480 -359Z M200 230 L-389 -450 L-287 -527Z M200 230 L-174 -589 L-54 -634Z M200 230 L72 -661 L200 -670Z M200 230 L328 -661 L454 -634Z M200 230 L574 -589 L687 -527Z M200 230 L789 -450 L880 -359Z M200 230 L957 -257 L1019 -144Z M200 230 L1064 -24 L1091 102Z " fill="#fff6c0" opacity="0.25"/>
+<rect width="400" height="560" fill="url(#hcomb)" opacity=".1"/>
+<rect width="400" height="560" fill="url(#hdots)" opacity=".16"/>
+<g fill="#fff6c2" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M40 40 L76 40 L60 84 L84 84 L36 150 L50 102 L26 102Z"/><path d="M360 48 L328 48 L342 88 L320 88 L362 148 L350 104 L370 104Z"/></g>
+<!-- torso rising out of the water -->
+<path d="M120 300 C104 330 104 380 112 430 L288 430 C296 380 296 330 280 300 C262 284 236 278 200 278 C164 278 138 284 120 300Z" fill="url(#hfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 300 C138 286 160 280 174 282 C152 312 144 360 146 430 L112 430 C104 380 104 330 120 300Z" fill="url(#hsil)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M280 300 C262 286 240 280 226 282 C248 312 256 360 254 430 L288 430 C296 380 296 330 280 300Z" fill="url(#hsil)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 310 L200 400 M178 336 L222 336 M176 362 L224 362 M178 388 L222 388" stroke="#4c4c5c" stroke-width="3.5"/>
+<!-- arms flung wide: butterfly recovery -->
+<path d="M130 316 C98 306 66 288 40 258 C28 244 40 226 56 236 C82 254 110 268 140 278Z" fill="url(#hfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 246 C84 262 108 274 132 282" fill="none" stroke="#5a5a68" stroke-width="4" opacity=".8"/>
+<path d="M20 252 C14 236 28 222 44 226 C60 230 64 248 54 258 C44 266 26 266 20 252Z" fill="#121218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 234 C14 220 10 204 12 188 M34 226 C30 208 32 192 40 178 M46 226 C50 210 58 198 70 190 M18 248 C6 246 -4 240 -12 232" fill="none" stroke="#06090f" stroke-width="10" stroke-linecap="round"/><path d="M24 234 C14 220 10 204 12 188 M34 226 C30 208 32 192 40 178 M46 226 C50 210 58 198 70 190 M18 248 C6 246 -4 240 -12 232" fill="none" stroke="#f4ecdb" stroke-width="5" stroke-linecap="round"/>
+<g fill="#fff" stroke="#06090f" stroke-width="3.5"><path d="M70 300 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M40 284 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/><path d="M100 318 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/></g>
+<g transform="translate(400 0) scale(-1 1)"><path d="M130 316 C98 306 66 288 40 258 C28 244 40 226 56 236 C82 254 110 268 140 278Z" fill="url(#hfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 246 C84 262 108 274 132 282" fill="none" stroke="#5a5a68" stroke-width="4" opacity=".8"/>
+<path d="M20 252 C14 236 28 222 44 226 C60 230 64 248 54 258 C44 266 26 266 20 252Z" fill="#121218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 234 C14 220 10 204 12 188 M34 226 C30 208 32 192 40 178 M46 226 C50 210 58 198 70 190 M18 248 C6 246 -4 240 -12 232" fill="none" stroke="#06090f" stroke-width="10" stroke-linecap="round"/><path d="M24 234 C14 220 10 204 12 188 M34 226 C30 208 32 192 40 178 M46 226 C50 210 58 198 70 190 M18 248 C6 246 -4 240 -12 232" fill="none" stroke="#f4ecdb" stroke-width="5" stroke-linecap="round"/>
+<g fill="#fff" stroke="#06090f" stroke-width="3.5"><path d="M70 300 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M40 284 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/><path d="M100 318 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/></g></g>
+<g transform="translate(0 52)"><!-- ears -->
+<circle cx="124" cy="146" r="18" fill="url(#hsil)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="276" cy="146" r="18" fill="url(#hsil)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="126" cy="148" r="8" fill="#06090f"/><circle cx="274" cy="148" r="8" fill="#06090f"/>
+<!-- head -->
+<path d="M118 190 C112 150 140 112 200 110 C260 112 288 150 282 190 C280 224 244 246 200 246 C156 246 120 224 118 190Z" fill="url(#hfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- the silver cap -->
+<path d="M121 176 C118 138 150 106 200 104 C250 106 282 138 279 176 C262 158 236 148 200 148 C164 148 138 158 121 176Z" fill="url(#hsil)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M126 168 C128 140 150 118 176 110 C160 124 150 140 148 156Z" fill="url(#hhx)" opacity=".35"/>
+<!-- goggles pushed up into the cap -->
+<path d="M126 140 C160 128 240 128 274 140" fill="none" stroke="#7b2cbf" stroke-width="9"/>
+<g stroke="#06090f" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="176" cy="132" rx="19" ry="11" fill="#ffd23f"/><ellipse cx="224" cy="132" rx="19" ry="11" fill="#ffd23f"/></g>
+<path d="M168 128 l10 -2 M216 128 l10 -2" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<!-- furious eyes -->
+<path d="M150 172 L186 184 L180 196 L156 192Z" fill="url(#heye)" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M250 172 L214 184 L220 196 L244 192Z" fill="url(#heye)" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="172" cy="188" r="3.4" fill="#06090f"/><circle cx="228" cy="188" r="3.4" fill="#06090f"/>
+<path d="M142 164 L190 180 M258 164 L210 180" stroke="#06090f" stroke-width="9" stroke-linecap="round"/>
+<!-- muzzle + snarl -->
+<ellipse cx="200" cy="218" rx="46" ry="28" fill="#30303c" stroke="#06090f" stroke-width="3"/>
+<path d="M186 198 C186 190 214 190 214 198 C214 206 200 212 200 212 C200 212 186 206 186 198Z" fill="#06090f"/>
+<path d="M192 196 C196 193 202 193 205 195" stroke="#8a8aa0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M164 216 C178 212 190 214 200 218 C210 214 222 212 236 216 C230 248 170 248 164 216Z" fill="#7a0d18" stroke="#06090f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180 236 C190 230 210 230 220 236 C214 242 186 242 180 236Z" fill="#e8607a"/>
+<path d="M170 217 L176 232 L182 216 M218 216 L224 232 L230 217" fill="#fff" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M178 242 L184 232 L190 243 M210 243 L216 232 L222 242" fill="#fff" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+<!-- the pool -->
+<path d="M-10 412 C60 400 120 420 200 408 C280 396 340 416 410 404 L410 570 L-10 570Z" fill="url(#hwater)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-10 452 C80 442 160 460 260 448 C320 440 360 452 410 446" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
+<rect x="-10" y="410" width="420" height="160" fill="url(#hhx)" opacity=".18"/>
+<!-- splash crown round the body -->
+<path d="M84 420 C86 388 104 376 114 398 C118 366 140 360 146 392 C160 380 176 386 178 410 L222 410 C224 386 240 380 254 392 C260 360 282 366 286 398 C296 376 314 388 316 420 C250 436 150 436 84 420Z" fill="#fff" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M104 418 C160 428 240 428 296 418" fill="none" stroke="#bfe0f0" stroke-width="5"/>
+<g fill="#fff" stroke="#06090f" stroke-width="3.5"><path d="M150 350 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M252 356 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M110 372 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/><path d="M292 372 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/></g>
+</svg>
