@@ -10,6 +10,21 @@
   <linearGradient id="ofin" x1="0" x2="1"><stop offset="0" stop-color="#05080b"/><stop offset=".6" stop-color="#1c2731"/><stop offset="1" stop-color="#2f3e4b"/></linearGradient>
   <radialGradient id="oeye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9fbff"/><stop offset=".5" stop-color="#5fd3ff"/><stop offset="1" stop-color="#0a6ea8"/></radialGradient>
   <linearGradient id="owater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
+<filter id="oaura" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="4" result="rim"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="2" result="n"/>
+  <feDisplacementMap in="d2" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feOffset in="w" dy="-16" result="up"/>
+  <feTurbulence type="turbulence" baseFrequency="0.04 0.09" numOctaves="2" seed="5" result="n2"/>
+  <feComposite in="up" in2="n2" operator="arithmetic" k1="1.6" k2="0.35" result="wisp"/>
+  <feGaussianBlur in="wisp" stdDeviation="4" result="soft"/>
+  <feFlood flood-color="#bff4ff"/><feComposite in2="soft" operator="in" result="smoke"/>
+  <feFlood flood-color="#bff4ff"/><feComposite in2="rim" operator="in" result="glow"/>
+  <feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="rim" operator="in" result="core"/>
+  <feMerge><feMergeNode in="smoke"/><feMergeNode in="smoke"/><feMergeNode in="glow"/><feMergeNode in="core"/></feMerge>
+</filter>
 </defs>
 <rect width="400" height="560" fill="url(#obg)"/>
 <path d="M220 250 L1120 250 L1111 378Z M220 250 L1084 504 L1039 624Z M220 250 L977 737 L900 839Z M220 250 L809 930 L707 1007Z M220 250 L594 1069 L474 1114Z M220 250 L348 1141 L220 1150Z M220 250 L92 1141 L-34 1114Z M220 250 L-154 1069 L-267 1007Z M220 250 L-369 930 L-460 839Z M220 250 L-537 737 L-599 624Z M220 250 L-644 504 L-671 378Z M220 250 L-680 250 L-671 122Z M220 250 L-644 -4 L-599 -124Z M220 250 L-537 -237 L-460 -339Z M220 250 L-369 -430 L-267 -507Z M220 250 L-154 -569 L-34 -614Z M220 250 L92 -641 L220 -650Z M220 250 L348 -641 L474 -614Z M220 250 L594 -569 L707 -507Z M220 250 L809 -430 L900 -339Z M220 250 L977 -237 L1039 -124Z M220 250 L1084 -4 L1111 122Z " fill="#bfe9ff" opacity="0.16"/>
@@ -53,6 +68,39 @@
   <!-- highlight -->
   <path d="M300 -50 C350 -50 400 -38 430 -16" fill="none" stroke="#9fd6f0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
 </g></g>
+<g filter="url(#oaura)" opacity=".95"><g clip-path="url(#oup)"><g transform="translate(96 514) rotate(-55) scale(.9)">
+  <!-- tail flukes -->
+  <path d="M10 0 C-20 -20 -50 -44 -86 -58 C-74 -34 -60 -14 -48 0 C-60 14 -74 34 -86 58 C-50 44 -20 20 10 0Z" fill="#0d1218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- pectoral fin (far) -->
+  <path d="M300 30 C290 60 262 92 228 108 C258 112 296 84 320 40Z" fill="#0a0f14" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- body -->
+  <path d="M446 4 C440 -26 400 -52 330 -60 C240 -68 140 -50 60 -20 L6 -6 L6 8 C80 30 200 56 310 56 C380 56 424 40 446 14Z" fill="url(#obody)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- white belly -->
+  <path d="M424 30 C390 48 330 56 270 52 C200 48 150 36 110 22 C170 26 210 26 250 22 C300 16 350 22 380 20 C400 18 414 22 424 30Z" fill="url(#obelly)"/>
+  <!-- saddle patch -->
+  <path d="M250 -64 C220 -60 190 -54 170 -46 C196 -38 232 -40 262 -50Z" fill="#9aa9b6" opacity=".9"/>
+  <!-- dorsal fin -->
+  <path d="M250 -62 C238 -110 214 -160 172 -200 C178 -150 182 -100 176 -50Z" fill="url(#ofin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M176 -190 C186 -140 188 -96 184 -56" fill="none" stroke="#7d93a6" stroke-width="4" stroke-linecap="round"/>
+  <!-- hatching on the back -->
+  <path d="M70 -18 C150 -48 240 -62 330 -58 L330 -40 C250 -44 160 -30 90 -8Z" fill="url(#ohx)" opacity=".45"/>
+  <!-- open jaw -->
+  <path d="M448 14 C430 34 398 48 352 46 C362 30 400 18 448 14Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M448 6 C418 4 386 10 350 30 C356 40 396 34 448 16Z" fill="#7a0d18" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M444 7 L438 18 L432 6 L425 20 L418 6 L411 22 L404 8 L397 24 L390 10 L383 26 L376 13 L369 28 L362 18" fill="#fff" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M440 20 L434 12 L428 24 L421 14 L414 28 L407 18 L400 31 L393 22 L386 34 L379 26 L372 36" fill="#f2f6f8" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- scowling eye patch -->
+  <path d="M412 -26 C392 -46 352 -50 324 -38 C338 -20 376 -12 410 -16 C416 -18 416 -22 412 -26Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M418 -6 C410 -16 394 -16 388 -6 C394 2 410 2 418 -6Z" fill="url(#oeye)" stroke="#06090f" stroke-width="3.5"/>
+  <circle cx="405" cy="-6" r="3.2" fill="#06090f"/><circle cx="401" cy="-9" r="1.6" fill="#fff"/>
+  <path d="M380 -22 L424 -10" stroke="#06090f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M352 6 C366 12 380 14 394 12" fill="none" stroke="#06090f" stroke-width="3" opacity=".6"/>
+  <!-- near pectoral fin -->
+  <path d="M330 34 C326 70 306 112 268 138 C304 140 344 108 356 44Z" fill="#141b22" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M338 50 C334 80 320 106 298 124" fill="none" stroke="#5d7488" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- highlight -->
+  <path d="M300 -50 C350 -50 400 -38 430 -16" fill="none" stroke="#9fd6f0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</g></g></g>
 <g clip-path="url(#oup)"><g transform="translate(96 514) rotate(-55) scale(.9)">
   <!-- tail flukes -->
   <path d="M10 0 C-20 -20 -50 -44 -86 -58 C-74 -34 -60 -14 -48 0 C-60 14 -74 34 -86 58 C-50 44 -20 20 10 0Z" fill="#0d1218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>

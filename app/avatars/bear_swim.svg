@@ -10,6 +10,22 @@
   <radialGradient id="geye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2b0"/><stop offset=".45" stop-color="#ffb21f"/><stop offset="1" stop-color="#ff5a1f"/></radialGradient>
 
   <linearGradient id="gwater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
+  <radialGradient id="gfxglow"><stop offset="0" stop-color="#fff1a0" stop-opacity=".95"/><stop offset=".5" stop-color="#ff8a1f" stop-opacity=".4"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+  <filter id="gaura" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="4" result="rim"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="7" result="n"/>
+  <feDisplacementMap in="d2" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feOffset in="w" dy="-16" result="up"/>
+  <feTurbulence type="turbulence" baseFrequency="0.04 0.09" numOctaves="2" seed="10" result="n2"/>
+  <feComposite in="up" in2="n2" operator="arithmetic" k1="1.6" k2="0.35" result="wisp"/>
+  <feGaussianBlur in="wisp" stdDeviation="4" result="soft"/>
+  <feFlood flood-color="#fff0a8"/><feComposite in2="soft" operator="in" result="smoke"/>
+  <feFlood flood-color="#fff0a8"/><feComposite in2="rim" operator="in" result="glow"/>
+  <feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="rim" operator="in" result="core"/>
+  <feMerge><feMergeNode in="smoke"/><feMergeNode in="smoke"/><feMergeNode in="glow"/><feMergeNode in="core"/></feMerge>
+</filter>
 </defs>
 <rect width="400" height="560" fill="url(#gbg)"/>
 <path d="M200 190 L1100 190 L1091 318Z M200 190 L1064 444 L1019 564Z M200 190 L957 677 L880 779Z M200 190 L789 870 L687 947Z M200 190 L574 1009 L454 1054Z M200 190 L328 1081 L200 1090Z M200 190 L72 1081 L-54 1054Z M200 190 L-174 1009 L-287 947Z M200 190 L-389 870 L-480 779Z M200 190 L-557 677 L-619 564Z M200 190 L-664 444 L-691 318Z M200 190 L-700 190 L-691 62Z M200 190 L-664 -64 L-619 -184Z M200 190 L-557 -297 L-480 -399Z M200 190 L-389 -490 L-287 -567Z M200 190 L-174 -629 L-54 -674Z M200 190 L72 -701 L200 -710Z M200 190 L328 -701 L454 -674Z M200 190 L574 -629 L687 -567Z M200 190 L789 -490 L880 -399Z M200 190 L957 -297 L1019 -184Z M200 190 L1064 -64 L1091 62Z " fill="#ffe0a0" opacity="0.22"/>
@@ -21,6 +37,39 @@
 <path d="M280 372 C320 374 360 378 410 382 L410 398 C360 396 320 394 280 392Z" fill="#3b2312"/>
 <path d="M44 366 C14 354 -4 344 -20 336 L-20 356 C0 364 20 376 40 386Z M44 384 C14 396 -4 408 -20 418 L-20 400 C0 392 20 380 40 372Z" fill="#3b2312"/></g>
 <path d="M-10 420 C80 410 160 428 260 416 C320 408 360 420 410 414" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
+<g filter="url(#gaura)" opacity=".95"><!-- recovering arm: high elbow, reaching over the head -->
+<path d="M200 344 C182 290 166 200 160 130 C160 104 196 98 204 122 C214 190 230 280 252 338Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M186 300 C176 240 170 180 170 140" fill="none" stroke="#c99a66" stroke-width="4" opacity=".8"/>
+<g transform="translate(284 270) rotate(22) scale(1.08) translate(-200 -150)"><!-- head -->
+<circle cx="146" cy="104" r="22" fill="#5a361a" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="146" cy="104" r="10" fill="#2c180a"/>
+<circle cx="254" cy="104" r="22" fill="#5a361a" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="254" cy="104" r="10" fill="#2c180a"/>
+<path d="M132 168 C120 130 140 92 200 88 C260 92 280 130 268 168 C256 206 230 222 200 222 C170 222 144 206 132 168Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M136 160 C132 132 146 108 172 98 C156 124 152 160 168 200 C150 192 140 178 136 160Z" fill="url(#ghx)" opacity=".6"/>
+<!-- swim cap -->
+<path d="M140 122 C146 88 174 74 200 74 C226 74 254 88 260 122 C230 110 170 110 140 122Z" fill="#d0313f" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M164 96 C180 86 204 84 224 90" fill="none" stroke="#fff" stroke-width="5" opacity=".55"/>
+<!-- muzzle + roar -->
+<path d="M168 170 C168 152 184 144 200 144 C216 144 232 152 232 170 C232 196 218 214 200 214 C182 214 168 196 168 170Z" fill="#c4925f" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M188 154 C192 148 208 148 212 154 C212 162 206 166 200 166 C194 166 188 162 188 154Z" fill="#06090f"/>
+<path d="M176 178 C186 172 214 172 224 178 C226 196 214 210 200 210 C186 210 174 196 176 178Z" fill="#4a0b12" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180 180 L186 196 L190 178Z M220 180 L214 196 L210 178Z M184 206 L190 194 L196 208Z M216 206 L210 194 L204 208Z" fill="#fff" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/>
+<path d="M188 188 C194 192 206 192 212 188" fill="none" stroke="#c43a4c" stroke-width="4"/>
+<circle cx="168" cy="141" r="24" fill="url(#gfxglow)"/><circle cx="232" cy="141" r="24" fill="url(#gfxglow)"/>
+<!-- eyes + brow + scar -->
+<path d="M152 140 C162 132 176 132 184 142 C174 150 160 150 152 140Z" fill="#06090f"/><ellipse cx="168" cy="141" rx="9" ry="5" fill="url(#geye)"/><circle cx="170" cy="141" r="2.4" fill="#06090f"/>
+<path d="M248 140 C238 132 224 132 216 142 C226 150 240 150 248 140Z" fill="#06090f"/><ellipse cx="232" cy="141" rx="9" ry="5" fill="url(#geye)"/><circle cx="230" cy="141" r="2.4" fill="#06090f"/>
+<path d="M144 124 L188 136 M256 124 L212 136" stroke="#06090f" stroke-width="10"/>
+<path d="M236 110 L226 162" stroke="#e8b48a" stroke-width="4"/><path d="M228 122 l10 2 M226 134 l10 2 M224 146 l10 2" stroke="#e8b48a" stroke-width="3"/>
+</g>
+<path d="M164 116 C226 104 300 120 360 156 L348 196 C292 172 232 156 176 152Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190 124 C240 118 300 132 344 156" fill="none" stroke="#c99a66" stroke-width="4" opacity=".8"/>
+<path d="M344 158 C358 144 386 148 392 166 C398 184 382 202 362 200 C346 198 338 174 344 158Z" fill="#3b2312" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M380 152 C394 154 404 162 410 174 M388 170 C400 176 406 186 408 198 M384 188 C392 198 394 210 392 222 M366 200 C370 212 368 224 362 234" fill="none" stroke="#06090f" stroke-width="10" stroke-linecap="round"/>
+<path d="M380 152 C394 154 404 162 410 174 M388 170 C400 176 406 186 408 198 M384 188 C392 198 394 210 392 222 M366 200 C370 212 368 224 362 234" fill="none" stroke="#f4ecdb" stroke-width="5" stroke-linecap="round"/>
+<!-- his back above the water -->
+<path d="M40 356 C90 326 190 314 252 326 L256 356Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 348 C110 334 160 328 210 328 L214 346Z" fill="url(#ghx)" opacity=".5"/>
+</g>
 <!-- his back above the water -->
 <path d="M40 356 C90 326 190 314 252 326 L256 356Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M70 348 C110 334 160 328 210 328 L214 346Z" fill="url(#ghx)" opacity=".5"/>
@@ -44,6 +93,7 @@
 <path d="M176 178 C186 172 214 172 224 178 C226 196 214 210 200 210 C186 210 174 196 176 178Z" fill="#4a0b12" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M180 180 L186 196 L190 178Z M220 180 L214 196 L210 178Z M184 206 L190 194 L196 208Z M216 206 L210 194 L204 208Z" fill="#fff" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/>
 <path d="M188 188 C194 192 206 192 212 188" fill="none" stroke="#c43a4c" stroke-width="4"/>
+<circle cx="168" cy="141" r="24" fill="url(#gfxglow)"/><circle cx="232" cy="141" r="24" fill="url(#gfxglow)"/>
 <!-- eyes + brow + scar -->
 <path d="M152 140 C162 132 176 132 184 142 C174 150 160 150 152 140Z" fill="#06090f"/><ellipse cx="168" cy="141" rx="9" ry="5" fill="url(#geye)"/><circle cx="170" cy="141" r="2.4" fill="#06090f"/>
 <path d="M248 140 C238 132 224 132 216 142 C226 150 240 150 248 140Z" fill="#06090f"/><ellipse cx="232" cy="141" rx="9" ry="5" fill="url(#geye)"/><circle cx="230" cy="141" r="2.4" fill="#06090f"/>

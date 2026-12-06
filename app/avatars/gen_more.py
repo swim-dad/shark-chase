@@ -2,6 +2,26 @@
 import os,math
 from gen import defs,rays,ST,O
 HERE=os.path.dirname(os.path.abspath(__file__))
+def glowdef(i,c1,c2):   # soft glow behind an eye
+    return f'<radialGradient id="{i}"><stop offset="0" stop-color="{c1}" stop-opacity=".95"/><stop offset=".5" stop-color="{c2}" stop-opacity=".4"/><stop offset="1" stop-color="{c2}" stop-opacity="0"/></radialGradient>'
+def auradef(i,col,seed=4):
+    # beast mode: light leaking out of the beast, smoky and wispy. A tight bright rim, plus a ragged copy of the outline
+    # stretched into tendrils by noise and lifted, so it drifts up like smoke.
+    return f"""<filter id="{i}" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="4" result="rim"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="{seed}" result="n"/>
+  <feDisplacementMap in="d2" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feOffset in="w" dy="-16" result="up"/>
+  <feTurbulence type="turbulence" baseFrequency="0.04 0.09" numOctaves="2" seed="{seed+3}" result="n2"/>
+  <feComposite in="up" in2="n2" operator="arithmetic" k1="1.6" k2="0.35" result="wisp"/>
+  <feGaussianBlur in="wisp" stdDeviation="4" result="soft"/>
+  <feFlood flood-color="{col}"/><feComposite in2="soft" operator="in" result="smoke"/>
+  <feFlood flood-color="{col}"/><feComposite in2="rim" operator="in" result="glow"/>
+  <feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="rim" operator="in" result="core"/>
+  <feMerge><feMergeNode in="smoke"/><feMergeNode in="smoke"/><feMergeNode in="glow"/><feMergeNode in="core"/></feMerge>
+</filter>"""
 
 # ================= HONEY BADGER =================
 claws=lambda d:f'<path d="{d}" fill="none" stroke="{O}" stroke-width="10" stroke-linecap="round"/><path d="{d}" fill="none" stroke="#f4ecdb" stroke-width="5" stroke-linecap="round"/>'
@@ -17,6 +37,8 @@ badger=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
   <linearGradient id="hfur" x1="0" x2="1"><stop offset="0" stop-color="#0b0b10"/><stop offset=".4" stop-color="#2b2b36"/><stop offset=".6" stop-color="#383846"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
   <linearGradient id="hsil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0cc"/></linearGradient>
   <linearGradient id="hcap" x1="0" x2="1"><stop offset="0" stop-color="#3a0d6e"/><stop offset=".5" stop-color="#8f3be0"/><stop offset="1" stop-color="#3a0d6e"/></linearGradient>
+  {glowdef('hfxglow','#fff1a0','#ff8a1f')}
+  {auradef('haura','#fff3b8')}
   <radialGradient id="heye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ff7a1f"/><stop offset="1" stop-color="#d0101f"/></radialGradient>
 </defs>
 <rect width="400" height="560" fill="url(#hbg)"/>
@@ -59,6 +81,7 @@ badger=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
 <!-- swim cap over the stripe -->
 <path d="M126 160 C126 122 158 98 200 98 C242 98 274 122 274 160 C244 146 156 146 126 160Z" fill="url(#hcap)" {ST}/>
 <path d="M156 118 C172 108 200 104 224 108" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+<circle cx="170" cy="186" r="26" fill="url(#hfxglow)"/><circle cx="230" cy="186" r="26" fill="url(#hfxglow)"/>
 <!-- furious eyes -->
 <path d="M150 172 L186 184 L180 196 L156 192Z" fill="url(#heye)" stroke="{O}" stroke-width="4" stroke-linejoin="round"/>
 <path d="M250 172 L214 184 L220 196 L244 192Z" fill="url(#heye)" stroke="{O}" stroke-width="4" stroke-linejoin="round"/>
@@ -183,12 +206,15 @@ import gen
 _b=gen.bear
 _bd=_b[:_b.index('</defs>')]
 _bh=_b[_b.index('<!-- head -->'):_b.index('<!-- speed flecks -->')]
+_bh=_bh.replace('<!-- eyes + brow + scar -->','<circle cx="168" cy="141" r="24" fill="url(#gfxglow)"/><circle cx="232" cy="141" r="24" fill="url(#gfxglow)"/>\n<!-- eyes + brow + scar -->')
 _drop=lambda x,y,r=1:f'<path d="M{x} {y} c{-6*r:.0f} {9*r:.0f} {-6*r:.0f} {15*r:.0f} 0 {15*r:.0f} c{6*r:.0f} 0 {6*r:.0f} {-6*r:.0f} 0 {-15*r:.0f}Z"/>'
 _under=f"""<path d="M30 352 C60 334 200 330 300 346 C330 360 330 384 300 394 C200 410 60 404 30 388Z" fill="#3b2312"/>
 <path d="M280 372 C320 374 360 378 410 382 L410 398 C360 396 320 394 280 392Z" fill="#3b2312"/>
 <path d="M44 366 C14 354 -4 344 -20 336 L-20 356 C0 364 20 376 40 386Z M44 384 C14 396 -4 408 -20 418 L-20 400 C0 392 20 380 40 372Z" fill="#3b2312"/>"""
 bear_swim=f"""{_bd}
   <linearGradient id="gwater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
+  {glowdef('gfxglow','#fff1a0','#ff8a1f')}
+  {auradef('gaura','#fff0a8',7)}
 </defs>
 <rect width="400" height="560" fill="url(#gbg)"/>
 {gen.rays(200,190,22,'#ffe0a0',.22)}
@@ -266,6 +292,18 @@ turtle_fx=_tbase.replace('</svg>',_turtle_fx+'\n</svg>')
 # focus lines for Grizzly and Honey too, behind the beast
 _gd='<rect width="400" height="560" fill="url(#gdots)" opacity=".18"/>';bear_swim=bear_swim.replace(_gd,_gd+focus(240,250,64,215,'#3a0606',.6),1)
 _hd2='<rect width="400" height="560" fill="url(#hdots)" opacity=".16"/>';badger_b=badger_b.replace(_hd2,_hd2+focus(200,270,64,215,'#3a1a00',.58),1)
+
+def with_aura(svg,start,end,fid,before=None,extra='',incl=False):
+    a=svg.index(start);b=svg.index(end,a)+(len(end) if incl else 0);beast=svg[a:b]
+    at=svg.index(before) if before else a
+    return svg[:at]+f'<g filter="url(#{fid})" opacity=".95">{beast}{extra}</g>\n'+svg[at:]
+bear_swim=with_aura(bear_swim,'<!-- recovering arm','<g fill="#fff" stroke="{O}"'.replace('{O}',O),'gaura',before='<!-- his back above the water -->',
+  extra=bear_swim[bear_swim.index('<!-- his back above the water -->'):bear_swim.index('<!-- kick splash -->')])
+badger_b=with_aura(badger_b,'<!-- torso rising out of the water -->','<!-- the pool -->','haura')
+orca_fx=orca_fx.replace('</defs>',auradef('oaura','#bff4ff',2)+'\n</defs>',1)
+_ol=orca_fx.index('<g clip-path="url(#oup)">');orca_fx=with_aura(orca_fx,'<g clip-path="url(#oup)">','</g></g>','oaura',incl=True)
+turtle_fx=turtle_fx.replace('</defs>',auradef('taura','#fff0a0',5)+'\n</defs>',1)
+turtle_fx=with_aura(turtle_fx,'<g transform="translate(178 320) rotate(-30) scale(1.08)">','<!-- glide lines -->','taura')
 
 if __name__=='__main__':
     for n,s in(('badger',badger),('badger_b',badger_b),('bear_swim',bear_swim),('orca_fx',orca_fx),('turtle_fx',turtle_fx),('turtle',turtle)):

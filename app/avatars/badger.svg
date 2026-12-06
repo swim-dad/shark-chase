@@ -9,6 +9,22 @@
   <linearGradient id="hfur" x1="0" x2="1"><stop offset="0" stop-color="#0b0b10"/><stop offset=".4" stop-color="#2b2b36"/><stop offset=".6" stop-color="#383846"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
   <linearGradient id="hsil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0cc"/></linearGradient>
   <linearGradient id="hcap" x1="0" x2="1"><stop offset="0" stop-color="#3a0d6e"/><stop offset=".5" stop-color="#8f3be0"/><stop offset="1" stop-color="#3a0d6e"/></linearGradient>
+  <radialGradient id="hfxglow"><stop offset="0" stop-color="#fff1a0" stop-opacity=".95"/><stop offset=".5" stop-color="#ff8a1f" stop-opacity=".4"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+  <filter id="haura" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="4" result="rim"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="4" result="n"/>
+  <feDisplacementMap in="d2" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feOffset in="w" dy="-16" result="up"/>
+  <feTurbulence type="turbulence" baseFrequency="0.04 0.09" numOctaves="2" seed="7" result="n2"/>
+  <feComposite in="up" in2="n2" operator="arithmetic" k1="1.6" k2="0.35" result="wisp"/>
+  <feGaussianBlur in="wisp" stdDeviation="4" result="soft"/>
+  <feFlood flood-color="#fff3b8"/><feComposite in2="soft" operator="in" result="smoke"/>
+  <feFlood flood-color="#fff3b8"/><feComposite in2="rim" operator="in" result="glow"/>
+  <feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="rim" operator="in" result="core"/>
+  <feMerge><feMergeNode in="smoke"/><feMergeNode in="smoke"/><feMergeNode in="glow"/><feMergeNode in="core"/></feMerge>
+</filter>
   <radialGradient id="heye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ff7a1f"/><stop offset="1" stop-color="#d0101f"/></radialGradient>
 </defs>
 <rect width="400" height="560" fill="url(#hbg)"/>
@@ -59,6 +75,7 @@
 <!-- swim cap over the stripe -->
 <path d="M126 160 C126 122 158 98 200 98 C242 98 274 122 274 160 C244 146 156 146 126 160Z" fill="url(#hcap)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M156 118 C172 108 200 104 224 108" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+<circle cx="170" cy="186" r="26" fill="url(#hfxglow)"/><circle cx="230" cy="186" r="26" fill="url(#hfxglow)"/>
 <!-- furious eyes -->
 <path d="M150 172 L186 184 L180 196 L156 192Z" fill="url(#heye)" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
 <path d="M250 172 L214 184 L220 196 L244 192Z" fill="url(#heye)" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
