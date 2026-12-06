@@ -164,6 +164,17 @@ with sync_playwright() as p:
     bx=pc.locator('#ab-team').bounding_box();sb=pc.locator('#ab-sync').bounding_box()
     check('computer: chip in the sidebar, clear of Sync',bx and bx['x']<248 and bx['x']+bx['width']<=sb['x']+1 or (bx and bx['y']>=sb['y']+sb['height']-1),(bx,sb))
     pc.screenshot(path=OUT+'/team_view_1280.png')
+
+    # grown-up view with 2+ swimmers: the pill is the icon only and nothing in the bar overlaps (TEAM-06, VIEW-22)
+    def nolap(pgx):
+        r=pgx.evaluate("""()=>['ab-par','ab-team','ab-sync','.tabbar a[href="#add"]'].map(i=>{const e=i[0]=='.'?document.querySelector(i):document.getElementById(i),r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]})""")
+        return all(a[2]<=b[0]+1 or b[2]<=a[0]+1 or a[3]<=b[1]+1 or b[3]<=a[1]+1 for i,a in enumerate(r) for b in r[i+1:] if a[2]>a[0] and b[2]>b[0]),r
+    for pgx,w in ((pg,390),(pc,1280)):
+        pgx.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device')||'{}');d.view='parent';d.parIntro=2;localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
+        pgx.goto(URL+'#home');pgx.reload();pgx.wait_for_timeout(800)
+        check(f'{w}: grown-up pill is the icon only',pgx.is_visible('#ab-par .heat-ic') and pgx.is_hidden('#ab-par span'))
+        ok,r=nolap(pgx);check(f'{w}: pill, chip, Sync and Add clear of each other',ok,r)
+        pgx.screenshot(path=OUT+f'/team_parent_{w}.png')
     check('no page errors',not errs,errs)
     b.close()
 print(bad)

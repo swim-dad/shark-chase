@@ -87,7 +87,7 @@ const whoLine=m=>{if(!m.who||!multi())return'';const r=roster(),n=m.who.map(id=>
 let TMOPEN=false,TMDEL=false;
 function renderTeam(){const r=roster(),t=teamGet(),full=DEV.access==='full';
   $('h-team').textContent=r.length>1&&t.name?t.name:'Team';
-  $('tm-sub').textContent=r.length>1?`${r.length} swimmers · tap one to switch`:'Add a brother, sister or teammate. Each swimmer has their own races, goals and sharks; you switch between them with a tap.';
+  $('tm-sub').textContent=r.length>1?`${r.length} swimmers · tap one to switch`:W('Add a brother, sister or teammate. Each swimmer has their own races, goals and sharks; you switch between them with a tap.','Add a brother, sister or teammate. Each swimmer has their own races and goals; you switch between them with a tap.');
   $('tm-note').hidden=r.length<6;
   $('tm-list').innerHTML=r.map(x=>{const a=ageAt(x.p.birth,T);return`<div class="tm-row${x.open?' open':''}"><button type="button" class="tm-b" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span class="tm-m"><b>${esc(x.p.name)}</b><span>${a} · ${agFor(a)} ${esc(x.p.sex)} · ${x.rows} swim${x.rows===1?'':'s'}</span></span><span class="tm-go">${x.open?'Open now':'›'}</span></button>${TMDEL&&full&&r.length>1?`<button type="button" class="tm-x" data-sid="${esc(x.sid)}">Remove</button>`:''}</div>`}).join('');
   $('tm-open').hidden=TMOPEN||!full;$('tm-form').hidden=!TMOPEN||!full;$('tm-del').hidden=!full||r.length<2;$('tm-del').textContent=TMDEL?'Done removing':'Remove a swimmer from this phone…';
@@ -113,7 +113,7 @@ $('tm-add').addEventListener('click',()=>{const name=$('tm-name').value.trim(),m
   if(!sex)e.push('Choose boys or girls standards.');$('e-tm').textContent=e.join(' ');if(e.length)return;
   if(!addSwimmer(newSwimmer(name,`${y}-${m}`,sex))){$('e-tm').textContent='This browser blocked saving. Turn off private browsing, then try again.';return}
   TMOPEN=false;$('tm-name').value='';$('tm-bmon').value=$('tm-byear').value='';document.querySelectorAll('input[name=tmsex]').forEach(r=>r.checked=false);
-  toast(`Added ${name}. Add some times and the shark chase starts.`)});
+  toast(W(`Added ${name}. Add some times and the shark chase starts.`,`Added ${name}. Add some times to get started.`))});
 // SYNC-08: the only way a file brings a new swimmer onto a phone that already has one
 $('tm-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';$('e-tmfile').textContent='';if(!f)return;
   try{const s=JSON.parse(await f.text());if(Number(s.v)>FORMAT)throw new Error('newer');

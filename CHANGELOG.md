@@ -21,10 +21,10 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
-## 37 · 2026-12-06 · normal
+## 1 · 2026-12-06 · normal
 - App: More than one swimmer? Add a brother, sister or teammate in More, then switch with a tap on their name at the top.
 - App: Meets can say who's swimming, so each swimmer sees just their own.
-- Several swimmers, stage 1: storage, header chip, Team screen, add (new or from a file) and remove, Add's swimmer picker, meets Who's swimming, changes files land in the right swimmer, whole-phone backup (TEAM-01–06, 09–15, ADD-06, MEETS-07, SYNC-07/08/16, MORE-06). Home with no races no longer shows an empty chase box.
+- Several swimmers, stage 1: storage, header chip, Team screen, add (new or from a file) and remove, Add's swimmer picker, meets Who's swimming, changes files land in the right swimmer, whole-phone backup (TEAM-01–06, 09–15, grown-up pill goes icon-only with 2+ swimmers, ADD-06, MEETS-07, SYNC-07/08/16, MORE-06). Home with no races no longer shows an empty chase box.
 
 ## 35 · 2026-12-06 · normal
 - App: Parents and coaches, there's a new grown-up view: goals, meets and results without the game. Switch to it in More.
