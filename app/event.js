@@ -208,7 +208,7 @@ function dream(){$('e-dbtns').hidden=true;const n=normTime($('e-dream').value),t
   $('e-dout').hidden=false;$('e-dnote').hidden=false;DREAM={tgt,cps,p};$('e-dbtns').hidden=false}  // GOAL-20
 
 // ----- meets -----
-function meetsSorted(){return(S.schedule||[]).map(m=>({...m,t:pdate(m.date)?.t})).filter(m=>m.t!=null).sort((a,b)=>a.t-b.t)}
+function meetsSorted(){return(S.schedule||[]).filter(meetFor).map(m=>({...m,t:pdate(m.date)?.t})).filter(m=>m.t!=null).sort((a,b)=>a.t-b.t)}
 const upcomingMeets=()=>meetsSorted().filter(m=>m.t>=T);
 // MEETS-03..05: the intro is full until there are meets, then one line; the meet sheet card waits (dashed, no Print)
 // until there's a meet and a race; the list and its heading show once there are meets.
@@ -221,7 +221,7 @@ function renderMeets(){const all=meetsSorted(),past=$('mt-past').checked,list=al
     :!races?'Add some races and your meet sheet will be ready here: every event, your best time, the shark to beat, and space to write times at each meet.'
     :'Every event, your best time, the shark to beat, and space to write times at each meet.';
   $('mt-lh').hidden=$('mt-pastbox').hidden=!any;$('mt-lh').textContent=past?'All meets':'Upcoming meets';
-  $('mt-list').innerHTML=list.length?list.map(m=>{const d=Math.round((m.t-T)/DAY);return`<div class="mt${m.t<T?' past':''}"><div class="mt-d"><b>${MN[new Date(m.t).getUTCMonth()]}</b>${new Date(m.t).getUTCDate()}</div>${DEV.access==='full'?`<button type="button" class="mt-b mt-e" data-id="${esc(m.id)}" aria-label="Edit ${esc(m.meet)}">`:'<div class="mt-b">'}<b>${esc(m.meet)}</b><span>${esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()])}${m.start?' · '+esc(m.start):''}${m.where?' · '+esc(m.where):''}${d>=0?` · ${d===0?'today':d===1?'tomorrow':'in '+d+' days'}`:''}</span>${DEV.access==='full'?'</button>':'</div>'}<button type="button" class="mt-x full-only" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.meet)}">✕</button></div>`}).join('')
+  $('mt-list').innerHTML=list.length?list.map(m=>{const d=Math.round((m.t-T)/DAY);return`<div class="mt${m.t<T?' past':''}"><div class="mt-d"><b>${MN[new Date(m.t).getUTCMonth()]}</b>${new Date(m.t).getUTCDate()}</div>${DEV.access==='full'?`<button type="button" class="mt-b mt-e" data-id="${esc(m.id)}" aria-label="Edit ${esc(m.meet)}">`:'<div class="mt-b">'}<b>${esc(m.meet)}</b><span>${esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()])}${m.start?' · '+esc(m.start):''}${m.where?' · '+esc(m.where):''}${esc(whoLine(m))}${d>=0?` · ${d===0?'today':d===1?'tomorrow':'in '+d+' days'}`:''}</span>${DEV.access==='full'?'</button>':'</div>'}<button type="button" class="mt-x full-only" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.meet)}">✕</button></div>`}).join('')
     :any?'<p class="hint mt-none">No upcoming meets. Turn on Show past meets to see earlier ones.</p>':'';
   $('mt-tip').hidden=!list.length}
 // the Add meet form opens in place under the button (MEETS-03)
@@ -289,20 +289,21 @@ $('mt-open').addEventListener('click',()=>{$('e-ics').textContent='';mtForm(true
 $('mt-t1').addEventListener('click',()=>mtForm(true,1));$('mt-t2').addEventListener('click',()=>mtForm(true,2));
 $('mt-list').addEventListener('click',e=>{const ed=e.target.closest('.mt-e');if(ed){openMeet(ed.dataset.id);return}const b=e.target.closest('.mt-x');if(!b)return;const m=(S.schedule||[]).find(x=>x.id===b.dataset.id);commit(()=>{S.schedule=S.schedule.filter(x=>x!==m)},`Removed ${m.meet}.`,true)});
 $('mt-add').addEventListener('click',()=>{const d=$('mt-date').value,n=$('mt-name').value.trim();if(!d||!n){toast('Add a date and a meet name.');return}
-  commit(()=>{(S.schedule=S.schedule||[]).push({id:uid(),date:normDate(d),meet:n,where:$('mt-where').value.trim(),start:''})},`Added ${n}.`,true);$('mt-date').value=$('mt-name').value=$('mt-where').value='';mtForm(false)});
+  const w=whoPicked('mt-who');if(!w.ok){toast('Tick at least one swimmer.');return}   // MEETS-07
+  commit(()=>{(S.schedule=S.schedule||[]).push({id:uid(),date:normDate(d),meet:n,where:$('mt-where').value.trim(),start:'',...(w.who?{who:w.who}:{})})},`Added ${n}.`,true);$('mt-date').value=$('mt-name').value=$('mt-where').value='';whoBoxes();mtForm(false)});
 // edit a meet: same pattern as the race dialog. Start times are stored like "4:30 PM".
 let MTED=null;
 const to24=s=>{const m=String(s||'').match(/^(\d{1,2}):(\d{2})\s*([AP])M$/i);if(!m)return'';const h=+m[1]%12+(/p/i.test(m[3])?12:0);return`${String(h).padStart(2,'0')}:${m[2]}`};
 const from24=s=>{const m=String(s||'').match(/^(\d{2}):(\d{2})/);if(!m)return'';const h=+m[1];return`${h%12||12}:${m[2]} ${h<12?'AM':'PM'}`};
 function openMeet(id){const m=(S.schedule||[]).find(x=>x.id===id);if(!m||DEV.access!=='full')return;MTED=id;
   $('mted-date').value=txtToIso(m.date);$('mted-start').value=to24(m.start);$('mted-name').value=m.meet;$('mted-where').value=m.where||'';
-  $('e-mted').textContent='';$('mted-ics').hidden=!String(id).startsWith('ics-');$('mted').showModal();$('mted-h').focus()}
+  whoBoxes(m.who||null);$('e-mted').textContent='';$('mted-ics').hidden=!String(id).startsWith('ics-');$('mted').showModal();$('mted-h').focus()}
 $('mted-f').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value!=='save')return;const d=$('mted-date').value,n=$('mted-name').value.trim();
   if(!d||!n){e.preventDefault();$('e-mted').textContent='Date and meet name are needed.';return}
-  const id=MTED,st=$('mted-start').value;
+  const id=MTED,st=$('mted-start').value,w=whoPicked('mted-who');if(!w.ok){e.preventDefault();$('e-mted').textContent='Tick at least one swimmer.';return}
   commit(()=>{const m=(S.schedule||[]).find(x=>x.id===id);if(!m)return;
     // keep the original text when a field wasn't changed (date ranges like "Feb 12–14", start times the picker can't show)
-    Object.assign(m,{date:d===txtToIso(m.date)?m.date:normDate(d),start:st?(st===to24(m.start)?m.start:from24(st)):(to24(m.start)?'':m.start||''),meet:n,where:$('mted-where').value.trim()})},`Updated ${n}.`,true);
+    Object.assign(m,{date:d===txtToIso(m.date)?m.date:normDate(d),start:st?(st===to24(m.start)?m.start:from24(st)):(to24(m.start)?'':m.start||''),meet:n,where:$('mted-where').value.trim()});if(multi()){if(w.who)m.who=w.who;else delete m.who}},`Updated ${n}.`,true);
   setTimeout(()=>{const b=document.querySelector(`.mt-e[data-id="${CSS.escape(id)}"]`);if(b)b.focus()},30)});
 $('mted-del').addEventListener('click',()=>{const id=MTED,m=(S.schedule||[]).find(x=>x.id===id);$('mted').close();if(!m)return;commit(()=>{S.schedule=S.schedule.filter(x=>x.id!==id)},`Removed ${m.meet}.`,true)});
 $('mt-ics').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';$('e-ics').textContent='';if(!f)return;

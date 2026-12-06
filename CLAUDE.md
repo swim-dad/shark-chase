@@ -72,9 +72,8 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
   (REL-13), not only in the PR body. Before merging: merge `main`, keep this PR's entry on top, set its date to the merge
   day. The PR check fails without an entry (`tools/changelog.py`, REL-15).
 - Keep CLAUDE.md current with how-to knowledge (commands, build, files, gotchas) in the same PR as the change.
-- Several swimmers per phone (families and teams) is decided but not built: the TEAM rows plus SETUP-09, ADD-06/07, MEETS-07,
-  SYNC-07–16, SAMPLE-06, MORE-06. Build it in the stages the ledger's log names: (1) storage, switcher, Team screen; (2) sync
-  format 3 and the review; (3) paste team results.
+- Several swimmers per phone (families and teams): stage 1 (storage, switcher, Team screen) is built; see the ledger's log for
+  what's left. Next: Team comparisons once grown-up view is built, then stage 2 (sync format 3 and the review), then ADD-07.
 - Plain, short replies; say what changed, what was checked, and what CJ needs to do (e.g. reinstall the Home Screen app).
 
 ## How the build works
@@ -83,7 +82,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+sample.js+parent.js |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+sample.js+parent.js |
 | `__AVPAGE__` | avatars/avpage.html (single beast page dialog) + avatars/onb.html (walkthrough) |
 | `__AVJS__` | avatars/avatars.js + avatars/onb.js + sharks/custom.js, with the full-body SVGs inlined as JS strings |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
@@ -114,6 +113,7 @@ app/main.js          state, routing, Home, Races, More, target()/sharkTime()/sha
 app/event.js         event page, chase lanes (renderPool), "Your goal" panel: shark ladder, pick sheet (`#gs`), dream mapper, add cuts (`#acut`); meet sheet
 app/strengths.js     Strengths view, backup reminder, install help
 app/sync.js          two-phone sync (send/merge files), per-phone access levels, goal-date repair
+app/team.js          several swimmers (TEAM): switchTo(), roster(), Team screen, add/remove a swimmer, which swimmer a file is for
 app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
 app/parent.js        grown-up view (VIEW; the code says "parent"): PAR()/W() for parent words, renderParHome(), parResults(), parGoalCard(), parSheet(), the switch,
                      the heat-sheet icon (HEAT, filled into every .heat-ic); parent.css hides swimmer-only parts with body[data-view=parent]
@@ -133,7 +133,12 @@ private/             the swimmer's real data (gitignored). Tests use it if prese
 
 ## Data model (localStorage)
 
-`sharkchase.v1` = `{v, profile, rows, goals, schedule, dismissed, tomb, lastBackup, dirty, backupSnooze, sample?}`
+`sharkchase.v1` = `{v, sid, profile, rows, goals, schedule, dismissed, tomb, lastBackup, dirty, backupSnooze, sample?}`: the **open** swimmer
+(`sid` = permanent swimmer id, SYNC-07; added on load to phones set up before it, `teamFix()`)
+`sharkchase.others` = `{sid: doc}`: the other swimmers on this phone, same shape without `schedule`, plus `goatsSeen` (their
+`sharkchase.goats` while they wait). `switchTo(sid)` swaps docs; `schedule` is the team's meet list and moves to whoever is
+open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets through `meetsSorted()`/`meetFor()`).
+`sharkchase.team` = `{order, col, next, name?, removed?}`: swimmer order, avatar colors, team name, swimmers removed here (TEAM-12)
 (`sample: true` only while the sample swimmer is loaded; sample row ids start with `smp-`)
 `sharkchase.device` = `{id, name, access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
 `view` = swimmer or grown-up view (VIEW-01; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made that parent view's To do already closed;
@@ -183,6 +188,9 @@ Sync files and backups carry `v` (data format, `FORMAT` = 2 in news.js; a file w
 - **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`
   for words, `.sw-only` to hide a block, or a `PAR()` branch. Grown-up view never marks GOATs celebrated (VIEW-12) and never
   opens the big What's new page (VIEW-13). Tests that submit setup must pick `input[name=who]` (VIEW-04).
+- **Several swimmers:** `S` is always the open swimmer, so code that reads `S` keeps working; anything per swimmer that lives
+  outside `S` (like `sharkchase.goats`) must move in `switchTo()`. Sync files and backups must never carry `others`
+  except the whole-phone backup (`#m-export`).
 
 - **Duplicate SVG ids paint uncolored.** If the same inline SVG appears twice and the first copy is inside a
   hidden element, the visible copy's `url(#gradient)` resolves to the hidden one and renders without fills.

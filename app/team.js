@@ -1,0 +1,128 @@
+// ================= several swimmers on one phone (TEAM-01–14, stage 1) =================
+// The open swimmer lives in sharkchase.v1 exactly as before (S); the others wait in sharkchase.others {sid: doc}.
+// Switching swaps them, so every screen keeps working on one swimmer (TEAM-02). Meets belong to the team (MEETS-07):
+// S.schedule always holds the team's whole list and moves to whoever is open; meetFor() hides the ones a swimmer skips.
+// What this phone remembers per swimmer (sharkchase.goats) moves with them too (TEAM-14).
+const OKEY='sharkchase.others',TKEY='sharkchase.team';
+const newSid=()=>'s'+Math.random().toString(36).slice(2,10);
+const TCOL=['#ffd166','#9fd3f2','#c9e7b8','#f4c7d9','#d9c9f2','#f7b98b','#a8e0d4','#e3d39c'];   // TEAM-11: given out in order
+function othersGet(){if(PREVIEW)return{};try{return JSON.parse(localStorage.getItem(OKEY))||{}}catch(x){return{}}}
+function othersSave(o){if(PREVIEW)return true;try{Object.keys(o).length?localStorage.setItem(OKEY,JSON.stringify(o)):localStorage.removeItem(OKEY);return true}catch(x){return false}}
+function teamGet(){if(PREVIEW)return{};try{return JSON.parse(localStorage.getItem(TKEY))||{}}catch(x){return{}}}
+function teamSave(t){if(PREVIEW)return;try{localStorage.setItem(TKEY,JSON.stringify(t))}catch(x){}}
+function teamForget(){try{[OKEY,TKEY].forEach(k=>localStorage.removeItem(k))}catch(x){}}
+// every swimmer gets a permanent id (SYNC-07); a phone set up before this keeps its swimmer as the first one (TEAM-14)
+function teamFix(s){if(!s)return s;let ch=false;if(!s.sid){s.sid=newSid();ch=true}
+  const o=othersGet();if(o[s.sid]){delete o[s.sid];othersSave(o)}   // a switch cut short: the copy in sharkchase.v1 wins
+  const t=teamGet();t.order=t.order||[];t.col=t.col||{};
+  [s.sid,...Object.keys(o)].forEach(id=>{if(!t.order.includes(id)){t.order.push(id);ch=true}if(t.col[id]==null){t.col[id]=t.next||0;t.next=(t.next||0)+1;ch=true}});
+  if(ch){teamSave(t);save(s)}return s}
+function roster(){if(!S)return[];const o=othersGet(),t=teamGet(),all={...o,[S.sid]:S},order=(t.order||[]).filter(id=>all[id]);
+  Object.keys(all).forEach(id=>{if(!order.includes(id))order.push(id)});
+  return order.map(id=>({sid:id,p:all[id].profile,rows:(all[id].rows||[]).length,col:TCOL[((t.col||{})[id]||0)%TCOL.length],open:id===S.sid}))}
+const multi=()=>!!S&&Object.keys(othersGet()).length>0;
+const meetFor=m=>!m.who||!S||!S.sid||m.who.includes(S.sid);
+const tav=(name,col)=>`<i class="tav" style="background:${col}" aria-hidden="true">${esc((name||'?').trim()[0]||'?').toUpperCase()}</i>`;
+const goatsRaw=()=>{try{return localStorage.getItem(GKEY)}catch(x){return null}};
+// open another swimmer: write both copies first, then the new open one, then drop its waiting copy (a crash never loses one)
+function switchTo(sid,view){if(!S||!sid||sid===S.sid)return false;const o=othersGet(),doc=o[sid];if(!doc)return false;
+  const cur={...S};delete cur.schedule;const g=goatsRaw();if(g)cur.goatsSeen=g;else delete cur.goatsSeen;
+  o[S.sid]=cur;if(!othersSave(o)){toast('This browser blocked saving. Turn off private browsing, then try again.');return false}
+  const tomb={...(doc.tomb||{})};Object.entries(S.tomb||{}).forEach(([k,v])=>{if(!(tomb[k]>=v))tomb[k]=v});   // meet removals travel with the meets
+  const next={...doc,schedule:S.schedule||[],tomb};const ng=next.goatsSeen;delete next.goatsSeen;
+  if(!save(next)){toast('This browser blocked saving. Turn off private browsing, then try again.');return false}
+  try{ng?localStorage.setItem(GKEY,ng):localStorage.removeItem(GKEY)}catch(x){}
+  delete o[sid];othersSave(o);
+  S=next;RECENT=[];BATCH=null;PENDING=null;HI=0;NEWGOATS=[];
+  const v=view||location.hash.slice(1)||'home';showMain(/^event\//.test(v)?'home':v);return true}
+// a new swimmer copies "For everyone" from the open one: state, own cuts, default goal (SETUP-09)
+function newSwimmer(name,birth,sex){const p=P();
+  return{v:1,sid:newSid(),profile:{name,birth,sex,state:p.state||'none',customCuts:p.customCuts||null,course:'SCY',target:p.target||'B',
+    sharks:(p.sharks||[]).map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString(),u:Date.now()},
+    rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0}}
+function addSwimmer(doc,meets){const o=othersGet();o[doc.sid]=doc;if(!othersSave(o))return false;
+  const t=teamGet();t.order=[...(t.order||[]).filter(x=>x!==doc.sid),doc.sid];t.col=t.col||{};if(t.col[doc.sid]==null){t.col[doc.sid]=t.next||0;t.next=(t.next||0)+1}
+  if(t.removed)delete t.removed[doc.sid];teamSave(t);
+  if(meets&&meets.length){const have=new Set((S.schedule||[]).map(m=>m.id)),add=meets.filter(m=>m&&m.id&&!have.has(m.id)).map(m=>({...m,who:[doc.sid]}));
+    if(add.length){S.schedule=[...(S.schedule||[]),...add];persist()}}
+  return switchTo(doc.sid,'home')}
+// TEAM-12: off this phone only; never sent as a deletion, and later files for them are skipped
+function removeSwimmer(sid){const r=roster();if(r.length<2)return;const who=r.find(x=>x.sid===sid);if(!who)return;
+  if(sid===S.sid){const next=r.find(x=>x.sid!==sid);switchTo(next.sid,'team')}
+  const o=othersGet();delete o[sid];othersSave(o);
+  const t=teamGet();t.order=(t.order||[]).filter(x=>x!==sid);t.removed={...(t.removed||{}),[sid]:Date.now()};teamSave(t);
+  if((S.schedule||[]).some(m=>m.who&&m.who.includes(sid)))commit(()=>{S.schedule.forEach(m=>{if(m.who&&m.who.includes(sid))m.who=m.who.filter(x=>x!==sid)})},`Removed ${who.p.name} from this phone.`,false);
+  else{renderAll();toast(`Removed ${who.p.name} from this phone.`)}}
+// a swimmer's id changes when two older phones gave the same kid different ids: both keep the smaller one (TEAM-14)
+function renameSid(from,to){if(!from||!to||from===to)return;const t=teamGet();
+  if(S.sid===from){S.sid=to;persist()}else{const o=othersGet();if(o[from]){o[to]={...o[from],sid:to};delete o[from];othersSave(o)}}
+  t.order=(t.order||[]).map(x=>x===from?to:x);if(t.col&&t.col[from]!=null){t.col[to]=t.col[from];delete t.col[from]}teamSave(t);
+  (S.schedule||[]).forEach(m=>{if(m.who)m.who=m.who.map(x=>x===from?to:x)});persist()}
+// which swimmer an incoming file is for (SYNC-07/08). Returns '' to merge into the open swimmer (after switching), or why not.
+function routeIncoming(inc){const p=inc&&inc.profile,fsid=inc&&inc.sid;if(!p||!p.name)return'';   // an old race list: into the open swimmer
+  const r=roster(),same=x=>x.p.birth===p.birth&&String(x.p.name||'').trim().toLowerCase()===String(p.name).trim().toLowerCase();
+  let hit=fsid&&r.find(x=>x.sid===fsid);
+  if(!hit&&fsid&&(teamGet().removed||{})[fsid])return`Skipped ${p.name} (removed from this phone). To add ${p.name} back, open Team, tap Add a swimmer, then From a file.`;
+  if(!hit){const m=r.filter(same);if(m.length===1)hit=m[0];else if(r.length===1&&(!fsid||r[0].p.birth===p.birth))hit=r[0]}
+  if(!hit)return`This file is for ${p.name}, who isn't on this phone, so nothing was loaded. To add ${p.name}, open Team, tap Add a swimmer, then From a file.`;
+  if(fsid&&fsid!==hit.sid&&fsid<hit.sid){renameSid(hit.sid,fsid);hit={...hit,sid:fsid}}
+  if(hit.sid!==S.sid)switchTo(hit.sid);return''}
+
+// ----- header chip (TEAM-05) and icon-only Sync (TEAM-06, SYNC-16) -----
+function teamUI(){const m=multi();document.body.classList.toggle('multi',m);$('ab-team').hidden=!m;$('m-who').hidden=m;
+  if(m){const me=roster().find(x=>x.open);$('ab-team').innerHTML=`${tav(P().name,me?me.col:TCOL[0])}<span>${esc(P().name)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+    $('ab-team').setAttribute('aria-label',`${P().name}. Switch swimmer`);$('ab-team').toggleAttribute('aria-current',TAB==='team')}
+  $('m-teambox').hidden=!m;if(m&&document.activeElement!==$('m-team'))$('m-team').value=teamGet().name||'';
+  // ADD-06: on Add, pick who the times are for
+  $('a-whobox').hidden=!m;if(m)$('a-who').innerHTML=roster().map(x=>`<option value="${esc(x.sid)}"${x.open?' selected':''}>${esc(x.p.name)}</option>`).join('');
+  whoBoxes()}
+// MEETS-07: "Who's swimming" ticks on the meet forms (everyone ticked by default)
+function whoBoxes(sel){const m=multi(),r=m?roster():[];['mt-who','mted-who'].forEach(id=>{$(id+'box').hidden=!m;if(!m)return;
+  const on=id==='mted-who'?sel:null;$(id).innerHTML=r.map(x=>`<label class="wchk"><input type="checkbox" value="${esc(x.sid)}"${!on||on.includes(x.sid)?' checked':''}> ${esc(x.p.name)}</label>`).join('')})}
+function whoPicked(id){if(!multi())return{ok:true};const all=[...$(id).querySelectorAll('input')],on=all.filter(i=>i.checked).map(i=>i.value);
+  return on.length?{ok:true,who:on.length===all.length?undefined:on}:{ok:false}}
+const whoLine=m=>{if(!m.who||!multi())return'';const r=roster(),n=m.who.map(id=>(r.find(x=>x.sid===id)||{}).p?.name).filter(Boolean);return n.length?` · ${n.join(', ')}`:''};
+
+// ----- the Team screen: switcher, add, remove (TEAM-05, TEAM-09, TEAM-12, TEAM-13) -----
+let TMOPEN=false,TMDEL=false;
+function renderTeam(){const r=roster(),t=teamGet(),full=DEV.access==='full';
+  $('h-team').textContent=r.length>1&&t.name?t.name:'Team';
+  $('tm-sub').textContent=r.length>1?`${r.length} swimmers · tap one to switch`:'Add a brother, sister or teammate. Each swimmer has their own races, goals and sharks; you switch between them with a tap.';
+  $('tm-note').hidden=r.length<6;
+  $('tm-list').innerHTML=r.map(x=>{const a=ageAt(x.p.birth,T);return`<div class="tm-row${x.open?' open':''}"><button type="button" class="tm-b" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span class="tm-m"><b>${esc(x.p.name)}</b><span>${a} · ${agFor(a)} ${esc(x.p.sex)} · ${x.rows} swim${x.rows===1?'':'s'}</span></span><span class="tm-go">${x.open?'Open now':'›'}</span></button>${TMDEL&&full&&r.length>1?`<button type="button" class="tm-x" data-sid="${esc(x.sid)}">Remove</button>`:''}</div>`}).join('');
+  $('tm-open').hidden=TMOPEN||!full;$('tm-form').hidden=!TMOPEN||!full;$('tm-del').hidden=!full||r.length<2;$('tm-del').textContent=TMDEL?'Done removing':'Remove a swimmer from this phone…';
+  $('tm-delhint').hidden=!TMDEL}
+function tmForm(open,tab){TMOPEN=open;['e-tm','e-tmfile'].forEach(id=>$(id).textContent='');renderTeam();if(!open){$('tm-open').focus();return}
+  tmTab(tab||'new');$('tm-fh').focus()}
+function tmTab(tab){const nw=tab==='new';$('tm-t1').setAttribute('aria-selected',nw);$('tm-t2').setAttribute('aria-selected',!nw);$('tm-p1').hidden=!nw;$('tm-p2').hidden=nw;
+  $('tm-every').textContent=`Uses the same high school state, default goal and your own cuts as ${P().name}. Change them anytime in More → Edit setup.`}
+// TEAM-03: "+ Add a swimmer" from More and Sync open the Team screen with the form ready
+document.addEventListener('click',e=>{const a=e.target.closest('.tm-addlink');if(!a)return;e.preventDefault();TMOPEN=true;if(location.hash!=='#team')location.hash='team';else renderTeam();
+  setTimeout(()=>{tmTab('new');$('tm-fh').focus()},30)});
+$('tm-list').addEventListener('click',e=>{const x=e.target.closest('.tm-x');
+  if(x){if(!x.dataset.armed){x.dataset.armed=1;const n=roster().find(r=>r.sid===x.dataset.sid);x.textContent=`Tap again to remove ${n?n.p.name:'them'}`;return}
+    removeSwimmer(x.dataset.sid);TMDEL=roster().length>1&&TMDEL;renderTeam();return}
+  const b=e.target.closest('.tm-b');if(!b)return;if(b.dataset.sid===S.sid){location.hash='home';return}switchTo(b.dataset.sid,'home');toast(`Now showing ${P().name}.`)});
+$('tm-open').addEventListener('click',()=>tmForm(true));$('tm-close').addEventListener('click',()=>tmForm(false));
+$('tm-t1').addEventListener('click',()=>tmTab('new'));$('tm-t2').addEventListener('click',()=>tmTab('file'));
+$('tm-del').addEventListener('click',()=>{TMDEL=!TMDEL;renderTeam()});
+MN.forEach((m,i)=>$('tm-bmon').add(new Option(['January','February','March','April','May','June','July','August','September','October','November','December'][i],String(i+1).padStart(2,'0'))));
+for(let y=today.getFullYear()-4;y>=today.getFullYear()-20;y--)$('tm-byear').add(new Option(String(y),String(y)));
+$('tm-add').addEventListener('click',()=>{const name=$('tm-name').value.trim(),m=$('tm-bmon').value,y=$('tm-byear').value,sex=(document.querySelector('input[name=tmsex]:checked')||{}).value;
+  const e=[];if(!name)e.push('Add a name, or a nickname.');if(!m||!y)e.push('Pick the month and year they were born.');else{const a=ageAt(`${y}-${m}`,T);if(a<5||a>19)e.push(`That makes them ${a}. Shark Chase is set up for swimmers aged 5 to 19.`)}
+  if(!sex)e.push('Choose boys or girls standards.');$('e-tm').textContent=e.join(' ');if(e.length)return;
+  if(!addSwimmer(newSwimmer(name,`${y}-${m}`,sex))){$('e-tm').textContent='This browser blocked saving. Turn off private browsing, then try again.';return}
+  TMOPEN=false;$('tm-name').value='';$('tm-bmon').value=$('tm-byear').value='';document.querySelectorAll('input[name=tmsex]').forEach(r=>r.checked=false);
+  toast(`Added ${name}. Add some times and the shark chase starts.`)});
+// SYNC-08: the only way a file brings a new swimmer onto a phone that already has one
+$('tm-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';$('e-tmfile').textContent='';if(!f)return;
+  try{const s=JSON.parse(await f.text());if(Number(s.v)>FORMAT)throw new Error('newer');
+    if(!s||!s.profile||!s.profile.name||!/^\d{4}-\d{2}$/.test(s.profile.birth||''))throw new Error();
+    const r=roster(),dup=r.find(x=>(s.sid&&x.sid===s.sid)||(x.p.birth===s.profile.birth&&x.p.name.trim().toLowerCase()===s.profile.name.trim().toLowerCase()));
+    if(dup){$('e-tmfile').textContent=`${dup.p.name} is already on this phone. To load their changes, open Sync.`;return}
+    if(s.from&&s.from.id&&s.from.id!==DEV.id){DEV.peers[s.from.id]={name:s.from.name||'Another phone',got:s.sent||Date.now(),mergedAt:Date.now(),ver:s.ver||0};saveDev()}
+    const doc={v:1,sid:s.sid||newSid(),profile:s.profile,rows:Array.isArray(s.rows)?s.rows:[],goals:Array.isArray(s.goals)?s.goals:[],dismissed:Array.isArray(s.dismissed)?s.dismissed:[],tomb:s.tomb||{},lastBackup:null,dirty:0};
+    if(!addSwimmer(doc,Array.isArray(s.schedule)?s.schedule:[]))throw new Error();TMOPEN=false;toast(`Added ${doc.profile.name} with ${doc.rows.length} swim${doc.rows.length===1?'':'s'}.`)}
+  catch(x){$('e-tmfile').textContent=x&&x.message==='newer'?NEWER_MSG:'That file isn’t a Shark Chase backup or changes file.'}});
+$('a-who').addEventListener('change',()=>{const sid=$('a-who').value;if(switchTo(sid,'add'))toast(`Adding times for ${P().name}.`)});
+$('m-team').addEventListener('change',()=>{const t=teamGet();t.name=$('m-team').value.trim().slice(0,40);teamSave(t);toast(t.name?`Team name saved: ${t.name}.`:'Team name cleared.')});

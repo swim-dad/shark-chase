@@ -367,7 +367,10 @@ function restoreFrom(s){if(s&&Number(s.v)>FORMAT)throw new Error('newer');   // 
     if(!s||!s.profile||!s.profile.name||!/^\d{4}-\d{2}$/.test(s.profile.birth||''))throw new Error();
     s.rows=Array.isArray(s.rows)?s.rows:[];s.goals=Array.isArray(s.goals)?s.goals:[];s.schedule=Array.isArray(s.schedule)?s.schedule:[];s.tomb=s.tomb||{};
     if(s.from&&s.from.id&&typeof DEV!=='undefined'&&s.from.id!==DEV.id){DEV.peers[s.from.id]={name:s.from.name||'Another phone',got:s.sent||Date.now(),mergedAt:Date.now(),ver:s.ver||0};saveDev()}
-    ['kind','from','sent','exported','ver'].forEach(k=>delete s[k]);s.v=1;
+    // a whole-phone backup also carries the other swimmers and the team (MORE-06)
+    const oth=s.others&&typeof s.others==='object'?s.others:null,tm=s.team&&typeof s.team==='object'?s.team:null,gs=typeof s.goats==='string'?s.goats:null;
+    ['kind','from','sent','exported','ver','others','team','goats'].forEach(k=>delete s[k]);s.v=1;
+    if(oth){if(s.sid)delete oth[s.sid];othersSave(oth);if(tm)teamSave(tm)}if(gs)try{localStorage.setItem('sharkchase.goats',gs)}catch(x){}
     if(!save(s))throw new Error();fill(s.profile);afterSetup(s)}
 $('f-restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;err('e-restore');err('e-join');
   try{restoreFrom(JSON.parse(await f.text()))}
