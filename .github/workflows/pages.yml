@@ -4,7 +4,7 @@ name: Build, test and deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/trigger-test-1796526337']
   pull_request:
   workflow_dispatch:
 
