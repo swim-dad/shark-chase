@@ -306,7 +306,7 @@ $('g-save').addEventListener('click',()=>{const by=$('g-by').value;if(by&&Date.p
 // For 2 days after a scheduled meet with no times yet, the "How did <meet> go?" panel (#home-meet) takes its place. -----
 const HCOL={goat:'#4b1d7a',nerv1:'#0e6e74',nerv2:'#0e6e74',nerv3_bear:'#0e6e74',nerv3_orca:'#0e6e74',shark:'#0e6e74',bear:'#b4500a',orca:'#0a4f8f',bear_train:'#b4500a',orca_train:'#0a4f8f'};
 let HLINES=[],HI=0,HTIMER=null,HSIG='';
-const andList=a=>a.length===1?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // alert slides go first: new GOATs (until opened), then new bests from the last 7 days (one per event, newest first)
 function heroAlerts(st,rows){const A=[];
   if(NEWGOATS.length){const n=NEWGOATS.length,o=NEWGOATS[0],open=()=>{const g=NEWGOATS.slice();goatsDone();showCel(g);renderHome()};
@@ -546,7 +546,7 @@ $('ed-f').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value!=='sav
 $('ed-del').addEventListener('click',()=>{const id=EDIT,r=S.rows.find(x=>x.id===id);$('ed').close();S.goals=S.goals||[];commit(()=>{S.rows=S.rows.filter(x=>x.id!==id)},`Deleted ${r.event} ${r.time}.`,true)});
 $('m-ag').addEventListener('change',()=>{$('m-ag').dataset.touched=1;renderStd()});$('m-lv').addEventListener('change',()=>{$('m-ag').dataset.touched=1;renderStd()});
 $('m-edit').addEventListener('click',()=>{fill(P());$('main').hidden=true;$('app').hidden=false;$('ready').hidden=true;$('setup').hidden=false;history.replaceState(null,'',location.pathname);window.scrollTo(0,0);$('f-name').focus()});
-$('m-export').addEventListener('click',()=>{const bk={...payload(true),exported:new Date().toISOString()};if(multi()){bk.others=othersGet();bk.team=teamGet();bk.goats=goatsRaw()}
+$('m-export').addEventListener('click',()=>{const bk={...payload({backup:true}),exported:new Date().toISOString()};   // MORE-06: every swimmer, the team, the meets
   download(`shark-chase-backup-${multi()?slugify(teamGet().name||'team'):''}${multi()?'-':''}${fileTag()}.json`,JSON.stringify(bk),'application/json');S.lastBackup=new Date().toISOString();S.dirty=0;S.backupSnooze=null;persist();renderAll();toast('Backup saved. Keep the file somewhere safe, like iCloud Drive or Google Drive.')});
 $('m-csv').addEventListener('click',()=>{const q=v=>/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;
   download(`shark-chase-races-${fileTag()}.csv`,[['Date','Swim Event','Name of Match','Time','Flag / Notes'],...S.rows.map(r=>[r.date,r.event,r.meet,r.time,r.note||''])].map(a=>a.map(q).join(',')).join('\n'),'text/csv')});

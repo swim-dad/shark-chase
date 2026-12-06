@@ -16,8 +16,14 @@ def copy_code(pg):
     pg.goto(URL+'#sync');pg.wait_for_timeout(200);pg.click('#s-copy');pg.wait_for_timeout(400)
     v=pg.input_value('#s-codeout') if pg.is_visible('#s-codeout') else pg.evaluate("navigator.clipboard.readText()")
     return v
-def paste_code(pg,code):
-    pg.goto(URL+'#sync');pg.wait_for_timeout(200);pg.fill('#s-paste',code);pg.click('#s-merge');pg.wait_for_timeout(400);return pg.inner_text('#s-result')
+REVIEWS=[]
+def review(pg,shot=None):
+    if pg.is_visible('#rv'):
+        REVIEWS.append(pg.inner_text('#rv-body'))
+        if shot:pg.screenshot(path=OUT+'/'+shot)
+        pg.click('#rv-save');pg.wait_for_timeout(400)
+def paste_code(pg,code,shot=None):
+    pg.goto(URL+'#sync');pg.wait_for_timeout(200);pg.fill('#s-paste',code);pg.click('#s-merge');pg.wait_for_timeout(400);review(pg,shot);return pg.inner_text('#s-result')
 def edit(pg,rid,**kw):
     pg.goto(URL+'#races');pg.wait_for_timeout(300);pg.click(f'.race[data-id="{rid}"]');pg.wait_for_timeout(150)
     for k,v in kw.items():pg.fill('#ed-'+k,v)
@@ -50,12 +56,12 @@ with sync_playwright() as p:
     edit(A,W['id'],note="Mom's note")
     # Sam sends by text, Mom pastes
     code=copy_code(B);print('code length:',len(code),code[:14])
-    print('A got:',paste_code(A,code))
+    print('A got:',paste_code(A,code,'sync_review_note.png'));print('review:',REVIEWS[-1:] if REVIEWS else 'none')
     RA={r['id']:r for r in rows(A)}
     print('A check: X time',RA[X['id']]['time'],'note',repr(RA[X['id']].get('note')),'| Y gone',Y['id'] not in RA,'| W note',repr(RA[W['id']].get('note')),'| goals',[(g['event'],g['target']) for g in goals(A)])
     # Mom sends back by file, Sam opens it
     send_file(A,OUT+'/A2.json')
-    B.goto(URL+'#sync');B.wait_for_timeout(200);B.set_input_files('#s-file',OUT+'/A2.json');B.wait_for_timeout(400);print('B got:',B.inner_text('#s-result'))
+    B.goto(URL+'#sync');B.wait_for_timeout(200);B.set_input_files('#s-file',OUT+'/A2.json');B.wait_for_timeout(300);B.click('#s-check');B.wait_for_timeout(400);review(B);print('B got:',B.inner_text('#s-result'))
     RB={r['id']:r for r in rows(B)}
     print('B check: X',RB[X['id']]['time'],repr(RB[X['id']].get('note')),'| Y gone',Y['id'] not in RB,'| Z present',any(r['meet']=='Turkey Trot' for r in RB.values()),'| W note',repr(RB[W['id']].get('note')),'| count A/B',len(RA)+0,len(RB))
     # sync again: nothing new
