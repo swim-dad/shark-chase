@@ -11,19 +11,27 @@
   <radialGradient id="oeye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9fbff"/><stop offset=".5" stop-color="#5fd3ff"/><stop offset="1" stop-color="#0a6ea8"/></radialGradient>
   <linearGradient id="owater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
 <filter id="oaura" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
-  <feGaussianBlur in="d" stdDeviation="4" result="rim"/>
-  <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d2"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="2" result="n"/>
-  <feDisplacementMap in="d2" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="w"/>
-  <feOffset in="w" dy="-16" result="up"/>
-  <feTurbulence type="turbulence" baseFrequency="0.04 0.09" numOctaves="2" seed="5" result="n2"/>
-  <feComposite in="up" in2="n2" operator="arithmetic" k1="1.6" k2="0.35" result="wisp"/>
-  <feGaussianBlur in="wisp" stdDeviation="4" result="soft"/>
-  <feFlood flood-color="#bff4ff"/><feComposite in2="soft" operator="in" result="smoke"/>
-  <feFlood flood-color="#bff4ff"/><feComposite in2="rim" operator="in" result="glow"/>
-  <feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="rim" operator="in" result="core"/>
-  <feMerge><feMergeNode in="smoke"/><feMergeNode in="smoke"/><feMergeNode in="glow"/><feMergeNode in="core"/></feMerge>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feGaussianBlur in="d" stdDeviation="3" result="rim"/>
+  <feFlood flood-color="#bff4ff" flood-opacity=".55"/><feComposite in2="rim" operator="in" result="glow"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="a0"/><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="b0"/>
+  <feComposite in="b0" in2="a0" operator="out" result="r0"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="2" result="n0"/>
+  <feDisplacementMap in="r0" in2="n0" scale="22" xChannelSelector="R" yChannelSelector="G" result="w0"/>
+  <feOffset in="w0" dy="-3" result="o0"/><feGaussianBlur in="o0" stdDeviation=".6" result="s0"/>
+  <feFlood flood-color="#bff4ff" flood-opacity="0.95"/><feComposite in2="s0" operator="in" result="l0"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="a1"/><feMorphology in="SourceAlpha" operator="dilate" radius="9.4" result="b1"/>
+  <feComposite in="b1" in2="a1" operator="out" result="r1"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="7" result="n1"/>
+  <feDisplacementMap in="r1" in2="n1" scale="38" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+  <feOffset in="w1" dy="-8" result="o1"/><feGaussianBlur in="o1" stdDeviation=".6" result="s1"/>
+  <feFlood flood-color="#bff4ff" flood-opacity="0.7"/><feComposite in2="s1" operator="in" result="l1"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="a2"/><feMorphology in="SourceAlpha" operator="dilate" radius="15.4" result="b2"/>
+  <feComposite in="b2" in2="a2" operator="out" result="r2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="12" result="n2"/>
+  <feDisplacementMap in="r2" in2="n2" scale="58" xChannelSelector="R" yChannelSelector="G" result="w2"/>
+  <feOffset in="w2" dy="-14" result="o2"/><feGaussianBlur in="o2" stdDeviation=".6" result="s2"/>
+  <feFlood flood-color="#bff4ff" flood-opacity="0.45"/><feComposite in2="s2" operator="in" result="l2"/>
+  <feMerge><feMergeNode in="glow"/><feMergeNode in="l2"/><feMergeNode in="l1"/><feMergeNode in="l0"/><feMergeNode in="l0"/></feMerge>
 </filter>
 </defs>
 <rect width="400" height="560" fill="url(#obg)"/>

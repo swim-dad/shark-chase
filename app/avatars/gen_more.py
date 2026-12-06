@@ -5,22 +5,21 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 def glowdef(i,c1,c2):   # soft glow behind an eye
     return f'<radialGradient id="{i}"><stop offset="0" stop-color="{c1}" stop-opacity=".95"/><stop offset=".5" stop-color="{c2}" stop-opacity=".4"/><stop offset="1" stop-color="{c2}" stop-opacity="0"/></radialGradient>'
 def auradef(i,col,seed=4):
-    # beast mode: light leaking out of the beast, smoky and wispy. A tight bright rim, plus a ragged copy of the outline
-    # stretched into tendrils by noise and lifted, so it drifts up like smoke.
+    # beast mode: light leaking out of the beast in thin, delicate wisps. Three hairline outlines at growing distances,
+    # each bent by noise and lifted a little more, over a faint glow hugging the outline.
+    L=''
+    for k,(r,sc,dy,op) in enumerate(((3,22,-3,.95),(8,38,-8,.7),(14,58,-14,.45))):
+        L+=f"""
+  <feMorphology in="SourceAlpha" operator="dilate" radius="{r}" result="a{k}"/><feMorphology in="SourceAlpha" operator="dilate" radius="{r+1.4}" result="b{k}"/>
+  <feComposite in="b{k}" in2="a{k}" operator="out" result="r{k}"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="{seed+k*5}" result="n{k}"/>
+  <feDisplacementMap in="r{k}" in2="n{k}" scale="{sc}" xChannelSelector="R" yChannelSelector="G" result="w{k}"/>
+  <feOffset in="w{k}" dy="{dy}" result="o{k}"/><feGaussianBlur in="o{k}" stdDeviation=".6" result="s{k}"/>
+  <feFlood flood-color="{col}" flood-opacity="{op}"/><feComposite in2="s{k}" operator="in" result="l{k}"/>"""
     return f"""<filter id="{i}" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
-  <feGaussianBlur in="d" stdDeviation="4" result="rim"/>
-  <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d2"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="{seed}" result="n"/>
-  <feDisplacementMap in="d2" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="w"/>
-  <feOffset in="w" dy="-16" result="up"/>
-  <feTurbulence type="turbulence" baseFrequency="0.04 0.09" numOctaves="2" seed="{seed+3}" result="n2"/>
-  <feComposite in="up" in2="n2" operator="arithmetic" k1="1.6" k2="0.35" result="wisp"/>
-  <feGaussianBlur in="wisp" stdDeviation="4" result="soft"/>
-  <feFlood flood-color="{col}"/><feComposite in2="soft" operator="in" result="smoke"/>
-  <feFlood flood-color="{col}"/><feComposite in2="rim" operator="in" result="glow"/>
-  <feFlood flood-color="#ffffff" flood-opacity=".75"/><feComposite in2="rim" operator="in" result="core"/>
-  <feMerge><feMergeNode in="smoke"/><feMergeNode in="smoke"/><feMergeNode in="glow"/><feMergeNode in="core"/></feMerge>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feGaussianBlur in="d" stdDeviation="3" result="rim"/>
+  <feFlood flood-color="{col}" flood-opacity=".55"/><feComposite in2="rim" operator="in" result="glow"/>{L}
+  <feMerge><feMergeNode in="glow"/><feMergeNode in="l2"/><feMergeNode in="l1"/><feMergeNode in="l0"/><feMergeNode in="l0"/></feMerge>
 </filter>"""
 
 # ================= HONEY BADGER =================
