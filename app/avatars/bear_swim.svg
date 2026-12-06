@@ -21,9 +21,6 @@
 <path d="M280 372 C320 374 360 378 410 382 L410 398 C360 396 320 394 280 392Z" fill="#3b2312"/>
 <path d="M44 366 C14 354 -4 344 -20 336 L-20 356 C0 364 20 376 40 386Z M44 384 C14 396 -4 408 -20 418 L-20 400 C0 392 20 380 40 372Z" fill="#3b2312"/></g>
 <path d="M-10 420 C80 410 160 428 260 416 C320 408 360 420 410 414" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
-<!-- lane rope -->
-<path d="M-10 500 L410 500" stroke="#06090f" stroke-width="4"/>
-<g stroke="#06090f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="0" cy="500" rx="16" ry="13" fill="#e03131"/><ellipse cx="34" cy="500" rx="16" ry="13" fill="#fff"/><ellipse cx="68" cy="500" rx="16" ry="13" fill="#1c7ed6"/><ellipse cx="102" cy="500" rx="16" ry="13" fill="#fff"/><ellipse cx="136" cy="500" rx="16" ry="13" fill="#e03131"/><ellipse cx="170" cy="500" rx="16" ry="13" fill="#fff"/><ellipse cx="204" cy="500" rx="16" ry="13" fill="#1c7ed6"/><ellipse cx="238" cy="500" rx="16" ry="13" fill="#fff"/><ellipse cx="272" cy="500" rx="16" ry="13" fill="#e03131"/><ellipse cx="306" cy="500" rx="16" ry="13" fill="#fff"/><ellipse cx="340" cy="500" rx="16" ry="13" fill="#1c7ed6"/><ellipse cx="374" cy="500" rx="16" ry="13" fill="#fff"/><ellipse cx="408" cy="500" rx="16" ry="13" fill="#e03131"/></g>
 <!-- his back above the water -->
 <path d="M40 356 C90 326 190 314 252 326 L256 356Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M70 348 C110 334 160 328 210 328 L214 346Z" fill="url(#ghx)" opacity=".5"/>

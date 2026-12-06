@@ -198,9 +198,6 @@ bear_swim=f"""{_bd}
 <rect x="-10" y="350" width="420" height="220" fill="url(#ghx)" opacity=".16"/>
 <g opacity=".45">{_under}</g>
 <path d="M-10 420 C80 410 160 428 260 416 C320 408 360 420 410 414" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
-<!-- lane rope -->
-<path d="M-10 500 L410 500" stroke="{O}" stroke-width="4"/>
-<g {ST.replace('6"','4"')}>{''.join(f'<ellipse cx="{x}" cy="500" rx="16" ry="13" fill="{c}"/>' for x,c in zip(range(0,420,34),['#e03131','#fff','#1c7ed6','#fff']*4))}</g>
 <!-- his back above the water -->
 <path d="M40 356 C90 326 190 314 252 326 L256 356Z" fill="url(#gfur)" {ST}/>
 <path d="M70 348 C110 334 160 328 210 328 L214 346Z" fill="url(#ghx)" opacity=".5"/>
@@ -222,98 +219,35 @@ bear_swim=f"""{_bd}
 <path d="M20 200 l60 10 M10 240 l50 6 M24 280 l40 4 M30 60 l50 14" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" opacity=".8"/>
 </svg>"""
 
-# ---------- Turtle swimming: head on, underwater, flippers mid-sweep ----------
-_t=turtle;_td=_t[:_t.index('</defs>')]
-tflip=f"""<path d="M126 286 C90 300 50 330 20 380 C10 398 26 410 40 398 C76 362 110 334 146 318Z" fill="url(#tskin)" {ST}/>
-<path d="M120 300 C90 316 62 340 38 374" fill="none" stroke="#e9f0b8" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-{flip_spots([(96,318),(70,340),(50,366),(110,330)])}
-<path d="M140 356 C120 372 104 392 98 414 C116 410 134 394 150 372Z" fill="url(#tskin)" {ST}/>"""
-turtle_swim=f"""{_td}
-  <radialGradient id="tbelly" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9b866"/></radialGradient>
-</defs>
-<rect width="400" height="560" fill="url(#tbg)"/>
-{gen.rays(200,-60,30,'#e6fffb',.15)}
-<rect width="400" height="560" fill="url(#tdots)" opacity=".14"/>
-<path d="M-10 26 C40 16 80 34 140 24 C200 14 250 34 310 22 C350 14 380 24 410 20 L410 -10 L-10 -10Z" fill="#c8fbf2" opacity=".55"/>
-<path d="M-10 512 C70 496 150 520 230 506 C300 494 360 512 410 504 L410 570 L-10 570Z" fill="url(#tsand)" {ST}/>
-<rect x="-10" y="500" width="420" height="70" fill="url(#thx)" opacity=".18"/>
-<!-- shell seen from the front: the rim of the carapace above, the plastron below -->
-<ellipse cx="200" cy="236" rx="156" ry="72" fill="#3a2410" {ST}/>
-<ellipse cx="200" cy="232" rx="140" ry="58" fill="url(#tshell)" stroke="{O}" stroke-width="4.5"/>
-<path d="M140 180 L150 222 M200 174 L200 218 M260 180 L250 222 M90 196 L112 228 M310 196 L288 228 M150 222 C180 230 220 230 250 222" fill="none" stroke="{O}" stroke-width="4" stroke-linecap="round"/>
-<path d="M90 206 C120 190 160 182 200 182" fill="none" stroke="#ffe7a8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-<!-- flippers, mid-sweep -->
-{tflip}
-<g transform="translate(400 0) scale(-1 1)">{tflip}</g>
-<ellipse cx="200" cy="318" rx="104" ry="54" fill="url(#tbelly)" {ST}/>
-<path d="M150 296 L250 296 M140 322 L260 322 M150 346 L250 346 M200 270 L200 370" stroke="#a88a4a" stroke-width="3.5"/>
-<!-- head, straight at you -->
-<path d="M152 300 C148 250 172 226 200 226 C228 226 252 250 248 300 C246 330 226 352 200 352 C174 352 154 330 152 300Z" fill="url(#tskin)" {ST}/>
-<path d="M170 236 L186 250 L200 238 L214 250 L230 236 M186 250 L180 270 M214 250 L220 270" fill="none" stroke="#3e6a1e" stroke-width="3"/>
-<ellipse cx="177" cy="288" rx="17" ry="13" fill="#fff6d8" stroke="{O}" stroke-width="3.5"/><ellipse cx="223" cy="288" rx="17" ry="13" fill="#fff6d8" stroke="{O}" stroke-width="3.5"/>
-<circle cx="179" cy="291" r="5" fill="{O}"/><circle cx="221" cy="291" r="5" fill="{O}"/>
-<path d="M159 290 C162 272 192 272 195 290 C186 285 168 285 159 290Z M241 290 C238 272 208 272 205 290 C214 285 232 285 241 290Z" fill="#4f7d24" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>
-<path d="M156 276 L194 284 M244 276 L206 284" stroke="{O}" stroke-width="5" stroke-linecap="round"/>
-<!-- beak -->
-<path d="M184 324 C188 344 212 344 216 324 C210 334 190 334 184 324Z" fill="#c9b36a" stroke="{O}" stroke-width="4" stroke-linejoin="round"/>
-<path d="M196 330 L200 344 L204 330" fill="none" stroke="{O}" stroke-width="3" stroke-linejoin="round"/>
-<path d="M190 316 l3 3 M210 316 l-3 3" stroke="{O}" stroke-width="3" stroke-linecap="round"/>
-<!-- bubbles -->
-<g fill="#e6fffb" fill-opacity=".35" stroke="{O}" stroke-width="3"><circle cx="236" cy="200" r="7"/><circle cx="250" cy="160" r="5"/><circle cx="240" cy="124" r="8"/><circle cx="256" cy="86" r="4.5"/>
-<circle cx="60" cy="140" r="6"/><circle cx="346" cy="120" r="5"/><circle cx="330" cy="450" r="6"/><circle cx="70" cy="460" r="5"/></g>
-<path d="M14 220 l40 0 M346 220 l40 0 M20 250 l30 0 M350 250 l30 0" stroke="#e6fffb" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-</svg>"""
-
-# ---------- Turtle swimming, option 2: at the surface for a breath, long wake, low sun ----------
-_tu=f"""<path d="M70 380 C80 450 170 478 240 474 C300 470 330 430 326 380Z" fill="url(#tbelly)"/>
-<path d="M90 420 C50 444 20 470 4 498 C34 494 64 472 96 446Z" fill="url(#tskin)"/>
-<path d="M270 410 C300 440 320 480 322 526 C300 496 276 466 248 440Z" fill="url(#tskin)"/>"""
-turtle_swim2=f"""{_td}
-  <radialGradient id="tbelly" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#d9b866"/></radialGradient>
-  <linearGradient id="tsky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0b5d73"/><stop offset=".6" stop-color="#3fb8a8"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
-  <linearGradient id="tsea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2bb3b0"/><stop offset=".4" stop-color="#0f7f8f"/><stop offset="1" stop-color="#03263f"/></linearGradient>
-</defs>
-<rect width="400" height="560" fill="url(#tsky)"/>
-<!-- low sun on the horizon: it's been a long swim -->
-{gen.rays(286,232,24,'#fff3c4',.18)}
-<circle cx="286" cy="232" r="54" fill="#ffd24a" {ST}/><circle cx="286" cy="232" r="54" fill="url(#tdots)" opacity=".12"/>
-<rect width="400" height="560" fill="url(#tdots)" opacity=".1"/>
-<path d="M-10 236 L410 236 L410 570 L-10 570Z" fill="url(#tsea)" {ST}/>
-<rect x="-10" y="236" width="420" height="340" fill="url(#thx)" opacity=".14"/>
-<g stroke="#fff3c4" stroke-linecap="round" opacity=".8"><path d="M262 252 h48 M252 268 h66 M268 284 h40 M244 300 h80" stroke-width="5"/></g>
-<!-- the long wake, all the way back to the horizon -->
-<path d="M66 372 C30 330 4 292 -10 266 M100 392 C40 340 6 300 -10 280" fill="none" stroke="#e6fffb" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-<path d="M120 300 c14 -4 28 -4 42 0 M150 270 c10 -3 20 -3 30 0" fill="none" stroke="#e6fffb" stroke-width="4" stroke-linecap="round" opacity=".5"/>
-<clipPath id="tsup"><rect x="-10" y="-10" width="420" height="388"/></clipPath><clipPath id="tsdn"><rect x="-10" y="378" width="420" height="200"/></clipPath>
-<g transform="translate(-24 0)">
-<g clip-path="url(#tsdn)" opacity=".4">{_tu}</g>
-<g clip-path="url(#tsup)">
-  <!-- shell, dome up -->
-  <path d="M60 384 C70 296 156 258 228 262 C292 266 324 314 332 384Z" fill="url(#tshell)" {ST}/>
-  <path d="M60 384 C64 368 70 356 78 346 L316 346 C322 356 328 368 332 384Z" fill="#3a2410" {ST}/>
-  <path d="M84 350 l-4 30 M112 348 l-2 32 M140 348 v32 M170 348 v32 M200 348 v32 M230 348 v32 M260 348 v32 M290 348 l2 32" stroke="#a07a3a" stroke-width="3.5"/>
-  <path d="M92 346 C110 314 140 290 170 280 M150 346 C156 312 176 286 204 274 M220 346 C222 310 240 286 262 278 M286 346 C290 320 300 302 312 292" fill="none" stroke="{O}" stroke-width="4" stroke-linecap="round"/>
-  <path d="M128 300 C160 278 200 270 240 274" fill="none" stroke="#ffe7a8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-  <g fill="#e7c477" opacity=".7"><circle cx="140" cy="320" r="5"/><circle cx="196" cy="300" r="4"/><circle cx="256" cy="318" r="5"/></g>
-</g>
-<!-- head up for a breath -->
-<path d="M300 384 C310 350 330 322 354 308 C374 296 404 300 408 320 C410 338 392 350 370 352 C350 354 334 366 328 384Z" fill="url(#tskin)" {ST}/>
-<path d="M330 340 C340 330 352 326 362 326 M318 362 C330 352 342 348 354 348" fill="none" stroke="#3e6a1e" stroke-width="3"/>
-<path d="M402 312 C414 314 418 324 410 332 C404 336 396 334 392 330Z" fill="#c9b36a" stroke="{O}" stroke-width="4" stroke-linejoin="round"/>
-<path d="M392 330 C398 334 404 336 410 332" fill="none" stroke="{O}" stroke-width="3"/>
-<path d="M362 312 C368 304 384 304 388 314 C382 322 368 322 362 312Z" fill="#fff6d8" stroke="{O}" stroke-width="3.5"/>
-<circle cx="378" cy="313" r="4.5" fill="{O}"/><circle cx="380" cy="311" r="1.6" fill="#fff"/>
-<path d="M360 310 C366 302 384 302 390 312 L390 308 C384 298 364 298 360 306Z" fill="#4f7d24" stroke="{O}" stroke-width="3"/>
-<!-- breath -->
-<g fill="#fff" fill-opacity=".85" stroke="{O}" stroke-width="3"><circle cx="420" cy="286" r="7"/><circle cx="404" cy="268" r="5"/></g>
-</g>
-<!-- ripples round the shell -->
-<path d="M14 392 C80 402 150 404 210 400 M250 400 C300 404 360 398 410 390" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-<path d="M40 412 C100 420 170 424 230 420 M260 420 C310 424 360 418 400 410" fill="none" stroke="#e6fffb" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
-<g fill="#e6fffb" fill-opacity=".35" stroke="{O}" stroke-width="3"><circle cx="160" cy="470" r="6"/><circle cx="190" cy="500" r="4"/><circle cx="330" cy="460" r="5"/></g>
-</svg>"""
+# ---------- "locked in" effects for Orca and Turtle (like Grizzly's speed flecks and Honey's lightning) ----------
+def focus(cx,cy,n,r0,col,op,seed=3):
+    # manga focus lines: thin wedges from the frame edge pointing in at the beast
+    import random;R=random.Random(seed);d=''
+    for i in range(n):
+        a=i*2*math.pi/n+R.uniform(-.05,.05);w=R.uniform(.006,.016);r=r0+R.uniform(0,60)
+        d+=f'M{cx+r*math.cos(a):.0f} {cy+r*math.sin(a):.0f} L{cx+700*math.cos(a-w):.0f} {cy+700*math.sin(a-w):.0f} L{cx+700*math.cos(a+w):.0f} {cy+700*math.sin(a+w):.0f}Z '
+    return f'<path d="{d}" fill="{col}" opacity="{op}"/>'
+def glint(x,y,r,tx,ty,col):
+    # the locked-in eye: a flare on the eye and a glowing streak trailing behind it
+    return f"""<path d="M{x} {y} L{tx} {ty-5} L{tx-6} {ty+3}Z" fill="{col}" opacity=".85"/>
+<path d="M{x} {y-r} L{x+r*.22:.1f} {y-r*.22:.1f} L{x+r} {y} L{x+r*.22:.1f} {y+r*.22:.1f} L{x} {y+r} L{x-r*.22:.1f} {y+r*.22:.1f} L{x-r} {y} L{x-r*.22:.1f} {y-r*.22:.1f}Z" fill="#fff" stroke="{O}" stroke-width="2.5" stroke-linejoin="round"/>"""
+_orca_fx=f"""<!-- locked in: focus lines, the breach's speed trail, a flare in the eye -->
+{focus(250,250,64,215,'#01142b',.5)}
+<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M30 460 C46 380 96 290 170 220" stroke-width="9" opacity=".75"/><path d="M8 420 C24 350 64 280 118 226" stroke-width="6" opacity=".55"/>
+<path d="M62 300 l40 -56 M120 160 l34 -48 M30 250 l30 -42 M196 120 l26 -38" stroke="#bfe9ff" stroke-width="7" opacity=".85"/></g>
+{glint(301,212,20,250,252,'#8fe3ff')}"""
+_turtle_fx=f"""<!-- locked in: focus lines, flipper swooshes, steady wake, a flare in the eye -->
+{focus(210,300,64,225,'#012a33',.45)}
+<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M40 170 C20 196 12 226 16 258" stroke-width="9" opacity=".8"/><path d="M58 150 C30 180 22 214 28 250" stroke-width="6" opacity=".55"/>
+<path d="M380 452 C350 476 316 486 280 484" stroke-width="9" opacity=".8"/><path d="M392 430 C360 460 322 474 286 474" stroke-width="6" opacity=".55"/>
+<path d="M60 360 l-46 26 M84 392 l-46 26 M110 420 l-40 23" stroke="#e6fffb" stroke-width="7" opacity=".75"/></g>
+{glint(331,222,18,288,246,'#fff3a0')}"""
+_orca0=open(os.path.join(HERE,'orca.svg')).read()
+orca_fx=_orca0.replace('</svg>',_orca_fx+'\n</svg>')
+_tbase=turtle.replace('class="avfull">','class="avfull" preserveAspectRatio="xMidYMid slice">',1)
+turtle_fx=_tbase.replace('</svg>',_turtle_fx+'\n</svg>')
 
 if __name__=='__main__':
-    for n,s in(('badger',badger),('badger_b',badger_b),('bear_swim',bear_swim),('turtle_swim',turtle_swim),('turtle_swim2',turtle_swim2),('turtle',turtle)):
+    for n,s in(('badger',badger),('badger_b',badger_b),('bear_swim',bear_swim),('orca_fx',orca_fx),('turtle_fx',turtle_fx),('turtle',turtle)):
         open(os.path.join(HERE,n+'.svg'),'w').write(s.replace('class="avfull">','class="avfull" preserveAspectRatio="xMidYMid slice">',1))
     print('ok')
