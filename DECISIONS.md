@@ -33,6 +33,7 @@ replaced IDs.
 | DESK | Computer layout | 1024px and wider |
 | LOOK | Look and voice | colors, type, art style, copy |
 | REL | Versions and release notes | version numbers, CHANGELOG.md, What's new in the app, updating old copies |
+| SEC | Security | who can change the live app, keeping data safe on the phone, privacy of what families share |
 | VIEW | Swimmer and grown-up view | the two views, switching, the grown-up screens |
 | TEAM | Several swimmers | more than one swimmer on a phone (a family or a coach's team), switching, the Team screen, comparing swimmers |
 
@@ -43,13 +44,15 @@ replaced IDs.
 | TECH-01 | No server and no accounts. Each phone keeps its own data in localStorage. | Free, private, nothing to run or secure. | `sharkchase.v1` in main.js | `two_phone_sync.py` | live | 2026-12-03 · #1 |
 | TECH-02 | A web app installed from the browser to the Home Screen, hosted on GitHub Pages. An App Store version waits until later (LATER-06). | Free to host, updates instantly, no App Store review. | `.github/workflows/pages.yml` | — | live | 2026-12-03 · #1 |
 | TECH-03 | The app ships as one self-contained `index.html` built from `app/`, with no frameworks and no runtime libraries. `dist/` stays out of git. | Fast, works offline, nothing to update or break. | `build.py` | all (they run against `dist/`) | live | 2026-12-03 · #1 |
-| TECH-04 | The only network use is Google Fonts (Barlow, Barlow Condensed). Everything else is inline. | Works offline; no tracking. | `app/index_src.html` | — | live | 2026-12-03 · #1 |
 | TECH-05 | Merging to `main` deploys to the live site; pull requests run the build and tests without deploying. | Every change is reviewed and tested before kids see it. | `.github/workflows/pages.yml` | — | live | 2026-12-03 · #1 |
 | TECH-06 | `index.html` and `sw.js` always ship together; `sw.js` carries the version hash, so phones fetch the new page the next time the app opens online. | Installed apps otherwise keep an old copy. | `build.py`, `sw.js` | — | live | 2026-12-03 · #1 |
 | TECH-07 | Phones sync by sending a file to each other, never through a server. Items merge field by field using update stamps. | Keeps TECH-01: no server, no accounts. | `sync.js` | `two_phone_sync.py` | live | 2026-12-03 · #1 |
 | TECH-08 | Some state belongs to one phone and is never synced: its name, access level and peers (`sharkchase.device`), which GOATs it has celebrated (`sharkchase.goats`) and which release notes it has seen (`sharkchase.news`). | Each person sees their own celebrations and settings. | `sync.js`, `main.js` | `goat_celebration.py` | live | 2026-12-04 · #9 |
 | TECH-09 | The repo is public, so no real swimmer data, names, schools or meet schedules are ever committed. Tests, fixtures and screenshots use made-up swimmers (Sam, Alex, Nitro). | Privacy of a real kid. | `.gitignore` (`private/`), `tests/fixtures/` | — | live | 2026-12-03 · #1 |
 | TECH-10 | Works for any swimmer, any state, boys or girls, not just the swimmer it was built for. | Friends' families use it too. | — | `sample_swimmer.py` | live | 2026-12-03 · #1 |
+| TECH-11 | No network use beyond the app's own site. The fonts (Barlow, Barlow Condensed) ship inside the app (free SIL Open Font License) instead of loading from Google Fonts; the look doesn't change. | Works offline from the first launch, no tracking, and setup's "nothing is sent anywhere" is true. | `app/index_src.html`, `build.py`, `sw.js` | — | to build | 2026-12-06 |
+| TECH-12 | The app is hosted from a GitHub organization, not CJ's personal account, so CJ's name isn't in the address: `<org>.github.io/shark-chase` (CJ picks the org name). CJ keeps the `csjudy` account so nobody else can take the old address. Never rename the account instead: Pages doesn't redirect, each phone's data stays under the old address, and whoever took the freed name could serve a page there that reads it. | Privacy; a plain rename would break installs and expose data. | repo settings, CLAUDE.md URLs | — | to build | 2026-12-06 |
+| TECH-13 | Move to the new address now, while only CJ and a couple of testers use the app: testers save a backup at the old address and load it at the new one; the old address shows a one-line "Shark Chase moved" note with a link, from a tiny repo kept in the `csjudy` account. No one-tap move page. | No real users yet, so a simple move is enough. | `csjudy/shark-chase` (note repo) | — | to build | 2026-12-06 |
 
 ## CHASE · The chase
 
@@ -139,6 +142,7 @@ replaced IDs.
 | HOME-22 | Home starts with a hero: a full-width band (a rounded card on a computer) with the beast, shark or GOAT art and one motivating message at a time, changing every 5 seconds; a tap shows the next. Messages: GOAT events, the events where the shark is sweating, by name ("The shark is sweating in your 100 Free"; CHASE nerves level 2+, closest first; 3 or more show a count and list them), else the beast-mode events by name, last meet's biggest drop, the season's drop, days to the next meet, "Keep it up, <name>". Home opens on the first slide. With reduced motion it doesn't change on its own (decided while building). | Motivating and the first thing the swimmer sees. Mockups: "Shark Chase Home header options" canvas. | `heroLines()`, `renderHero()`, `#home-hero` | `home_hero.py` | live | 2026-12-05 · #28 |
 | HOME-23 | "Your next catches": a swipeable card per event swum in the last year whose shark isn't caught, closest by % first ("Chasing the 100 Free shark · USA BB 53.79", time to catch it, the next meet, then the goal date and progress bar with a gear, or "Pick your shark" for a default shark), then a card for each GOAT event, whether its shark was the default or picked (decided while building): "You caught the 50 Fly shark. Pick your next one." with Pick your next shark. Stars and buttons hide on view-only phones. | A fast swimmer shouldn't sit at GOAT on the default with nothing to chase. | `renderCatch()` | `home_hero.py` | live | 2026-12-06 · #33 |
 | HOME-24 | A Goals line links to the Goals view: "Goals · 4 set · 3 on the default", or "Set your season goals" when none are set. | LOOK-08 wording. | `#home-goals` | `workflow.py` | live | 2026-12-06 · #33 |
+| HOME-25 | After 5 races, a phone using the app in a browser tab (not installed) gets a Home card: "Add Shark Chase to your Home Screen so your swims stay safe." It opens the install help; "Later" hides it for 30 days. | Safari can erase a site's data after 7 days without a visit; installed apps are safer (SEC-09, MORE-02). | `main.js`, `strengths.js` | — | to build | 2026-12-06 |
 
 ## ADD · Adding times
 
@@ -202,6 +206,8 @@ replaced IDs.
 | SYNC-14 | Calls made in the review become this phone's newest changes and record which versions they beat, so other phones take them without asking again and say so: "Dad's phone chose 58.21 for 100 Free at Winter Classic (yours was 58.12)." After Save: "Send to Mom, Dad and Alex" makes one file for all of them (a group text works). The latest decision wins; no phone outranks another. | The fix has to reach everyone, and nobody should wonder why their time changed. | — | — | to build | 2026-12-06 |
 | SYNC-15 | Each file also says what its phone has received. The Sync screen lists each phone: "Mom's phone · has your changes" or "Alex's phone · 4 changes since Dec 3", and Send can pick "everyone who's behind". The orange dot shows while any phone is behind, and Home's reminder names those phones and counts what they're missing. | With several phones, "last time I sent" no longer tells you who's behind. | `syncDot()`, `syncNotice()` | — | to build | 2026-12-06 |
 | SYNC-16 | Sync is a pill in the app bar on every screen (in the sidebar on a computer) that opens the Sync screen: send and receive changes, plus "This phone" (name, access level, view, VIEW-05/07). More keeps a link to it. With 2 or more swimmers on the phone it shows the sync icon only, without the word (TEAM-06). | Sync happens often enough to be one tap away; the bar needs the room for the swimmer chip. | `#ab-sync`, `#sync` | `team.py`, `workflow.py` | live | 2026-12-06 · #1 |
+| SYNC-17 | Loading sync files (one or several, SYNC-09), a code or a backup first saves a copy of everything. The result message has Undo, and the Sync screen keeps "Undo last load" until the next load. | A wrong or mischievous file can change the profile, delete races and overwrite goals. | `sync.js` `handleIncoming()` | — | to build | 2026-12-06 |
+| SYNC-18 | If a file would delete 5 or more swims, goals or meets, ask first: "This file deletes 12 swims from this phone. Delete them / Keep them." | Sync passes deletes along; a kid may not read the result. | `sync.js` `mergeIn()` | — | to build | 2026-12-06 |
 
 ## SAMPLE · Sample swimmer
 
@@ -285,6 +291,26 @@ replaced IDs.
 | REL-19 | When the app comes back to the screen and a newer version is out, a small yellow bar shows "New version ready · Update"; tapping it reloads, then What's new shows as usual. No automatic reload. | iPhones keep Home Screen apps alive for days; an automatic reload could wipe a half-typed time. | `checkUpdate()`, `#updbar`, `sw_src.js` (`APPVER`) | `release_notes.py` | live | 2026-12-05 · #27 |
 
 | REL-20 | The What's new card is the first Home notice, before unsent swims, backup, things to check and birthday (HOME-21). New GOATs and the meet prompt no longer compete with it: they're in the hero. | GOATs and the meet prompt moved to the hero (HOME-15, HOME-16). | `NOTICES` | `release_notes.py` | live | 2026-12-05 · #22 |
+| REL-21 | Version numbers continue past the old repo (`csjudy/shark-chase`, last version 36). #1 and #3 merged here first and keep versions 1 and 3; then closed placeholder issues (#5–#39) moved the counter to #40, and the PRs still open were reopened as #40 and up. REL-02 (version = PR number) stays. | Versions don't go backwards again, and new PRs never clash with old CHANGELOG.md entries. | GitHub issue counter | — | live | 2026-12-06 |
+
+## SEC · Security
+
+| ID | Decision | Why | Where | Test | Status | Since |
+|---|---|---|---|---|---|---|
+| SEC-01 | Security covers three things: who can change the live app, keeping data safe on the phone, and privacy of what families share. Designed against honest mistakes and random internet attacks (stolen passwords, bots, a hijacked build tool), not someone targeting a family, except that meet places and times are handled with care. | With no server, the deploy pipeline is the real way in; losing data is likelier than theft. | — | — | live | 2026-12-06 |
+| SEC-02 | `SECURITY.md` holds a click-by-click checklist of the GitHub settings only CJ can change (SEC-05, SEC-06, SEC-12, SEC-13, TECH-12, TECH-13), ticked off as done, so later sessions know what's in place. | Settings are easy to forget; sessions read the repo. | `SECURITY.md` | — | live | 2026-12-06 |
+| SEC-03 | The repo stays public. The site is public either way; the code holds no secrets (TECH-09). | Pages stays free; nothing to hide in the code. | — | — | live | 2026-12-06 |
+| SEC-04 | No server, accounts, PIN or lock, or encrypting data on the phone (TECH-01, SYNC-02). Security works within the current design. | A lock adds a way to get locked out and protects little beyond the phone's own lock. | — | — | live | 2026-12-06 |
+| SEC-05 | `main` is protected by a GitHub rule: changes only through a PR whose build and tests pass, no force-pushes, no deleting `main`, and no bypass for anyone, admin included (turn it off for a minute in an emergency). | Merging deploys to every phone; this makes "don't merge until CJ says so" enforced, for Claude sessions too. | repo ruleset | — | to build | 2026-12-06 |
+| SEC-06 | CJ's GitHub login uses two-factor with an authenticator app, recovery codes saved somewhere safe, and old tokens and apps removed. | The GitHub login is the key to the app on every phone. | CJ's GitHub account | — | to build | 2026-12-06 |
+| SEC-07 | The deploy's GitHub Actions are pinned to exact commit fingerprints, and Dependabot opens a monthly PR to update them. | A hijacked action could otherwise ship code on the next deploy. | `.github/workflows/pages.yml`, `.github/dependabot.yml` | — | to build | 2026-12-06 |
+| SEC-08 | The page carries a Content Security Policy: nothing loads from or is sent to another site, and no code runs that the app didn't ship. A test fails if it's missing or loosened. Any future feature that needs a website opens it on purpose (and asks CJ). | Second line of defense if an escaping bug slips in. Doesn't guard against a bad deploy (SEC-05–07 do). | `app/index_src.html` | — | to build | 2026-12-06 |
+| SEC-09 | The app asks the browser once, silently, to keep its data (persistent storage). | Browsers can clear site data when space is low. | `main.js` | — | to build | 2026-12-06 |
+| SEC-10 | The Sync screen has a line under Send: "Only send this to your own family's phones. It has Sam's swims and meet schedule." It names every swimmer on the phone (TEAM). | Sending is the one place a family hands its data to someone; meet times and places are the sensitive part (SEC-01). | `#sync` in main.html | — | to build | 2026-12-06 |
+| SEC-11 | Backup file names keep the swimmer's name (`shark-chase-backup-Sam-….json`). | The name is inside the file anyway; families with two swimmers can tell backups apart. | `m-export` in main.js | — | live | 2026-12-06 |
+| SEC-12 | Real names never reach the public repo: CJ keeps a private word list (names, school, club, town) as a GitHub secret, and every PR's check fails if a word appears in the changes, without printing the word. `tools/private_words.py`, run on CJ's computer, drafts the list from `private/`; CJ edits it. Anything another family sends CJ goes in `private/`, so the next run picks up their words. GitHub secret scanning and push protection are on. | TECH-09 relied on care; cloud sessions never see `private/`. Other families' data stays on their phones and only reaches the repo if they send it to CJ. | `.github/workflows/pages.yml`, `tools/private_words.py`, repo secret | — | to build | 2026-12-06 |
+| SEC-13 | GitHub private vulnerability reporting is on, and `SECURITY.md` says how to report a problem. | A public issue would tell everyone how to attack the app before it's fixed. Free. | repo settings, `SECURITY.md` | — | to build | 2026-12-06 |
+| SEC-14 | Claude sessions never add a connection to another site, an outside script or library, loosen the page rule (SEC-08) or widen the deploy's permissions without asking CJ first. | Keeps SEC-05–08 from being quietly undone by a "small fix". | CLAUDE.md | — | live | 2026-12-06 |
 
 ## VIEW · Swimmer and grown-up view
 
@@ -366,6 +392,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 
 | ID | Old decision | Replaced by | When |
 |---|---|---|---|
+| TECH-04 | The only network use is Google Fonts (Barlow, Barlow Condensed). Everything else is inline. | TECH-11 | 2026-12-06 |
 | GOAL-01 | One goal per event: a shark (a standard or the swimmer's own time), a goal date, an optional focus, the beast and the beast %. | GOAL-11 | 2026-12-05 |
 | GOAL-03 | The goal planner starts at the closest faster cut. Focus and beast are under "More options". | GOAL-10 | 2026-12-05 |
 | GOAL-04 | "Pick your shark" shows one shark card and a "Change shark" dropdown grouped USA Swimming / High school / Your cuts / Custom ("My own time…"). | GOAL-09 | 2026-12-05 |
@@ -388,6 +415,18 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | SYNC-06 | Sync is a pill in the app bar on every screen (in the sidebar on a computer) that opens the Sync screen: send and receive changes, plus "This phone" (name, access level, view, VIEW-05/07). More keeps a link to it. | SYNC-16 | 2026-12-06 |
 
 ## Log
+
+### 2026-12-06 · Security
+- PR: https://github.com/swim-dad/shark-chase/pull/42
+- Added: SEC-01–14 (new area SEC), TECH-12, TECH-13, HOME-25, SYNC-17, SYNC-18, REL-21
+- Changed: TECH-04 → TECH-11 (fonts ship inside the app; no Google Fonts)
+- Parked: a PIN or lock, on-phone encryption, an own domain, a one-tap move page
+- Paused after round 3 on `csjudy/shark-chase` and finished here after the repo moved (TECH-12). Renumbered
+  SYNC-07/08 → SYNC-17/18 after #36 merged (it took SYNC-07–16).
+- Checked during the session: a booby-trapped sync file (code in meet, note, goal, cut set, name and meet link) ran
+  nothing on any screen; git history has no real swimmer data and commits use the noreply email.
+- Build plan: this PR is decisions, `SECURITY.md` and the CLAUDE.md rules. Next, a security build PR (TECH-11, SEC-07,
+  SEC-08, SEC-12); then the sync and Home changes (SYNC-17, SYNC-18, SEC-09, SEC-10, HOME-25).
 
 ### 2026-12-06 · Several swimmers, stage 1: storage, switcher, Team screen
 - PR: https://github.com/swim-dad/shark-chase/pull/1
