@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 3 · 2026-12-06 · silent
+- First PR through swim-dad/shark-chase, to check that a PR runs the check and a merge publishes to Pages on its own. (The new address in CLAUDE.md and README.md came in with #1.)
+
 ## 1 · 2026-12-06 · normal
 - App: More than one swimmer? Add a brother, sister or teammate in More, then switch with a tap on their name at the top.
 - App: Meets can say who's swimming, so each swimmer sees just their own.
