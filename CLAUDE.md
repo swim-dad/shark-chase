@@ -75,6 +75,10 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 - Several swimmers per phone (families and teams) is decided but not built: the TEAM rows plus SETUP-09, ADD-06/07, MEETS-07,
   SYNC-07–16, SAMPLE-06, MORE-06. Build it in the stages the ledger's log names: (1) storage, switcher, Team screen; (2) sync
   format 3 and the review; (3) paste team results.
+- **Security rules (SEC, SEC-14).** Never add a connection to another site, an outside script or library, loosen the
+  page rule (SEC-08), or widen the deploy workflow's permissions without asking CJ first. Anything another family sends
+  CJ (a sync file, a screenshot) goes in `private/`, never in the repo (SEC-12). `SECURITY.md` has the checklist of
+  GitHub settings only CJ can change; tick items there when CJ says they're done.
 - Plain, short replies; say what changed, what was checked, and what CJ needs to do (e.g. reinstall the Home Screen app).
 
 ## How the build works
@@ -203,7 +207,7 @@ Sync files and backups carry `v` (data format, `FORMAT` = 2 in news.js; a file w
 - The beast page (`#avpage`, a plain section) would open *under* a modal dialog, so `showAv()` moves it into the open
   dialog (the pick sheet) and `closeAv()` moves it back.
 - Layout audit (`tests/layout_audit.py`) skips controls scrolled out of view inside a sideways scroller (the catch cards).
-- Only network use: Google Fonts (Barlow, Barlow Condensed). Everything else is inline.
+- Only network use: Google Fonts (Barlow, Barlow Condensed), until TECH-11 ships them inside the app. Everything else is inline.
 
 ## Look, voice and product decisions
 
