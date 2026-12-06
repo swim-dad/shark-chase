@@ -181,7 +181,7 @@ function hasUndo(){try{return!!localStorage.getItem('sharkchase.undo')}catch(x){
 function applyPlan(P){const now=Date.now(),me=DEV.name||'Another phone',touched=Object.values(P.scopes).some(s=>s.ops.length)||P.calls.length;
   if(touched)undoSnap();
   P.renames.forEach(([a,b])=>{renameSid(a,b);if(P.scopes[a]){P.scopes[b]={...P.scopes[a],sid:b};delete P.scopes[a];P.calls.forEach(c=>{if(c.sid===a)c.sid=b})}});
-  const o=othersGet(),cnt={},res={};let oth=false;
+  const o=othersGet(),cnt={};let oth=false;
   Object.values(P.scopes).forEach(sc=>{const team=sc.sid==='team',d=team||sc.sid===S.sid?S:o[sc.sid];if(!d)return;
     const C={rows:new Map((d.rows||[]).map(x=>[x.id,x])),goals:new Map((d.goals||[]).map(x=>[x.id,x])),schedule:new Map((S.schedule||[]).map(x=>[x.id,x]))};
     d.tomb=d.tomb||{};const pdel=team?(S.pdel=S.pdel||{}):(d.pdel=d.pdel||{}),tomb=team?(S.tomb=S.tomb||{}):d.tomb,c=cnt[sc.sid]=cnt[sc.sid]||{};

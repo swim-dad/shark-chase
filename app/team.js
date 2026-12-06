@@ -58,15 +58,7 @@ function renameSid(from,to){if(!from||!to||from===to)return;const t=teamGet();
   if(S.sid===from){S.sid=to;persist()}else{const o=othersGet();if(o[from]){o[to]={...o[from],sid:to};delete o[from];othersSave(o)}}
   t.order=(t.order||[]).map(x=>x===from?to:x);if(t.col&&t.col[from]!=null){t.col[to]=t.col[from];delete t.col[from]}teamSave(t);
   (S.schedule||[]).forEach(m=>{if(m.who)m.who=m.who.map(x=>x===from?to:x)});persist()}
-// which swimmer an incoming file is for (SYNC-07/08). Returns '' to merge into the open swimmer (after switching), or why not.
-function routeIncoming(inc){const p=inc&&inc.profile,fsid=inc&&inc.sid;if(!p||!p.name)return'';   // an old race list: into the open swimmer
-  const r=roster(),same=x=>x.p.birth===p.birth&&String(x.p.name||'').trim().toLowerCase()===String(p.name).trim().toLowerCase();
-  let hit=fsid&&r.find(x=>x.sid===fsid);
-  if(!hit&&fsid&&(teamGet().removed||{})[fsid])return`Skipped ${p.name} (removed from this phone). To add ${p.name} back, open Team, tap Add a swimmer, then From a file.`;
-  if(!hit){const m=r.filter(same);if(m.length===1)hit=m[0];else if(r.length===1&&(!fsid||r[0].p.birth===p.birth))hit=r[0]}
-  if(!hit)return`This file is for ${p.name}, who isn't on this phone, so nothing was loaded. To add ${p.name}, open Team, tap Add a swimmer, then From a file.`;
-  if(fsid&&fsid!==hit.sid&&fsid<hit.sid){renameSid(hit.sid,fsid);hit={...hit,sid:fsid}}
-  if(hit.sid!==S.sid)switchTo(hit.sid);return''}
+// which swimmer an incoming file is for: matchSw() in review.js (SYNC-07/08)
 
 // ----- header chip (TEAM-05) and icon-only Sync (TEAM-06, SYNC-16) -----
 function teamUI(){const m=multi();document.body.classList.toggle('multi',m);$('ab-team').hidden=!m;$('m-who').hidden=m;

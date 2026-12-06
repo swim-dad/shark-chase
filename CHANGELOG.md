@@ -27,6 +27,9 @@ on top of anything that merged meanwhile and set the date to the merge day.
 - App: Open Shark Chase online on every phone so they all have this version. Older copies can't read the new files.
 - Several swimmers, stage 2: sync format 3 (several swimmers per file, what each phone has received, pick records), several files checked at once, the review on a phone (list) and a computer (grid), majority picks, calls that travel, Send picks swimmers and phones, who's behind per phone, Undo last load, 5+ removals ask (SYNC-07–20, MORE-06).
 
+## 46 · 2026-12-06 · silent
+- ESLint on the built app in every PR check (TECH-14); sessions run /code-review before a PR; SECURITY.md ticks (SEC-05, SEC-13 live). No app changes.
+
 ## 44 · 2026-12-06 · normal
 - App: Grown-up view: Team now compares your swimmers, across all events or one event at a time.
 - App: Setting up as a grown-up? Add all your swimmers at once.
