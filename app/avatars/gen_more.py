@@ -4,7 +4,7 @@ from gen import defs,rays,ST,O
 HERE=os.path.dirname(os.path.abspath(__file__))
 def glowdef(i,c1,c2):   # soft glow behind an eye
     return f'<radialGradient id="{i}"><stop offset="0" stop-color="{c1}" stop-opacity=".95"/><stop offset=".5" stop-color="{c2}" stop-opacity=".4"/><stop offset="1" stop-color="{c2}" stop-opacity="0"/></radialGradient>'
-def auradef(i,col,seed=4):
+def auradef(i,col,seed=4,edge=None):
     # beast mode: light leaking out of the beast in thin, delicate wisps. Three hairline outlines at growing distances,
     # each bent by noise and lifted a little more, over a faint glow hugging the outline.
     L=''
@@ -16,10 +16,12 @@ def auradef(i,col,seed=4):
   <feDisplacementMap in="r{k}" in2="n{k}" scale="{sc}" xChannelSelector="R" yChannelSelector="G" result="w{k}"/>
   <feOffset in="w{k}" dy="{dy}" result="o{k}"/><feGaussianBlur in="o{k}" stdDeviation=".6" result="s{k}"/>
   <feFlood flood-color="{col}" flood-opacity="{op}"/><feComposite in2="s{k}" operator="in" result="l{k}"/>"""
+        if edge:L+=f"""
+  <feOffset in="s{k}" dx="1" dy="1.6" result="e{k}"/><feFlood flood-color="{edge}" flood-opacity="{op*.8:.2f}"/><feComposite in2="e{k}" operator="in" result="x{k}"/>"""
     return f"""<filter id="{i}" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
   <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feGaussianBlur in="d" stdDeviation="3" result="rim"/>
   <feFlood flood-color="{col}" flood-opacity=".55"/><feComposite in2="rim" operator="in" result="glow"/>{L}
-  <feMerge><feMergeNode in="glow"/><feMergeNode in="l2"/><feMergeNode in="l1"/><feMergeNode in="l0"/><feMergeNode in="l0"/></feMerge>
+  <feMerge><feMergeNode in="glow"/>{''.join(f'<feMergeNode in="x{k}"/>' for k in range(3)) if edge else ''}<feMergeNode in="l2"/><feMergeNode in="l1"/><feMergeNode in="l0"/><feMergeNode in="l0"/></feMerge>
 </filter>"""
 
 # ================= HONEY BADGER =================
@@ -37,7 +39,7 @@ badger=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
   <linearGradient id="hsil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c0cc"/></linearGradient>
   <linearGradient id="hcap" x1="0" x2="1"><stop offset="0" stop-color="#3a0d6e"/><stop offset=".5" stop-color="#8f3be0"/><stop offset="1" stop-color="#3a0d6e"/></linearGradient>
   {glowdef('hfxglow','#fff1a0','#ff8a1f')}
-  {auradef('haura','#fff3b8')}
+  {auradef('haura','#ffffff',edge='#6b2a00')}
   <radialGradient id="heye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ff7a1f"/><stop offset="1" stop-color="#d0101f"/></radialGradient>
 </defs>
 <rect width="400" height="560" fill="url(#hbg)"/>
@@ -291,6 +293,10 @@ turtle_fx=_tbase.replace('</svg>',_turtle_fx+'\n</svg>')
 # focus lines for Grizzly and Honey too, behind the beast
 _gd='<rect width="400" height="560" fill="url(#gdots)" opacity=".18"/>';bear_swim=bear_swim.replace(_gd,_gd+focus(240,250,64,215,'#3a0606',.6),1)
 _hd2='<rect width="400" height="560" fill="url(#hdots)" opacity=".16"/>';badger_b=badger_b.replace(_hd2,_hd2+focus(200,270,64,215,'#3a1a00',.58),1)
+_gw='<rect x="-10" y="350" width="420" height="220" fill="url(#ghx)" opacity=".16"/>'
+bear_swim=bear_swim.replace(_gw,_gw+'<clipPath id="gpool"><rect x="-10" y="352" width="420" height="220"/></clipPath><g clip-path="url(#gpool)">'+focus(240,250,64,215,'#01142b',.55)+'</g>',1)
+_hw='<rect x="-10" y="410" width="420" height="160" fill="url(#hhx)" opacity=".18"/>'
+badger_b=badger_b.replace(_hw,_hw+'<clipPath id="hpool"><rect x="-10" y="414" width="420" height="160"/></clipPath><g clip-path="url(#hpool)">'+focus(200,270,64,215,'#01142b',.55)+'</g>',1)
 
 def with_aura(svg,start,end,fid,before=None,extra='',incl=False):
     a=svg.index(start);b=svg.index(end,a)+(len(end) if incl else 0);beast=svg[a:b]

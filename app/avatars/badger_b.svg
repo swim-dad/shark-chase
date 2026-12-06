@@ -12,26 +12,29 @@
   <radialGradient id="hfxglow"><stop offset="0" stop-color="#fff1a0" stop-opacity=".95"/><stop offset=".5" stop-color="#ff8a1f" stop-opacity=".4"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
   <filter id="haura" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
   <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feGaussianBlur in="d" stdDeviation="3" result="rim"/>
-  <feFlood flood-color="#fff3b8" flood-opacity=".55"/><feComposite in2="rim" operator="in" result="glow"/>
+  <feFlood flood-color="#ffffff" flood-opacity=".55"/><feComposite in2="rim" operator="in" result="glow"/>
   <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="a0"/><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="b0"/>
   <feComposite in="b0" in2="a0" operator="out" result="r0"/>
   <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="4" result="n0"/>
   <feDisplacementMap in="r0" in2="n0" scale="22" xChannelSelector="R" yChannelSelector="G" result="w0"/>
   <feOffset in="w0" dy="-3" result="o0"/><feGaussianBlur in="o0" stdDeviation=".6" result="s0"/>
-  <feFlood flood-color="#fff3b8" flood-opacity="0.95"/><feComposite in2="s0" operator="in" result="l0"/>
+  <feFlood flood-color="#ffffff" flood-opacity="0.95"/><feComposite in2="s0" operator="in" result="l0"/>
+  <feOffset in="s0" dx="1" dy="1.6" result="e0"/><feFlood flood-color="#6b2a00" flood-opacity="0.76"/><feComposite in2="e0" operator="in" result="x0"/>
   <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="a1"/><feMorphology in="SourceAlpha" operator="dilate" radius="9.4" result="b1"/>
   <feComposite in="b1" in2="a1" operator="out" result="r1"/>
   <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="9" result="n1"/>
   <feDisplacementMap in="r1" in2="n1" scale="38" xChannelSelector="R" yChannelSelector="G" result="w1"/>
   <feOffset in="w1" dy="-8" result="o1"/><feGaussianBlur in="o1" stdDeviation=".6" result="s1"/>
-  <feFlood flood-color="#fff3b8" flood-opacity="0.7"/><feComposite in2="s1" operator="in" result="l1"/>
+  <feFlood flood-color="#ffffff" flood-opacity="0.7"/><feComposite in2="s1" operator="in" result="l1"/>
+  <feOffset in="s1" dx="1" dy="1.6" result="e1"/><feFlood flood-color="#6b2a00" flood-opacity="0.56"/><feComposite in2="e1" operator="in" result="x1"/>
   <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="a2"/><feMorphology in="SourceAlpha" operator="dilate" radius="15.4" result="b2"/>
   <feComposite in="b2" in2="a2" operator="out" result="r2"/>
   <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="14" result="n2"/>
   <feDisplacementMap in="r2" in2="n2" scale="58" xChannelSelector="R" yChannelSelector="G" result="w2"/>
   <feOffset in="w2" dy="-14" result="o2"/><feGaussianBlur in="o2" stdDeviation=".6" result="s2"/>
-  <feFlood flood-color="#fff3b8" flood-opacity="0.45"/><feComposite in2="s2" operator="in" result="l2"/>
-  <feMerge><feMergeNode in="glow"/><feMergeNode in="l2"/><feMergeNode in="l1"/><feMergeNode in="l0"/><feMergeNode in="l0"/></feMerge>
+  <feFlood flood-color="#ffffff" flood-opacity="0.45"/><feComposite in2="s2" operator="in" result="l2"/>
+  <feOffset in="s2" dx="1" dy="1.6" result="e2"/><feFlood flood-color="#6b2a00" flood-opacity="0.36"/><feComposite in2="e2" operator="in" result="x2"/>
+  <feMerge><feMergeNode in="glow"/><feMergeNode in="x0"/><feMergeNode in="x1"/><feMergeNode in="x2"/><feMergeNode in="l2"/><feMergeNode in="l1"/><feMergeNode in="l0"/><feMergeNode in="l0"/></feMerge>
 </filter>
   <radialGradient id="heye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ff7a1f"/><stop offset="1" stop-color="#d0101f"/></radialGradient>
 
@@ -130,7 +133,7 @@
 <!-- the pool -->
 <path d="M-10 412 C60 400 120 420 200 408 C280 396 340 416 410 404 L410 570 L-10 570Z" fill="url(#hwater)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M-10 452 C80 442 160 460 260 448 C320 440 360 452 410 446" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
-<rect x="-10" y="410" width="420" height="160" fill="url(#hhx)" opacity=".18"/>
+<rect x="-10" y="410" width="420" height="160" fill="url(#hhx)" opacity=".18"/><clipPath id="hpool"><rect x="-10" y="414" width="420" height="160"/></clipPath><g clip-path="url(#hpool)"><path d="M437 264 L900 244 L900 260Z M418 294 L897 337 L895 354Z M428 304 L894 363 L891 383Z M435 334 L878 445 L872 466Z M431 375 L840 553 L834 566Z M440 388 L832 570 L825 586Z M412 412 L786 652 L776 668Z M400 420 L766 682 L754 698Z M392 455 L708 752 L702 758Z M370 476 L653 804 L638 816Z M328 471 L585 854 L567 866Z M321 513 L518 894 L505 900Z M278 479 L448 925 L439 928Z M277 499 L432 930 L412 937Z M245 511 L334 957 L322 959Z M227 519 L283 965 L270 966Z M198 526 L205 970 L184 970Z M161 542 L112 964 L91 962Z M144 531 L57 955 L46 953Z M117 505 L-24 933 L-44 926Z M93 513 L-76 913 L-87 909Z M95 462 L-129 888 L-140 882Z M71 449 L-200 844 L-218 831Z M53 439 L-255 802 L-265 793Z M15 463 L-278 782 L-292 768Z M38 416 L-315 745 L-326 732Z M-26 414 L-387 652 L-394 641Z M-48 388 L-429 577 L-436 563Z M-30 370 L-440 554 L-443 546Z M-26 350 L-458 510 L-461 499Z M-14 310 L-487 404 L-489 394Z M-72 287 L-498 319 L-499 307Z M-42 260 L-500 249 L-499 235Z M-49 245 L-497 209 L-496 191Z M-66 215 L-487 138 L-484 121Z M-47 195 L-472 73 L-468 59Z M-55 172 L-456 25 L-451 13Z M10 168 L-420 -54 L-413 -68Z M19 151 L-390 -107 L-381 -121Z M33 129 L-341 -174 L-330 -187Z M21 87 L-294 -226 L-283 -236Z M33 72 L-259 -259 L-245 -270Z M48 65 L-220 -290 L-213 -296Z M96 51 L-106 -359 L-96 -365Z M111 50 L-68 -377 L-56 -382Z M123 31 L-22 -394 L-9 -398Z M144 15 L43 -412 L56 -415Z M162 14 L90 -421 L107 -424Z M195 7 L181 -430 L192 -430Z M217 30 L245 -429 L256 -428Z M250 41 L345 -415 L355 -413Z M266 38 L382 -406 L402 -400Z M298 56 L486 -369 L496 -365Z M317 58 L530 -347 L548 -337Z M331 61 L568 -325 L577 -320Z M362 60 L619 -291 L635 -279Z M380 78 L675 -245 L684 -236Z M384 123 L741 -174 L753 -159Z M413 116 L764 -145 L771 -135Z M409 152 L806 -80 L813 -68Z M449 165 L842 -10 L847 3Z M457 182 L861 40 L864 48Z M438 232 L889 149 L893 171Z M428 258 L898 222 L899 243Z " fill="#01142b" opacity="0.55"/></g>
 <!-- splash crown round the body -->
 <path d="M84 420 C86 388 104 376 114 398 C118 366 140 360 146 392 C160 380 176 386 178 410 L222 410 C224 386 240 380 254 392 C260 360 282 366 286 398 C296 376 314 388 316 420 C250 436 150 436 84 420Z" fill="#fff" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M104 418 C160 428 240 428 296 418" fill="none" stroke="#bfe0f0" stroke-width="5"/>
