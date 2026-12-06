@@ -4,6 +4,7 @@ its place in the one-notice order (HOME-21), the big-update page with Try it / L
 carrying the version and refusing a newer format, and the "New version ready" bar."""
 import os,sys,json,re,threading,functools,http.server;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
+sys.path.insert(0,str(ROOT/'tools'));from csp_hash import rehash   # the changed notes change the script's hash (SEC-08)
 bad=[]
 def check(label,ok,got=''):
     print(('ok  ' if ok else 'FAIL'),label,'' if ok else got)
@@ -17,7 +18,7 @@ FAKE=[{'v':40,'date':'2027-01-10','level':'big','go':'goals','title':'New moves!
       {'v':37,'date':'2027-01-02','level':'normal','go':'','title':'','pic':'','app':['Line A from 37.','Line B from 37.','Line C from 37.']},
       {'v':36,'date':'2027-01-01','level':'normal','go':'','title':'','pic':'','app':['Line from 36.']}]
 def fake(notes,name):
-    f=OUT+f'/{name}.html';open(f,'w',encoding='utf-8').write(re.sub(r'const NOTES=\[.*?\],VER=',lambda m:'const NOTES='+json.dumps(notes)+',VER=',page,count=1));return 'file://'+f
+    f=OUT+f'/{name}.html';open(f,'w',encoding='utf-8').write(rehash(re.sub(r'const NOTES=\[.*?\],VER=',lambda m:'const NOTES='+json.dumps(notes)+',VER=',page,count=1)));return 'file://'+f
 seed=json.loads(open(SEED).read());seed['schedule']=[]   # no "How did the meet go?" in front of the card
 NK="sharkchase.news"
 news=lambda pg:pg.evaluate(f"JSON.parse(localStorage.getItem('{NK}'))")

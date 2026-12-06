@@ -1,0 +1,11 @@
+# SEC-07: the deploy's actions and the test library are pinned to exact versions; this opens a monthly PR to update them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: /tests
+    schedule:
+      interval: monthly
