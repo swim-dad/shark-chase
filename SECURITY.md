@@ -26,21 +26,20 @@ Tick each box when it's done, so later sessions know what's in place.
 - [ ] Organization **Settings** → **Authentication security** → **Require two-factor authentication**.
 
 ### Protect `main` (SEC-05)
-- [ ] Repo **Settings** → **Rules** → **Rulesets** → **New branch ruleset**: name `main`, Enforcement **Active**,
+- [x] Repo **Settings** → **Rules** → **Rulesets** → **New branch ruleset**: name `main`, Enforcement **Active**,
   target the default branch, **no bypass list** (not even admins). Turn on: **Restrict deletions**, **Block force
   pushes**, **Require a pull request before merging** (0 approvals is fine), **Require status checks to pass** →
   add the build-and-test check from `pages.yml`.
-  - Done except the check: the ruleset is active with the other rules, plus **Require code scanning results**
-    (CodeQL, high or higher) and **Require conversation resolution**, but its list of required checks is empty.
-    Add **`build`** (from GitHub Actions; it's the job name, not `pages.yml`). Tick this box once it's there.
+  - Also on: **Require code scanning results** (CodeQL, high or higher) and **Require conversation resolution**.
+    The required check is **`build`** (the job name in `pages.yml`).
 - In an emergency, set the ruleset to Disabled for a minute, then back to Active.
 
 ### Other repo settings
 - [x] **Settings** → **General** → Pull Requests: squash merging only, **Automatically delete head branches** on.
 - [x] **Settings** → **General** → Features: **Wiki** off.
 - [x] **Settings** → **Code security** → **CodeQL analysis**: default setup, query suite **Extended** (runs on PRs and weekly).
-- [ ] **Settings** → **Actions** → **General**: Workflow permissions **Read repository contents**; fork pull request
-  workflows **Require approval for all external contributors**. (Sessions can't read these; tick when CJ confirms.)
+- [x] **Settings** → **Actions** → **General**: Workflow permissions **Read repository contents**; fork pull request
+  workflows **Require approval for all external contributors**. (Sessions can't read these; CJ confirmed.)
 
 ### Code security (SEC-12, SEC-13)
 - [x] Repo **Settings** → **Code security** → turn on **Secret scanning** and **Push protection**.

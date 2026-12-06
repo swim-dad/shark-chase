@@ -302,7 +302,7 @@ replaced IDs.
 | SEC-02 | `SECURITY.md` holds a click-by-click checklist of the GitHub settings only CJ can change (SEC-05, SEC-06, SEC-12, SEC-13, TECH-12, TECH-13), ticked off as done, so later sessions know what's in place. | Settings are easy to forget; sessions read the repo. | `SECURITY.md` | — | live | 2026-12-06 |
 | SEC-03 | The repo stays public. The site is public either way; the code holds no secrets (TECH-09). | Pages stays free; nothing to hide in the code. | — | — | live | 2026-12-06 |
 | SEC-04 | No server, accounts, PIN or lock, or encrypting data on the phone (TECH-01, SYNC-02). Security works within the current design. | A lock adds a way to get locked out and protects little beyond the phone's own lock. | — | — | live | 2026-12-06 |
-| SEC-05 | `main` is protected by a GitHub rule: changes only through a PR whose build and tests pass, no force-pushes, no deleting `main`, and no bypass for anyone, admin included (turn it off for a minute in an emergency). | Merging deploys to every phone; this makes "don't merge until CJ says so" enforced, for Claude sessions too. | repo ruleset | — | to build | 2026-12-06 |
+| SEC-05 | `main` is protected by a GitHub rule: changes only through a PR whose build and tests pass, no force-pushes, no deleting `main`, and no bypass for anyone, admin included (turn it off for a minute in an emergency). | Merging deploys to every phone; this makes "don't merge until CJ says so" enforced, for Claude sessions too. | repo ruleset | — | live | 2026-12-06 |
 | SEC-06 | CJ's GitHub login uses two-factor with an authenticator app, recovery codes saved somewhere safe, and old tokens and apps removed. | The GitHub login is the key to the app on every phone. | CJ's GitHub account | — | to build | 2026-12-06 |
 | SEC-07 | The deploy's GitHub Actions are pinned to exact commit fingerprints, and Dependabot opens a monthly PR to update them. | A hijacked action could otherwise ship code on the next deploy. | `.github/workflows/pages.yml`, `.github/dependabot.yml` | — | to build | 2026-12-06 |
 | SEC-08 | The page carries a Content Security Policy: nothing loads from or is sent to another site, and no code runs that the app didn't ship. A test fails if it's missing or loosened. Any future feature that needs a website opens it on purpose (and asks CJ). | Second line of defense if an escaping bug slips in. Doesn't guard against a bad deploy (SEC-05–07 do). | `app/index_src.html` | — | to build | 2026-12-06 |
@@ -420,9 +420,8 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 ### 2026-12-06 · Code checks: ESLint, review before a PR, repo settings
 - PR: https://github.com/swim-dad/shark-chase/pull/46
 - Added: TECH-14 (CJ asked for it)
-- Changed: SEC-13 to build → live (private vulnerability reporting is on)
+- Changed: SEC-13 and SEC-05 to build → live (private vulnerability reporting is on; the `main` ruleset requires `build`)
 - Working rule (CLAUDE.md): sessions run `/code-review` on the branch before opening a PR.
-- SEC-05 stays `to build`: the `main` ruleset is active but requires no status check yet (`build` to add).
 
 ### 2026-12-06 · Security
 - PR: https://github.com/swim-dad/shark-chase/pull/42

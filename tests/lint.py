@@ -3,7 +3,8 @@ Catches bugs such as a misspelled or undefined name; rules are in eslint.config.
 Each problem is reported at its source file in app/ (found by matching the line), not the built page.
 Needs Node; installs the pinned ESLint from package-lock.json on first run (npm ci --ignore-scripts).
 Last line is [] when there are no errors (warnings are printed above it but don't fail)."""
-import json,pathlib,re,shutil,subprocess,sys
+import json,pathlib,shutil,subprocess,sys
+from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 DIST=ROOT/'dist'
 
@@ -36,9 +37,19 @@ def lint(code,name):
         out.append((m.get('severity',2),f"{where or f'{name}:{ln}'} {m.get('ruleId') or 'parse'}: {m['message']}"))
     return out
 
+class Scripts(HTMLParser):
+    """Collects the text of every <script> (an HTML parser, not a regex, so any tag spelling is found)."""
+    def __init__(self):super().__init__(convert_charrefs=False);self.found=[];self.inside=False
+    def handle_starttag(self,tag,attrs):
+        if tag=='script':self.inside=True;self.found.append('')
+    def handle_endtag(self,tag):
+        if tag=='script':self.inside=False
+    def handle_data(self,data):
+        if self.inside:self.found[-1]+=data
+
 def main():
     page=(DIST/'index.html').read_text(encoding='utf-8')
-    scripts=re.findall(r'<script>(.*?)</script>',page,re.S)
+    sp=Scripts();sp.feed(page);sp.close();scripts=sp.found
     if len(scripts)!=1:sys.exit(f'expected one <script> in dist/index.html, found {len(scripts)}')
     npm_ready()
     found=lint(scripts[0],'app.js')+lint((DIST/'sw.js').read_text(encoding='utf-8'),'sw.js')
