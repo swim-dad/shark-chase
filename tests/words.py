@@ -1,6 +1,6 @@
 """Word check (SEC-12), no browser: tools/word_check.py finds a listed word (any case, whole words, phrases across
 spaces), never prints it, passes with no list, and the drafted list comes from private/ only."""
-import os,sys,subprocess;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
+import os,sys,subprocess,uuid;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 sys.path.insert(0,str(ROOT/'tools'));import word_check as wc
 bad=[]
 def check(label,ok,got=''):
@@ -8,7 +8,8 @@ def check(label,ok,got=''):
     if not ok:bad.append(label)
 hits=wc.scan(['nitro'])
 check('finds a listed word in any case',any(f=='app/sample.js' for f,n in hits),hits[:3])
-check('whole words only',not wc.scan(['nitr']))
+part='Ni'+'tr'   # part of a sample name, split so this file doesn't contain it as a word
+check('whole words only',not wc.scan([part]))
 check('phrases match across spaces',bool(wc.pattern(['Away Pool']).search('at  away\tpool today')))
 check('comments and blank lines are not words',wc.words('# Nitro\n\n Sam \n')==['Sam'])
 run=lambda env:subprocess.run([sys.executable,str(ROOT/'tools'/'word_check.py')],capture_output=True,text=True,env={**os.environ,**env})
@@ -17,6 +18,6 @@ check('fails on a match',r.returncode==1,r.stdout)
 check('never prints the word',r.stdout.lower().count('nitro')==0,r.stdout)
 r=run({'PRIVATE_WORDS':''})
 check('passes with a note when no list is set',r.returncode==0 and 'skipped' in r.stdout,r.stdout)
-r=run({'PRIVATE_WORDS':'zzqqxxnotaword'})
+r=run({'PRIVATE_WORDS':uuid.uuid4().hex})   # a word that appears nowhere, not even here
 check('passes when nothing matches',r.returncode==0,r.stdout)
 print(bad)

@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 45 · 2026-12-06 · silent
+- Security build: fonts inside the app, no Google Fonts (TECH-11); page rule (CSP) with its test (SEC-08); actions and Playwright pinned, monthly Dependabot (SEC-07); word check for real names (SEC-12).
+
 ## 42 · 2026-12-06 · silent
 - Decisions: security (SEC-01–14, TECH-11–13, HOME-25, SYNC-17, SYNC-18, REL-21), SECURITY.md checklist, security rules in CLAUDE.md. No app changes.
 - First version on the new repo: numbering continues from the old repo (REL-21).
