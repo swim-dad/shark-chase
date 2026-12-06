@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 44 · 2026-12-06 · normal
+- App: Grown-up view: Team now compares your swimmers, across all events or one event at a time.
+- App: Setting up as a grown-up? Add all your swimmers at once.
+- Team comparisons (TEAM-07, TEAM-08, TEAM-16): All events and one-event tables, closest to own goal first, Fastest toggle; rows open that swimmer. Grown-up setup asks "Who's swimming?" with a card per swimmer and "For everyone" (SETUP-09, SETUP-10, TEAM-13). Fix: an event page crashed when the goal sat off the top of the times chart.
+
 ## 42 · 2026-12-06 · silent
 - Decisions: security (SEC-01–14, TECH-11–13, HOME-25, SYNC-17, SYNC-18, REL-21), SECURITY.md checklist, security rules in CLAUDE.md. No app changes.
 - First version on the new repo: numbering continues from the old repo (REL-21).

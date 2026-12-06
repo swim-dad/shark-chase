@@ -72,8 +72,9 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
   (REL-13), not only in the PR body. Before merging: merge `main`, keep this PR's entry on top, set its date to the merge
   day. The PR check fails without an entry (`tools/changelog.py`, REL-15).
 - Keep CLAUDE.md current with how-to knowledge (commands, build, files, gotchas) in the same PR as the change.
-- Several swimmers per phone (families and teams): stage 1 (storage, switcher, Team screen) is built; see the ledger's log for
-  what's left. Next: Team comparisons once grown-up view is built, then stage 2 (sync format 3 and the review), then ADD-07.
+- Several swimmers per phone (families and teams): stage 1 (storage, switcher, Team screen), grown-up Team comparisons and
+  grown-up setup are built; see the ledger's log for what's left. Next: stage 2 (sync format 3 and the review), then ADD-07
+  (and the last sentence of SETUP-09's note), then SAMPLE-06.
 - **Security rules (SEC, SEC-14).** Never add a connection to another site, an outside script or library, loosen the
   page rule (SEC-08), or widen the deploy workflow's permissions without asking CJ first. Anything another family sends
   CJ (a sync file, a screenshot) goes in `private/`, never in the repo (SEC-12). `SECURITY.md` has the checklist of
@@ -192,6 +193,11 @@ Sync files and backups carry `v` (data format, `FORMAT` = 2 in news.js; a file w
 - **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`
   for words, `.sw-only` to hide a block, or a `PAR()` branch. Grown-up view never marks GOATs celebrated (VIEW-12) and never
   opens the big What's new page (VIEW-13). Tests that submit setup must pick `input[name=who]` (VIEW-04).
+- **Comparing swimmers** (`teamStats()` in team.js) points `S` at each swimmer in turn, read only, inside try/finally, so
+  `target()`, `statusOf()` and `sharkNow()` work unchanged. Never save or render inside that loop.
+- **Setup's helpers vs main.js:** setup code in index_src.html runs before `__MAIN_JS__`, and `S` is null until setup is saved,
+  so setup must not call anything that reads `P()` (e.g. `newSwimmer()`); it builds the extra swimmers' docs itself.
+- In `drawChart()` (event.js) `W` is the chart width, so the words helper `W()` can't be called there; use `PAR()?..:..`.
 - **Several swimmers:** `S` is always the open swimmer, so code that reads `S` keeps working; anything per swimmer that lives
   outside `S` (like `sharkchase.goats`) must move in `switchTo()`. Sync files and backups must never carry `others`
   except the whole-phone backup (`#m-export`).
