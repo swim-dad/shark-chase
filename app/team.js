@@ -4,7 +4,7 @@
 // S.schedule always holds the team's whole list and moves to whoever is open; meetFor() hides the ones a swimmer skips.
 // What this phone remembers per swimmer (sharkchase.goats) moves with them too (TEAM-14).
 const OKEY='sharkchase.others',TKEY='sharkchase.team';
-const newSid=()=>'s'+Math.random().toString(36).slice(2,10);
+const newSid=()=>'s'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('');   // permanent swimmer id (SYNC-07)
 const TCOL=['#ffd166','#9fd3f2','#c9e7b8','#f4c7d9','#d9c9f2','#f7b98b','#a8e0d4','#e3d39c'];   // TEAM-11: given out in order
 function othersGet(){if(PREVIEW)return{};try{return JSON.parse(localStorage.getItem(OKEY))||{}}catch(x){return{}}}
 function othersSave(o){if(PREVIEW)return true;try{Object.keys(o).length?localStorage.setItem(OKEY,JSON.stringify(o)):localStorage.removeItem(OKEY);return true}catch(x){return false}}
