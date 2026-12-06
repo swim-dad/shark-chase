@@ -62,6 +62,14 @@
 <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M40 170 C20 196 12 226 16 258" stroke-width="9" opacity=".8"/><path d="M58 150 C30 180 22 214 28 250" stroke-width="6" opacity=".55"/>
 <path d="M380 452 C350 476 316 486 280 484" stroke-width="9" opacity=".8"/><path d="M392 430 C360 460 322 474 286 474" stroke-width="6" opacity=".55"/>
 <path d="M60 360 l-46 26 M84 392 l-46 26 M110 420 l-40 23" stroke="#e6fffb" stroke-width="7" opacity=".75"/></g>
-<path d="M331 222 L288 241 L282 249Z" fill="#fff3a0" opacity=".85"/>
-<path d="M331 204 L335.0 218.0 L349 222 L335.0 226.0 L331 240 L327.0 226.0 L313 222 L327.0 218.0Z" fill="#fff" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- glowing, locked-in eye (drawn in the turtle's own coordinates) -->
+<radialGradient id="tfxglow"><stop offset="0" stop-color="#fff2a0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffc83d" stop-opacity=".35"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+<radialGradient id="tfxeye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#f08a1a"/></radialGradient>
+<g transform="translate(178 320) rotate(-30) scale(1.08)">
+  <circle cx="168" cy="-9" r="28" fill="url(#tfxglow)"/>
+  <path d="M152 -10 C158 -20 176 -20 184 -8 C176 2 158 2 152 -10Z" fill="url(#tfxeye)" stroke="#06090f" stroke-width="3.5"/>
+  <circle cx="172" cy="-7" r="3.6" fill="#06090f"/><circle cx="169" cy="-10" r="1.6" fill="#fff"/>
+  <path d="M151 -10 C158 -21 177 -21 185 -8 C175 -13 160 -14 151 -10Z" fill="#6f9a33" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M148 -14 L188 -7" stroke="#06090f" stroke-width="6" stroke-linecap="round"/>
+</g>
 </svg>

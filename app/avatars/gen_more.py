@@ -235,17 +235,37 @@ _orca_fx=f"""<!-- locked in: focus lines, the breach's speed trail, a flare in t
 {focus(250,250,64,215,'#01142b',.5)}
 <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M30 460 C46 380 96 290 170 220" stroke-width="9" opacity=".75"/><path d="M8 420 C24 350 64 280 118 226" stroke-width="6" opacity=".55"/>
 <path d="M62 300 l40 -56 M120 160 l34 -48 M30 250 l30 -42 M196 120 l26 -38" stroke="#bfe9ff" stroke-width="7" opacity=".85"/></g>
-{glint(301,212,20,250,252,'#8fe3ff')}"""
+<!-- glowing, locked-in eye (drawn in the orca's own coordinates) -->
+<radialGradient id="ofxglow"><stop offset="0" stop-color="#8fe9ff" stop-opacity=".9"/><stop offset=".5" stop-color="#3fc6ff" stop-opacity=".35"/><stop offset="1" stop-color="#3fc6ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ofxeye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9ff0ff"/><stop offset="1" stop-color="#1aa0e0"/></radialGradient>
+<g transform="translate(96 514) rotate(-55) scale(.9)">
+  <circle cx="403" cy="-6" r="30" fill="url(#ofxglow)"/>
+  <path d="M420 -6 C412 -17 394 -17 386 -6 C394 3 412 3 420 -6Z" fill="url(#ofxeye)" stroke="{O}" stroke-width="3.5"/>
+  <circle cx="406" cy="-5" r="2.6" fill="{O}"/><circle cx="403" cy="-8" r="1.8" fill="#fff"/>
+  <path d="M378 -26 L426 -9" stroke="{O}" stroke-width="10" stroke-linecap="round"/>
+</g>"""
 _turtle_fx=f"""<!-- locked in: focus lines, flipper swooshes, steady wake, a flare in the eye -->
 {focus(210,300,64,225,'#012a33',.45)}
 <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M40 170 C20 196 12 226 16 258" stroke-width="9" opacity=".8"/><path d="M58 150 C30 180 22 214 28 250" stroke-width="6" opacity=".55"/>
 <path d="M380 452 C350 476 316 486 280 484" stroke-width="9" opacity=".8"/><path d="M392 430 C360 460 322 474 286 474" stroke-width="6" opacity=".55"/>
 <path d="M60 360 l-46 26 M84 392 l-46 26 M110 420 l-40 23" stroke="#e6fffb" stroke-width="7" opacity=".75"/></g>
-{glint(331,222,18,288,246,'#fff3a0')}"""
+<!-- glowing, locked-in eye (drawn in the turtle's own coordinates) -->
+<radialGradient id="tfxglow"><stop offset="0" stop-color="#fff2a0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffc83d" stop-opacity=".35"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+<radialGradient id="tfxeye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd24a"/><stop offset="1" stop-color="#f08a1a"/></radialGradient>
+<g transform="translate(178 320) rotate(-30) scale(1.08)">
+  <circle cx="168" cy="-9" r="28" fill="url(#tfxglow)"/>
+  <path d="M152 -10 C158 -20 176 -20 184 -8 C176 2 158 2 152 -10Z" fill="url(#tfxeye)" stroke="{O}" stroke-width="3.5"/>
+  <circle cx="172" cy="-7" r="3.6" fill="{O}"/><circle cx="169" cy="-10" r="1.6" fill="#fff"/>
+  <path d="M151 -10 C158 -21 177 -21 185 -8 C175 -13 160 -14 151 -10Z" fill="#6f9a33" stroke="{O}" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M148 -14 L188 -7" stroke="{O}" stroke-width="6" stroke-linecap="round"/>
+</g>"""
 _orca0=open(os.path.join(HERE,'orca.svg')).read()
 orca_fx=_orca0.replace('</svg>',_orca_fx+'\n</svg>')
 _tbase=turtle.replace('class="avfull">','class="avfull" preserveAspectRatio="xMidYMid slice">',1)
 turtle_fx=_tbase.replace('</svg>',_turtle_fx+'\n</svg>')
+# focus lines for Grizzly and Honey too, behind the beast
+_gd='<rect width="400" height="560" fill="url(#gdots)" opacity=".18"/>';bear_swim=bear_swim.replace(_gd,_gd+focus(240,250,64,215,'#3a0606',.6),1)
+_hd2='<rect width="400" height="560" fill="url(#hdots)" opacity=".16"/>';badger_b=badger_b.replace(_hd2,_hd2+focus(200,270,64,215,'#3a1a00',.58),1)
 
 if __name__=='__main__':
     for n,s in(('badger',badger),('badger_b',badger_b),('bear_swim',bear_swim),('orca_fx',orca_fx),('turtle_fx',turtle_fx),('turtle',turtle)):
