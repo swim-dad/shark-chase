@@ -418,7 +418,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 ## Log
 
 ### 2026-12-06 · Code checks: ESLint, review before a PR, repo settings
-- PR: https://github.com/swim-dad/shark-chase/pull/PRNUM
+- PR: https://github.com/swim-dad/shark-chase/pull/46
 - Added: TECH-14 (CJ asked for it)
 - Changed: SEC-13 to build → live (private vulnerability reporting is on)
 - Working rule (CLAUDE.md): sessions run `/code-review` on the branch before opening a PR.

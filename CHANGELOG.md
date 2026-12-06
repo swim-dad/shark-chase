@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 46 · 2026-12-06 · silent
+- ESLint on the built app in every PR check (TECH-14); sessions run /code-review before a PR; SECURITY.md ticks (SEC-13 live). No app changes.
+
 ## 42 · 2026-12-06 · silent
 - Decisions: security (SEC-01–14, TECH-11–13, HOME-25, SYNC-17, SYNC-18, REL-21), SECURITY.md checklist, security rules in CLAUDE.md. No app changes.
 - First version on the new repo: numbering continues from the old repo (REL-21).
