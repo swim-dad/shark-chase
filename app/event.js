@@ -70,7 +70,7 @@ function drawChart(){const svg=$('e-svg'),tip=$('e-tip'),W=svg.clientWidth,H=svg
   ticks.forEach(v=>{const d=new Date(v);const lab=x1-x0>500*DAY?d.getUTCFullYear():MN[d.getUTCMonth()]+(narrow?" '"+String(d.getUTCFullYear()).slice(2):' '+d.getUTCFullYear());g+=`<text x="${X(v)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${lab}</text>`});
   g+=`<text x="${M.l}" y="13" font-size="12" fill="var(--mute)">▲ faster</text>`;
   if(t&&!far){const y=Y(t.s);g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y}" y2="${y}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${narrow?W-M.r:W-M.r+6}" y="${narrow?y-6:y+4}" text-anchor="${narrow?'end':'start'}" font-size="12" fill="var(--mute)">${PAR()?(pickOf(EV)?'':'Default cut '+fmt(t.s)):'Shark '+fmt(t.s)}</text>`}
-  if(far)g+=`<text x="${W-M.r}" y="${M.t+12}" text-anchor="end" font-size="12" fill="var(--mute)">${W('Shark','Goal')} ${fmt(far.s)}: off the top of the chart</text>`;
+  if(far)g+=`<text x="${W-M.r}" y="${M.t+12}" text-anchor="end" font-size="12" fill="var(--mute)">${PAR()?'Goal':'Shark'} ${fmt(far.s)}: off the top of the chart</text>`;
   if(pts.length>1)g+=`<polyline fill="none" stroke="var(--blue)" stroke-opacity=".35" stroke-width="2" points="${pts.map(p=>X(p.d.t)+','+Y(p.s)).join(' ')}"/>`;
   gs.forEach(q=>{const x=X(q.t),y=Y(q.s);g+=`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 2"/><text x="${Math.min(x,W-8)}" y="${y-14}" text-anchor="${x>W-50?'end':'middle'}" font-size="12" font-weight="700" fill="var(--gold)">Goal ${fmt(q.s)}</text>`;
     if(best)g+=`<line x1="${X(best.d.t)}" y1="${Y(best.s)}" x2="${x}" y2="${y}" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="2 4"/>`});

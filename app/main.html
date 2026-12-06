@@ -229,6 +229,7 @@
   <!-- TEAM: switch swimmers, add one, remove one (TEAM-05, TEAM-09, TEAM-12, TEAM-13) -->
   <section class="view" id="v-team" aria-labelledby="h-team" hidden>
     <h2 id="h-team" class="vh">Team</h2>
+    <div class="tm-cols"><div class="tm-l">
     <p class="hint" id="tm-sub"></p>
     <div class="tm-list" id="tm-list"></div>
     <p class="notice tm-note" id="tm-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but phones share by passing files, so a big team means a lot of sending.</p>
@@ -257,6 +258,14 @@
     </div>
     <button class="btn tm-del full-only" type="button" id="tm-del" hidden></button>
     <p class="hint" id="tm-delhint" hidden>Removing a swimmer takes them off this phone only. Their races stay on any other phone that has them.</p>
+    </div>
+    <!-- TEAM-07/08: grown-up view only, plain stats across the team -->
+    <section class="tm-cmp ph-card" id="tm-cmp" aria-labelledby="tm-ch" hidden>
+      <h3 class="ph-h" id="tm-ch">Compare</h3>
+      <div class="tm-ctl"><label class="vis-hide" for="tm-ev">Show</label><select id="tm-ev"></select>
+        <div class="tm-sort" role="group" aria-label="Order"><button type="button" data-sort="close" aria-pressed="true">Closest to goal</button><button type="button" data-sort="fast" aria-pressed="false">Fastest</button></div></div>
+      <div id="tm-tab"></div>
+    </section></div>
   </section>
   <section class="view" id="v-sync" aria-labelledby="h-sync" hidden>
     <h2 id="h-sync" class="vh">Sync</h2>
