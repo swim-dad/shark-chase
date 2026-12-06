@@ -81,3 +81,27 @@ details.ph-card[open]>summary{margin-bottom:8px}
 .res.plain .res-burst{display:none}
 /* VIEW-16: the pick sheet keeps the beast % only */
 body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data-view=parent] #gs #l-av{display:none!important}
+/* TEAM-07/08: grown-up Team compares swimmers */
+.tm-cmp{margin-top:18px}
+.tm-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.tm-ctl select{flex:1 1 160px;min-height:44px;font:inherit;font-weight:600}
+.tm-sort{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px}
+.tm-sort button{font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--mute);cursor:pointer}
+.tm-sort button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tc-n{display:flex;align-items:center;gap:8px}.tc-n>span{display:flex;flex-direction:column;min-width:0}
+.tc-tab td small,.tc-tab th small{font-weight:400}
+.tc-tab td:nth-child(3){white-space:normal}
+.tc-tab td.nogc{color:var(--mute)}
+@media(min-width:1024px){body[data-view=parent] .views:has(#v-team.cmp:not([hidden])){max-width:1080px}
+  #v-team.cmp .tm-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+  #v-team.cmp .tm-cmp{margin-top:6px}}
+#tm-tab{overflow-x:auto;margin:0 -4px}
+@media(max-width:420px){.tc-tab{font-size:13px}.tc-tab .tav{display:none}.tc-tab th,.tc-tab td{padding:8px 3px}}
+/* SETUP-09: grown-up setup, a card per swimmer */
+#setup.gu .su-swc{background:var(--card);border-radius:14px;padding:12px 14px 2px;margin:0 0 12px}
+.su-swh{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;margin:0 0 6px}
+.su-swh b{font-size:15px}
+.su-rm{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--err);background:none;color:var(--err);cursor:pointer}
+.su-swx .sx-err{grid-column:1/-1}.su-swx .sx-err:empty{display:none}
+.su-addsw{margin:0 0 6px}
+#setup.gu #su-note{margin:18px 0 14px}

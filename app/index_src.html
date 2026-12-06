@@ -221,8 +221,15 @@ __LAUNCH_STAGE__
       <details class="aboutmore"><summary>Read more</summary><div class="about-note"></div></details></div></div>
     </aside>
     <div class="su-main">
-    <p class="su-sec">1 · The swimmer</p>
-    <div class="su-grid">
+    <p class="su-sec">1 · This phone</p>
+    <div class="field whofield" role="radiogroup" aria-labelledby="l-who"><span class="legend" id="l-who">Who uses this phone?</span>
+      <label class="who"><input type="radio" name="who" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
+      <label class="who"><input type="radio" name="who" value="parent"><span><b><i class="heat-ic"></i>Grown-up</b>The same app, plainer: goals, meets and results, without the game.</span></label>
+      <p class="hint">You can do everything in either view and switch anytime in More.</p>
+      <p class="err" id="e-who"></p></div>
+    <p class="su-sec" id="su-sec2">2 · The swimmer</p>
+    <p class="hint su-whohint" id="su-whohint" hidden>Add your swimmer. Have more than one, or coach a team? Add everyone now, or later from Team. You'll switch between them with a tap.</p>
+    <div class="su-grid su-swc" id="su-sw1">
     <div class="field"><label for="f-name">Swimmer's name</label>
       <input id="f-name" autocomplete="off" placeholder="What should the app call them?" maxlength="30">
       <p class="err" id="e-name"></p></div>
@@ -235,7 +242,10 @@ __LAUNCH_STAGE__
       <div class="seg"><label><input type="radio" name="sex" value="boys"><span>Boys</span></label><label><input type="radio" name="sex" value="girls"><span>Girls</span></label></div>
       <p class="hint">USA Swimming publishes separate standards for boys and girls.</p>
       <p class="err" id="e-sex"></p></div>
-    <div class="field"><label for="f-state">High school state cuts</label>
+    </div>
+    <div id="su-more"></div>
+    <button type="button" class="btn su-addsw" id="su-addsw" hidden>+ Add another swimmer</button>
+    <div class="field" id="su-statef"><label for="f-state">High school state cuts</label>
       <select id="f-state"><option value="ny">New York (NYSPHSAA)</option><option value="custom">Another state: I'll enter the cuts</option><option value="none" selected>None / not swimming high school</option></select>
       <p class="hint" id="h-state"></p>
       <details id="ny-cuts" class="cutbox"><summary id="ny-sum">See the New York cuts</summary><table class="cuts"><tbody id="ny-body"></tbody></table>
@@ -246,19 +256,13 @@ __LAUNCH_STAGE__
         <div class="cutgrid" id="cut-grid"></div>
         <p class="err" id="e-cuts"></p>
       </div></div>
-    </div>
-    <p class="su-sec">2 · The shark</p>
+    <p class="su-sec" id="su-sec3">3 · The shark</p>
 __CSFIELD__
     <details><summary>More options</summary>
       <div class="field"><label for="f-course">Pool</label><select id="f-course"><option value="SCY" selected>Short course yards (SCY)</option><option value="LCM" disabled>Long course meters (coming later)</option></select></div>
     </details>
-    <p class="su-sec">3 · This phone</p>
-    <div class="field whofield" role="radiogroup" aria-labelledby="l-who"><span class="legend" id="l-who">Who uses this phone?</span>
-      <label class="who"><input type="radio" name="who" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
-      <label class="who"><input type="radio" name="who" value="parent"><span><b><i class="heat-ic"></i>Grown-up</b>The same app, plainer: goals, meets and results, without the game.</span></label>
-      <p class="hint">You can do everything in either view and switch anytime in More.</p>
-      <p class="err" id="e-who"></p></div>
-    <button class="btn pri" type="submit">Start chasing</button>
+    <p class="notice tm-note" id="su-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but phones share by passing files, so a big team means a lot of sending.</p>
+    <button class="btn pri" type="submit" id="su-go">Start chasing</button>
     </div>
   </form>
 
@@ -332,18 +336,51 @@ __AVJS__
 buildGrid({});csLoad({});stateUI();
 function fill(p){$('f-name').value=p.name||'';$('f-birth').value=p.birth||'';birthUI();document.querySelectorAll('input[name=sex]').forEach(r=>r.checked=r.value===p.sex);
   document.querySelectorAll('input[name=who]').forEach(r=>r.checked=!!p.name&&typeof DEV!=='undefined'&&r.value===(DEV.view||'swimmer'));   // VIEW-04
-  $('f-state').value=p.state||'none';$('f-cutname').value=p.customCuts?.label||'';buildGrid(p.customCuts?.cuts||{});csLoad(p);stateUI()}
+  $('f-state').value=p.state||'none';$('f-cutname').value=p.customCuts?.label||'';buildGrid(p.customCuts?.cuts||{});csLoad(p);stateUI();suMode()}
 function showReady(s){const p=s.profile,a=ageAt(p.birth,T),nb=nextBday(p.birth),na=ageAt(p.birth,nb),d=new Date(nb);
-  $('r-hi').textContent=`You're set, ${p.name}!`;
-  $('r-line').textContent=`The shark is waiting. Add some times and it'll show which events you're close to catching.`;
+  const gu=typeof DEV!=='undefined'&&DEV.view==='parent',team=roster(),many=team.length>1;
+  $('r-hi').textContent=gu?"You're set!":`You're set, ${p.name}!`;
+  $('r-line').textContent=many?`${team.map(x=>x.p.name).join(', ').replace(/, ([^,]*)$/,' and $1')} are on this phone. Add times for each one, and switch between them with a tap on the name at the top.`
+    :gu?`Add ${p.name}'s times and the app shows how close each event is to its goal.`:`The shark is waiting. Add some times and it'll show which events you're close to catching.`;
   const facts=[['Age now',String(a)],['Age group',`${agFor(a)} ${p.sex}`],['Next birthday',`Turns ${na} in ${MN[d.getUTCMonth()]} ${d.getUTCFullYear()}`+(agFor(na)!==agFor(a)?` (moves up to ${agFor(na)})`:'')],['Default goal',SHARKNAME(p.target,p)],['High school cuts',p.state==='ny'?`New York (NYSPHSAA), ${p.sex}`:p.state==='custom'&&p.customCuts?`${p.customCuts.label} (${Object.keys(p.customCuts.cuts).length} events)`:'None']];
+  if(many){facts[4][1]=facts[4][1].replace(/, (boys|girls)$/,'');facts.splice(0,3,...team.map(x=>{const a=ageAt(x.p.birth,T);return[x.p.name,`${a} · ${agFor(a)} ${x.p.sex}`]}))}
   $('r-facts').innerHTML='';facts.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;$('r-facts').append(dt,dd)});
   const ag=agFor(a),lv=/^(state|sect)$|^c:/.test(p.target)?'B':p.target,tb=$('r-usa-body');tb.innerHTML='';
-  $('r-usa-sum').textContent=`See your shark times (USA ${lv}, ${ag} ${p.sex})`;
+  $('r-usa-sum').textContent=gu?`See ${p.name}'s default goal times (USA ${lv}, ${ag} ${p.sex})`:`See your shark times (USA ${lv}, ${ag} ${p.sex})`;$('r-usa').hidden=many;
   $('r-usa-note').textContent=(customShark(p)?`The shark is set to ${customShark(p).label}. Events without one use these USA B times. `:p.target==='state'?'The shark is set to your state cut. Events without one use these USA B times. ':p.target==='sect'?'The shark is set to the NY Sectionals (Division 1) cut. Events without one use these USA B times. ':'')+(agFor(na)!==ag?`These change when you turn ${na} and move up to ${agFor(na)}.`:'');
   Object.keys(USA[p.sex][ag]).forEach(ev=>{const tr=document.createElement('tr'),e=document.createElement('td'),c=document.createElement('td');e.textContent=ev;c.textContent=usaCut(p.sex,ag,ev,lv);tr.append(e,c);tb.append(tr)});
   $('setup').hidden=true;$('ready').hidden=false;$('ready').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function err(id,msg){$(id).textContent=msg||''}
+// SETUP-09: grown-up setup on a new phone asks "Who's swimming?": a card per swimmer, then "For everyone"
+let SUN=0;const SH_HINT=$('h-target').textContent;
+const suGU=()=>(document.querySelector('input[name=who]:checked')||{}).value==='parent'&&!load();
+const suCards=()=>[...$('su-more').querySelectorAll('.su-swx')];
+function suMode(){const gu=suGU(),n=1+suCards().length;$('setup').classList.toggle('gu',gu);
+  $('su-sec2').textContent=gu?"2 · Who's swimming?":'2 · The swimmer';$('su-whohint').hidden=!gu;$('su-addsw').hidden=!gu;$('su-more').hidden=!gu;
+  $('su-sec3').textContent=gu?'3 · For everyone':'3 · The shark';$('su-note').hidden=!gu;
+  $('h-target').textContent=gu?'Every swimmer starts here; change it per swimmer anytime.':SH_HINT;
+  if(gu)$('su-sec3').after($('su-statef'));else $('su-sw1').after($('su-more'),$('su-addsw'),$('su-statef'));
+  $('su-go').textContent=gu?(n>1?`Start with ${n} swimmers`:'Start'):'Start chasing'}
+function suAdd(){const i=++SUN,c=document.createElement('div');c.className='su-grid su-swc su-swx';c.dataset.i=i;
+  const mons=['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,k)=>`<option value="${String(k+1).padStart(2,'0')}">${m}</option>`).join('');
+  let yrs='';for(let y=today.getFullYear()-4;y>=today.getFullYear()-20;y--)yrs+=`<option>${y}</option>`;
+  c.innerHTML=`<div class="su-swh"><b>Swimmer ${1+suCards().length+1}</b><button type="button" class="su-rm">Remove</button></div>
+    <div class="field"><label for="sx-name-${i}">Name</label><input id="sx-name-${i}" class="sx-name" autocomplete="off" maxlength="30" placeholder="First name or nickname"></div>
+    <div class="field" role="group" aria-labelledby="sx-lb-${i}"><span class="legend" id="sx-lb-${i}">Birth month and year</span><div class="bmy"><select class="sx-mon" aria-label="Birth month"><option value="">Month</option>${mons}</select><select class="sx-year" aria-label="Birth year"><option value="">Year</option>${yrs}</select></div></div>
+    <div class="field" role="radiogroup" aria-labelledby="sx-ls-${i}"><span class="legend" id="sx-ls-${i}">Time standards</span><div class="seg"><label><input type="radio" name="sx-sex-${i}" value="boys"><span>Boys</span></label><label><input type="radio" name="sx-sex-${i}" value="girls"><span>Girls</span></label></div></div>
+    <p class="err sx-err" role="alert"></p>`;
+  $('su-more').append(c);suNumber();suMode();c.querySelector('.sx-name').focus()}
+function suNumber(){suCards().forEach((c,k)=>c.querySelector('.su-swh b').textContent=`Swimmer ${k+2}`);$('su-sw1').classList.toggle('su-has',suCards().length>0)}
+$('su-addsw').addEventListener('click',suAdd);
+$('su-more').addEventListener('click',e=>{const b=e.target.closest('.su-rm');if(!b)return;b.closest('.su-swx').remove();suNumber();suMode();$('su-addsw').focus()});
+document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',suMode));
+// the extra swimmers: checked like the first one; returns [{name,birth,sex}] or null with the errors shown
+function suExtra(){if(!suGU())return[];let ok=true;const out=[],names=[($('f-name').value||'').trim().toLowerCase()];
+  suCards().forEach(c=>{const name=c.querySelector('.sx-name').value.trim(),m=c.querySelector('.sx-mon').value,y=c.querySelector('.sx-year').value,sex=(c.querySelector('input[type=radio]:checked')||{}).value,e=[];
+    if(!name)e.push('Add a name, or a nickname.');else if(names.includes(name.toLowerCase()))e.push(`${name} is on the list twice. Use a nickname or a last initial.`);
+    if(!m||!y)e.push('Pick the month and year they were born.');else{const a=ageAt(`${y}-${m}`,T);if(a<5||a>19)e.push(`That makes them ${a}. Shark Chase is set up for swimmers aged 5 to 19.`)}
+    if(!sex)e.push('Choose boys or girls standards.');c.querySelector('.sx-err').textContent=e.join(' ');if(e.length)ok=false;names.push(name.toLowerCase());out.push({name,birth:`${y}-${m}`,sex})});
+  return ok?out:null}
 $('setup').addEventListener('submit',e=>{e.preventDefault();
   const name=$('f-name').value.trim(),birth=$('f-birth').value,sex=(document.querySelector('input[name=sex]:checked')||{}).value;
   let ok=true;err('e-name');err('e-birth');err('e-sex');
@@ -357,9 +394,13 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
     if(bad.length){err('e-cuts',`Check the time for ${bad.join(', ')}. Use minutes:seconds.hundredths, like 1:05.20, or seconds like 27.40.`);ok=false}
     else if(!Object.keys(cuts).length){err('e-cuts','Enter at least one time, or choose "None" above.');ok=false}
     else customCuts={label:$('f-cutname').value.trim()||'State cut',cuts}}
-  if(!ok){const f=document.querySelector('.err:not(:empty)');if(f)f.previousElementSibling?.focus?.();return}
+  const extra=suExtra();if(!extra)ok=false;
+  if(!ok){const f=document.querySelector('#setup .err:not(:empty)');if(f){f.previousElementSibling?.focus?.();f.scrollIntoView({block:'center'})}return}
   const prev=load()||{rows:[],goals:[],schedule:[]};
   const s={...prev,v:1,profile:{name,birth,sex,state:$('f-state').value,customCuts:customCuts||prev.profile?.customCuts||null,course:'SCY',target:$('f-target').value,sharks:CS.map(c=>({id:c.id,label:c.label,cuts:{...c.cuts}})),beastPct:prev.profile?.beastPct||3,created:prev.profile?.created||new Date().toISOString(),u:Date.now()}};
+  if(extra.length){s.sid=s.sid||newSid();const o={},order=[s.sid],col={[s.sid]:0};   // SETUP-09: everyone else waits in sharkchase.others (TEAM-02)
+    extra.forEach((x,k)=>{const d={v:1,sid:newSid(),profile:{...s.profile,name:x.name,birth:x.birth,sex:x.sex,sharks:s.profile.sharks.map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString()},rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0};o[d.sid]=d;order.push(d.sid);col[d.sid]=k+1});
+    othersSave(o);teamSave({...teamGet(),order,col,next:order.length})}
   if(!save(s))err('e-restore','This browser is blocking storage, so the setup could not be saved. Try turning off private browsing.');
   DEV.view=who;saveDev();applyView();afterSetup(s)});
 // a backup, or a sync file / text from the other phone: both carry the profile and everything else
