@@ -231,7 +231,56 @@ badger_c=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class
 <g stroke="#fff6c0" stroke-width="6" stroke-linecap="round"><path d="M30 90 l40 30 M370 90 l-40 30 M200 30 v34 M110 46 l18 30 M290 46 l-18 30"/></g>
 </svg>'''
 
+# ---------- Grizzly swimming: freestyle, side on, breathing toward you ----------
+import gen
+_b=gen.bear
+_bd=_b[:_b.index('</defs>')]
+_bh=_b[_b.index('<!-- head -->'):_b.index('<!-- goggles pushed up')]
+_bh+=f"""<!-- goggles on, over the eyes -->
+<path d="M136 142 C160 136 240 136 264 142" fill="none" stroke="{O}" stroke-width="8"/>
+<rect x="148" y="129" width="40" height="24" rx="11" fill="#ffd166" fill-opacity=".5" stroke="{O}" stroke-width="5"/><rect x="212" y="129" width="40" height="24" rx="11" fill="#ffd166" fill-opacity=".5" stroke="{O}" stroke-width="5"/>
+<path d="M156 135 l10 -2 M220 135 l10 -2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M144 124 L188 136 M256 124 L212 136" stroke="{O}" stroke-width="10"/>"""
+_drop=lambda x,y,r=1:f'<path d="M{x} {y} c{-6*r:.0f} {9*r:.0f} {-6*r:.0f} {15*r:.0f} 0 {15*r:.0f} c{6*r:.0f} 0 {6*r:.0f} {-6*r:.0f} 0 {-15*r:.0f}Z"/>'
+_under=f"""<path d="M30 352 C60 334 200 330 300 346 C330 360 330 384 300 394 C200 410 60 404 30 388Z" fill="#3b2312"/>
+<path d="M280 372 C320 374 360 378 410 382 L410 398 C360 396 320 394 280 392Z" fill="#3b2312"/>
+<path d="M44 366 C14 354 -4 344 -20 336 L-20 356 C0 364 20 376 40 386Z M44 384 C14 396 -4 408 -20 418 L-20 400 C0 392 20 380 40 372Z" fill="#3b2312"/>"""
+bear_swim=f"""{_bd}
+  <linearGradient id="gwater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
+</defs>
+<rect width="400" height="560" fill="url(#gbg)"/>
+{gen.rays(200,190,22,'#ffe0a0',.22)}
+<rect width="400" height="560" fill="url(#gdots)" opacity=".18"/>
+<!-- the pool -->
+<path d="M-10 350 C60 340 120 358 200 348 C280 338 340 354 410 346 L410 570 L-10 570Z" fill="url(#gwater)" {ST}/>
+<rect x="-10" y="350" width="420" height="220" fill="url(#ghx)" opacity=".16"/>
+<g opacity=".45">{_under}</g>
+<path d="M-10 420 C80 410 160 428 260 416 C320 408 360 420 410 414" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
+<!-- lane rope -->
+<path d="M-10 500 L410 500" stroke="{O}" stroke-width="4"/>
+<g {ST.replace('6"','4"')}>{''.join(f'<ellipse cx="{x}" cy="500" rx="16" ry="13" fill="{c}"/>' for x,c in zip(range(0,420,34),['#e03131','#fff','#1c7ed6','#fff']*4))}</g>
+<!-- his back above the water -->
+<path d="M40 356 C90 326 190 314 252 326 L256 356Z" fill="url(#gfur)" {ST}/>
+<path d="M70 348 C110 334 160 328 210 328 L214 346Z" fill="url(#ghx)" opacity=".5"/>
+<!-- kick splash -->
+<path d="M-10 352 C-6 322 14 312 22 334 C30 306 54 302 58 330 C66 314 86 318 90 350 C60 362 20 362 -10 352Z" fill="#fff" {ST}/>
+<g fill="#fff" stroke="{O}" stroke-width="3.5">{_drop(20,280)}{_drop(56,262,.8)}{_drop(84,292,.7)}</g>
+<!-- recovering arm: high elbow, reaching over the head -->
+<path d="M200 344 C182 290 166 200 160 130 C160 104 196 98 204 122 C214 190 230 280 252 338Z" fill="url(#gfur)" {ST}/>
+<path d="M186 300 C176 240 170 180 170 140" fill="none" stroke="#c99a66" stroke-width="4" opacity=".8"/>
+<g transform="translate(284 270) rotate(22) scale(1.08) translate(-200 -150)">{_bh}</g>
+<path d="M164 116 C226 104 300 120 360 156 L348 196 C292 172 232 156 176 152Z" fill="url(#gfur)" {ST}/>
+<path d="M190 124 C240 118 300 132 344 156" fill="none" stroke="#c99a66" stroke-width="4" opacity=".8"/>
+<path d="M344 158 C358 144 386 148 392 166 C398 184 382 202 362 200 C346 198 338 174 344 158Z" fill="#3b2312" {ST}/>
+<path d="M380 152 C394 154 404 162 410 174 M388 170 C400 176 406 186 408 198 M384 188 C392 198 394 210 392 222 M366 200 C370 212 368 224 362 234" fill="none" stroke="{O}" stroke-width="10" stroke-linecap="round"/>
+<path d="M380 152 C394 154 404 162 410 174 M388 170 C400 176 406 186 408 198 M384 188 C392 198 394 210 392 222 M366 200 C370 212 368 224 362 234" fill="none" stroke="#f4ecdb" stroke-width="5" stroke-linecap="round"/>
+<g fill="#fff" stroke="{O}" stroke-width="3.5">{_drop(250,196,.8)}{_drop(300,206,.7)}{_drop(140,170,.8)}{_drop(130,230,.7)}{_drop(110,120,.6)}</g>
+<!-- bow wave under the chin -->
+<path d="M220 356 C224 340 240 334 248 346 C258 330 280 330 286 346 C296 334 318 336 322 350 C334 340 356 344 362 358 C310 368 262 368 220 356Z" fill="#fff" {ST}/>
+<path d="M20 200 l60 10 M10 240 l50 6 M24 280 l40 4 M30 60 l50 14" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</svg>"""
+
 if __name__=='__main__':
-    for n,s in(('badger',badger),('badger_b',badger_b),('badger_c',badger_c),('turtle',turtle)):
+    for n,s in(('badger',badger),('badger_b',badger_b),('badger_c',badger_c),('bear_swim',bear_swim),('turtle',turtle)):
         open(os.path.join(HERE,n+'.svg'),'w').write(s.replace('class="avfull">','class="avfull" preserveAspectRatio="xMidYMid slice">',1))
     print('ok')
