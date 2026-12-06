@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 # The swimmer's real data and the test copy that contains it. Never commit or publish.
 private/
+node_modules/

@@ -32,6 +32,9 @@ jobs:
       - name: Build dist/
         run: python build.py
 
+      - name: Install ESLint (pinned in package-lock.json, TECH-14)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
       - name: Install Playwright + Chromium
         run: |
           pip install playwright

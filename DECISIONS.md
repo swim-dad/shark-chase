@@ -53,6 +53,7 @@ replaced IDs.
 | TECH-11 | No network use beyond the app's own site. The fonts (Barlow, Barlow Condensed) ship inside the app (free SIL Open Font License) instead of loading from Google Fonts; the look doesn't change. | Works offline from the first launch, no tracking, and setup's "nothing is sent anywhere" is true. | `app/index_src.html`, `build.py`, `sw.js` | — | to build | 2026-12-06 |
 | TECH-12 | The app is hosted from a GitHub organization, not CJ's personal account, so CJ's name isn't in the address: `<org>.github.io/shark-chase` (CJ picks the org name). CJ keeps the `csjudy` account so nobody else can take the old address. Never rename the account instead: Pages doesn't redirect, each phone's data stays under the old address, and whoever took the freed name could serve a page there that reads it. | Privacy; a plain rename would break installs and expose data. | repo settings, CLAUDE.md URLs | — | to build | 2026-12-06 |
 | TECH-13 | Move to the new address now, while only CJ and a couple of testers use the app: testers save a backup at the old address and load it at the new one; the old address shows a one-line "Shark Chase moved" note with a link, from a tiny repo kept in the `csjudy` account. No one-tap move page. | No real users yet, so a simple move is enough. | `csjudy/shark-chase` (note repo) | — | to build | 2026-12-06 |
+| TECH-14 | Every PR runs ESLint on the built app (the page's one script and `sw.js`), set to catch bugs only: an undefined or misspelled name, duplicate keys, unreachable code. Style rules stay off; an unused variable is a warning. ESLint is a dev tool pinned in `package-lock.json`, installed with install scripts off, and never ships in the app (TECH-03). | All the code runs as one script, so a typo in a name only breaks when that line runs, which the browser tests can miss. | `eslint.config.mjs`, `tests/lint.py`, `.github/workflows/pages.yml` | `lint.py` | live | 2026-12-06 |
 
 ## CHASE · The chase
 
@@ -302,7 +303,7 @@ replaced IDs.
 | SEC-02 | `SECURITY.md` holds a click-by-click checklist of the GitHub settings only CJ can change (SEC-05, SEC-06, SEC-12, SEC-13, TECH-12, TECH-13), ticked off as done, so later sessions know what's in place. | Settings are easy to forget; sessions read the repo. | `SECURITY.md` | — | live | 2026-12-06 |
 | SEC-03 | The repo stays public. The site is public either way; the code holds no secrets (TECH-09). | Pages stays free; nothing to hide in the code. | — | — | live | 2026-12-06 |
 | SEC-04 | No server, accounts, PIN or lock, or encrypting data on the phone (TECH-01, SYNC-02). Security works within the current design. | A lock adds a way to get locked out and protects little beyond the phone's own lock. | — | — | live | 2026-12-06 |
-| SEC-05 | `main` is protected by a GitHub rule: changes only through a PR whose build and tests pass, no force-pushes, no deleting `main`, and no bypass for anyone, admin included (turn it off for a minute in an emergency). | Merging deploys to every phone; this makes "don't merge until CJ says so" enforced, for Claude sessions too. | repo ruleset | — | to build | 2026-12-06 |
+| SEC-05 | `main` is protected by a GitHub rule: changes only through a PR whose build and tests pass, no force-pushes, no deleting `main`, and no bypass for anyone, admin included (turn it off for a minute in an emergency). | Merging deploys to every phone; this makes "don't merge until CJ says so" enforced, for Claude sessions too. | repo ruleset | — | live | 2026-12-06 |
 | SEC-06 | CJ's GitHub login uses two-factor with an authenticator app, recovery codes saved somewhere safe, and old tokens and apps removed. | The GitHub login is the key to the app on every phone. | CJ's GitHub account | — | to build | 2026-12-06 |
 | SEC-07 | The deploy's GitHub Actions are pinned to exact commit fingerprints, and Dependabot opens a monthly PR to update them. | A hijacked action could otherwise ship code on the next deploy. | `.github/workflows/pages.yml`, `.github/dependabot.yml` | — | to build | 2026-12-06 |
 | SEC-08 | The page carries a Content Security Policy: nothing loads from or is sent to another site, and no code runs that the app didn't ship. A test fails if it's missing or loosened. Any future feature that needs a website opens it on purpose (and asks CJ). | Second line of defense if an escaping bug slips in. Doesn't guard against a bad deploy (SEC-05–07 do). | `app/index_src.html` | — | to build | 2026-12-06 |
@@ -310,7 +311,7 @@ replaced IDs.
 | SEC-10 | The Sync screen has a line under Send: "Only send this to your own family's phones. It has Sam's swims and meet schedule." It names every swimmer on the phone (TEAM). | Sending is the one place a family hands its data to someone; meet times and places are the sensitive part (SEC-01). | `#sync` in main.html | — | to build | 2026-12-06 |
 | SEC-11 | Backup file names keep the swimmer's name (`shark-chase-backup-Sam-….json`). | The name is inside the file anyway; families with two swimmers can tell backups apart. | `m-export` in main.js | — | live | 2026-12-06 |
 | SEC-12 | Real names never reach the public repo: CJ keeps a private word list (names, school, club, town) as a GitHub secret, and every PR's check fails if a word appears in the changes, without printing the word. `tools/private_words.py`, run on CJ's computer, drafts the list from `private/`; CJ edits it. Anything another family sends CJ goes in `private/`, so the next run picks up their words. GitHub secret scanning and push protection are on. | TECH-09 relied on care; cloud sessions never see `private/`. Other families' data stays on their phones and only reaches the repo if they send it to CJ. | `.github/workflows/pages.yml`, `tools/private_words.py`, repo secret | — | to build | 2026-12-06 |
-| SEC-13 | GitHub private vulnerability reporting is on, and `SECURITY.md` says how to report a problem. | A public issue would tell everyone how to attack the app before it's fixed. Free. | repo settings, `SECURITY.md` | — | to build | 2026-12-06 |
+| SEC-13 | GitHub private vulnerability reporting is on, and `SECURITY.md` says how to report a problem. | A public issue would tell everyone how to attack the app before it's fixed. Free. | repo settings, `SECURITY.md` | — | live | 2026-12-06 |
 | SEC-14 | Claude sessions never add a connection to another site, an outside script or library, loosen the page rule (SEC-08) or widen the deploy's permissions without asking CJ first. | Keeps SEC-05–08 from being quietly undone by a "small fix". | CLAUDE.md | — | live | 2026-12-06 |
 
 ## VIEW · Swimmer and grown-up view
@@ -417,6 +418,12 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | SYNC-06 | Sync is a pill in the app bar on every screen (in the sidebar on a computer) that opens the Sync screen: send and receive changes, plus "This phone" (name, access level, view, VIEW-05/07). More keeps a link to it. | SYNC-16 | 2026-12-06 |
 
 ## Log
+
+### 2026-12-06 · Code checks: ESLint, review before a PR, repo settings
+- PR: https://github.com/swim-dad/shark-chase/pull/46
+- Added: TECH-14 (CJ asked for it)
+- Changed: SEC-13 and SEC-05 to build → live (private vulnerability reporting is on; the `main` ruleset requires `build`)
+- Working rule (CLAUDE.md): sessions run `/code-review` on the branch before opening a PR.
 
 ### 2026-12-06 · Several swimmers: Team comparisons and grown-up setup
 - PR: https://github.com/swim-dad/shark-chase/pull/44

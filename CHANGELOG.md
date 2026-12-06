@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 46 · 2026-12-06 · silent
+- ESLint on the built app in every PR check (TECH-14); sessions run /code-review before a PR; SECURITY.md ticks (SEC-05, SEC-13 live). No app changes.
+
 ## 44 · 2026-12-06 · normal
 - App: Grown-up view: Team now compares your swimmers, across all events or one event at a time.
 - App: Setting up as a grown-up? Add all your swimmers at once.
