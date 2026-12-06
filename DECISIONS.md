@@ -285,6 +285,7 @@ replaced IDs.
 | REL-19 | When the app comes back to the screen and a newer version is out, a small yellow bar shows "New version ready · Update"; tapping it reloads, then What's new shows as usual. No automatic reload. | iPhones keep Home Screen apps alive for days; an automatic reload could wipe a half-typed time. | `checkUpdate()`, `#updbar`, `sw_src.js` (`APPVER`) | `release_notes.py` | live | 2026-12-05 · #27 |
 
 | REL-20 | The What's new card is the first Home notice, before unsent swims, backup, things to check and birthday (HOME-21). New GOATs and the meet prompt no longer compete with it: they're in the hero. | GOATs and the meet prompt moved to the hero (HOME-15, HOME-16). | `NOTICES` | `release_notes.py` | live | 2026-12-05 · #22 |
+| REL-21 | The repo moved from csjudy/shark-chase to swim-dad/shark-chase on Dec 6, 2026, and PR numbers (so versions, REL-02) started over: the old repo's last was Version 35, the new one's first was Version 1. A `#N` from before the move (#22–#37 in this file, CHANGELOG.md, commits and code comments) is a csjudy/shark-chase PR; from #1 (several swimmers, stage 1) on, it's swim-dad/shark-chase. Old #37 was reopened as #2, then closed when #1 (the same work) merged. Phones still update, because new versions are found by changelog order and unknown numbers (REL-16, REL-18/19), not by size. To decide before new PR #22: new numbers then repeat old changelog entries (22, 27–36), which the changelog check refuses. Noted while building, please confirm. | GitHub numbers PRs per repo. | `CHANGELOG.md`, `isNewer()` | `release_notes.py` | live | 2026-12-06 · #4 |
 
 ## VIEW · Swimmer and grown-up view
 
@@ -388,6 +389,10 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | SYNC-06 | Sync is a pill in the app bar on every screen (in the sidebar on a computer) that opens the Sync screen: send and receive changes, plus "This phone" (name, access level, view, VIEW-05/07). More keeps a link to it. | SYNC-16 | 2026-12-06 |
 
 ## Log
+
+### 2026-12-06 · Repo moved, PR numbers start over
+- PR: https://github.com/swim-dad/shark-chase/pull/4
+- Added: REL-21 (noted while building, please confirm). Open question for CJ: how to number versions once new PRs reach #22.
 
 ### 2026-12-06 · Several swimmers, stage 1: storage, switcher, Team screen
 - PR: https://github.com/swim-dad/shark-chase/pull/1

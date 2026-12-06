@@ -32,6 +32,10 @@ tests as a check without deploying. `dist/` stays out of git. `index.html` and `
 (`sw.js` carries the version hash that makes phones fetch the new page, plus `APPVER`, the version number). Phones update
 the next time the app opens online; an app left open gets a "New version ready" bar when it comes back (REL-19).
 
+PR numbers started over when the repo moved from csjudy/shark-chase (Dec 6, 2026): `#22`–`#37` in CHANGELOG.md,
+DECISIONS.md, commits and comments are csjudy/shark-chase PRs; from `#1` on they're swim-dad/shark-chase (REL-21). New PR
+`#22` will repeat an old changelog number, which `tools/changelog.py` refuses: settle numbering with CJ before then.
+
 This repo is public: never commit real swimmer data, names, schools or meet schedules. Tests, fixtures and
 `docs/screens/` use made-up swimmers (Sam, Alex) and sample meets.
 
