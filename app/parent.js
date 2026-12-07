@@ -19,7 +19,7 @@ function applyView(){const par=PAR();document.body.dataset.view=par?'parent':'sw
   if(par){clearInterval(HTIMER);stopPool()}}
 function setView(v,quiet){v=v==='parent'?'parent':'swimmer';if(v===(DEV.view||'swimmer')){applyView();return}
   DEV.view=v;if(v==='parent'&&!DEV.parIntro)DEV.parIntro=1;saveDev();applyView();renderAll();   // 1: show the one-time line (VIEW-06)
-  if(!quiet)toast(v==='parent'?'Grown-up view is on. Switch back in More.':'Swimmer view is on.')}
+  if(!quiet)toast(v==='parent'?'Grown-up view is on. Switch back in Settings (⚙).':'Swimmer view is on.')}
 $('mv-sw').addEventListener('click',()=>setView('swimmer'));
 $('mv-par').addEventListener('click',()=>setView('parent'));
 document.addEventListener('change',e=>{if(e.target.name==='dview')setView(e.target.value)});
@@ -57,7 +57,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const ng=live.filter(o=>!goalFor(o.ev)).length;if(ng&&can)item('goals',`${ng} event${ng>1?'s have':' has'} no goal`,'Set goals ›');
   const nb=nextBday(p.birth),na=ageAt(p.birth,nb),days=Math.round((nb-T)/DAY);
   if(agFor(na)!==agNow()&&days<=120)item('bday',`${esc(p.name)} turns ${na} in ${MN[new Date(nb).getUTCMonth()]} and moves up to ${agFor(na)}. USA cuts get faster then.`);
-  const intro=DEV.parIntro===1?`<p class="ph-intro"><i class="heat-ic">${HEAT}</i><span><b>This is grown-up view: the same app without the chase. Switch back in More.</b> Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span><button type="button" class="ph-x" data-x="intro" aria-label="Close">×</button></p>`:'';
+  const intro=DEV.parIntro===1?`<p class="ph-intro"><i class="heat-ic">${HEAT}</i><span><b>This is grown-up view: the same app without the chase. Switch back in Settings (⚙ at the top).</b> Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span><button type="button" class="ph-x" data-x="intro" aria-label="Close">×</button></p>`:'';
   const list=a=>`<ul class="ph-todo">${a.map(t=>`<li><span class="ph-dot" aria-hidden="true"></span><span class="ph-tx">${t.html}</span>${t.act?`<button type="button" class="ph-go" data-go="${t.k}">${t.act}</button>`:''}${t.x?`<button type="button" class="ph-x${t.x==='×'?'':' ph-xt'}" data-x="${t.k}" aria-label="${t.x==='×'?'Close':esc(t.x)}">${esc(t.x)}</button>`:''}</li>`).join('')}</ul>`;
   // To do and progress are big buttons with a count, closed until tapped (VIEW-31)
   const fold=(id,name,a,none)=>a.length?`<details class="ph-card ph-fold ph-f-${id}" id="ph-${id}"${PARSTR[id]?' open':''}><summary><span class="ph-fn">${name}</span><b class="ph-cnt">${a.length}</b><i class="ph-chev" aria-hidden="true">›</i></summary>${list(a)}</details>`

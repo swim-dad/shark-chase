@@ -203,11 +203,11 @@ __LAUNCH_STAGE__
     </div>
     <div class="su-have"><p class="su-h">Already use Shark Chase?</p>
     <details class="joinbox" id="join-box"><summary><b>Joining from another phone?</b> Load their file instead of setting up.</summary>
-      <p class="hint">On the phone that already has Shark Chase, go to <b>More → Sync</b> and tap <b>Send my changes</b>. Send the file to this phone by Messages or AirDrop, save it to Files, then load it here.</p>
+      <p class="hint">On the phone that already has Shark Chase, tap <b>Sync</b> at the top and tap <b>Send my changes</b>. Send the file to this phone by Messages or AirDrop, save it to Files, then load it here.</p>
       <div class="field whofield" role="radiogroup" aria-labelledby="l-jwho"><span class="legend" id="l-jwho">Who uses this phone?</span>
       <label class="who"><input type="radio" name="jwho" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
       <label class="who"><input type="radio" name="jwho" value="parent"><span><b><i class="heat-ic"></i>Grown-up</b>The same app, plainer: goals, meets and results, without the game.</span></label>
-      <p class="hint">You can do everything in either view and switch anytime in More.</p>
+      <p class="hint">You can do everything in either view and switch anytime in Settings.</p>
       <p class="err" id="e-jwho"></p></div>
       <label class="btn pri" for="f-restore" id="f-joinfile" style="display:flex;align-items:center;justify-content:center">Load their file</label>
       <div class="field" style="margin-top:12px"><label for="f-joincode">Or paste the text they sent</label><textarea id="f-joincode" rows="2" placeholder="Starts with SHARKCHASE…" autocomplete="off"></textarea></div>
@@ -228,10 +228,10 @@ __LAUNCH_STAGE__
     <div class="field whofield" role="radiogroup" aria-labelledby="l-who"><span class="legend" id="l-who">Who uses this phone?</span>
       <label class="who"><input type="radio" name="who" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
       <label class="who"><input type="radio" name="who" value="parent"><span><b><i class="heat-ic"></i>Grown-up</b>The same app, plainer: goals, meets and results, without the game.</span></label>
-      <p class="hint">You can do everything in either view and switch anytime in More.</p>
+      <p class="hint">You can do everything in either view and switch anytime in Settings.</p>
       <p class="err" id="e-who"></p></div>
     <p class="su-sec" id="su-sec2">2 · The swimmer</p>
-    <p class="hint su-whohint" id="su-whohint" hidden>Add your swimmer. Have more than one, or coach a team? Add everyone now, or later from Team. You'll switch between them with a tap.</p>
+    <p class="hint su-whohint" id="su-whohint" hidden>Add your swimmer. Have more than one, or coach a team? Add everyone now, or later from Swimmers. You'll switch between them with a tap.</p>
     <div class="su-grid su-swc" id="su-sw1">
     <div class="field"><label for="f-name">Swimmer's name</label>
       <input id="f-name" autocomplete="off" placeholder="What should the app call them?" maxlength="30">
@@ -441,7 +441,7 @@ $('l-go').addEventListener('click',()=>{
   L.classList.add('go');setTimeout(()=>{const o=$('onb');o.style.zIndex='19';showOnb(INTRO_DONE);L.classList.add('out')},1050);setTimeout(()=>{L.hidden=true;$('onb').style.zIndex=''},1400)});
 let INTRO_DONE=enterApp;
 function toOnb(){L.hidden=true;showOnb(INTRO_DONE)}
-// More > Replay the intro: plays the launch screen and walkthrough again, then back to More. Nothing is erased.
+// Settings > Replay the intro: plays the launch screen and walkthrough again, then back to More. Nothing is erased.
 function replayIntro(){INTRO_DONE=()=>{INTRO_DONE=enterApp;document.body.style.overflow='';const b=$('m-replay');b&&b.focus({preventScroll:true})};
   L.classList.remove('go','out');L.hidden=false;document.body.style.overflow='hidden'}
 document.addEventListener('click',e=>{if(e.target.closest('#m-replay'))replayIntro()});

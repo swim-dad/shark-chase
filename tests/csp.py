@@ -45,7 +45,7 @@ with sync_playwright() as p:
     ctx.on('request',lambda r:away.append(r.url) if not r.url.startswith((BASE,'data:','blob:')) else None)
     pg.goto(BASE);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
     pg.click('#f-sample');pg.wait_for_timeout(900)
-    for hsh in ('#home','#add','#races','#meets','#more','#sync','#goals'):
+    for hsh in ('#home','#add','#races','#meets','#more','#sync','#goals','#team','#news'):
         pg.goto(BASE+hsh);pg.wait_for_timeout(500)
     ev=pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).rows.map(r=>r.event).find(e=>!/Relay/.test(e))")
     pg.goto(BASE+'#event/'+ev.replace(' ','%20'));pg.wait_for_timeout(700)

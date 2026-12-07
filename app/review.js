@@ -97,7 +97,7 @@ function buildPlan(files){
 // which swimmer on this phone a file's swimmer is (SYNC-07/08, TEAM-12, TEAM-14)
 function matchSw(fs,f,P){const r=roster(),p=fs.profile;if(!p)return S.sid;   // an old race list: into the open swimmer
   let hit=fs.sid&&r.find(x=>x.sid===fs.sid);
-  if(!hit&&fs.sid&&(teamGet().removed||{})[fs.sid]){P.skipped.push(`Skipped ${p.name} (removed from this phone). To add ${p.name} back, open Team, tap Add a swimmer, then From a file.`);return''}
+  if(!hit&&fs.sid&&(teamGet().removed||{})[fs.sid]){P.skipped.push(`Skipped ${p.name} (removed from this phone). To add ${p.name} back, open Swimmers, tap Add a swimmer, then From a file.`);return''}
   const same=x=>x.p.birth===p.birth&&String(x.p.name||'').trim().toLowerCase()===String(p.name).trim().toLowerCase();
   if(!hit){const m=r.filter(same);if(m.length===1)hit=m[0];else if(r.length===1&&f.swimmers.length===1&&(!fs.sid||r[0].p.birth===p.birth))hit=r[0]}
   if(!hit){P.away.push(p.name);return''}
@@ -221,7 +221,7 @@ function planSummary(P,cnt){const r=roster(),nm=sid=>sid==='team'?'Team meets':(
   if(P.calls.length)s+=` You made ${P.calls.length} call${P.calls.length>1?'s':''}.`;
   if(P.dup)s+=` Skipped ${P.dup} already here.`;if(P.bad)s+=` Skipped ${P.bad} that couldn't be read.`;
   if(P.notes.length)s+=' '+P.notes.slice(0,3).join(' ')+(P.notes.length>3?` And ${P.notes.length-3} more.`:'');
-  P.away.forEach(n=>{s+=P.files.length===1&&P.files[0].swimmers.length===1?` This file is for ${n}, who isn't on this phone, so nothing was loaded. To add ${n}, open Team, tap Add a swimmer, then From a file.`:` This file also has ${n}, who isn't on this phone. Skipped.`});   // SYNC-08
+  P.away.forEach(n=>{s+=P.files.length===1&&P.files[0].swimmers.length===1?` This file is for ${n}, who isn't on this phone, so nothing was loaded. To add ${n}, open Swimmers, tap Add a swimmer, then From a file.`:` This file also has ${n}, who isn't on this phone. Skipped.`});   // SYNC-08
   P.skipped.forEach(t=>s+=' '+t);
   if(P.newer)s+=` ${P.files.find(f=>f.ver===P.newer)?.label||'The other phone'} has a newer Shark Chase (Version ${P.newer}). Open the app online to update.`;   // REL-18
   return s.trim()}

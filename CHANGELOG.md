@@ -24,6 +24,12 @@ on top of anything that merged meanwhile and set the date to the merge day.
 ## 45 · 2026-12-07 · silent
 - Security build: fonts inside the app, no Google Fonts (TECH-11); page rule (CSP) with its test (SEC-08); actions and Playwright pinned, monthly Dependabot (SEC-07); word check for real names (SEC-12).
 
+## 51 · 2026-12-07 · normal
+- App: New tabs: Home, Goals, Add, Meets and Swimmers. They're the same whether you have one swimmer or five.
+- App: Results are in Meets now, under Coming up | Results. Settings is behind the ⚙ at the top.
+- App: Got more than one swimmer? Tap the name at the top to switch, or open Swimmers to see everyone.
+- NAV-05, NAV-06, TEAM-17, TEAM-18: Swimmers tab holds details and Shark times; the chip opens a switch menu.
+
 ## 52 · 2026-12-07 · big · goals
 Title: New beasts!
 - App: Meet Honey the honey badger and Turtle the sea turtle. Pick one as the beast for any event when you set its goal.
