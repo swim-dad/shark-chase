@@ -244,7 +244,7 @@ details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding
   .tabbar a[href="#add"]:hover{background:#ffe08a}
   .tabbar a[href="#add"] svg{background:none;color:inherit;padding:0;width:22px;height:22px;margin:0}
   .tabbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .side-next{display:block;position:absolute;left:16px;right:16px;top:420px;background:rgba(255,255,255,.10);border-radius:12px;padding:12px 14px}
+  .side-next{display:block;position:absolute;left:16px;right:16px;top:440px;background:rgba(255,255,255,.10);border-radius:12px;padding:12px 14px}
   .side-next[hidden]{display:none}
   .sn-k{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffd166}
   .sn-m{margin:4px 0 0;font-weight:700;font-size:16px}.sn-d{margin:2px 0 0;font-size:14px;color:#d6e4f2}
@@ -417,3 +417,21 @@ body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* 
 .tpr-f{grid-column:2/-1;font-size:13px;color:var(--mute)}.tpr-f:empty{display:none}
 .bnote[hidden]{display:none!important}
 .bnote{border:0;border-left:4px solid var(--gold);color:var(--ink);display:block;width:100%;text-align:left;font:inherit;cursor:pointer;margin:0 0 12px}
+/* NAV-05: settings gear in the app bar, the swimmer switch menu, Meets' Coming up | Results */
+.ab-in{position:relative}
+.ab-set{display:inline-grid;place-items:center;align-self:center;flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
+.ab-set svg{width:19px;height:19px}.ab-set:hover{background:rgba(255,255,255,.22)}.ab-set[aria-current]{background:#ffd166;color:#06090f}
+.ab-set:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ab-menu{position:absolute;z-index:30;min-width:220px;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px 0;font-size:16px}
+.ab-menu[hidden]{display:none}
+.ab-menu button,.ab-menu a{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:44px;padding:8px 14px;border:0;background:none;font:inherit;font-weight:600;color:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.ab-menu button:hover,.ab-menu a:hover{background:var(--card)}.ab-menu [aria-current]{background:var(--card)}.ab-menu b{margin-left:auto;color:var(--blue)}
+.ab-menu a{border-top:1px solid var(--line);color:var(--blue);margin-top:4px}
+.mr-seg{margin:6px 0 16px}
+.mr-seg a{display:grid;place-items:center;font-weight:600;min-height:44px;border-radius:8px;color:var(--mute);text-decoration:none}
+.mr-seg a[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tm-me{margin-top:18px}
+@media(min-width:1024px){.ab-set{display:none}
+  .tm-me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}.tm-me>.panel{margin:0}}
+.appbar:has(.ab-menu:not([hidden])){z-index:9}
+.tabbar a.tb-set{display:none}@media(min-width:1024px){.tabbar a.tb-set{display:flex}}

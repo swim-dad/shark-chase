@@ -21,6 +21,12 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 51 · 2026-12-07 · normal
+- App: New tabs: Home, Goals, Add, Meets and Swimmers. They're the same whether you have one swimmer or five.
+- App: Results are in Meets now, under Coming up | Results. Settings is behind the ⚙ at the top.
+- App: Got more than one swimmer? Tap the name at the top to switch, or open Swimmers to see everyone.
+- NAV-05, NAV-06, TEAM-17, TEAM-18: Swimmers tab holds details and Shark times; the chip opens a switch menu.
+
 ## 52 · 2026-12-07 · big · goals
 Title: New beasts!
 - App: Meet Honey the honey badger and Turtle the sea turtle. Pick one as the beast for any event when you set its goal.

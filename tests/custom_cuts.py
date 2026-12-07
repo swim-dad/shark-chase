@@ -35,6 +35,6 @@ with sync_playwright() as p:
     pr=pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).profile");print('saved:',pr['target'],pr['sharks'])
     pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.set_input_files('#m-import',ROWS);pg.wait_for_timeout(400)
     pg.goto(URL+'#event/100%20Free');pg.wait_for_timeout(600);print('status:',pg.inner_text('#e-status'),'| ladder:',pg.inner_text('#e-ladder').replace('\n',' '));pg.screenshot(path=OUT+'/cs_event.png')
-    pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.evaluate("document.getElementById('m-std').scrollIntoView()");pg.wait_for_timeout(200);print('std head:',pg.inner_text('#m-std tr'));print('home:',pg.evaluate("document.getElementById('home-std').textContent"))
-    pg.goto(URL+'#more');pg.wait_for_timeout(400);print('more facts:',pg.inner_text('#m-facts').replace('\n',' | ')[:200])
+    pg.goto(URL+'#team');pg.wait_for_timeout(300);pg.evaluate("document.getElementById('m-std').scrollIntoView()");pg.wait_for_timeout(200);print('std head:',pg.inner_text('#m-std tr'));print('home:',pg.evaluate("document.getElementById('home-std').textContent"))
+    pg.goto(URL+'#team');pg.wait_for_timeout(400);print('more facts:',pg.inner_text('#m-facts').replace('\n',' | ')[:200])
     print(errs)
