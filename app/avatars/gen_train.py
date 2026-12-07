@@ -80,7 +80,7 @@ ph=gen_more.badger
 ph=cut(ph,'<!-- lightning: pure intensity -->','<!-- starting block -->')
 ph=ph.replace('<circle cx="170" cy="186" r="26" fill="url(#hfxglow)"/><circle cx="230" cy="186" r="26" fill="url(#hfxglow)"/>','')
 ph=cut(ph,'<path d="M164 216 C178 212','</svg>',f'<path d="M174 228 C188 222 212 222 226 228" fill="none" stroke="{O}" stroke-width="5" stroke-linecap="round"/><path d="M216 226 L219 236 L223 225Z" fill="#fff" stroke="{O}" stroke-width="2" stroke-linejoin="round"/>\n')
-P={'bear':(pb,'<!-- legs -->','</svg>',False,(200,290)),'badger':(ph,'<!-- short stocky legs','</svg>',False,(200,300)),
+P={'bear':(pb,'<!-- torso -->','</svg>',False,(200,290)),'badger':(ph,'<!-- torso: black','</svg>',False,(200,300)),
    'orca':(gen.orca,'<g clip-path="url(#oup)">','</g></g>',True,(230,300)),'turtle':(gen_more.turtle,'<g transform="translate(178 320)','<!-- glide lines -->',False,(200,320))}
 def ring(cx,cy,r,frac,col):
     a0=-90;a1=a0+360*frac
