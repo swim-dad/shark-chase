@@ -26,6 +26,7 @@ with sync_playwright() as p:
     pg.click('#onb-dots button:nth-child(4)');pg.wait_for_timeout(900)
     pg.click('#onb-bk-grid .bk-card[data-k=badger]');pg.wait_for_timeout(500);pg.screenshot(path=OUT+'/onb_badger.png')
     chk('a beast card opens its page with a Beast mode tag and a hand-off',pg.is_visible('#onb-det .avslide[data-k=badger]') and pg.locator('#onb-det .av-badge.beast').count()==1 and pg.locator('#onb-det .onb-hand').count()==1)
+    chk('beast page: the aura is back on after the page opens (painted late, LOOK-13)',pg.locator('#onb-det .av-art g[filter*=aura]').count()==1 and pg.locator('#onb-det .av-art g[filter*=aura]').evaluate("e=>e.style.display!=='none'"))
     pg.click('#onb-det .onb-hand');pg.wait_for_timeout(400)
     chk('hand-off goes to the next beast',pg.locator('#onb-det .avslide[data-k=orca]').count()==1)
     pg.click('#bk-back');pg.wait_for_timeout(300);chk('All beasts closes the page',pg.is_hidden('#onb-det'))

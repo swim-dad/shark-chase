@@ -39,7 +39,7 @@ function onbBeastCards(){return ONB_BEASTS.map(([k,c,b],i)=>k?`<button type="but
 function onbDet(k){const d=$('onb-det');if(!k){d.hidden=true;d.innerHTML='';const c=document.querySelector('.bk-card[data-k="'+onbDet.k+'"]');c&&c.focus({preventScroll:true});return}
   onbDet.k=k;d.innerHTML=`<button type="button" class="bk-back" id="bk-back">‹ ${k==='shark'||k==='goat'?'Back':'All beasts'}</button>`+onbSlide(k,0).replace(/ aria-label="[^"]*"/,` aria-label="${AV[k].name}"`);
   d.querySelectorAll('img[data-face]').forEach(i=>{i.src=ART[i.dataset.face+'_face']||ART[i.dataset.face]});
-  d.hidden=false;const sl=d.querySelector('.onb-slide');sl.scrollTop=0;d.querySelector('.av-h').focus({preventScroll:true})}
+  auraLater(d.querySelector('.av-art'));d.hidden=false;const sl=d.querySelector('.onb-slide');sl.scrollTop=0;d.querySelector('.av-h').focus({preventScroll:true})}
 function onbSync(){document.querySelectorAll('.onb-choose').forEach(b=>{const k=b.dataset.av,on=$('f-avatar').value===k;b.textContent=on?`✓ The ${AV[k].name} is your beast`:`Choose the ${AV[k].name}`;b.setAttribute('aria-pressed',on)})}
 (function(){const tr=$('onb-track');$('onb-bk-grid').innerHTML=onbBeastCards();
   $('onb-card-shark').innerHTML=onbCard('shark','#12b5a5','Pick one for each event');$('onb-card-goat').innerHTML=onbCard('goat','#6741d9','Unlock: beat your shark');

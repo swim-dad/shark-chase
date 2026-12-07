@@ -22,8 +22,13 @@ let AVOPEN='bear';
 function setAvatar(k){$('f-avatar').value=k;document.querySelectorAll('.avcard').forEach(c=>c.setAttribute('aria-checked',c.dataset.av===k))}
 // opened from the pick sheet (a modal dialog, GOAL-10): the page moves into that dialog so it shows on top, and back after
 let AVHOME=null;
+// The beast-mode aura (LOOK-13) is an SVG filter that takes a phone up to a second to paint. Opening a beast page waited for it,
+// so the page shows first without it and the aura switches on a moment later, painted while the page is already up.
+function auraLater(box){const g=box&&box.querySelector('g[filter*="aura"]');if(!g)return;const f=g.getAttribute('filter');
+  g.removeAttribute('filter');g.style.display='none';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{if(g.isConnected){g.setAttribute('filter',f);g.style.display=''}},40)))}
 function showAv(k){const a=AV[k],o=BEASTS[(BEASTS.indexOf(k)+1)%BEASTS.length];AVOPEN=k;{const pg=$('avpage'),d=document.querySelector('dialog[open]');AVHOME=AVHOME||pg.parentNode;if(d&&pg.parentNode!==d)d.append(pg)}
-  $('av-art').innerHTML=a.art;$('av-kind').textContent=a.kind;$('av-h').textContent=a.name;$('av-tag').textContent=a.tag;
+  $('av-art').innerHTML=a.art;auraLater($('av-art'));$('av-kind').textContent=a.kind;$('av-h').textContent=a.name;$('av-tag').textContent=a.tag;
   $('av-stats').innerHTML=a.stats.map(([n,v])=>`<div class="av-stat"><span>${n}</span><span class="av-pips" role="img" aria-label="${n}: ${v} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</span></div>`).join('');
   $('av-best').innerHTML=a.best.map(e=>`<span>${e}</span>`).join('');
   $('av-pow').innerHTML=a.pow.map(([b,t])=>`<li><b>${b}:</b> ${t}</li>`).join('');

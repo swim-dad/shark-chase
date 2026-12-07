@@ -15,6 +15,7 @@ with sync_playwright() as p:
     pg.click('#e-more summary');pg.wait_for_timeout(100)  # beast settings live under the sheet's More options (GOAL-10)
     pg.screenshot(path=OUT+'/pb_planner.png')
     pg.click('#gs .avcard[data-av=orca]');pg.wait_for_timeout(300);print('page:',pg.inner_text('#av-h'),'|',pg.inner_text('#av-choose'),'| back:',pg.inner_text('#av-back'))
+    if not pg.locator('#av-art g[filter*=aura]').evaluate("e=>e.style.display!=='none'&&e.getAttribute('filter')"):errs.append('beast page: aura not switched back on')
     pg.click('#av-choose');pg.wait_for_timeout(700);print('picked:',pg.input_value('#f-avatar'))
     pg.wait_for_timeout(100)
     pg.click('#e-gsave');pg.wait_for_timeout(500)

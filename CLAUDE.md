@@ -231,6 +231,9 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
 - **Beast aura (gen_more.py `auradef()`)** outputs only the glow and wisps, not the drawing it filters: put the filter on a
   copy of the beast placed *behind* it, or the beast disappears. gen_train.py cuts the beasts out of the generated SVGs by
   text markers (`<!-- torso -->` etc.), so renaming a comment in gen.py/gen_more.py breaks the powering-up art; rerun both.
+  The aura is the slowest thing the app paints (0.3–1.4 s of raster per beast page; removing it alone takes it to ~10 ms), so
+  `auraLater()` (avatars.js) holds it back until the page is up. Measured alternatives that didn't pay off: chaining the dilations
+  (no gain), an `<img>` of the art (repaints every open), baking it to WebP (~0.5 MB more page at a sharp enough size).
 - Tests reading text styled with `text-transform` should use `text_content()`: `inner_text()` returns it uppercased.
 - Routing: `route()` must pass the **full** hash (`event/100%20Free`) to `showMain`, or reloading an event page
   lands on Home.
