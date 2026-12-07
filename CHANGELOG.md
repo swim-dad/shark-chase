@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 70 · 2026-12-07 · normal
+- App: How it works is new: three quick pages on goals, chasing the shark (watch a swimmer turn into Honey), and picking your beast.
+- App: Want to see it again? Settings → How it works.
+- Walkthrough down from five pages to three (ONB-12–17); kid art from gen_kid.py (LOOK-18); renderPool takes a lane's beast.
+
 ## 69 · 2026-12-07 · normal
 - App: Your name is now a button at the top, next to Shark Chase, even with one swimmer. Tap it to see your age group, your details, or to add a swimmer.
 - App: The meet sheet is now called the goal card. Print it from Meets.
