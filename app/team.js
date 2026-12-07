@@ -123,7 +123,7 @@ $('a-who').addEventListener('change',()=>{const sid=$('a-who').value;if(switchTo
 $('m-team').addEventListener('change',()=>{const t=teamGet();t.name=$('m-team').value.trim().slice(0,40);teamSave(t);toast(t.name?`Team name saved: ${t.name}.`:'Team name cleared.')});
 
 // ----- grown-up Team: plain stats across the team (TEAM-07, TEAM-08) -----
-// Every number is worked out the same way as that swimmer's own grown-up Home (VIEW-10): S is pointed at each swimmer
+// Every number is worked out the same way as that swimmer's own grown-up Home (VIEW-35): S is pointed at each swimmer
 // in turn (read only, nothing saved) so target(), statusOf() and sharkNow() see their profile and goals.
 let TMEV='',TMSORT='close';
 function teamStats(){const keep=S,o=othersGet(),out=[];

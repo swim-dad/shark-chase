@@ -5,7 +5,7 @@
 function PAR(){return typeof DEV!=='undefined'&&DEV.view==='parent'}
 function W(sw,par){return PAR()?par:sw}                       // swimmer words, parent words (VIEW-20)
 const poss=n=>`${n}'s`;                                       // VIEW-21: parent view names the swimmer
-const srcName=l=>l==='Your own time'?'Own time':l;            // VIEW-10: where a goal comes from
+const srcName=l=>l==='Your own time'?'Own time':l;            // VIEW-35: where a goal comes from
 // VIEW-22/23: the swim-parent joke. A heat sheet with one line highlighted, and the highlighter. No ids (it repeats).
 const HEAT='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="17" height="23" rx="1.5" fill="#fff" stroke="#06090f" stroke-width="2"/><path d="M8 9h11M8 13h11M8 21h11" stroke="#9aa6b2" stroke-width="1.6"/><rect x="7" y="15.3" width="13" height="3.4" fill="#f7f13a"/><path d="M8 17h11" stroke="#06090f" stroke-width="1.6"/><g transform="rotate(35 24 18)"><rect x="21" y="8" width="6" height="16" rx="1" fill="#f7f13a" stroke="#06090f" stroke-width="2"/><path d="M21 24l1.5 4h3l1.5-4" fill="#d8d000" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="8" width="6" height="4" fill="#06090f"/></g></svg>';
 document.querySelectorAll('.heat-ic').forEach(i=>i.innerHTML=HEAT);
@@ -31,64 +31,78 @@ const whoOf=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||'
 function joinWho(e){const w=whoOf('jwho');$('e-jwho').textContent=w?'':'Pick Swimmer or Grown-up first.';if(!w){e.preventDefault();e.stopImmediatePropagation();return}DEV.view=w;saveDev()}
 $('f-joinfile').addEventListener('click',joinWho);$('f-joingo').addEventListener('click',joinWho,true);
 
-// ----- parent Home (VIEW-09, VIEW-10, VIEW-12, VIEW-13, VIEW-17, VIEW-24, VIEW-30, VIEW-31) -----
-const PARSTR={open:false},PROGK=new Set(['made','pb','bday']);   // the swimmer's progress items (VIEW-30); PARSTR.td/.pr: which buttons are open (VIEW-31)
+// ----- parent Home (VIEW-32–36, VIEW-12, VIEW-13, VIEW-25) -----
+// Three parts, each with a big heading: Coming up (next meet, birthday, To do), Last meet (swims, new cuts), This season's goals.
+const PARSTR={open:false};   // .open: Strengths; .nog: the "no goal yet" list (stays open until reload)
+// VIEW-35: what kind of goal it is, from the shark's key: a USA standard, Sectionals or a state cut, your own cuts, your own time
+const goalKind=k=>/^c:/.test(k)?'club':k==='sect'||k==='state'?'sect':k==='time'?'own':'usa';
+const KINDS=[['usa','USA standard'],['sect','Sectionals / state'],['club','Your own cuts'],['own','Own time']];
+const gapS=g=>(Math.round(g*100)/100).toFixed(2);
 function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'),can=DEV.access!=='view',full=DEV.access==='full';
   clearInterval(HTIMER);stopPool();box.hidden=false;
   $('h-home').textContent=`${poss(p.name)} swimming`;
   const st=evs.map(ev=>{const a=good(rows,ev);return{ev,a,b:bestOf(a),l:latestOf(a)}}).map(o=>({...o,x:statusOf(o.ev,o.b)}));
   const cutoff=T-365*DAY,live=st.filter(o=>o.l.d.t>=cutoff);
   if(!evs.length){box.innerHTML=`<div class="empty"><p><b>No races yet.</b> Add ${esc(poss(p.name))} times and every event shows up here with its goal.</p>${full?'<a class="btn pri" href="#add">Add race times</a>':''}</div>`;return}
-  // every notice at once, split in two (VIEW-30): To do (things to act on) and <name>'s progress (only when there is some)
-  const td=[],pr=[];const item=(k,html,act,x)=>(PROGK.has(k)?pr:td).push({k,html,act,x});
-  const mq=meetDue();if(mq)item('meet',`Add times from <b>${esc(mq.meet)}</b>`,'Add ›','Not this one');
-  const pg=DEV.parGoat||{},made=live.filter(o=>o.x.k==='goat'&&goatsSeen()[o.ev]!==o.x.t.s&&pg[o.ev]!==o.x.t.s);   // VIEW-12: never marks them celebrated
-  if(made.length)item('made',`Made ${made.length>1?made.length+' cuts':'a cut'}: ${made.map(o=>`<b>${esc(o.ev)} ${esc(o.x.t.label)}</b>`).join(', ')} <span class="ok">✓</span>`,'','×');
-  // new bests at the latest meet (VIEW-30); × hides them until the next meet, per swimmer (teammates share meets)
-  const pi=rows.filter(r=>!r.relay&&r.s!=null&&r.d),pl=pi.reduce((m,r)=>r.d.t>m.d.t?r:m,pi[0]);
-  const pb0=pl?pi.filter(r=>r.meet===pl.meet&&r.d.t>pl.d.t-4*DAY&&r.d.t<=pl.d.t).map(r=>[r,swimTags(r,rows).find(t=>t[0]==='pb')]).filter(x=>x[1]):[];
-  const pkey=pb0.map(([r])=>r.id).join(','),pbs=(DEV.parPb||{})[S.sid]===pkey?[]:pb0;   // the key is the bests themselves, so a late one shows again
-  if(pbs.length)item('pb',`${pbs.length>1?pbs.length+' new bests':'New best'} at ${esc(pl.meet)}: ${pbs.map(([r,t])=>`<b>${esc(r.event)} ${esc(r.time)}</b> (${esc(t[1].replace('New best ',''))})`).join(', ')}`,'','×');
-  const nq=parNews();   // What's new: its own small line at the bottom of Home, not part of the progress (VIEW-13, VIEW-30)
+  // To do: things to act on, each with its button and its way out (VIEW-33, VIEW-25)
+  const td=[];const item=(k,html,act,x)=>td.push({k,html,act,x});
+  const mq=meetDue();if(mq)item('meet',`Add times from <b>${esc(mq.meet)}</b>`,'Add','Not this one');
+  const u=unsent(),snz=DEV.syncSnooze&&DEV.syncSnooze>Date.now();if(u&&!snz&&DEV.access!=='view')item('sync',esc(unsentTxt(u)),'Send','Later');
+  backupNotice();if(!$('home-bk').hidden)item('bk',S.lastBackup?`Time for a backup: ${S.dirty||0} change${S.dirty===1?'':'s'} since the last one.`:`Save a backup. Everything lives only on this ${/iPhone|iPad|Android/i.test(navigator.userAgent)?'phone':'device'}.`,'Back up','Next week');
+  const ck=checks().length;if(ck)item('chk',`Check ${ck} result${ck>1?'s':''}`,'Review');
+  const ng=live.filter(o=>!goalFor(o.ev));if(ng.length&&can)item('goals',`Set goals for ${ng.length} event${ng.length>1?'s':''}`,'Set goals');
+  const nq=parNews();   // What's new: its own small line at the bottom of Home (VIEW-13)
   const wn=nq?`<p class="ph-wn"><span><b>New in Shark Chase${nq.length>1?'':` (Version ${nq[0].v})`}:</b> ${nq.flatMap(e=>e.app).slice(0,4).map(esc).join(' ')}</span><button type="button" class="ph-go" data-go="news">See all ›</button><button type="button" class="ph-x" data-x="news" aria-label="Close">×</button></p>`:'';
-  const u=unsent(),snz=DEV.syncSnooze&&DEV.syncSnooze>Date.now();if(u&&!snz&&DEV.access!=='view')item('sync',esc(unsentTxt(u)),'Send ›','Later');
-  backupNotice();if(!$('home-bk').hidden)item('bk',S.lastBackup?`Time for a backup: ${S.dirty||0} change${S.dirty===1?'':'s'} since the last one.`:`Save a backup. Everything lives only on this ${/iPhone|iPad|Android/i.test(navigator.userAgent)?'phone':'device'}.`,'Back up ›','Next week');
-  const ck=checks().length;if(ck)item('chk',`${ck} thing${ck>1?'s':''} to check in the results`,'Review ›');
-  const ng=live.filter(o=>!goalFor(o.ev)).length;if(ng&&can)item('goals',`${ng} event${ng>1?'s have':' has'} no goal`,'Set goals ›');
-  const nb=nextBday(p.birth),na=ageAt(p.birth,nb),days=Math.round((nb-T)/DAY);
-  if(agFor(na)!==agNow()&&days<=120)item('bday',`${esc(p.name)} turns ${na} in ${MN[new Date(nb).getUTCMonth()]} and moves up to ${agFor(na)}. USA cuts get faster then.`);
-  const intro=DEV.parIntro===1?`<p class="ph-intro"><i class="heat-ic">${HEAT}</i><span><b>This is grown-up view: the same app without the chase. Switch back in Settings (⚙ at the top).</b> Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span><button type="button" class="ph-x" data-x="intro" aria-label="Close">×</button></p>`:'';
-  const list=a=>`<ul class="ph-todo">${a.map(t=>`<li><span class="ph-dot" aria-hidden="true"></span><span class="ph-tx">${t.html}</span>${t.act?`<button type="button" class="ph-go" data-go="${t.k}">${t.act}</button>`:''}${t.x?`<button type="button" class="ph-x${t.x==='×'?'':' ph-xt'}" data-x="${t.k}" aria-label="${t.x==='×'?'Close':esc(t.x)}">${esc(t.x)}</button>`:''}</li>`).join('')}</ul>`;
-  // To do and progress are big buttons with a count, closed until tapped (VIEW-31)
-  const fold=(id,name,a,none)=>a.length?`<details class="ph-card ph-fold ph-f-${id}" id="ph-${id}"${PARSTR[id]?' open':''}><summary><span class="ph-fn">${name}</span><b class="ph-cnt">${a.length}</b><i class="ph-chev" aria-hidden="true">›</i></summary>${list(a)}</details>`
-    :none?`<p class="ph-card ph-fold ph-f-${id} ph-f-none"><span class="ph-fn">${name}</span><span class="ph-fz">${none}</span></p>`:'';
-  const todo=fold('td','To do',td,'Nothing right now')+fold('pr',`${esc(poss(p.name))} progress`,pr,'');
   if(nq)parNewsShown(nq);
-  // next meet
+  const intro=DEV.parIntro===1?`<p class="ph-intro"><i class="heat-ic">${HEAT}</i><span><b>This is grown-up view: the same app without the chase. Switch back in Settings (⚙ at the top).</b> Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span><button type="button" class="ph-x" data-x="intro" aria-label="Close">×</button></p>`:'';
+  // ---- Coming up (VIEW-32, VIEW-33): the next meet, the birthday, then the to-dos ----
   const m=upcomingMeets()[0];let meet='';
   if(m){const d=Math.round((m.t-T)/DAY),wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()];
-    meet=`<section class="ph-card ph-meet" aria-labelledby="ph-nm"><h3 class="ph-h" id="ph-nm">Next meet</h3><a href="#meets"><b>${esc(m.meet)} · ${wd} ${esc(shortDate(m.t))}</b><span>${[m.type,m.start,m.home===true?'home':m.home===false?'away':'',d<=0?'today':d===1?'tomorrow':`in ${d} days`].filter(Boolean).map(esc).join(' · ')}</span></a></section>`}
-  // recent swims: the latest meet (VIEW-17)
-  const ind=rows.filter(r=>!r.relay&&r.s!=null&&r.d),lt=ind.reduce((m,r)=>r.d.t>m.d.t?r:m,ind[0]);let rec='';
-  if(lt){const list=ind.filter(r=>r.meet===lt.meet&&r.d.t>lt.d.t-4*DAY&&r.d.t<=lt.d.t).sort((a,b)=>(ORDER.indexOf(a.event)+1||99)-(ORDER.indexOf(b.event)+1||99));
-    rec=`<section class="ph-card" aria-labelledby="ph-rs"><h3 class="ph-h" id="ph-rs">Recent swims</h3><p class="ph-sub">${esc(lt.meet)} · ${esc(lt.date)}</p><ul class="ph-swims">${list.map(r=>{const tg=swimTags(r,rows);
-      return`<li><a href="${evHash(r.event)}"><span class="ps-ev">${esc(r.event)}</span><b class="ps-t">${esc(r.time)}</b><span class="ps-tg">${tg.map(([k,t])=>`<i class="pt pt-${k}">${esc(t)}</i>`).join('')}</span></a></li>`}).join('')}</ul><a class="ph-more" href="#races">All results ›</a></section>`}
-  // the events table: goals first, then the rest on their default cut (VIEW-10)
-  const ordr=o=>ORDER.indexOf(o.ev);const withG=live.filter(o=>goalFor(o.ev)).sort((a,b)=>ordr(a)-ordr(b)),noG=live.filter(o=>!goalFor(o.ev)).sort((a,b)=>ordr(a)-ordr(b));
-  const tr=o=>{const g=goalFor(o.ev),sn=sharkNow(o.ev),x=o.x,made=x.k==='goat';
-    return`<tr class="${g?'':'nog'}${made?' made':''}" data-ev="${esc(o.ev)}"><th scope="row"><a href="${evHash(o.ev)}">${esc(o.ev)}</a></th><td class="n">${esc(fmt(o.b.s))}</td>
-      <td class="n">${sn?`${esc(sn.t)}<small>${esc(srcName(sn.label))}${g?'':' · no goal yet'}</small>`:'—'}</td>
-      <td class="n">${x.k==='none'?'—':made?'<span class="ok">✓ made</span>':`<span class="gap">${(Math.round(x.gap*100)/100).toFixed(2)}</span>`}</td><td>${g&&g.by?esc(shortDate(Date.parse(g.by))):'—'}</td></tr>`};
-  const table=`<section class="ph-card" aria-labelledby="ph-ev"><h3 class="ph-h" id="ph-ev">Events · ${withG.length} goal${withG.length===1?'':'s'} set</h3>
-    <table class="ph-tab"><thead><tr><th scope="col">Event</th><th scope="col">Best</th><th scope="col">Goal</th><th scope="col">To go</th><th scope="col">By</th></tr></thead><tbody>${withG.map(tr).join('')}${noG.map(tr).join('')}</tbody></table>
-    <p class="ph-foot">Tap an event for its times chart and goal.${st.length>live.length?` ${st.length-live.length} event${st.length-live.length>1?'s':''} not swum in the last year ${st.length-live.length>1?'are':'is'} in Results.`:''}</p></section>`;
-  const str=`<details class="ph-card ph-str" id="ph-str"${PARSTR.open?' open':''}><summary class="ph-h">Strengths ›</summary><div id="ph-str-in"></div></details>`;
-  box.innerHTML=intro+`<div class="ph-cols"><div class="ph-l">${todo}${meet}${rec}</div><div class="ph-r">${table}${str}</div></div>`+wn;
+    meet=`<a class="ph-meet" href="#meets"><span class="ph-when">${esc(`${wd} ${shortDate(m.t)} · ${d<=0?'today':d===1?'tomorrow':`in ${d} days`}`)}</span><b>${esc(m.meet)}</b><span>${[m.type,m.start,m.home===true?'home':m.home===false?'away':''].filter(Boolean).map(esc).join(' · ')}</span></a>`}
+  else meet=`<a class="ph-meet ph-nomeet" href="#meets"><b>No meet on the schedule</b><span>${full?'Add one in Meets ›':'Meets ›'}</span></a>`;
+  const nb=nextBday(p.birth),na=ageAt(p.birth,nb),days=Math.round((nb-T)/DAY);
+  const bday=agFor(na)!==agNow()&&days<=120?`<p class="ph-bday">${esc(p.name)} turns ${na} in ${MN[new Date(nb).getUTCMonth()]} and moves up to ${agFor(na)}. USA cuts get faster then.</p>`:'';
+  const tdh=m?`Before then <span>· ${td.length?`${td.length} thing${td.length>1?'s':''} to do`:'nothing to do'}</span>`:`To do <span>· ${td.length||'nothing right now'}</span>`;
+  const todo=`<h4 class="ph-tdh">${tdh}</h4>${td.length?`<ul class="ph-todo" id="ph-td">${td.map(t=>`<li><span class="ph-box" aria-hidden="true"></span><span class="ph-tx">${t.html}</span>${t.x?`<button type="button" class="ph-x${t.x==='×'?'':' ph-xt'}" data-x="${t.k}">${esc(t.x)}</button>`:''}<button type="button" class="ph-go" data-go="${t.k}">${t.act}</button></li>`).join('')}</ul>`:''}`;
+  const up=`<section class="ph-part ph-up" id="ph-up" aria-labelledby="ph-up-h"><h3 class="ph-sh" id="ph-up-h">Coming up</h3>${meet}${bday}${todo}</section>`;
+  // ---- Last meet (VIEW-34): every swim with its tags, a summary, then cuts made (VIEW-12) ----
+  const ind=rows.filter(r=>!r.relay&&r.s!=null&&r.d),lt=ind.reduce((a,r)=>r.d.t>a.d.t?r:a,ind[0]);let last='';
+  const pg=DEV.parGoat||{},made=live.filter(o=>o.x.k==='goat'&&goatsSeen()[o.ev]!==o.x.t.s&&pg[o.ev]!==o.x.t.s);   // VIEW-12: never marks them celebrated
+  const cuts=made.length?`<div class="ph-made" id="ph-made"><p><b>New ${made.length>1?'cuts':'cut'} made ✓</b><span>${made.map(o=>esc(`${o.ev} ${srcName(o.x.t.label)}`)).join(' · ')}</span></p><button type="button" class="ph-x" data-x="made" aria-label="Close">×</button></div>`:'';
+  if(lt){const list=ind.filter(r=>r.meet===lt.meet&&r.d.t>lt.d.t-4*DAY&&r.d.t<=lt.d.t).sort((a,b)=>(ORDER.indexOf(a.event)+1||99)-(ORDER.indexOf(b.event)+1||99)).map(r=>[r,swimTags(r,rows)]);
+    const npb=list.filter(([,t])=>t.some(x=>x[0]==='pb')).length,nmade=list.filter(([,t])=>t.some(x=>x[0]==='made')).length;
+    const chips=[`${list.length} swim${list.length>1?'s':''}`,npb&&`${npb} new best${npb>1?'s':''}`,nmade&&`${nmade} cut${nmade>1?'s':''} made`].filter(Boolean);
+    last=`<section class="ph-part" id="ph-last" aria-labelledby="ph-last-h"><h3 class="ph-sh" id="ph-last-h">Last meet</h3><p class="ph-sub">${esc(lt.meet)} · ${esc(lt.date)}</p>
+      <p class="ph-chips">${chips.map((c,i)=>`<span class="${i?'good':''}">${esc(c)}</span>`).join('')}</p>
+      <ul class="ph-swims">${list.map(([r,tg])=>`<li><a href="${evHash(r.event)}"><span class="ps-ev">${esc(r.event)}</span><b class="ps-t">${esc(r.time)}</b><span class="ps-tg">${tg.map(([k,t])=>`<i class="pt pt-${k}">${esc(t)}</i>`).join('')}</span></a></li>`).join('')}</ul>
+      <a class="ph-more" href="#races">All results ›</a>${cuts}</section>`}
+  else last=cuts;
+  // ---- This season's goals (VIEW-35): closest first, a tag for the kind of goal, made ones last, then events with no goal ----
+  const gl=live.filter(o=>goalFor(o.ev)).map(o=>({...o,sn:sharkNow(o.ev),g:goalFor(o.ev)})).filter(o=>o.sn&&o.b);
+  const todoG=gl.filter(o=>o.x.k!=='goat').sort((a,b)=>a.x.pct-b.x.pct),doneG=gl.filter(o=>o.x.k==='goat').sort((a,b)=>ORDER.indexOf(a.ev)-ORDER.indexOf(b.ev));
+  const tag=sn=>`<i class="pk pk-${goalKind(sn.key)}">${esc(srcName(sn.label))}</i>`;
+  const grow=o=>{const q=goalProgress(o.g,o.b),by=o.g.by?`<span>by ${esc(byName(o.g))}</span>`:'';
+    return`<li><a class="ph-g" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pg-top"><b class="pg-ev">${esc(o.ev)}</b>${tag(o.sn)}<b class="pg-gap">${gapS(o.x.gap)} to go</b></span>
+      <span class="gbar"><i style="width:${Math.round(q.prog*100)}%"></i></span><span class="pg-bot"><span>Best <b>${esc(fmt(o.b.s))}</b> · goal <b>${esc(o.sn.t)}</b></span>${by}</span></a></li>`};
+  const mrow=o=>`<li><a class="ph-g ph-gmade" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pg-top"><b class="pg-ev">${esc(o.ev)}</b>${tag(o.sn)}<span class="pg-best">${esc(fmt(o.b.s))}</span><b class="ok">✓ Made</b></span></a></li>`;
+  const kinds=KINDS.filter(([k])=>gl.some(o=>goalKind(o.sn.key)===k));
+  const key=kinds.length?`<p class="ph-key" aria-label="Kinds of goal">${kinds.map(([k,n])=>`<i class="pk pk-${k}">${n}</i>`).join('')}</p>`:'';
+  let nog='';
+  if(ng.length){const dl=[...new Set(ng.map(o=>{const s=sharkNow(o.ev);return s?srcName(s.label):''}).filter(Boolean))];
+    nog=`<details class="ph-nog" id="ph-nog"${PARSTR.nog?' open':''}><summary><span>${ng.length} event${ng.length>1?'s':''} with no goal yet<small>${dl.length===1?`Measured against ${esc(dl[0])} for now`:'Measured against the default cuts for now'} · Show</small></span><i class="ph-chev" aria-hidden="true">›</i></summary>
+      <ul>${ng.sort((a,b)=>ORDER.indexOf(a.ev)-ORDER.indexOf(b.ev)).map(o=>{const s=sharkNow(o.ev);return`<li><a href="${evHash(o.ev)}"><b>${esc(o.ev)}</b><span>${esc(fmt(o.b.s))}${s?` · ${esc(srcName(s.label))} ${esc(s.t)}`:''}</span>${o.x.k==='none'?'':o.x.k==='goat'?'<b class="ok">✓</b>':`<b class="pg-gap">${gapS(o.x.gap)}</b>`}</a></li>`}).join('')}</ul>
+      ${can?'<button type="button" class="ph-go" data-go="goals">Set goals ›</button>':''}</details>`}
+  const old=st.length-live.length;
+  const goals=`<section class="ph-part" id="ph-goals" aria-labelledby="ph-goals-h"><h3 class="ph-sh" id="ph-goals-h">This season's goals</h3>
+    <p class="ph-sub">${gl.length?`${gl.length} set · closest first. The colored tag is the kind of goal.`:`No goals set yet.${can?' Pick one for each event, from a USA standard to a time you choose.':''}`}</p>${key}
+    ${gl.length?`<ul class="ph-gl">${todoG.map(grow).join('')}${doneG.map(mrow).join('')}</ul>`:''}${nog}
+    ${old?`<p class="ph-foot">${old} event${old>1?'s':''} not swum in the last year ${old>1?'are':'is'} in Results.</p>`:''}
+    <details class="ph-str" id="ph-str"${PARSTR.open?' open':''}><summary>Strengths: which strokes are strongest ›</summary><div id="ph-str-in"></div></details></section>`;
+  box.innerHTML=intro+`<div class="ph-cols"><div class="ph-l">${up}${last}</div><div class="ph-r">${goals}</div></div>`+wn;
   if(PARSTR.open)renderStrengths(rows,st,$('ph-str-in'));
-  ['td','pr'].forEach(k=>{const d=$('ph-'+k);if(d)d.addEventListener('toggle',()=>PARSTR[k]=d.open)});
   $('ph-str').addEventListener('toggle',()=>{PARSTR.open=$('ph-str').open;if(PARSTR.open)renderStrengths(rows,st,$('ph-str-in'))});
-  box.onclick=e=>{const tr=e.target.closest('tr[data-ev]');if(tr&&!e.target.closest('a')){location.hash=evHash(tr.dataset.ev).slice(1);return}
-    const go=e.target.closest('[data-go]'),x=e.target.closest('[data-x]');
+  const ngd=$('ph-nog');if(ngd)ngd.addEventListener('toggle',()=>PARSTR.nog=ngd.open);
+  box.onclick=e=>{const go=e.target.closest('[data-go]'),x=e.target.closest('[data-x]');
     if(go){const k=go.dataset.go;
       if(k==='meet'){useMeet(mq);location.hash='add'}else if(k==='news'){newsDone();location.hash='news'}
       else if(k==='sync')$('s-send').click();else if(k==='bk')$('m-export').click();else if(k==='chk')location.hash='races';else if(k==='goals')openSeason()}
@@ -96,10 +110,9 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
       if(k==='intro'){DEV.parIntro=2;saveDev();renderHome()}
       else if(k==='made'){DEV.parGoat={...(DEV.parGoat||{})};made.forEach(o=>DEV.parGoat[o.ev]=o.x.t.s);saveDev();renderHome()}
       else if(k==='news'){newsDone();renderHome()}
-      else if(k==='pb'){DEV.parPb={...(DEV.parPb||{}),[S.sid]:pkey};saveDev();renderHome()}
       else if(k==='sync')$('home-sync-x').click();else if(k==='bk')$('home-bk-later').click(),renderHome();
       else if(k==='meet'){MEETQ=mq;$('home-meet-x').click()}}}}
-// a swim's plain tags: new best and a cut it made (VIEW-14, VIEW-17)
+// a swim's plain tags: new best and a cut it made (VIEW-14, VIEW-34)
 function swimTags(r,rows){const prior=bestOf(good(rows,r.event).filter(o=>o.id!==r.id&&o.d.t<r.d.lo)),t=target(r.event),out=[];
   if(!prior)out.push(['first','First swim']);else if(r.s<prior.s-.004)out.push(['pb',`New best −${(Math.round((prior.s-r.s)*100)/100).toFixed(2)}`]);
   if(t&&r.s<=t.s+.004&&(!prior||prior.s>t.s+.004))out.push(['made',`Made ${t.label==='Your own time'?'the goal':t.label}`]);
