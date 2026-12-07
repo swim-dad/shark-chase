@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="avfull" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <pattern id="ohx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V7" stroke="#06090f" stroke-width="1.6"/></pattern>
+  <pattern id="ohx2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path d="M0 0V7" stroke="#06090f" stroke-width="1.4"/></pattern>
+  <pattern id="odots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="1.9" fill="#06090f"/></pattern>
+
+  <radialGradient id="obg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#3fb3e8"/><stop offset=".45" stop-color="#0b5fa8"/><stop offset="1" stop-color="#03173a"/></radialGradient>
+  <linearGradient id="obody" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c2731"/><stop offset=".6" stop-color="#0c1116"/><stop offset="1" stop-color="#05080b"/></linearGradient>
+  <linearGradient id="obelly" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d6df"/></linearGradient>
+  <linearGradient id="ofin" x1="0" x2="1"><stop offset="0" stop-color="#05080b"/><stop offset=".6" stop-color="#1c2731"/><stop offset="1" stop-color="#2f3e4b"/></linearGradient>
+  <radialGradient id="oeye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9fbff"/><stop offset=".5" stop-color="#5fd3ff"/><stop offset="1" stop-color="#0a6ea8"/></radialGradient>
+  <linearGradient id="owater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
+<filter id="oaura" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feGaussianBlur in="d" stdDeviation="3" result="rim"/>
+  <feFlood flood-color="#bff4ff" flood-opacity=".55"/><feComposite in2="rim" operator="in" result="glow"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="a0"/><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="b0"/>
+  <feComposite in="b0" in2="a0" operator="out" result="r0"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="2" result="n0"/>
+  <feDisplacementMap in="r0" in2="n0" scale="22" xChannelSelector="R" yChannelSelector="G" result="w0"/>
+  <feOffset in="w0" dy="-3" result="o0"/><feGaussianBlur in="o0" stdDeviation=".6" result="s0"/>
+  <feFlood flood-color="#bff4ff" flood-opacity="0.95"/><feComposite in2="s0" operator="in" result="l0"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="a1"/><feMorphology in="SourceAlpha" operator="dilate" radius="9.4" result="b1"/>
+  <feComposite in="b1" in2="a1" operator="out" result="r1"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="7" result="n1"/>
+  <feDisplacementMap in="r1" in2="n1" scale="38" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+  <feOffset in="w1" dy="-8" result="o1"/><feGaussianBlur in="o1" stdDeviation=".6" result="s1"/>
+  <feFlood flood-color="#bff4ff" flood-opacity="0.7"/><feComposite in2="s1" operator="in" result="l1"/>
+  <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="a2"/><feMorphology in="SourceAlpha" operator="dilate" radius="15.4" result="b2"/>
+  <feComposite in="b2" in2="a2" operator="out" result="r2"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="12" result="n2"/>
+  <feDisplacementMap in="r2" in2="n2" scale="58" xChannelSelector="R" yChannelSelector="G" result="w2"/>
+  <feOffset in="w2" dy="-14" result="o2"/><feGaussianBlur in="o2" stdDeviation=".6" result="s2"/>
+  <feFlood flood-color="#bff4ff" flood-opacity="0.45"/><feComposite in2="s2" operator="in" result="l2"/>
+  <feMerge><feMergeNode in="glow"/><feMergeNode in="l2"/><feMergeNode in="l1"/><feMergeNode in="l0"/><feMergeNode in="l0"/></feMerge>
+</filter>
+</defs>
+<rect width="400" height="560" fill="url(#obg)"/>
+<path d="M220 250 L1120 250 L1111 378Z M220 250 L1084 504 L1039 624Z M220 250 L977 737 L900 839Z M220 250 L809 930 L707 1007Z M220 250 L594 1069 L474 1114Z M220 250 L348 1141 L220 1150Z M220 250 L92 1141 L-34 1114Z M220 250 L-154 1069 L-267 1007Z M220 250 L-369 930 L-460 839Z M220 250 L-537 737 L-599 624Z M220 250 L-644 504 L-671 378Z M220 250 L-680 250 L-671 122Z M220 250 L-644 -4 L-599 -124Z M220 250 L-537 -237 L-460 -339Z M220 250 L-369 -430 L-267 -507Z M220 250 L-154 -569 L-34 -614Z M220 250 L92 -641 L220 -650Z M220 250 L348 -641 L474 -614Z M220 250 L594 -569 L707 -507Z M220 250 L809 -430 L900 -339Z M220 250 L977 -237 L1039 -124Z M220 250 L1084 -4 L1111 122Z " fill="#bfe9ff" opacity="0.16"/>
+<rect width="400" height="560" fill="url(#odots)" opacity=".18"/>
+<!-- water -->
+<path d="M-10 470 C60 456 120 478 200 466 C280 454 340 474 410 462 L410 570 L-10 570Z" fill="url(#owater)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-10 500 C80 490 160 508 260 496 C320 488 360 500 410 494" fill="none" stroke="#9fe0ff" stroke-width="4" opacity=".6"/>
+<rect x="-10" y="470" width="420" height="100" fill="url(#ohx)" opacity=".2"/>
+<!-- the orca, breaching: what's under the surface shows faintly through the water -->
+<clipPath id="oup"><rect x="-10" y="-10" width="420" height="484"/></clipPath><clipPath id="odn"><rect x="-10" y="474" width="420" height="100"/></clipPath>
+<g clip-path="url(#odn)" opacity=".35"><g transform="translate(96 514) rotate(-55) scale(.9)">
+  <!-- tail flukes -->
+  <path d="M10 0 C-20 -20 -50 -44 -86 -58 C-74 -34 -60 -14 -48 0 C-60 14 -74 34 -86 58 C-50 44 -20 20 10 0Z" fill="#0d1218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- pectoral fin (far) -->
+  <path d="M300 30 C290 60 262 92 228 108 C258 112 296 84 320 40Z" fill="#0a0f14" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- body -->
+  <path d="M446 4 C440 -26 400 -52 330 -60 C240 -68 140 -50 60 -20 L6 -6 L6 8 C80 30 200 56 310 56 C380 56 424 40 446 14Z" fill="url(#obody)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- white belly -->
+  <path d="M424 30 C390 48 330 56 270 52 C200 48 150 36 110 22 C170 26 210 26 250 22 C300 16 350 22 380 20 C400 18 414 22 424 30Z" fill="url(#obelly)"/>
+  <!-- saddle patch -->
+  <path d="M250 -64 C220 -60 190 -54 170 -46 C196 -38 232 -40 262 -50Z" fill="#9aa9b6" opacity=".9"/>
+  <!-- dorsal fin -->
+  <path d="M250 -62 C238 -110 214 -160 172 -200 C178 -150 182 -100 176 -50Z" fill="url(#ofin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M176 -190 C186 -140 188 -96 184 -56" fill="none" stroke="#7d93a6" stroke-width="4" stroke-linecap="round"/>
+  <!-- hatching on the back -->
+  <path d="M70 -18 C150 -48 240 -62 330 -58 L330 -40 C250 -44 160 -30 90 -8Z" fill="url(#ohx)" opacity=".45"/>
+  <!-- open jaw -->
+  <path d="M448 14 C430 34 398 48 352 46 C362 30 400 18 448 14Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M448 6 C418 4 386 10 350 30 C356 40 396 34 448 16Z" fill="#7a0d18" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M444 7 L438 18 L432 6 L425 20 L418 6 L411 22 L404 8 L397 24 L390 10 L383 26 L376 13 L369 28 L362 18" fill="#fff" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M440 20 L434 12 L428 24 L421 14 L414 28 L407 18 L400 31 L393 22 L386 34 L379 26 L372 36" fill="#f2f6f8" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- scowling eye patch -->
+  <path d="M412 -26 C392 -46 352 -50 324 -38 C338 -20 376 -12 410 -16 C416 -18 416 -22 412 -26Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M418 -6 C410 -16 394 -16 388 -6 C394 2 410 2 418 -6Z" fill="url(#oeye)" stroke="#06090f" stroke-width="3.5"/>
+  <circle cx="405" cy="-6" r="3.2" fill="#06090f"/><circle cx="401" cy="-9" r="1.6" fill="#fff"/>
+  <path d="M380 -22 L424 -10" stroke="#06090f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M352 6 C366 12 380 14 394 12" fill="none" stroke="#06090f" stroke-width="3" opacity=".6"/>
+  <!-- near pectoral fin -->
+  <path d="M330 34 C326 70 306 112 268 138 C304 140 344 108 356 44Z" fill="#141b22" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M338 50 C334 80 320 106 298 124" fill="none" stroke="#5d7488" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- highlight -->
+  <path d="M300 -50 C350 -50 400 -38 430 -16" fill="none" stroke="#9fd6f0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</g></g>
+<g filter="url(#oaura)" opacity=".95"><g clip-path="url(#oup)"><g transform="translate(96 514) rotate(-55) scale(.9)">
+  <!-- tail flukes -->
+  <path d="M10 0 C-20 -20 -50 -44 -86 -58 C-74 -34 -60 -14 -48 0 C-60 14 -74 34 -86 58 C-50 44 -20 20 10 0Z" fill="#0d1218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- pectoral fin (far) -->
+  <path d="M300 30 C290 60 262 92 228 108 C258 112 296 84 320 40Z" fill="#0a0f14" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- body -->
+  <path d="M446 4 C440 -26 400 -52 330 -60 C240 -68 140 -50 60 -20 L6 -6 L6 8 C80 30 200 56 310 56 C380 56 424 40 446 14Z" fill="url(#obody)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- white belly -->
+  <path d="M424 30 C390 48 330 56 270 52 C200 48 150 36 110 22 C170 26 210 26 250 22 C300 16 350 22 380 20 C400 18 414 22 424 30Z" fill="url(#obelly)"/>
+  <!-- saddle patch -->
+  <path d="M250 -64 C220 -60 190 -54 170 -46 C196 -38 232 -40 262 -50Z" fill="#9aa9b6" opacity=".9"/>
+  <!-- dorsal fin -->
+  <path d="M250 -62 C238 -110 214 -160 172 -200 C178 -150 182 -100 176 -50Z" fill="url(#ofin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M176 -190 C186 -140 188 -96 184 -56" fill="none" stroke="#7d93a6" stroke-width="4" stroke-linecap="round"/>
+  <!-- hatching on the back -->
+  <path d="M70 -18 C150 -48 240 -62 330 -58 L330 -40 C250 -44 160 -30 90 -8Z" fill="url(#ohx)" opacity=".45"/>
+  <!-- open jaw -->
+  <path d="M448 14 C430 34 398 48 352 46 C362 30 400 18 448 14Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M448 6 C418 4 386 10 350 30 C356 40 396 34 448 16Z" fill="#7a0d18" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M444 7 L438 18 L432 6 L425 20 L418 6 L411 22 L404 8 L397 24 L390 10 L383 26 L376 13 L369 28 L362 18" fill="#fff" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M440 20 L434 12 L428 24 L421 14 L414 28 L407 18 L400 31 L393 22 L386 34 L379 26 L372 36" fill="#f2f6f8" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- scowling eye patch -->
+  <path d="M412 -26 C392 -46 352 -50 324 -38 C338 -20 376 -12 410 -16 C416 -18 416 -22 412 -26Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M418 -6 C410 -16 394 -16 388 -6 C394 2 410 2 418 -6Z" fill="url(#oeye)" stroke="#06090f" stroke-width="3.5"/>
+  <circle cx="405" cy="-6" r="3.2" fill="#06090f"/><circle cx="401" cy="-9" r="1.6" fill="#fff"/>
+  <path d="M380 -22 L424 -10" stroke="#06090f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M352 6 C366 12 380 14 394 12" fill="none" stroke="#06090f" stroke-width="3" opacity=".6"/>
+  <!-- near pectoral fin -->
+  <path d="M330 34 C326 70 306 112 268 138 C304 140 344 108 356 44Z" fill="#141b22" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M338 50 C334 80 320 106 298 124" fill="none" stroke="#5d7488" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- highlight -->
+  <path d="M300 -50 C350 -50 400 -38 430 -16" fill="none" stroke="#9fd6f0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</g></g></g>
+<g clip-path="url(#oup)"><g transform="translate(96 514) rotate(-55) scale(.9)">
+  <!-- tail flukes -->
+  <path d="M10 0 C-20 -20 -50 -44 -86 -58 C-74 -34 -60 -14 -48 0 C-60 14 -74 34 -86 58 C-50 44 -20 20 10 0Z" fill="#0d1218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- pectoral fin (far) -->
+  <path d="M300 30 C290 60 262 92 228 108 C258 112 296 84 320 40Z" fill="#0a0f14" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- body -->
+  <path d="M446 4 C440 -26 400 -52 330 -60 C240 -68 140 -50 60 -20 L6 -6 L6 8 C80 30 200 56 310 56 C380 56 424 40 446 14Z" fill="url(#obody)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- white belly -->
+  <path d="M424 30 C390 48 330 56 270 52 C200 48 150 36 110 22 C170 26 210 26 250 22 C300 16 350 22 380 20 C400 18 414 22 424 30Z" fill="url(#obelly)"/>
+  <!-- saddle patch -->
+  <path d="M250 -64 C220 -60 190 -54 170 -46 C196 -38 232 -40 262 -50Z" fill="#9aa9b6" opacity=".9"/>
+  <!-- dorsal fin -->
+  <path d="M250 -62 C238 -110 214 -160 172 -200 C178 -150 182 -100 176 -50Z" fill="url(#ofin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M176 -190 C186 -140 188 -96 184 -56" fill="none" stroke="#7d93a6" stroke-width="4" stroke-linecap="round"/>
+  <!-- hatching on the back -->
+  <path d="M70 -18 C150 -48 240 -62 330 -58 L330 -40 C250 -44 160 -30 90 -8Z" fill="url(#ohx)" opacity=".45"/>
+  <!-- open jaw -->
+  <path d="M448 14 C430 34 398 48 352 46 C362 30 400 18 448 14Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M448 6 C418 4 386 10 350 30 C356 40 396 34 448 16Z" fill="#7a0d18" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M444 7 L438 18 L432 6 L425 20 L418 6 L411 22 L404 8 L397 24 L390 10 L383 26 L376 13 L369 28 L362 18" fill="#fff" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M440 20 L434 12 L428 24 L421 14 L414 28 L407 18 L400 31 L393 22 L386 34 L379 26 L372 36" fill="#f2f6f8" stroke="#06090f" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- scowling eye patch -->
+  <path d="M412 -26 C392 -46 352 -50 324 -38 C338 -20 376 -12 410 -16 C416 -18 416 -22 412 -26Z" fill="#f2f6f8" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M418 -6 C410 -16 394 -16 388 -6 C394 2 410 2 418 -6Z" fill="url(#oeye)" stroke="#06090f" stroke-width="3.5"/>
+  <circle cx="405" cy="-6" r="3.2" fill="#06090f"/><circle cx="401" cy="-9" r="1.6" fill="#fff"/>
+  <path d="M380 -22 L424 -10" stroke="#06090f" stroke-width="9" stroke-linecap="round"/>
+  <path d="M352 6 C366 12 380 14 394 12" fill="none" stroke="#06090f" stroke-width="3" opacity=".6"/>
+  <!-- near pectoral fin -->
+  <path d="M330 34 C326 70 306 112 268 138 C304 140 344 108 356 44Z" fill="#141b22" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M338 50 C334 80 320 106 298 124" fill="none" stroke="#5d7488" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- highlight -->
+  <path d="M300 -50 C350 -50 400 -38 430 -16" fill="none" stroke="#9fd6f0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</g></g>
+<!-- splash crown where it leaves the water -->
+<path d="M40 476 C46 440 70 420 84 446 C92 406 122 392 132 434 C142 404 172 398 180 438 C190 410 222 410 226 446 C242 424 268 428 266 472 C200 490 100 494 40 476Z" fill="#fff" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 472 C110 482 200 482 250 470" fill="none" stroke="#bfe0f0" stroke-width="5"/>
+<g fill="#fff" stroke="#06090f" stroke-width="3.5">
+  <path d="M70 390 c-7 11 -7 18 0 18 c7 0 7 -7 0 -18Z"/><path d="M110 360 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M250 400 c-7 11 -7 18 0 18 c7 0 7 -7 0 -18Z"/>
+  <path d="M286 430 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/><path d="M40 430 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M168 372 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/>
+  <path d="M320 300 c-6 9 -6 15 0 15 c6 0 6 -6 0 -15Z"/><path d="M350 250 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/>
+</g>
+<path d="M300 520 l60 -8 M20 520 l50 6" stroke="#bfe9ff" stroke-width="4" opacity=".6"/>
+<!-- locked in: focus lines, the breach's speed trail, a flare in the eye -->
+<path d="M487 244 L950 224 L950 240Z M468 274 L947 317 L945 334Z M478 284 L944 343 L941 363Z M485 314 L928 425 L922 446Z M481 355 L890 533 L884 546Z M490 368 L882 550 L875 566Z M462 392 L836 632 L826 648Z M450 400 L816 662 L804 678Z M442 435 L758 732 L752 738Z M420 456 L703 784 L688 796Z M378 451 L635 834 L617 846Z M371 493 L568 874 L555 880Z M328 459 L498 905 L489 908Z M327 479 L482 910 L462 917Z M295 491 L384 937 L372 939Z M277 499 L333 945 L320 946Z M248 506 L255 950 L234 950Z M211 522 L162 944 L141 942Z M194 511 L107 935 L96 933Z M167 485 L26 913 L6 906Z M143 493 L-26 893 L-37 889Z M145 442 L-79 868 L-90 862Z M121 429 L-150 824 L-168 811Z M103 419 L-205 782 L-215 773Z M65 443 L-228 762 L-242 748Z M88 396 L-265 725 L-276 712Z M24 394 L-337 632 L-344 621Z M2 368 L-379 557 L-386 543Z M20 350 L-390 534 L-393 526Z M24 330 L-408 490 L-411 479Z M36 290 L-437 384 L-439 374Z M-22 267 L-448 299 L-449 287Z M8 240 L-450 229 L-449 215Z M1 225 L-447 189 L-446 171Z M-16 195 L-437 118 L-434 101Z M3 175 L-422 53 L-418 39Z M-5 152 L-406 5 L-401 -7Z M60 148 L-370 -74 L-363 -88Z M69 131 L-340 -127 L-331 -141Z M83 109 L-291 -194 L-280 -207Z M71 67 L-244 -246 L-233 -256Z M83 52 L-209 -279 L-195 -290Z M98 45 L-170 -310 L-163 -316Z M146 31 L-56 -379 L-46 -385Z M161 30 L-18 -397 L-6 -402Z M173 11 L28 -414 L41 -418Z M194 -5 L93 -432 L106 -435Z M212 -6 L140 -441 L157 -444Z M245 -13 L231 -450 L242 -450Z M267 10 L295 -449 L306 -448Z M300 21 L395 -435 L405 -433Z M316 18 L432 -426 L452 -420Z M348 36 L536 -389 L546 -385Z M367 38 L580 -367 L598 -357Z M381 41 L618 -345 L627 -340Z M412 40 L669 -311 L685 -299Z M430 58 L725 -265 L734 -256Z M434 103 L791 -194 L803 -179Z M463 96 L814 -165 L821 -155Z M459 132 L856 -100 L863 -88Z M499 145 L892 -30 L897 -17Z M507 162 L911 20 L914 28Z M488 212 L939 129 L943 151Z M478 238 L948 202 L949 223Z " fill="#01142b" opacity="0.5"/>
+<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M30 460 C46 380 96 290 170 220" stroke-width="9" opacity=".75"/><path d="M8 420 C24 350 64 280 118 226" stroke-width="6" opacity=".55"/>
+<path d="M62 300 l40 -56 M120 160 l34 -48 M30 250 l30 -42 M196 120 l26 -38" stroke="#bfe9ff" stroke-width="7" opacity=".85"/></g>
+<!-- glowing, locked-in eye (drawn in the orca's own coordinates) -->
+<radialGradient id="ofxglow"><stop offset="0" stop-color="#8fe9ff" stop-opacity=".9"/><stop offset=".5" stop-color="#3fc6ff" stop-opacity=".35"/><stop offset="1" stop-color="#3fc6ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ofxeye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9ff0ff"/><stop offset="1" stop-color="#1aa0e0"/></radialGradient>
+<g transform="translate(96 514) rotate(-55) scale(.9)">
+  <circle cx="403" cy="-6" r="30" fill="url(#ofxglow)"/>
+  <path d="M420 -6 C412 -17 394 -17 386 -6 C394 3 412 3 420 -6Z" fill="url(#ofxeye)" stroke="#06090f" stroke-width="3.5"/>
+  <circle cx="406" cy="-5" r="2.6" fill="#06090f"/><circle cx="403" cy="-8" r="1.8" fill="#fff"/>
+  <path d="M378 -26 L426 -9" stroke="#06090f" stroke-width="10" stroke-linecap="round"/>
+</g>
+</svg>
