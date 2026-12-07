@@ -1,6 +1,6 @@
 """Swimmer view and parent view (VIEW-01–24): setup asks who uses the phone, the switch in More / Sync / sample bar,
-the parent Home (To do, next meet, recent swims, events table), plain event page, plain goal sheet, plain results,
-What's new as a To do item, new cuts not marked celebrated, two columns on a computer, and back to swimmer view."""
+the parent Home (To do, News, next meet, recent swims, events table), plain event page, plain goal sheet, plain results,
+What's new as a News item, new cuts not marked celebrated, two columns on a computer, and back to swimmer view."""
 import os,sys,json,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 bad=[]
@@ -36,8 +36,19 @@ with sync_playwright() as p:
     check('one-time line on the first switch (VIEW-06)',pg.is_visible('.ph-intro') and "You've earned this" in pg.inner_text('.ph-intro'))
     ph=pg.inner_text('#par-home')
     check('To do, next meet, recent swims, events (VIEW-09)',all(h in ph.upper() for h in ['TO DO','NEXT MEET','RECENT SWIMS','EVENTS']),ph[:300])
-    check('cut made shows as a To do line (VIEW-12)','Made 2 cuts' in ph or 'Made a cut' in ph,ph[:400])
-    check('events without a goal are a to-do (VIEW-11)',re.search(r'\d events? ha(s|ve) no goal',ph) is not None)
+    td=pg.inner_text('#ph-td + *');nw=pg.inner_text('.ph-news') if pg.is_visible('.ph-news') else ''
+    check('cut made shows as a News line, not a to-do (VIEW-12, VIEW-30)',('Made 2 cuts' in nw or 'Made a cut' in nw) and not re.search(r'Made (a cut|\d+ cuts)',td),[td,nw])
+    check('events without a goal are a to-do (VIEW-30)',re.search(r'\d events? ha(s|ve) no goal',td) is not None,td)
+    check('News sits right under To do (VIEW-09)',pg.evaluate("document.querySelector('.ph-l').children[1]?.classList.contains('ph-news')"))
+    # the birthday line is News too (VIEW-30): turning 13 next month moves up to 13-14; birth put back after
+    b0=pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).profile.birth")
+    setb="b=>{const s=JSON.parse(localStorage.getItem('sharkchase.v1'));s.profile.birth=b;localStorage.setItem('sharkchase.v1',JSON.stringify(s))}"
+    pg.evaluate(setb,pg.evaluate("(()=>{const d=new Date();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+1);return (d.getUTCFullYear()-13)+'-'+String(d.getUTCMonth()+1).padStart(2,'0')})()"))
+    pg.reload();pg.wait_for_timeout(900)
+    nw=pg.inner_text('.ph-news') if pg.is_visible('.ph-news') else ''
+    check('birthday line is News (VIEW-30)','moves up to' in nw and 'moves up to' not in pg.inner_text('#ph-td + *'),nw)
+    pg.locator('.ph-l').screenshot(path=OUT+'/pv_todo_news.png')
+    pg.evaluate(setb,b0);pg.reload();pg.wait_for_timeout(900)
     check('no game words on parent Home (VIEW-20)',not GAME.search(ph.replace('Shark Chase','')),GAME.findall(ph))
     rows=pg.eval_on_selector_all('.ph-tab tbody tr',"t=>t.map(r=>[r.dataset.ev,r.classList.contains('nog'),r.children[2].innerText])")
     gi=[i for i,r in enumerate(rows) if not r[1]];ni=[i for i,r in enumerate(rows) if r[1]]
@@ -77,10 +88,10 @@ with sync_playwright() as p:
     vis=pg.evaluate("['res-k','res-h','res-drop','res-list'].map(i=>document.getElementById(i).textContent).join(' ')")
     check('results: no game words',not GAME.search(vis),GAME.findall(vis))
     pg.locator('#res').screenshot(path=OUT+'/pv_results.png');pg.click('#res-ok');pg.wait_for_timeout(200)
-    # What's new in parent view: a To do item, never the big page (VIEW-13)
+    # What's new in parent view: a News item, never the big page (VIEW-13)
     pg.evaluate("localStorage.setItem('sharkchase.news',JSON.stringify({seen:29}))");pg.goto(URL+'#home');pg.reload();pg.wait_for_timeout(900)
     check('no big page in parent view',not pg.is_visible('#nbig'))
-    check("What's new is a To do item",'New in Shark Chase' in pg.inner_text('#par-home'),pg.inner_text('#par-home')[:300])
+    check("What's new is a News item (VIEW-30)",pg.is_visible('.ph-news') and 'New in Shark Chase' in pg.inner_text('.ph-news'),pg.inner_text('#par-home')[:300])
     # the switch in More and on Sync (VIEW-05, VIEW-07)
     pg.click('#ab-par');pg.wait_for_timeout(400)
     check('pill opens the switch in More',pg.evaluate("location.hash")=='#more' and pg.is_visible('#m-view'))

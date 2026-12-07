@@ -31,16 +31,16 @@ const whoOf=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||'
 function joinWho(e){const w=whoOf('jwho');$('e-jwho').textContent=w?'':'Pick Swimmer or Grown-up first.';if(!w){e.preventDefault();e.stopImmediatePropagation();return}DEV.view=w;saveDev()}
 $('f-joinfile').addEventListener('click',joinWho);$('f-joingo').addEventListener('click',joinWho,true);
 
-// ----- parent Home (VIEW-09–13, VIEW-17, VIEW-24) -----
-const PARSTR={open:false};
+// ----- parent Home (VIEW-09, VIEW-10, VIEW-12, VIEW-13, VIEW-17, VIEW-24, VIEW-30) -----
+const PARSTR={open:false},NEWSK=new Set(['made','news','bday']);   // the News card's items (VIEW-30)
 function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'),can=DEV.access!=='view',full=DEV.access==='full';
   clearInterval(HTIMER);stopPool();box.hidden=false;
   $('h-home').textContent=`${poss(p.name)} swimming`;
   const st=evs.map(ev=>{const a=good(rows,ev);return{ev,a,b:bestOf(a),l:latestOf(a)}}).map(o=>({...o,x:statusOf(o.ev,o.b)}));
   const cutoff=T-365*DAY,live=st.filter(o=>o.l.d.t>=cutoff);
   if(!evs.length){box.innerHTML=`<div class="empty"><p><b>No races yet.</b> Add ${esc(poss(p.name))} times and every event shows up here with its goal.</p>${full?'<a class="btn pri" href="#add">Add race times</a>':''}</div>`;return}
-  // To do: every notice at once, each with its action (VIEW-11)
-  const td=[];const item=(k,html,act,x)=>td.push({k,html,act,x});
+  // every notice at once, split in two (VIEW-30): To do (things to do) and News (things to know, only when there are any)
+  const td=[],nw=[];const item=(k,html,act,x)=>(NEWSK.has(k)?nw:td).push({k,html,act,x});
   const mq=meetDue();if(mq)item('meet',`Add times from <b>${esc(mq.meet)}</b>`,'Add ›','Not this one');
   const pg=DEV.parGoat||{},made=live.filter(o=>o.x.k==='goat'&&goatsSeen()[o.ev]!==o.x.t.s&&pg[o.ev]!==o.x.t.s);   // VIEW-12: never marks them celebrated
   if(made.length)item('made',`Made ${made.length>1?made.length+' cuts':'a cut'}: ${made.map(o=>`<b>${esc(o.ev)} ${esc(o.x.t.label)}</b>`).join(', ')} <span class="ok">✓</span>`,'','×');
@@ -52,7 +52,9 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const nb=nextBday(p.birth),na=ageAt(p.birth,nb),days=Math.round((nb-T)/DAY);
   if(agFor(na)!==agNow()&&days<=120)item('bday',`${esc(p.name)} turns ${na} in ${MN[new Date(nb).getUTCMonth()]} and moves up to ${agFor(na)}. USA cuts get faster then.`);
   const intro=DEV.parIntro===1?`<p class="ph-intro"><i class="heat-ic">${HEAT}</i><span><b>This is grown-up view: the same app without the chase. Switch back in More.</b> Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span><button type="button" class="ph-x" data-x="intro" aria-label="Close">×</button></p>`:'';
-  const todo=`<section class="ph-card" aria-labelledby="ph-td"><h3 class="ph-h" id="ph-td">To do</h3>${td.length?`<ul class="ph-todo">${td.map(t=>`<li><span class="ph-dot" aria-hidden="true"></span><span class="ph-tx">${t.html}</span>${t.act?`<button type="button" class="ph-go" data-go="${t.k}">${t.act}</button>`:''}${t.x?`<button type="button" class="ph-x${t.x==='×'?'':' ph-xt'}" data-x="${t.k}" aria-label="${t.x==='×'?'Close':esc(t.x)}">${esc(t.x)}</button>`:''}</li>`).join('')}</ul>`:'<p class="ph-none">Nothing to do right now.</p>'}</section>`;
+  const list=a=>`<ul class="ph-todo">${a.map(t=>`<li><span class="ph-dot" aria-hidden="true"></span><span class="ph-tx">${t.html}</span>${t.act?`<button type="button" class="ph-go" data-go="${t.k}">${t.act}</button>`:''}${t.x?`<button type="button" class="ph-x${t.x==='×'?'':' ph-xt'}" data-x="${t.k}" aria-label="${t.x==='×'?'Close':esc(t.x)}">${esc(t.x)}</button>`:''}</li>`).join('')}</ul>`;
+  const todo=`<section class="ph-card" aria-labelledby="ph-td"><h3 class="ph-h" id="ph-td">To do</h3>${td.length?list(td):'<p class="ph-none">Nothing to do right now.</p>'}</section>`
+    +(nw.length?`<section class="ph-card ph-news" aria-labelledby="ph-nw"><h3 class="ph-h" id="ph-nw">News</h3>${list(nw)}</section>`:'');
   if(nq)parNewsShown(nq);
   // next meet
   const m=upcomingMeets()[0];let meet='';
@@ -92,7 +94,7 @@ function swimTags(r,rows){const prior=bestOf(good(rows,r.event).filter(o=>o.id!=
   if(!prior)out.push(['first','First swim']);else if(r.s<prior.s-.004)out.push(['pb',`New best −${(Math.round((prior.s-r.s)*100)/100).toFixed(2)}`]);
   if(t&&r.s<=t.s+.004&&(!prior||prior.s>t.s+.004))out.push(['made',`Made ${t.label==='Your own time'?'the goal':t.label}`]);
   return out}
-// What's new in parent view is a To do item, never the big page (VIEW-13); it goes after 7 days like the card (REL-09)
+// What's new in parent view is a News item, never the big page (VIEW-13); it goes after 7 days like the card (REL-09)
 function parNews(){const u=unseen();if(!u.length)return null;const n=newsGet()||{};if(n.first&&n.firstFor===u[0].v&&Date.now()-n.first>7*DAY){newsDone();return null}return u}
 function parNewsShown(u){const n=newsGet()||{};if(n.firstFor!==u[0].v){n.first=Date.now();n.firstFor=u[0].v;newsSet(n)}}
 
