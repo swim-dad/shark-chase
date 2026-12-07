@@ -24,6 +24,15 @@ on top of anything that merged meanwhile and set the date to the merge day.
 ## 49 · 2026-12-07 · silent
 - Grown-up Home: the To do list is split in two. To do keeps things to act on; cuts made, What's new and the birthday line move to a News card under it (VIEW-30, replaces VIEW-11).
 
+## 50 · 2026-12-07 · silent
+- Ledger: CJ confirmed SETUP-10, TEAM-16, SYNC-19, SYNC-20 and ADD-08.
+
+## 48 · 2026-12-07 · normal
+- App: Got a whole meet's results? Paste them in Add: names are matched to the swimmers on this phone, you check them, and every swim lands in the right swimmer.
+- App: New names from the results can be added as swimmers. Fill in their birth month afterwards for USA cuts.
+- App: The sample swimmer Nitro now has two teammates, Jet and Blaze, so you can try the Team screen.
+- Several swimmers, stage 3: paste team results (ADD-07, ADD-08), sample team (SAMPLE-06), setup's note finished (SETUP-09).
+
 ## 47 · 2026-12-07 · normal
 - App: When the same swim or goal changed on two phones, you now choose which to keep. Got files from several phones? Check them all at once.
 - App: Several swimmers on this phone? Pick who goes in the file you send. Loaded the wrong file? Undo last load is on the Sync screen.

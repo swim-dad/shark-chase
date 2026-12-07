@@ -503,7 +503,7 @@ function renderStd(){const p=P(),ag=$('m-ag').value,lv=$('m-lv').value,sc=p.stat
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 const fileTag=()=>`${P().name.replace(/[^A-Za-z0-9]+/g,'-')}-${isoToday()}`;
 // ----- routing -----
-function renderAll(){if(!S||$('main').hidden)return;applyView();meetsList();sideNext();teamUI();
+function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hidden=!P().bguess||DEV.access!=='full';meetsList();sideNext();teamUI();
   ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
 function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}if(v!=='event'&&v!=='home')stopPool();
   if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}
@@ -520,15 +520,16 @@ $('p-one').addEventListener('submit',e=>{e.preventDefault();addOne(false)});
 $('a-done').addEventListener('click',()=>{if(!BATCH)return;const b=BATCH;BATCH=null;RECENT=[];renderRecent();showResults(b.ids,b.before)});
 $('a-time').addEventListener('blur',()=>{const n=raceTime($('a-time').value);if(n.ok&&n.t)$('a-time').value=n.t});
 ['t-one','t-paste'].forEach(id=>$(id).addEventListener('click',()=>{const one=id==='t-one';$('t-one').setAttribute('aria-selected',one);$('t-paste').setAttribute('aria-selected',!one);$('p-one').hidden=!one;$('p-paste').hidden=one}));
-$('b-read').addEventListener('click',()=>{$('e-b').textContent='';const rows=parseBulk($('b-text').value,$('b-meet').value.trim(),normDate($('b-date').value));
+$('b-read').addEventListener('click',()=>{$('e-b').textContent='';if(teamRead($('b-text').value,$('b-meet').value.trim(),normDate($('b-date').value)))return;   // ADD-07
+  const rows=parseBulk($('b-text').value,$('b-meet').value.trim(),normDate($('b-date').value));
   if(!rows.length){$('e-b').textContent='No swims found. Each line needs an event (like 100 Free) and a time.';$('b-prev').hidden=true;return}
   PREV=rows.map(r=>({row:{...r,id:uid()},on:null,g:`${r.meet||''}|${r.date||''}`}));renderPrev();$('b-prev').scrollIntoView({block:'start'})});
-$('b-rows').addEventListener('change',e=>{const el=e.target;
+$('b-rows').addEventListener('change',e=>{if(TP){tpChange(e);return}const el=e.target;
   if(el.dataset.gk){const g=el.closest('.pg-h').dataset.g;PREV.forEach(p=>{if(p.g===g){p.row[el.dataset.gk]=el.value;if(p.probs.length)p.on=null}});renderPrev();return}
   const pv=el.closest('.pv');if(!pv)return;const p=PREV[+pv.dataset.i];
   if(el.type==='checkbox'){p.on=el.checked;renderPrev();return}
   p.row[el.dataset.k]=el.value;if(p.probs.length)p.on=null;renderPrev()});
-$('b-add').addEventListener('click',()=>{const add=PREV.filter(p=>p.on&&!p.probs.length).map(p=>({...p.row,id:uid()}));if(!add.length)return;
+$('b-add').addEventListener('click',()=>{if(TP){tpSave();return}const add=PREV.filter(p=>p.on&&!p.probs.length).map(p=>({...p.row,id:uid()}));if(!add.length)return;
   const before=snapBests();commit(()=>{S.rows.push(...add);RECENT.unshift(...add.map(r=>r.id))},`Added ${add.length} swim${add.length>1?'s':''}.`,true);
   PREV=[];$('b-prev').hidden=true;$('b-text').value='';location.hash='races';showResults(add.map(r=>r.id),before)});
 $('r-ev').addEventListener('change',renderRaces);$('r-q').addEventListener('input',renderRaces);
@@ -545,6 +546,7 @@ $('ed-f').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value!=='sav
   setTimeout(()=>{const b=document.querySelector(`.race[data-id="${id}"]`);if(b){b.classList.add('flash');b.focus()}},30)});
 $('ed-del').addEventListener('click',()=>{const id=EDIT,r=S.rows.find(x=>x.id===id);$('ed').close();S.goals=S.goals||[];commit(()=>{S.rows=S.rows.filter(x=>x.id!==id)},`Deleted ${r.event} ${r.time}.`,true)});
 $('m-ag').addEventListener('change',()=>{$('m-ag').dataset.touched=1;renderStd()});$('m-lv').addEventListener('change',()=>{$('m-ag').dataset.touched=1;renderStd()});
+$('h-birth').addEventListener('click',()=>{if(DEV.access==='full')$('m-edit').click()});
 $('m-edit').addEventListener('click',()=>{fill(P());$('main').hidden=true;$('app').hidden=false;$('ready').hidden=true;$('setup').hidden=false;history.replaceState(null,'',location.pathname);window.scrollTo(0,0);$('f-name').focus()});
 $('m-export').addEventListener('click',()=>{const bk={...payload({backup:true}),exported:new Date().toISOString()};   // MORE-06: every swimmer, the team, the meets
   download(`shark-chase-backup-${multi()?slugify(teamGet().name||'team'):''}${multi()?'-':''}${fileTag()}.json`,JSON.stringify(bk),'application/json');S.lastBackup=new Date().toISOString();S.dirty=0;S.backupSnooze=null;persist();renderAll();toast('Backup saved. Keep the file somewhere safe, like iCloud Drive or Google Drive.')});
