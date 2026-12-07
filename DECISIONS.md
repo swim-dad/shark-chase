@@ -19,7 +19,7 @@ replaced IDs.
 | CHASE | The chase | the shark, beast mode, GOAT, beast %, new-best stages |
 | CUTS | Time standards | USA, NY state and Sectionals cuts, your own cuts |
 | LAUNCH | Launch | the comic launch screen |
-| ONB | Walkthrough | the six-page intro after Get started |
+| ONB | Walkthrough | the five-page intro after Get started |
 | SETUP | Setup | first-run setup form |
 | NAV | Navigation | tabs, header, phone status bar |
 | HOME | Home | Home screen, notices, event cards |
@@ -64,11 +64,12 @@ replaced IDs.
 | CHASE-04 | The beast is per event: Grizzly for 50s and 100s, Orca for longer events, unless the goal picks one. | Sprint vs distance feel. | `beastFor()`, `defaultBeast()` | `per_event_beast.py` | live | 2026-12-03 · #1 |
 | CHASE-05 | An event with no goal uses the default shark from setup: your own cut set, or the state or Sectionals cut where one exists, else the USA level, else USA B. | — | `target()` | `shark_goal.py` | live | 2026-12-03 · #1 |
 | CHASE-06 | USA standards go by the swimmer's age on the meet day (10 & under, 11-12, 13-14, 15-16, 17-18), so the shark gets faster when they move up an age group. | That's how USA Swimming standards work. | `agFor()`, `ageAt()` | — | live | 2026-12-03 · #1 |
-| CHASE-07 | New bests that don't catch the shark still celebrate, with the same beast and no new characters. Still more than the beast % behind → in training (Grizzly curls a dumbbell, Orca jumps a hurdle, a meter shows how far to beast mode). Crossing into the beast % → beast mode unlocked. | Every drop deserves a moment, not only cuts. | `resHero()`, `toBeast()` | `beast_training.py` | live | 2026-12-04 · #12 |
 | CHASE-08 | Already in beast mode → the hunt: within the beast % the shark glances back, within a third of it the shark sweats, within a sixth it panics with the beast's shadow behind it (GULP!). | — | `nerves()` | `beast_training.py` | live | 2026-12-04 · #12 |
-| CHASE-09 | Beating the shark shows the GOAT screen, not a beast hero. When a results screen has several stages, it shows the strongest: unlocked, then hunt, then training. | — | `showResults()` | `beast_training.py` | live | 2026-12-04 · #12 |
+| CHASE-09 | Beating the shark shows the GOAT screen, not a beast hero. When a results screen has several stages, it shows the strongest: unlocked, then hunt, then powering up (CHASE-12). | — | `showResults()` | `beast_training.py` | live | 2026-12-04 · #12 |
 | CHASE-10 | The beast % can be set from 2% to 5% per event. | — | beast % select in `avatars/avatars.html` | `per_event_beast.py` | live | 2026-12-05 (recorded) |
 | CHASE-11 | Swimmers 19 and older use the 17-18 USA times. | Oldest USA age group. | `agFor()` | — | live | 2026-12-05 (recorded) |
+| CHASE-12 | New bests that don't catch the shark still celebrate with the event's own beast. Still more than the beast % behind → powering up: the beast, calm and locked in, inside a gold charge ring with its first wisps of light; "Your <beast> is powering up!", a meter "<event> · powering up to beast mode", and a "<beast> powering up" tag. Crossing into the beast % → beast mode unlocked. | Celebrates progress and points at the next step, without dances that feel young for teens (CJ picked it from three mocked directions). Mockups: "New best" canvas. | `resHero()`, `toBeast()`, `gen_train.py` → `*_power.svg` | `beast_training.py` | live | 2026-12-07 · #PR |
+| CHASE-13 | Four beasts to pick per event: Grizzly (the sprinter), Honey the honey badger (the fearless sprinter), Orca (the distance hunter) and Turtle the sea turtle (the long hauler). Unpicked events keep CHASE-04 (Grizzly or Orca). All four have a beast page, chase-lane art and hunt art. | More choice, and beasts girls and boys both like (LOOK-06). | `BEASTS`, `AV` in `avatars.js`, `LANEBEAST` in `chase_assets.js` | `per_event_beast.py`, `walkthrough.py` | live | 2026-12-07 · #PR |
 
 ## CUTS · Time standards
 
@@ -93,12 +94,12 @@ replaced IDs.
 
 | ID | Decision | Why | Where | Test | Status | Since |
 |---|---|---|---|---|---|---|
-| ONB-01 | After Get started: a six-page swipeable walkthrough, then setup. | — | `avatars/onb.html`, `onb.js` | `walkthrough.py` | live | 2026-12-04 · #15 |
 | ONB-02 | Page 1 "What you do": a four-step cycle with arrows and nothing in the middle: Set a goal, Swim a meet, Add your times, Celebrate your drops. | — | `onb.html` | `walkthrough.py` | live | 2026-12-04 · #15 |
-| ONB-03 | Page 2 "The chase": "The shark swims at your goal time. Beat the shark." with three real chase lanes captioned Training, Beast mode, GOAT, a "Goal 28.19" tag over each shark, and the "Gross." pooping note. | Shows the whole idea in one look. | `onbLanes()` (lane items pass `pct`, so no swimmer is needed) | `walkthrough.py` | live | 2026-12-04 · #15 |
-| ONB-04 | Then a page each for the Shark, Grizzly, Orca and GOAT: stats (the shark has Unc 5, the GOAT has Aura), BEAST MODE / GOAT tags, a hand-off card to the next character, and a lane rope under the art (vertical on a computer). | — | `ONB_TAG`, `ONB_HAND` in `onb.js` | `walkthrough.py` | live | 2026-12-04 · #15 |
-| ONB-05 | Next names the next page ("Meet the shark ›" on a computer, "Shark ›" on a phone). Back shows on computers. | — | `ONB_NEXT` | `walkthrough.py` | live | 2026-12-04 · #15 |
 | ONB-06 | More → "Replay the intro" replays the launch and walkthrough without erasing anything. | — | `#m-replay` | `replay_intro.py` | live | 2026-12-03 · #1 |
+| ONB-07 | After Get started: a five-page swipeable walkthrough (What you do, The chase, Meet the shark, Pick your beast, Become the GOAT), then setup. | Shorter, and room for four beasts without a page each. | `avatars/onb.html`, `onb.js` | `walkthrough.py` | live | 2026-12-07 · #PR |
+| ONB-08 | Page 2 "The chase": "The shark swims at your goal time. Beat the shark." with three real chase lanes captioned Powering up, Beast mode, GOAT, a "Goal 28.19" tag over each shark, and the "Gross." pooping note. | Shows the whole idea in one look. | `onbLanes()` (lane items pass `pct`, so no swimmer is needed) | `walkthrough.py` | live | 2026-12-07 · #PR |
+| ONB-09 | The shark and GOAT pages are overviews (a card plus three short points); Pick your beast shows a card for each of the four beasts. A card opens that character's full page over the walkthrough (stats: the shark has Unc 5, the GOAT has Aura; BEAST MODE / GOAT tags) with "‹ All beasts" or "‹ Back", and a hand-off card to the next one (Grizzly → Honey → Orca → Turtle → Grizzly). | — | `ONB_BEASTS`, `onbCard()`, `onbDet()`, `ONB_TAG`, `ONB_HAND` in `onb.js` | `walkthrough.py` | live | 2026-12-07 · #PR |
+| ONB-10 | Next names the next page ("Meet the shark ›" on a computer, "Shark ›" on a phone; then Beasts, GOAT, Set up). Back shows on computers. | — | `ONB_NEXT` | `walkthrough.py` | live | 2026-12-07 · #PR |
 
 ## SETUP · Setup
 
@@ -127,7 +128,6 @@ replaced IDs.
 | ID | Decision | Why | Where | Test | Status | Since |
 |---|---|---|---|---|---|---|
 | HOME-03 | A card per event: best time, a small lane, the gap to the shark, the shark's time, the latest swim, and the goal bar if there's a goal. | — | `renderHome()` | `sample_swimmer.py` | live | 2026-12-03 · #1 |
-| HOME-04 | Shark cards with a new best this season get an "In training" badge and "Xs more for <beast> mode"; beast cards add "It's sweating." or "You're on its tail." | Matches CHASE-07/08. | `renderHome()`, `seasonPBs()` | `beast_training.py` | live | 2026-12-04 · #12 |
 | HOME-07 | A notice warns before a birthday that moves the swimmer up an age group: the shark gets faster then. | Avoids a surprise when cuts change (CHASE-06). | `#home-bday` | — | live | 2026-12-03 · #1 |
 | HOME-08 | Events not swum in the last 365 days fold under "Older events". | Covers a full season plus summer. | `renderHome()` cutoff | — | live | 2026-12-05 (recorded) |
 | HOME-09 | The birthday notice (HOME-07) shows within 120 days of moving up an age group. | Enough time to chase the old cuts. | `renderHome()`, `#home-bday` | — | live | 2026-12-05 (recorded) |
@@ -144,6 +144,8 @@ replaced IDs.
 | HOME-23 | "Your next catches": a swipeable card per event swum in the last year whose shark isn't caught, closest by % first ("Chasing the 100 Free shark · USA BB 53.79", time to catch it, the next meet, then the goal date and progress bar with a gear, or "Pick your shark" for a default shark), then a card for each GOAT event, whether its shark was the default or picked (decided while building): "You caught the 50 Fly shark. Pick your next one." with Pick your next shark. Stars and buttons hide on view-only phones. | A fast swimmer shouldn't sit at GOAT on the default with nothing to chase. | `renderCatch()` | `home_hero.py` | live | 2026-12-06 · #33 |
 | HOME-24 | A Goals line links to the Goals view: "Goals · 4 set · 3 on the default", or "Set your season goals" when none are set. | LOOK-08 wording. | `#home-goals` | `workflow.py` | live | 2026-12-06 · #33 |
 | HOME-25 | After 5 races, a phone using the app in a browser tab (not installed) gets a Home card: "Add Shark Chase to your Home Screen so your swims stay safe." It opens the install help; "Later" hides it for 30 days. | Safari can erase a site's data after 7 days without a visit; installed apps are safer (SEC-09, MORE-02). | `main.js`, `strengths.js` | — | to build | 2026-12-06 |
+| HOME-26 | Shark cards with a new best this season get a "Powering up" badge and "Xs more for <beast> mode"; beast cards add "It's sweating." or "You're on its tail." | Matches CHASE-12 and CHASE-08. | `renderHome()`, `seasonPBs()` | `beast_training.py` | live | 2026-12-07 · #PR |
+| HOME-27 | The hero's "This season" and "Keep it up" slides show the swimmer's own beast: the beast of most of their events (picked, or the CHASE-04 default), ties in the order Grizzly, Honey, Orca, Turtle; not always Grizzly. | It's their beast. Decided while building, please confirm the tie rule. | `topBeast()` in `main.js` | `home_hero.py` | live | 2026-12-07 · #PR |
 
 ## ADD · Adding times
 
@@ -259,7 +261,7 @@ replaced IDs.
 | LOOK-02 | Title "SHARK" white + "CHASE" yellow in Barlow Condensed 700 italic uppercase. Body text in Barlow. | — | `main.css` | — | live | 2026-12-03 · #1 |
 | LOOK-03 | Art for the launch, beasts, shark and GOAT: cartoon but cool and intense. Thick dark outlines, flat colors with cel shading and hatching, halftone dots, sunburst rays. | Appeals to teens, not just little kids. | `app/avatars/`, `app/launch/` | — | live | 2026-12-03 · #1 |
 | LOOK-04 | The shark has black eyes with slanted brows, and the launch and the Shark page match. | — | `gen_shark.py`, `gen_fincomic.py` | — | live | 2026-12-03 · #1 |
-| LOOK-05 | Backgrounds: Grizzly orange, Orca blue, Shark teal underwater, GOAT the Sea Stack (GOAT-01). | — | `app/avatars/` | — | live | 2026-12-03 · #1 |
+| LOOK-05 | Backgrounds: Grizzly orange, Honey gold honeycomb, Orca blue, Turtle teal, Shark teal underwater, GOAT the Sea Stack (GOAT-01). | — | `app/avatars/` | — | live | 2026-12-03 · #1 |
 | LOOK-06 | Copy is plain, short, kid-friendly and in the second person ("you"). It should appeal to all kids, girls included. | — | — | — | live | 2026-12-03 · #1 |
 | LOOK-07 | No jargon in the app: "cuts" and "time standard" are fine; never "PWA" or "localStorage". | — | — | — | live | 2026-12-03 · #1 |
 | LOOK-08 | "Goal" on paper, "shark" in the water. Planning says goal: the Goals view, the Home Goals line, "Set your season goals", the goal date, the goal progress bar, the "Make … your goal?" sheet, setup's "Default goal". The chase says shark: the lane, the ladder, the status line, catch cards, catching (GOAT), "Chase the next shark", "Pick your shark", the toast "New 100 Free shark: USA A 51.99". Both words mean the same thing (GOAL-07); GOAL-08 ties them together. | Both words carry a feeling: a goal is planned, a shark is chased. A rule, so new screens get it right too. | copy in main.js, event.js, main.html, `sharks/custom.html` | `shark_goal.py` | live | 2026-12-06 · #33 |
@@ -267,6 +269,9 @@ replaced IDs.
 | LOOK-10 | The disclaimer covers four things: not coaching, not medical advice, cut times copied by hand, and no connection to USA Swimming, NYSPHSAA or any team. Short lines say "built by a swim dad with the help of AI"; the full note (MORE-04) names Claude. It never names CJ. | Honest about who made it and how, while keeping the family private (TECH-09). | `ABOUT` in main.js | `disclaimer.py` | live | 2026-12-05 · #31 |
 | LOOK-11 | Disclaimer lines kids see next to tips use the app's voice ("Your coach knows your stroke best"); the full note is plain and written for parents. | One block of text can't speak to both. | `#e-focus-note`, `ABOUT` | `disclaimer.py` | live | 2026-12-05 · #31 |
 | LOOK-12 | No tap-through "I understand" screen, no terms or privacy policy page (those come with an App Store version, LATER-06), and nothing in the walkthrough. | Keeps the first run fun; with no accounts a click-through records nothing; setup already shows the line. | — | `disclaimer.py` | live | 2026-12-05 · #31 |
+| LOOK-13 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as thin white wisps of light around the beast, focus lines and glowing locked-in eyes (Honey keeps her lightning). | Cool and intense (LOOK-03), and they look like they're racing. Mockups: "Beasts" canvas. | `bear_swim.svg`, `badger_b.svg`, `orca_fx.svg`, `turtle_fx.svg`, `gen_more.py` | — | live | 2026-12-07 · #PR |
+| LOOK-14 | Grizzly's and Honey's fur runs from the torso into the legs as one piece, outlined only down the sides and inner thighs, so it never reads as shorts. | CJ: they looked like they wore shorts. | `gen.py`, `gen_more.py` | — | live | 2026-12-07 · #PR |
+| LOOK-15 | In the chase lanes Honey wears her silver back stripe as a crown, not a swim cap. Still lanes (reduced motion) keep the beast visible. | — | `HONEY` in `chase_assets.js`, `.still` in `chase.css` | `per_event_beast.py` | live | 2026-12-07 · #PR |
 
 ## REL · Versions and release notes
 
@@ -332,7 +337,7 @@ replaced IDs.
 | VIEW-13 | In grown-up view What's new is a To do item (title and lines, See all ›), never the big comic page (REL-11). | Keeps the view plain. | `parNews()` | `parent_view.py` | live | 2026-12-06 · #35 |
 | VIEW-14 | After adding times in grown-up view, the results screen is a plain summary: "4 swims added", each swim with its drop and "New best" / "Made USA BB" tags, and Done. No art or confetti. | The kid gets the celebration on their own phone after sync (HOME-16, GOAT-08). | `parResults()` | `parent_view.py` | live | 2026-12-06 · #35 |
 | VIEW-15 | The event page in grown-up view: the times chart, a plain goal card ("Goal 1:00.29 (USA BB) by Jan 14 · 0.51 to go") and all swims. No lane, no beast art. | — | `renderEvent()`, `parGoalCard()` | `parent_view.py` | live | 2026-12-06 · #35 |
-| VIEW-16 | The goal planner in grown-up view has no Grizzly/Orca choice (the goal keeps the default by distance, CHASE-04, until the kid picks one). The beast % stays as a plain "Beast mode within" 2–5% dropdown with the hint "On <name>'s phone, beast mode starts this close to the goal." | Picking the beast is the kid's part of the goal; parents can still tune how close is close. | `parSheet()`, `#gbp-par` | `parent_view.py` | live | 2026-12-06 · #35 |
+| VIEW-16 | The goal planner in grown-up view has no beast choice (the goal keeps the default by distance, CHASE-04, until the kid picks one). The beast % stays as a plain "Beast mode within" 2–5% dropdown with the hint "On <name>'s phone, beast mode starts this close to the goal." | Picking the beast is the kid's part of the goal; parents can still tune how close is close. | `parSheet()`, `#gbp-par` | `parent_view.py` | live | 2026-12-06 · #35 |
 | VIEW-17 | Recent swims on grown-up Home shows the latest meet's swims (all of them, with drops and new-best / cut tags), then "All results ›". | Parents think in meets. | `swimTags()`, Recent swims in `renderParHome()` | `parent_view.py` | live | 2026-12-06 · #35 |
 | VIEW-18 | The launch and walkthrough are the same for someone setting up as a grown-up. | A parent should see what the kid's app is about; Skip is already there. | — | — | live | 2026-12-06 · #35 |
 | VIEW-19 | The sample swimmer opens in swimmer view; the sample bar has "Try grown-up view" (and "Try swimmer view" to go back). | Just looking is when a parent decides if the app fits their family. | `#sb-view` | `parent_view.py` | live | 2026-12-06 · #35 |
@@ -415,6 +420,12 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | LATER-01 | Siblings: more than one swimmer per phone. Planned, on hold. | TEAM-01 | 2026-12-06 |
 | SYNC-04 | An orange dot shows while swims added on this phone haven't been sent, and Home reminds: "N new swims aren't on Mom's phone yet". | SYNC-15 | 2026-12-06 |
 | SYNC-06 | Sync is a pill in the app bar on every screen (in the sidebar on a computer) that opens the Sync screen: send and receive changes, plus "This phone" (name, access level, view, VIEW-05/07). More keeps a link to it. | SYNC-16 | 2026-12-06 |
+| CHASE-07 | New bests that don't catch the shark still celebrate, with the same beast and no new characters. Still more than the beast % behind → in training (Grizzly curls a dumbbell, Orca jumps a hurdle, a meter shows how far to beast mode). Crossing into the beast % → beast mode unlocked. | CHASE-12 | 2026-12-07 |
+| HOME-04 | Shark cards with a new best this season get an "In training" badge and "Xs more for <beast> mode"; beast cards add "It's sweating." or "You're on its tail." | HOME-26 | 2026-12-07 |
+| ONB-01 | After Get started: a six-page swipeable walkthrough, then setup. | ONB-07 | 2026-12-07 |
+| ONB-03 | Page 2 "The chase": "The shark swims at your goal time. Beat the shark." with three real chase lanes captioned Training, Beast mode, GOAT, a "Goal 28.19" tag over each shark, and the "Gross." pooping note. | ONB-08 | 2026-12-07 |
+| ONB-04 | Then a page each for the Shark, Grizzly, Orca and GOAT: stats (the shark has Unc 5, the GOAT has Aura), BEAST MODE / GOAT tags, a hand-off card to the next character, and a lane rope under the art (vertical on a computer). | ONB-09 | 2026-12-07 |
+| ONB-05 | Next names the next page ("Meet the shark ›" on a computer, "Shark ›" on a phone). Back shows on computers. | ONB-10 | 2026-12-07 |
 
 ## Log
 
