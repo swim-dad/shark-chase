@@ -21,6 +21,12 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 67 · 2026-12-07 · normal
+- App: Pick your beast once: tap one in the intro, or in Swimmers → Your beast, and it's your beast in every event.
+- App: Want a different beast for one event? Pick it right in the goal sheet, under the goal date.
+- App: Grizzly is now The Powerhouse and Honey The Fighter, and each beast shows the kind of race it's best for.
+- profile.beast and goal.bown (CHASE-14), names and best-for lines (CHASE-15), walkthrough pick (ONB-11), beast row in the sheet (GOAL-21).
+
 ## 66 · 2026-12-07 · silent
 - Settings button and the goal gear on Home's catch cards are now a toothed gear; the old circle-with-rays read as a sun.
 

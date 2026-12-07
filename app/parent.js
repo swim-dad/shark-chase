@@ -166,7 +166,6 @@ function parResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>se
 
 // ----- the goal sheet in parent view: no Grizzly/Orca choice, the beast % stays with a hint (VIEW-16) -----
 function parSheet(ev){const par=PAR(),n=P().name;$('e-gsave').textContent=par?'Save goal':'Chase it';
-  $('e-more-s').textContent=par?'More options: focus and beast mode':'More options: focus and beast';
   $('e-gbp').querySelectorAll('option').forEach(o=>o.textContent=`${o.value}% of the ${par?'goal':'shark'}`);
   $('gbp-par').textContent=`On ${poss(n)} device, beast mode starts this close to the goal.`}
 applyView();

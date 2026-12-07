@@ -84,7 +84,7 @@ body[data-view=parent] #v-event #e-chart{display:block!important}
 /* VIEW-14: plain results */
 .res.plain .res-burst{display:none}
 /* VIEW-16: the pick sheet keeps the beast % only */
-body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data-view=parent] #gs #l-av{display:none!important}
+body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data-view=parent] #gs #l-av,body[data-view=parent] #gs #av-meet{display:none!important}
 /* TEAM-07/08: grown-up Team compares swimmers */
 .tm-cmp{margin-top:18px}
 .tm-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
