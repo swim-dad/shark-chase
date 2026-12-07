@@ -28,7 +28,7 @@ The app works offline once it's been opened. When you upload a new `index.html`,
 
 - **Home:** a card per event (best time, latest swim, distance to the shark, goal progress), a Shark chase view with every event racing, and Strengths (closest to the shark, strongest stroke, most improved, USA levels).
 - **Event detail:** the Shark Chase lane (Beast mode near the shark, GOAT once you're ahead), a times chart, a goal planner, a big-goal mapper, and every swim.
-- **Meets:** upcoming meets (add by hand or import a team .ics calendar) and a printable meet sheet.
+- **Meets:** upcoming meets (add by hand or import a team .ics calendar) and a printable goal card.
 - **Races:** every swim grouped by meet, with checks for likely duplicates and typos.
 
 ## A parent and a swimmer, two phones

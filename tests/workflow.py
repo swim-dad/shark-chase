@@ -138,6 +138,6 @@ with sync_playwright() as p:
     pg2=b.new_page(viewport={'width':390,'height':844});pg2.on('pageerror',lambda e:errs.append(str(e)))
     pg2.goto(URL);pg2.wait_for_timeout(300);pg2.click('#l-go');pg2.wait_for_timeout(1700);pg2.click('#onb-skip');pg2.wait_for_timeout(300)
     pg2.click('#join-box summary');pg2.set_input_files('#f-restore',files=[{'name':'changes.json','mimeType':'application/json','buffer':data.encode()}]);pg2.wait_for_timeout(1000)
-    check('joining loads the other phone\'s swimmer',pg2.is_visible('#main') and 'Nitro' in pg2.text_content('#m-who'))
+    check('joining loads the other phone\'s swimmer',pg2.is_visible('#main') and 'Nitro' in pg2.text_content('#ab-team'))
     print(errs);b.close()
 print(bad if not errs else bad+['page errors'])

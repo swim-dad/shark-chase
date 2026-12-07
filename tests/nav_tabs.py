@@ -1,4 +1,4 @@
-"""New tabs (NAV-07, NAV-06, TEAM-17, TEAM-18): Home · Goals · Add times · Meets · Swimmers on every phone, one swimmer or
+"""New tabs (NAV-07, NAV-06, TEAM-17, TEAM-20): Home · Goals · Add times · Meets · Swimmers on every phone, one swimmer or
 three; Results sits inside Meets (Coming up | Results); ⚙ opens Settings (a sidebar link on a computer); the name chip
 opens a short switch menu; Swimmers holds the list, Compare (grown-up view), the open swimmer's details and the Shark
 times table. Made-up swimmers only (the sample team and Sam)."""
@@ -26,7 +26,7 @@ with sync_playwright() as p:
     pg.goto(URL+'#home');pg.reload();pg.wait_for_timeout(600);pg.evaluate('newsDone()');pg.reload();pg.wait_for_timeout(600)
     one=pg.evaluate(TABS)
     check('one swimmer: Home · Goals · Add times · Meets · Swimmers',one==['Home','Goals','Add times','Meets','Swimmers'],one)
-    check('one swimmer: no chip, ⚙ in the bar',pg.is_hidden('#ab-team') and pg.is_visible('#ab-set'))
+    check('one swimmer: the chip (TEAM-20) and ⚙ in the bar',pg.is_visible('#ab-team') and 'Sam' in pg.inner_text('#ab-team') and pg.is_visible('#ab-set'))
     pg.click('.tabbar a[href="#team"]');pg.wait_for_timeout(300)
     check('Swimmers: Sam, details, cuts, add',pg.locator('.tm-row').count()==1 and 'Sam' in pg.inner_text('#m-facts') and pg.is_visible('#m-std') and pg.is_visible('#tm-open') and pg.inner_text('#h-team')=='Swimmers')
     check('Edit button names the swimmer',pg.inner_text('#m-edit')=="Edit Sam's details")

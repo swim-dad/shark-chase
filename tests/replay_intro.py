@@ -11,6 +11,6 @@ with sync_playwright() as p:
     pg.click('#l-go');pg.wait_for_timeout(1700);print('onb',pg.is_visible('#onb'))
     for i in range(4):pg.click('#onb-next');pg.wait_for_timeout(700)
     pg.click('#onb-next');pg.wait_for_timeout(400)
-    print('back on more',pg.is_visible('#v-more'),'setup hidden',not pg.is_visible('#f-name'),'name kept',pg.inner_text('#m-who'),'focus',pg.evaluate('document.activeElement.id'))
+    print('back on more',pg.is_visible('#v-more'),'setup hidden',not pg.is_visible('#f-name'),'name kept',pg.inner_text('#ab-team'),'focus',pg.evaluate('document.activeElement.id'))
     pg.reload();pg.wait_for_timeout(800);print('after reload launch hidden',pg.is_hidden('#launch'))
     print(errs)
