@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 62 · 2026-12-07 · silent
+- Beast mode is a soft glow plus drawn wisps instead of a slow filter, so beast pages and results open straight away (LOOK-16).
+
 ## 45 · 2026-12-07 · silent
 - Security build: fonts inside the app, no Google Fonts (TECH-11); page rule (CSP) with its test (SEC-08); actions and Playwright pinned, monthly Dependabot (SEC-07); word check for real names (SEC-12).
 

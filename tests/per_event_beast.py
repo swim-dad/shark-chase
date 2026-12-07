@@ -34,4 +34,8 @@ with sync_playwright() as p:
     st=rm.evaluate("""[...document.querySelectorAll('#home-pool .ppack.still .gtv')].map(g=>[getComputedStyle(g).opacity,[g,...g.querySelectorAll('*')].filter(e=>getComputedStyle(e).animationName!=='none').length])""")
     print('reduced motion lanes:',st)
     if not st or any(o!='1' or n for o,n in st):errs.append('reduced motion: a beast lane animates or is hidden')
+    # LOOK-16: the beast-mode aura is a glow plus drawn lines; the slow wisp filter (noise, displacement, dilation) must not come back
+    html=(ROOT/'dist'/'index.html').read_text()
+    for slow in('feTurbulence','feDisplacementMap','feMorphology'):
+        if slow in html:errs.append(f'slow SVG filter step in the page: {slow} (LOOK-16)')
     print(errs)
