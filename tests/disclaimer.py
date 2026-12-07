@@ -29,11 +29,12 @@ with sync_playwright() as p:
         pg.click('#f-sample');pg.wait_for_timeout(800)
         pg.goto(URL+'#more');pg.wait_for_timeout(500)
         ab=pg.locator('#m-about')
-        check(f'{w}: About panel in More',ab.is_visible() and 'About Shark Chase' in ab.inner_text())
+        check(f'{w}: About panel in Settings',ab.is_visible() and 'About Shark Chase' in ab.inner_text())
         check(f'{w}: About uses the same text as setup',pg.inner_html('#m-about .about-note')==pg.inner_html('#su-about .about-note'))
         check(f'{w}: About sits just before What\'s new',pg.evaluate("document.getElementById('m-about').nextElementSibling.id")=='m-news')
         ab.scroll_into_view_if_needed();pg.wait_for_timeout(150);ab.screenshot(path=f'{OUT}/disclaimer_about_{w}.png')
-        # MORE-05
+        # MORE-05: the Shark times table is on Swimmers now (NAV-05)
+        pg.goto(URL+'#team');pg.wait_for_timeout(400)
         check(f'{w}: cut-sheet line under Shark times',pg.is_visible('#m-std-check') and 'official sheet' in pg.inner_text('#m-std-check'))
         # GOAL-19 / GOAL-20 on an event page
         ev=pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('sharkchase.v1'));const g=new Set(s.goals.map(x=>x.event));return s.rows.map(r=>r.event).find(e=>!g.has(e)&&!/Relay/.test(e))})()")

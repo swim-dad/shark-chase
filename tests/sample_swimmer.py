@@ -73,7 +73,7 @@ with sync_playwright() as p:
     pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');pg.wait_for_timeout(400)
     s=pg.evaluate(ST);check('real swimmer saved without the sample flag',s and s['profile']['name']=='Sam' and not s.get('sample'),s and s.get('sample'))
     pg.click('#r-add');pg.wait_for_timeout(300);check('no yellow bar for a real swimmer',pg.is_hidden('#samplebar'))
-    pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.click('#m-edit');pg.wait_for_timeout(300)
+    pg.goto(URL+'#team');pg.wait_for_timeout(300);pg.click('#m-edit');pg.wait_for_timeout(300)
     check('no sample box when a swimmer exists',pg.is_hidden('#sample-box'))
     b.close()
 print('failed:',bad) if bad else None

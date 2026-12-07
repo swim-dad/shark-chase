@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
     # VIEW-04: setup asks who uses the phone, nothing picked, and it's required
     start(pg)
-    check('setup asks who uses the phone',pg.is_visible('input[name=who][value=parent]') and 'switch anytime in More' in pg.inner_text('#setup'))
+    check('setup asks who uses the phone',pg.is_visible('input[name=who][value=parent]') and 'switch anytime in Settings' in pg.inner_text('#setup'))
     check('nothing pre-selected',pg.evaluate("!document.querySelector('input[name=who]:checked')"))
     pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.click('button[type=submit]');pg.wait_for_timeout(300)
     check('setup needs a pick',pg.inner_text('#e-who')=='Pick Swimmer or Grown-up.',pg.inner_text('#e-who'))
@@ -84,7 +84,7 @@ with sync_playwright() as p:
     check("What's new is a To do item",'New in Shark Chase' in pg.inner_text('#par-home'),pg.inner_text('#par-home')[:300])
     # the switch in More and on Sync (VIEW-05, VIEW-07)
     pg.click('#ab-par');pg.wait_for_timeout(400)
-    check('pill opens the switch in More',pg.evaluate("location.hash")=='#more' and pg.is_visible('#m-view'))
+    check('pill opens the switch in Settings',pg.evaluate("location.hash")=='#more' and pg.is_visible('#m-view'))
     mv=pg.inner_text('#m-view')
     check('More: joke and sync lines',"You've earned this" in mv and 'Syncing works the same in either view' in mv,mv)
     pg.goto(URL+'#sync');pg.wait_for_timeout(300)

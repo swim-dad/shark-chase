@@ -112,11 +112,12 @@ Function declarations are hoisted, so calling main.js *functions* from event han
 
 ```
 app/index_src.html   page shell, setup form, data tables (USA, NYSPHSAA, NYSECT), setup logic, launch + intro flow
-app/main.html        main app markup: Home, Add, Races, Meets, More, Sync, Goals, event page (goal planner lives here)
+app/main.html        main app markup: tabs Home · Goals · Add · Meets · Swimmers (NAV-05; Results `#races` sits inside Meets,
+                     Swimmers is `#team`), Settings (`#more`, from ⚙ `#ab-set`), Sync, event page (goal planner lives here)
 DECISIONS.md         decision ledger: what the app does and why (read before building)
 CHANGELOG.md         one entry per PR; the build turns it into the app's version and What's new (REL-04)
-app/main.js          state, routing, Home, Races, More, target()/sharkTime()/sharkOpts()/statusOf(), commit/undo
-                     ABOUT: the disclaimer, written once, filled into More → About and setup's "Read more" (MORE-04)
+app/main.js          state, routing (route() lights the tab: races → Meets, news → Settings), Home, Results, Settings, target()/sharkTime()/sharkOpts()/statusOf(), commit/undo
+                     ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
 app/event.js         event page, chase lanes (renderPool), "Your goal" panel: shark ladder, pick sheet (`#gs`), dream mapper, add cuts (`#acut`); meet sheet
 app/strengths.js     Strengths view, backup reminder, install help
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot and reminder, per-phone access levels, goal-date repair
@@ -203,6 +204,9 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
 
 ## Gotchas learned the hard way
 
+- **Tabs (NAV-05):** the swimmer's details (`#m-facts`, `#m-edit`, team name) and the Shark times table (`#m-std`) live on
+  Swimmers (`#tm-me` in `#v-team`), not Settings; `renderTeam()` calls `renderMore()` to fill them. The name chip (`#ab-team`)
+  is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. Tests that need What's new out of the way call `newsDone()`.
 - **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`
   for words, `.sw-only` to hide a block, or a `PAR()` branch. Grown-up view never marks GOATs celebrated (VIEW-12) and never
   opens the big What's new page (VIEW-13). Tests that submit setup must pick `input[name=who]` (VIEW-04).
