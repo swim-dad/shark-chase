@@ -26,7 +26,7 @@ function tpParse(text,meet,date){const out=[];let ev=null,sex=null,skip=false,st
       sex=/\b(girls|women|female)\b/i.test(l)?'girls':/\b(boys|men|male)\b/i.test(l)?'boys':null;return}
     if(!tms.length){if(started)return;
       if(dm){date=normDate(dm[1]);const r=l.replace(dm[0],'').replace(/^[\s–-]+|[\s–-]+$/g,'').trim();if(r.length>3&&r.length<70&&!/page \d|meet manager/i.test(r))meet=r}
-      else if(/[a-z]{3}/i.test(l)&&l.length<70&&!/^(event|name|place|results?|team|swimmer)\b|meet manager/i.test(l))meet=l;return}
+      else if(/[a-z]{3}/i.test(l)&&l.length<70&&!/^(event|name|place|results?|team|swimmer)\b/i.test(l)&&!/meet manager/i.test(l))meet=l;return}
     if(skip||!ev||em)return;
     const nm=tpName(l.slice(0,tms[0].index));if(!nm)return;
     out.push({name:nm.name,age:nm.age,sex,event:ev,time:tms[tms.length-1][1].toUpperCase(),meet,date})});
