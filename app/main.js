@@ -373,7 +373,7 @@ function setFavOnly(v){DEV.favOnly=v;saveDev();renderAll()}
 $('fav-all').addEventListener('click',()=>setFavOnly(false));
 $('fav-only').addEventListener('click',()=>setFavOnly(true));
 const STAR=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="${on?'#ffd166':'none'}"/></svg>`;
-const GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>';
+const GEAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 4.9L10 2.2h4l.2 2.7 1.3.6 2-1.8 2.8 2.8-1.8 2 .6 1.3 2.7.2v4l-2.7.2-.6 1.3 1.8 2-2.8 2.8-2-1.8-1.3.6-.2 2.7h-4l-.2-2.7-1.3-.6-2 1.8-2.8-2.8 1.8-2-.6-1.3-2.7-.2v-4l2.7-.2.6-1.3-1.8-2 2.8-2.8 2 1.8z"/><circle cx="12" cy="12" r="3"/></svg>';
 function renderCatch(st,cutoff){const fv=favOn(),can=DEV.access!=='view';
   // HOME-23: sharks not caught yet, closest by % first, then events whose shark is caught (pick the next one)
   const recent=st.filter(o=>o.l.d.t>=cutoff),chasing=recent.filter(o=>o.x.k==='beast'||o.x.k==='shark').sort((a,b)=>a.x.pct-b.x.pct),
