@@ -15,8 +15,7 @@ def scan(ws,root=ROOT):
         if pat.search(f):hits.append((None,0));continue
         try:text=(root/f).read_text(encoding='utf-8')
         except (UnicodeDecodeError,FileNotFoundError,IsADirectoryError):continue   # images, fonts
-        for n,line in enumerate(text.splitlines(),1):
-            if pat.search(line):hits.append((f,n))
+        for m in pat.finditer(text):hits.append((f,text.count('\n',0,m.start())+1))   # whole text, so a phrase wrapped over two lines still matches
     return hits
 if __name__=='__main__':
     ws=words(os.environ.get('PRIVATE_WORDS',''))
@@ -24,6 +23,8 @@ if __name__=='__main__':
     hits=scan(ws)
     if not hits:print(f'word check (SEC-12): ok, none of the {len(ws)} private words appear in the repo.');sys.exit(0)
     print(f'word check (SEC-12): {len(hits)} place(s) contain a word from the private list. The word is not shown here.')
-    for f,n in hits:print(f'  {f}:{n}' if f else '  (a file name matches)')
+    if os.environ.get('GITHUB_ACTIONS'):print('Places are not listed here: the log is public, and a place would point at the word. Run this on your computer to see them.')
+    else:
+        for f,n in hits:print(f'  {f}:{n}' if f else '  (a file name matches)')
     print('Replace it with made-up data (TECH-09), or if it is a false alarm, CJ removes that word from the list.')
     sys.exit(1)

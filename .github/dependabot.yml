@@ -1,4 +1,4 @@
-# SEC-07: the deploy's actions and the test library are pinned to exact versions; this opens a monthly PR to update them.
+# SEC-07: the deploy's actions, the test library and ESLint are pinned to exact versions; this opens a monthly PR to update them.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -7,5 +7,9 @@ updates:
       interval: monthly
   - package-ecosystem: pip
     directory: /tests
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /
     schedule:
       interval: monthly

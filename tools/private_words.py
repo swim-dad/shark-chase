@@ -12,7 +12,7 @@ aquatics center natatorium ymca y swim swimming dive diving boys girls men women
 scy lcm scm time trial trials prelims finals final day night winter spring summer fall season home away new york ny usa
 north south east west central league conference qualifier qualifiers senior junior age group sprint distance practice
 note pb pr best goal'''.split())
-KEYS={'name','meet','where','note','label','sharkLabel','team','teamName','from'}
+KEYS={'name','meet','where','note','label','sharkLabel','team','teamName','from','url','by'}
 def strings(x,key=''):
     if isinstance(x,dict):
         for k,v in x.items():yield from strings(v,k)
@@ -21,10 +21,21 @@ def strings(x,key=''):
     elif isinstance(x,str) and key in KEYS:yield key,x
 if not PRIV.is_dir():sys.exit('No private/ folder here. Run this on the computer that has the swimmer\'s data.')
 names=collections.Counter();places=collections.Counter();other=collections.Counter()
-for f in sorted(PRIV.rglob('*.json')):
-    try:data=json.loads(f.read_text(encoding='utf-8'))
-    except Exception:continue
-    for k,s in strings(data):
+def found(f):
+    """(key, text) pairs from one file: chosen fields of JSON, every line of CSV/TXT (exports, pasted results)."""
+    try:text=f.read_text(encoding='utf-8')
+    except Exception:return []
+    if f.suffix=='.json':
+        try:return list(strings(json.loads(text)))
+        except Exception:return []
+    return [('',l) for l in text.splitlines()]
+for f in sorted(x for x in PRIV.rglob('*') if x.suffix in ('.json','.csv','.txt')):
+    for k,s in found(f):
+        if k=='by' and re.fullmatch(r'[\d-]*',s):continue   # goal.by is a date; pick.by is a phone name
+        if k=='url':
+            host=re.sub(r'^(?:https?://)?(?:www\.)?','',s).split('/')[0]
+            if host:places[host]+=1
+            continue
         if k=='name':
             names[s.strip()]+=1
             for w in s.split():names[w]+=1

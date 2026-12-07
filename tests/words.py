@@ -16,6 +16,11 @@ run=lambda env:subprocess.run([sys.executable,str(ROOT/'tools'/'word_check.py')]
 r=run({'PRIVATE_WORDS':'Nitro'})
 check('fails on a match',r.returncode==1,r.stdout)
 check('never prints the word',r.stdout.lower().count('nitro')==0,r.stdout)
+check('a phrase wrapped over two lines still matches',bool(wc.pattern(['Away Pool']).search('swam at Away\nPool')))
+r=run({'PRIVATE_WORDS':'Nitro','GITHUB_ACTIONS':'true'})
+check('in CI the places are not listed (public log)',r.returncode==1 and 'sample.js' not in r.stdout,r.stdout)
+r=run({'PRIVATE_WORDS':'Nitro','GITHUB_ACTIONS':''})
+check('on a computer the places are listed',r.returncode==1 and 'app/sample.js:' in r.stdout,r.stdout)
 r=run({'PRIVATE_WORDS':''})
 check('passes with a note when no list is set',r.returncode==0 and 'skipped' in r.stdout,r.stdout)
 r=run({'PRIVATE_WORDS':uuid.uuid4().hex})   # a word that appears nowhere, not even here
