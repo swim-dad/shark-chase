@@ -11,19 +11,23 @@ TAG=os.environ.get('TAGLINE','Set your goal. Catch the shark.')
 subprocess.run([sys.executable,os.path.join(A,'launch','gen_fincomic.py')],check=True,stdout=subprocess.DEVNULL)
 
 # 2. full-body avatar art (inlined into JS for the walkthrough and avatar pages)
-bear,orca,shark,goat=(rd('avatars',f+'.svg') for f in ('bear','orca','shark','goat'))
+# full beasts: the swimming art with focus lines, glowing eyes and the beast-mode aura (gen_more.py); faces below still crop the standing art
+bear,orca,shark,goat,badger,turtle=(rd('avatars',f+'.svg') for f in ('bear_swim','orca_fx','shark','goat','badger_b','turtle_fx'))
 js_str=lambda t:'`'+t.replace('`','\\`')+'`'
 # each inline copy of an SVG needs its own ids, or it borrows gradients from a hidden copy and paints uncolored
 prefix=lambda svg,p:re.sub(r'url\(#',f'url(#{p}',re.sub(r'id="',f'id="{p}',svg))
-GBEAST=rd('avatars','avatars.html').replace('__BEARART__',prefix(bear,'pb')).replace('__ORCAART__',prefix(orca,'po'))
+GBEAST=rd('avatars','avatars.html').replace('__BEARART__',prefix(bear,'pb')).replace('__ORCAART__',prefix(orca,'po')).replace('__BADGERART__',prefix(badger,'pa')).replace('__TURTLEART__',prefix(turtle,'pt'))
 # new-best art (gen_train.py) and the full beasts, as data: URIs for <img>, so repeated copies never share ids
 import json
 from urllib.parse import quote
 duri=lambda svg:'data:image/svg+xml,'+quote(re.sub(r'>\s+<','><',svg.strip()),safe=" /:=;,.-()'!")
-TRAINART=json.dumps(dict({k:duri(rd('avatars',f+'.svg')) for k,f in (('bear','bear'),('orca','orca'),('shark','shark'),('goat','goat'),('bear_train','bear_train'),('orca_train','orca_train'),
-  ('nerv1','shark_nerv1'),('nerv2','shark_nerv2'),('nerv3_bear','shark_nerv3_bear'),('nerv3_orca','shark_nerv3_orca'))},
+TRAINART=json.dumps(dict({k:duri(rd('avatars',f+'.svg')) for k,f in (('bear','bear_swim'),('orca','orca_fx'),('badger','badger_b'),('turtle','turtle_fx'),('shark','shark'),('goat','goat'),('bear_power','bear_power'),('orca_power','orca_power'),
+  ('nerv1','shark_nerv1'),('nerv2','shark_nerv2'),('nerv3_bear','shark_nerv3_bear'),('nerv3_orca','shark_nerv3_orca'),
+  ('badger_power','badger_power'),('turtle_power','turtle_power'),('nerv3_badger','shark_nerv3_badger'),('nerv3_turtle','shark_nerv3_turtle'))},
   # round face crops: the Orca's head sits top right of a tall drawing, so crop its viewBox to the head
   orca_face=duri(rd('avatars','orca.svg').replace('viewBox="0 0 400 560"','viewBox="180 125 220 220"',1)),
+  badger_face=duri(rd('avatars','badger.svg').replace('viewBox="0 0 400 560"','viewBox="110 96 180 180"',1)),
+  turtle_face=duri(rd('avatars','turtle.svg').replace('viewBox="0 0 400 560"','viewBox="262 150 140 140"',1)),
   bear_face=duri(rd('avatars','bear.svg').replace('viewBox="0 0 400 560"','viewBox="118 88 165 165"',1))))   # What's new card (REL-07)
 
 # release notes (REL-04): CHANGELOG.md -> the app's version and What's new
@@ -42,7 +46,7 @@ src=src.replace('__AVFIELD__','<button type="button" class="su-how" id="onb-open
 src=src.replace('__CSFIELD__',rd('sharks','custom.html'))
 src=src.replace('__AVPAGE__',rd('avatars','avpage.html')+rd('avatars','onb.html'))
 src=src.replace('__AVJS__',(rd('avatars','avatars.js')+rd('avatars','onb.js')+rd('sharks','custom.js'))
-  .replace("'__BEARART__'",js_str(bear)).replace("'__ORCAART__'",js_str(orca)).replace("'__SHARKART__'",js_str(shark)).replace("'__GOATART__'",js_str(goat)))
+  .replace("'__BEARART__'",js_str(bear)).replace("'__ORCAART__'",js_str(orca)).replace("'__SHARKART__'",js_str(shark)).replace("'__GOATART__'",js_str(goat)).replace("'__BADGERART__'",js_str(badger)).replace("'__TURTLEART__'",js_str(turtle)))
 src=src.replace('</style>',rd('avatars','avatars.css')+rd('avatars','onb.css')+rd('sharks','custom.css')+'</style>',1)
 src=src.replace('__MAIN_CSS__',rd('main.css')+rd('chase.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')).replace('__MAIN_HTML__',rd('main.html').replace('__GOATCEL__',rd('avatars','goat_cel.svg')))
 src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('chase_assets.js')+rd('main.js').replace('__TRAINART__',TRAINART)+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js'))

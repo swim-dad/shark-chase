@@ -16,7 +16,7 @@ function renderPool(box,list){stopPool();
     const swX=done?SKL+gapPx:0,skX=done?0:SWL+gapPx,packW=SWL+gapPx+SKL;
     const pack=document.createElement('div');pack.className='ppack';
     const stk=STROKE(x.e),cls=stk==='IM'?'st-fly':'st-'+stk.toLowerCase();
-    pack.innerHTML=uniqIds(`<div class="rot ${cls}${done||beast?' gswap':''}${beast?' bswap':''}"${stk==='IM'?' data-im="1"':''} style="transform:translate(${swX+SWL}px,-14px) rotate(90deg)">${done||beast?`<span class="swv">${SWSVG}</span><span class="gtv">${done?GOAT:(beastFor(x.e)==='orca'?ORCA:BEAST)}</span>${done?'<i class="ghalo"></i>':''}<i class="poof"></i>`:SWSVG}</div><div class="rot" style="transform:translate(${skX+SKL}px,-17px) rotate(90deg)">${SKSVG}</div>`+(done?'<i class="spd"></i><i class="spd s2"></i><i class="spd s3"></i>':'<i class="poo"></i><i class="poo p2"></i><i class="poo p3"></i>'),`${box.id}${i}`);
+    pack.innerHTML=uniqIds(`<div class="rot ${cls}${done||beast?' gswap':''}${beast?' bswap':''}"${stk==='IM'?' data-im="1"':''} style="transform:translate(${swX+SWL}px,-14px) rotate(90deg)">${done||beast?`<span class="swv">${SWSVG}</span><span class="gtv">${done?GOAT:(LANEBEAST[beastFor(x.e)]||BEAST)}</span>${done?'<i class="ghalo"></i>':''}<i class="poof"></i>`:SWSVG}</div><div class="rot" style="transform:translate(${skX+SKL}px,-17px) rotate(90deg)">${SKSVG}</div>`+(done?'<i class="spd"></i><i class="spd s2"></i><i class="spd s3"></i>':'<i class="poo"></i><i class="poo p2"></i><i class="poo p3"></i>'),`${box.id}${i}`);
     water.appendChild(pack);
     pack.querySelectorAll('.poo').forEach(el=>{el.style.left=(skX+4)+'px';el.style.top='-3px'});
     pack.querySelectorAll('.spd').forEach(el=>el.style.left=(SKL+6)+'px');
@@ -49,7 +49,7 @@ function renderEvent(){const ev=EV,rows=D(),a=good(rows,ev),b=bestOf(a);
   // on a computer the lane and the chart show together, so no switch
   const wide=WIDE.matches,showChase=!PAR()&&(wide||$('e-vchase').getAttribute('aria-pressed')==='true');   // parent view: chart only (VIEW-15)
   $('e-chase').hidden=!showChase;$('e-chart').hidden=showChase&&!wide;
-  if(showChase){renderPool($('e-pool'),x.t?[{e:ev,p:b,t:x.t}]:[]);$('e-chase-note').textContent=x.t?`The gap in the lane grows with how far behind the shark you are. Within ${pctFor(ev)}% the swimmer turns into the ${beastFor(ev)==='orca'?'orca':'grizzly'}. Ahead of the shark, GOAT.`:''}
+  if(showChase){renderPool($('e-pool'),x.t?[{e:ev,p:b,t:x.t}]:[]);$('e-chase-note').textContent=x.t?`The gap in the lane grows with how far behind the shark you are. Within ${pctFor(ev)}% the swimmer turns into ${AV[beastFor(ev)].name}. Ahead of the shark, GOAT.`:''}
   if(wide&&showChase)drawChart();else if(!showChase){stopPool();drawChart()}
   renderGoal(a,b);
   const list=a.concat(rows.filter(r=>r.event===ev&&r.s==null)).sort((p,q)=>(q.d?q.d.t:0)-(p.d?p.d.t:0));

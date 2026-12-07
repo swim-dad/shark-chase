@@ -11,11 +11,12 @@ with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700)
-    # walkthrough: last slide is the GOAT, with confetti and fireworks
-    slide=pg.locator('.onb-slide[data-k=goat]')
+    # walkthrough: the last page's GOAT card opens the GOAT page, with confetti and fireworks (ONB-09)
+    for _ in range(4):pg.click('#onb-next');pg.wait_for_timeout(450)
+    pg.click('#onb-card-goat .bk-card');pg.wait_for_timeout(600)
+    slide=pg.locator('#onb-det .onb-slide[data-k=goat]')
     check('walkthrough GOAT art has confetti and fireworks',slide.locator('.gcf').count()>=40 and slide.locator('.gfw').count()==4,slide.locator('.gcf').count())
-    for _ in range(5):pg.click('#onb-next');pg.wait_for_timeout(450)
-    pg.wait_for_timeout(600);pg.screenshot(path=OUT+'/goat_walkthrough.png')
+    pg.screenshot(path=OUT+'/goat_walkthrough.png');pg.click('#bk-back');pg.wait_for_timeout(300)
     pg.click('#onb-next');pg.wait_for_timeout(300)
 
     pg.click('#f-sample');pg.wait_for_timeout(800)

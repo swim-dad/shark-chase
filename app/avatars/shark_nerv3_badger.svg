@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <pattern id="shx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V7" stroke="#06090f" stroke-width="1.6"/></pattern>
+  <pattern id="sdots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="1.9" fill="#06090f"/></pattern>
+  <radialGradient id="sbg" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="#7ff3dc"/><stop offset=".4" stop-color="#139c8c"/><stop offset="1" stop-color="#03272c"/></radialGradient>
+  <linearGradient id="sbody" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4c6274"/><stop offset=".55" stop-color="#8aa0b0"/><stop offset="1" stop-color="#a9bccb"/></linearGradient>
+  <linearGradient id="sbelly" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4dfe6"/></linearGradient>
+  <linearGradient id="sfin" x1="0" x2="1"><stop offset="0" stop-color="#3c4f5f"/><stop offset="1" stop-color="#7d93a4"/></linearGradient>
+</defs>
+<rect width="400" height="560" fill="url(#sbg)"/>
+<path d="M300 130 L1300 130 L1293 251Z M300 130 L1271 369 L1235 485Z M300 130 L1185 595 L1123 698Z M300 130 L1049 793 L963 879Z M300 130 L868 953 L765 1015Z M300 130 L655 1065 L539 1101Z M300 130 L421 1123 L300 1130Z M300 130 L179 1123 L61 1101Z M300 130 L-55 1065 L-165 1015Z M300 130 L-268 953 L-363 879Z M300 130 L-449 793 L-523 698Z M300 130 L-585 595 L-635 485Z M300 130 L-671 369 L-693 251Z M300 130 L-700 130 L-693 9Z M300 130 L-671 -109 L-635 -225Z M300 130 L-585 -335 L-523 -438Z M300 130 L-449 -533 L-363 -619Z M300 130 L-268 -693 L-165 -755Z M300 130 L-55 -805 L61 -841Z M300 130 L179 -863 L300 -870Z M300 130 L421 -863 L539 -841Z M300 130 L655 -805 L765 -755Z M300 130 L868 -693 L963 -619Z M300 130 L1049 -533 L1123 -438Z M300 130 L1185 -335 L1235 -225Z M300 130 L1271 -109 L1293 9Z " fill="#d6fff5" opacity="0.18"/>
+<rect width="400" height="560" fill="url(#sdots)" opacity=".18"/>
+<!-- surface far above -->
+<path d="M-10 0 L410 0 L410 30 C340 44 280 22 200 36 C120 50 60 26 -10 40Z" fill="#b8fff0" opacity=".55" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- speed lines behind it -->
+<path d="M40 150 L100 200 M20 230 L70 256 M330 440 L380 480 M300 470 L340 520 M60 90 L110 150" stroke="#e6fffa" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<g opacity=".74" fill="#021417"><circle cx="-4" cy="70" r="34"/><circle cx="232" cy="70" r="34"/>
+<path d="M-70 210 C-80 110 20 50 114 48 C208 50 308 110 298 210 C290 300 210 360 114 360 C18 360 -62 300 -70 210Z"/>
+<path d="M-40 180 C-90 150 -120 110 -130 60 L-110 64 L-104 30 L-86 60 L-74 24 L-62 62 L-48 34 L-42 80 C-34 110 -20 140 0 160Z"/>
+<path d="M268 180 C318 150 348 110 358 60 L338 64 L332 30 L314 60 L302 24 L290 62 L276 34 L270 80 C262 110 248 140 228 160Z"/></g>
+<path d="M22 140 L88 156 L80 170 L30 162Z" fill="#ff7a1f"/><path d="M206 140 L140 156 L148 170 L198 162Z" fill="#ff7a1f"/>
+<path d="M14 120 L94 144 M214 120 L134 144" stroke="#021417" stroke-width="12" stroke-linecap="round"/><g transform="translate(-6 0) scale(1.05)">
+  <!-- tail, far back -->
+  <path d="M296 128 C306 96 316 66 332 38 C340 74 336 102 322 128 C340 136 358 148 374 162 C346 162 322 152 304 140Z" fill="#7d93a4" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- far pectoral fin -->
+  <path d="M258 316 C292 328 332 352 364 388 C322 384 284 364 250 340Z" fill="#5d7182" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- body: wide cheeks tapering back to the tail -->
+  <path d="M92 336 C84 286 112 244 160 222 C200 202 244 170 284 138 L300 122 L318 134 C304 172 294 212 284 252 C278 290 272 318 262 340 C226 362 128 362 92 336Z" fill="url(#sbody)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- white underside along the near flank, jagged line -->
+  <path d="M262 340 C272 318 278 290 284 252 C294 212 304 172 318 134 L308 140 C298 168 290 196 284 222 L274 228 L280 240 C274 262 270 280 266 296 L256 300 L262 312 C260 322 258 330 254 338Z" fill="url(#sbelly)"/>
+  <!-- hatching on the back -->
+  <path d="M124 252 C152 228 200 208 240 180 L262 160 L272 172 C240 204 196 232 156 256 C140 266 132 276 126 290Z" fill="url(#shx)" opacity=".4"/>
+  <!-- dorsal fin -->
+  <path d="M186 212 C196 172 210 140 234 102 C240 140 244 166 250 180Z" fill="url(#sfin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M222 120 C214 146 206 172 200 200" fill="none" stroke="#c8dbe6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M232 140 l8 2 M236 160 l8 1" stroke="#06090f" stroke-width="3" stroke-linecap="round"/>
+  <!-- gills on the near flank -->
+  <path d="M266 232 C260 248 258 264 260 280 M276 222 C270 238 268 254 270 270 M286 210 C280 226 278 242 280 258" fill="none" stroke="#06090f" stroke-width="4" stroke-linecap="round"/>
+  <!-- scars -->
+  <path d="M182 234 l24 -14 M188 244 l22 -12" stroke="#c8dbe6" stroke-width="3" stroke-linecap="round"/>
+  <!-- snout: a rounded nose pushing toward you, over the jaws -->
+  <path d="M116 334 C108 300 132 266 178 262 C224 266 250 300 242 336 C212 348 146 348 116 334Z" fill="#9db1c0"/>
+  <path d="M116 334 C108 300 132 266 178 262 C224 266 250 300 242 336" fill="none" stroke="#5d7182" stroke-width="3" stroke-linecap="round"/>
+  <path d="M138 290 C154 274 196 270 222 282" fill="none" stroke="#eef6fa" stroke-width="6" stroke-linecap="round"/>
+  <path d="M156 322 c5 -3 11 -3 15 0 M188 322 c4 -3 10 -3 14 0" fill="none" stroke="#06090f" stroke-width="4" stroke-linecap="round"/>
+  <!-- near pectoral fin: low on the flank, tucked behind the jaw -->
+  <path d="M96 304 C72 336 46 372 14 418 C54 410 86 382 104 350Z" fill="#6c8294" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90 326 C70 352 52 376 34 400" fill="none" stroke="#c8dbe6" stroke-width="4" stroke-linecap="round"/>
+    <!-- gritted teeth: a forced grin -->
+  <path d="M104 344 C140 360 218 360 254 344 C250 384 222 402 180 404 C138 402 108 384 104 344Z" fill="#fbf7ea" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M110 368 C150 380 210 380 248 368" fill="none" stroke="#06090f" stroke-width="4"/>
+  <path d="M126 352 L128 392 M146 356 L147 398 M164 358 L164 402 M182 358 L182 403 M200 358 L199 402 M218 356 L216 398 M236 352 L233 390" stroke="#06090f" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- wide worried eyes, glancing back -->
+  <ellipse cx="122" cy="306" rx="20" ry="17" fill="#fff" stroke="#06090f" stroke-width="4"/><circle cx="112" cy="310" r="5" fill="#06090f"/>
+  <path d="M102 300 L142 284" stroke="#06090f" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="244" cy="308" rx="18" ry="15" fill="#fff" stroke="#06090f" stroke-width="4"/><circle cx="234" cy="312" r="4.5" fill="#06090f"/>
+  <path d="M224 286 L262 300" stroke="#06090f" stroke-width="6" stroke-linecap="round"/>
+</g>
+<!-- bubbles -->
+<g fill="#e6fffa" fill-opacity=".35" stroke="#06090f" stroke-width="3">
+  <circle cx="60" cy="140" r="9"/><circle cx="84" cy="104" r="6"/><circle cx="46" cy="82" r="4.5"/>
+  <circle cx="330" cy="380" r="10"/><circle cx="352" cy="340" r="6"/><circle cx="318" cy="310" r="4"/>
+  <circle cx="300" cy="476" r="7"/>
+</g>
+<!-- sea floor -->
+<path d="M-10 520 C70 506 140 526 220 512 C290 500 350 520 410 508 L410 570 L-10 570Z" fill="#0b4a48" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 520 C34 496 44 480 52 470 M44 520 C50 500 62 488 70 482 M330 514 C334 492 344 478 352 470 M344 514 C352 498 362 490 372 486" fill="none" stroke="#0e6a5e" stroke-width="7" stroke-linecap="round"/>
+<g fill="#bff6ff" stroke="#06090f" stroke-width="3.5"><path d="M92 250 c-10 14 -10 24 0 24 c10 0 10 -10 0 -24Z"/><path d="M270 246 c-9 13 -9 22 0 22 c9 0 9 -9 0 -22Z"/><path d="M70 300 c-7 11 -7 18 0 18 c7 0 7 -7 0 -18Z"/><path d="M296 290 c-8 12 -8 20 0 20 c8 0 8 -8 0 -20Z"/><path d="M110 214 c-7 11 -7 18 0 18 c7 0 7 -7 0 -18Z"/><path d="M250 212 c-8 12 -8 20 0 20 c8 0 8 -8 0 -20Z"/></g><path d="M58 270 l-14 -6 M62 290 l-16 0 M300 268 l14 -6 M298 288 l16 0" stroke="#06090f" stroke-width="4" stroke-linecap="round"/><text x="290" y="92" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-style="italic" font-size="54" fill="#ffd166" stroke="#06090f" stroke-width="4" transform="rotate(10 290 92)">GULP!</text></svg>

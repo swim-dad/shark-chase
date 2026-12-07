@@ -24,6 +24,13 @@ on top of anything that merged meanwhile and set the date to the merge day.
 ## 45 · 2026-12-07 · silent
 - Security build: fonts inside the app, no Google Fonts (TECH-11); page rule (CSP) with its test (SEC-08); actions and Playwright pinned, monthly Dependabot (SEC-07); word check for real names (SEC-12).
 
+## 52 · 2026-12-07 · big · goals
+Title: New beasts!
+- App: Meet Honey the honey badger and Turtle the sea turtle. Pick one as the beast for any event when you set its goal.
+- App: Your beasts swim now, and they light up when you hit beast mode.
+- App: New best but not in beast mode yet? Your beast is powering up, and the meter shows how close you are.
+- Grizzly and Honey fur fixed (no shorts line); Honey's lane cap is now a crown; reduced motion keeps beasts visible in still lanes.
+
 ## 49 · 2026-12-07 · normal
 - App: Grown-up view: Home now has two big buttons, To do and your swimmer's progress (cuts made, new bests, moving up an age group), each with a count. Tap one to see the list.
 - Grown-up Home: To do and <name>'s progress as big collapsed buttons with counts (VIEW-30, VIEW-31, replaces VIEW-11); What's new is a small line at the bottom (VIEW-13).
