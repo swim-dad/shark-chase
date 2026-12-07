@@ -31,12 +31,11 @@ details.ph-card[open]>summary{margin-bottom:8px}
 .ph-todo li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.3}
 .ph-todo li:first-child{border-top:0;padding-top:2px}
 .ph-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#f08a24}
-.ph-news .ph-dot{background:var(--blue,#0a4f8f)}   /* News: blue, To do: orange (VIEW-30) */
+.ph-f-pr .ph-dot{background:var(--blue,#0a4f8f)}   /* progress: blue, To do: orange (VIEW-30) */
 .ph-tx{flex:1;min-width:0}
 .ph-go{flex:none;font:600 15px Barlow,sans-serif;color:var(--blue,#0a4f8f);background:none;border:0;padding:8px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
 .ph-x{flex:none;font:600 20px/1 Barlow,sans-serif;color:var(--mute);background:none;border:0;min-width:36px;min-height:44px;cursor:pointer}
 .ph-x.ph-xt{font-size:13px;min-width:0;padding:0 4px}
-.ph-none{margin:0;color:var(--mute);font-size:15px}
 .ph-intro{display:flex;gap:10px;align-items:flex-start;background:#fff6d6;color:#06090f;border:2px solid #06090f;border-radius:12px;padding:10px 4px 10px 12px;margin:0 0 14px;font-size:14px;line-height:1.35;box-shadow:3px 3px 0 #06090f}
 .ph-intro b{display:block;margin-bottom:3px;font-size:15px}
 .ph-intro .heat-ic svg{width:40px;height:40px}
@@ -106,3 +105,21 @@ body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data
 .su-swx .sx-err{grid-column:1/-1}.su-swx .sx-err:empty{display:none}
 .su-addsw{margin:0 0 6px}
 #setup.gu #su-note{margin:18px 0 14px}
+
+/* To do and <name>'s progress: big buttons with a count, closed until tapped (VIEW-31); What's new line (VIEW-30) */
+.ph-fold{padding:0}
+.ph-fold>summary,.ph-f-none{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 18px;margin:0;cursor:pointer;list-style:none;font:700 22px/1.2 Barlow,sans-serif;color:var(--ink)}
+.ph-fold>summary::-webkit-details-marker{display:none}
+.ph-fn{flex:1}
+.ph-cnt{min-width:34px;height:34px;padding:0 10px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;font:700 20px/1 Barlow,sans-serif;color:#fff;background:#d9700f}
+.ph-f-pr .ph-cnt{background:var(--blue)}
+.ph-chev{font-style:normal;font-size:28px;color:var(--mute);transition:transform .15s}
+.ph-fold[open] .ph-chev{transform:rotate(90deg)}
+.ph-fold[open]>summary{border-bottom:1px solid var(--line)}
+.ph-fold .ph-todo{padding:4px 18px 10px}
+.ph-fold .ph-todo li{font-size:17px}
+.ph-f-none{cursor:default}
+.ph-fz{font:500 17px Barlow,sans-serif;color:var(--mute)}
+.ph-wn{display:flex;align-items:center;gap:8px;margin:4px 0 14px;padding:4px 4px 4px 16px;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.35;color:var(--mute)}
+.ph-wn>span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ph-wn b{color:var(--ink)}
