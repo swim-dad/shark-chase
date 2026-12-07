@@ -215,7 +215,7 @@ _under=f"""<path d="M30 352 C60 334 200 330 300 346 C330 360 330 384 300 394 C20
 bear_swim=f"""{_bd}
   <linearGradient id="gwater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
   {glowdef('gfxglow','#fff1a0','#ff8a1f')}
-  {auradef('gaura','#fff0a8',7)}
+  {auradef('gaura','#ffffff',7,edge='#6b2a00')}
 </defs>
 <rect width="400" height="560" fill="url(#gbg)"/>
 {gen.rays(200,190,22,'#ffe0a0',.22)}

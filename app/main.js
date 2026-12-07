@@ -326,7 +326,9 @@ function lastMeetDrop(rows){const a=rows.filter(r=>!r.relay&&r.s!=null&&r.d);if(
   const last=a.reduce((m,r)=>r.d.t>m.d.t?r:m),meet=last.meet,day=last.d.t,at=a.filter(r=>r.meet===meet&&Math.abs(r.d.t-day)<=3*DAY);
   let best=null;at.forEach(r=>{const prev=bestOf(a.filter(x=>x.event===r.event&&x.d.t<r.d.t-.5*DAY&&!(x.meet===meet&&Math.abs(x.d.t-day)<=3*DAY)));
     if(prev&&prev.s-r.s>.004&&(!best||prev.s-r.s>best.d))best={ev:r.event,d:prev.s-r.s}});return best}
-function heroLines(st,rows){const p=P(),L=heroAlerts(st,rows),goats=st.filter(o=>o.x.k==='goat').map(o=>o.ev),beasts=st.filter(o=>o.x.k==='beast').length;
+// the swimmer's own beast: the one their events turn into most (ties: Grizzly, Honey, Orca, Turtle)
+function topBeast(evs){const n={};evs.forEach(e=>{const k=beastFor(e);n[k]=(n[k]||0)+1});return BEASTS.reduce((m,k)=>(n[k]||0)>(n[m]||0)?k:m,'bear')}
+function heroLines(st,rows){const p=P(),mb=topBeast(st.map(o=>o.ev)),L=heroAlerts(st,rows),goats=st.filter(o=>o.x.k==='goat').map(o=>o.ev),beasts=st.filter(o=>o.x.k==='beast').length;
   const ng=new Set(NEWGOATS.map(o=>o.ev)),pbEv=new Set(L.filter(h=>h.alert==='pb').map(h=>h.pre.split(' · ')[0]));
   if(goats.some(e=>!ng.has(e)))L.push({art:'goat',pre:'You\'re the',big:'GOAT',post:goats.length<=3?`in the ${andList(goats)}.`:`in ${goats.length} events.`});
   // HOME-22: name the events where the shark is sweating (the hunt, CHASE nerves level 2+), else the beast-mode events
@@ -335,9 +337,9 @@ function heroLines(st,rows){const p=P(),L=heroAlerts(st,rows),goats=st.filter(o=
   if(sw.length)L.push({art:sw.length===1&&nerves(bev.find(o=>o.ev===sw[0]).ev,bev.find(o=>o.ev===sw[0]).x)===3?'nerv3_'+beastFor(sw[0]):'nerv2',pre:'The shark is sweating in your',big:bigOf(sw),post:few(sw)?'Keep hunting. It knows you\'re coming.':andList(sw)+'.'});
   else if(beasts)L.push({art:'nerv1',pre:'Beast mode in your',big:bigOf(bm),post:few(bm)?'The shark knows you\'re coming.':andList(bm)+'.'});
   const ld=lastMeetDrop(rows);if(ld&&!pbEv.has(ld.ev))L.push({art:beastFor(ld.ev)+'_train',pre:'Last meet you cut',big:gapTxt(ld.d),post:`off your ${ld.ev}.`});
-  const dr=seasonDrops(rows);if(dr.n&&dr.tot>.004)L.push({art:'orca',pre:'This season:',big:gapTxt(dr.tot),post:'dropped. Keep it up.'});
+  const dr=seasonDrops(rows);if(dr.n&&dr.tot>.004)L.push({art:mb,pre:'This season:',big:gapTxt(dr.tot),post:'dropped. Keep it up.'});
   const m=upcomingMeets()[0];if(m){const d=Math.round((m.t-T)/DAY);L.push({art:'shark',pre:d<=0?`${m.meet} is`:`${m.meet} in`,big:d<=0?'Today':d===1?'1 day':`${d} days`,post:d<=0?'Go catch a shark.':'The shark will be there.'})}
-  L.push({art:'bear',pre:'Keep it up,',big:p.name,post:'Every swim gets you closer.'});return L}
+  L.push({art:mb,pre:'Keep it up,',big:p.name,post:'Every swim gets you closer.'});return L}
 function paintHero(){const h=HLINES[HI%HLINES.length];if(!h)return;const bg=HCOL[h.art]||'#0a4f8f',hero=$('home-hero');
   $('hero-art').src=ART[h.art]||ART.shark;hero.style.setProperty('--hbg',bg);hero.classList.toggle('alert',!!h.alert);
   $('hero-stk').hidden=!h.stk;$('hero-stk').textContent=h.stk||'';$('hero-act').hidden=!h.btn;$('hero-act').textContent=h.btn||'';
