@@ -75,8 +75,8 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
   (REL-13), not only in the PR body. Before merging: merge `main`, keep this PR's entry on top, set its date to the merge
   day. The PR check fails without an entry (`tools/changelog.py`, REL-15).
 - Keep CLAUDE.md current with how-to knowledge (commands, build, files, gotchas) in the same PR as the change.
-- Several swimmers per phone (families and teams): stages 1 and 2, grown-up Team comparisons and grown-up setup are built; see the
-  ledger's log for what's left. Next: ADD-07 (and the last sentence of SETUP-09's note), then SAMPLE-06.
+- Several swimmers per phone (families and teams) is fully built: switcher, Team and comparisons, grown-up setup, sync format 3
+  with the review, paste team results (ADD-07/08) and the sample team (SAMPLE-06).
 - **Security rules (SEC, SEC-14).** Never add a connection to another site, an outside script or library, loosen the
   page rule (SEC-08), or widen the deploy workflow's permissions without asking CJ first. Anything another family sends
   CJ (a sync file, a screenshot) goes in `private/`, never in the repo (SEC-12). `SECURITY.md` has the checklist of
@@ -89,7 +89,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css+review.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+review.js+sample.js+parent.js |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css+review.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js |
 | `__AVPAGE__` | avatars/avpage.html (single beast page dialog) + avatars/onb.html (walkthrough) |
 | `__AVJS__` | avatars/avatars.js + avatars/onb.js + sharks/custom.js, with the full-body SVGs inlined as JS strings |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
@@ -121,12 +121,14 @@ app/event.js         event page, chase lanes (renderPool), "Your goal" panel: sh
 app/strengths.js     Strengths view, backup reminder, install help
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot and reminder, per-phone access levels, goal-date repair
 app/team.js          several swimmers (TEAM): switchTo(), roster(), Team screen and grown-up comparisons, add/remove a swimmer
+app/paste_team.js    paste team results (ADD-07): tpParse() reads a results page under its event headings, tpMatch() matches names to the
+                     swimmers on the phone, tpRender()/tpSave() in Add → Paste results (TP state; PREV stays for one swimmer's paste)
 app/review.js        sync format 3 and the review (SYNC-07–20): payload(), normFile(), buildPlan() → calls, applyPlan(), the review dialog (#rv),
                      files waiting to be checked, who's behind per phone, Undo last load
 app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
 app/parent.js        grown-up view (VIEW; the code says "parent"): PAR()/W() for parent words, renderParHome(), parResults(), parGoalCard(), parSheet(), the switch,
                      the heat-sheet icon (HEAT, filled into every .heat-ic); parent.css hides swimmer-only parts with body[data-view=parent]
-app/sample.js        sample swimmer "Nitro" (made-up 13-year-old boy) loaded from setup, yellow sample bar, erase back to setup
+app/sample.js        sample swimmer "Nitro" (made-up 13-year-old boy) and teammates Jet and Blaze (SAMPLE-06, sampleLoad()) loaded from setup, yellow sample bar, erase back to setup
 app/chase_assets.js  top-down lane SVGs: swimmer, shark, BEAST (bear), ORCA, GOAT
 app/avatars/         full-body beast art + generators (gen.py bear+orca, gen_shark.py, gen_goat.py → goat.svg + goat_cel.svg, topdown.py lane orca,
                      gen_train.py → bear_train/orca_train (in training) + shark_nerv1/2/3_bear/3_orca (the hunt); gen.py and gen_shark.py are importable),
@@ -168,7 +170,7 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
 - **profile**: `name, birth (YYYY-MM), sex (boys|girls), state (ny|custom|none), customCuts {label,cuts}`
   (custom HS state cut), `course: 'SCY'`, `target` = **default shark** for events with no goal
   (`B..AAAA | sect | state | c:<id>`), `sharks: [{id,label,cuts:{event:time}}]` (your own cuts),
-  `beastPct` (default 3), `favs` (favorite events), `u` (last change: the whole profile syncs newest-wins), `avatar` (legacy, unused).
+  `beastPct` (default 3), `bguess` (birth month guessed from pasted results, ADD-08; Edit setup shows it empty), `favs` (favorite events), `u` (last change: the whole profile syncs newest-wins), `avatar` (legacy, unused).
 - **rows** (races): `{id, date, event, meet, type, time, note, relay?...}`; times are text like `1:05.20`.
 - **goals**, one per event: `{id, event, shark, sharkLabel, target, by (YYYY-MM-DD goal date, or '' for no date), start,
   focus, beast: bear|orca, beastPct, created, dream?}`. `shark` is a standard key, `'time'` (own time) or `'def'`: a record
@@ -208,6 +210,8 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
   (it shadows the profile helper). Concurrency is "has phone B already seen phone A's change?" (`seenBy()`), from the file's
   `got` and this phone's peers; two changes neither phone had seen are a call. Tests that sync two phones built from the same
   data without peers will get a review (SYNC-19): click `#rv-save` if `#rv` is open.
+- **Pasting team results** saves into other swimmers without switching: `tpAsDoc()` points `S` at their doc to `stamp()` it, then
+  writes `sharkchase.others`. The sample now loads three swimmers, so a sample phone is `body.multi` (Sync icon only, the swimmer chip).
 - `#s-file` only lists files; `#s-check` runs them. `handleIncoming(obj)` (tests) and `#m-import` / `#s-merge` check straight away.
 - **Comparing swimmers** (`teamStats()` in team.js) points `S` at each swimmer in turn, read only, inside try/finally, so
   `target()`, `statusOf()` and `sharkNow()` work unchanged. Never save or render inside that loop.

@@ -41,8 +41,7 @@ function newSwimmer(name,birth,sex){const p=P();
     sharks:(p.sharks||[]).map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString(),u:Date.now()},
     rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0}}
 function addSwimmer(doc,meets){const o=othersGet();o[doc.sid]=doc;if(!othersSave(o))return false;
-  const t=teamGet();t.order=[...(t.order||[]).filter(x=>x!==doc.sid),doc.sid];t.col=t.col||{};if(t.col[doc.sid]==null){t.col[doc.sid]=t.next||0;t.next=(t.next||0)+1}
-  if(t.removed)delete t.removed[doc.sid];teamSave(t);
+  tmEnroll(doc);
   if(meets&&meets.length){const have=new Set((S.schedule||[]).map(m=>m.id)),add=meets.filter(m=>m&&m.id&&!have.has(m.id)).map(m=>({...m,who:[doc.sid]}));
     if(add.length){S.schedule=[...(S.schedule||[]),...add];persist()}}
   return switchTo(doc.sid,'home')}
@@ -81,7 +80,7 @@ function renderTeam(){const r=roster(),t=teamGet(),full=DEV.access==='full';
   $('h-team').textContent=r.length>1&&t.name?t.name:'Team';
   $('tm-sub').textContent=r.length>1?`${r.length} swimmers · tap one to switch`:W('Add a brother, sister or teammate. Each swimmer has their own races, goals and sharks; you switch between them with a tap.','Add a brother, sister or teammate. Each swimmer has their own races and goals; you switch between them with a tap.');
   $('tm-note').hidden=r.length<6;
-  $('tm-list').innerHTML=r.map(x=>{const a=ageAt(x.p.birth,T);return`<div class="tm-row${x.open?' open':''}"><button type="button" class="tm-b" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span class="tm-m"><b>${esc(x.p.name)}</b><span>${a} · ${agFor(a)} ${esc(x.p.sex)} · ${x.rows} swim${x.rows===1?'':'s'}</span></span><span class="tm-go">${x.open?'Open now':'›'}</span></button>${TMDEL&&full&&r.length>1?`<button type="button" class="tm-x" data-sid="${esc(x.sid)}">Remove</button>`:''}</div>`}).join('');
+  $('tm-list').innerHTML=r.map(x=>{const a=ageAt(x.p.birth,T);return`<div class="tm-row${x.open?' open':''}"><button type="button" class="tm-b" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span class="tm-m"><b>${esc(x.p.name)}</b><span>${x.p.bguess?'Add birth month for USA cuts':`${a} · ${agFor(a)} ${esc(x.p.sex)}`} · ${x.rows} swim${x.rows===1?'':'s'}</span></span><span class="tm-go">${x.open?'Open now':'›'}</span></button>${TMDEL&&full&&r.length>1?`<button type="button" class="tm-x" data-sid="${esc(x.sid)}">Remove</button>`:''}</div>`}).join('');
   $('tm-open').hidden=TMOPEN||!full;$('tm-form').hidden=!TMOPEN||!full;$('tm-del').hidden=!full||r.length<2;$('tm-del').textContent=TMDEL?'Done removing':'Remove a swimmer from this phone…';
   $('tm-delhint').hidden=!TMDEL;renderTeamCmp()}
 function tmForm(open,tab){TMOPEN=open;['e-tm','e-tmfile'].forEach(id=>$(id).textContent='');renderTeam();if(!open){$('tm-open').focus();return}
