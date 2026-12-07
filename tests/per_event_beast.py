@@ -27,4 +27,11 @@ with sync_playwright() as p:
     print('lanes:',[x for x in lanes if x[1]])
     pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('sharkchase.v1'));s.goals.push({id:'gx',event:'50 Free',target:'28.00',by:'abc123xyz',start:'28.82',created:'2026-12-01'});localStorage.setItem('sharkchase.v1',JSON.stringify(s))}")
     pg.reload();pg.wait_for_timeout(500);print('repaired:',[(x['event'],x['by']) for x in pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).goals")])
+    # reduced motion: still lanes, every beast shown the whole time (nothing inside a still lane animates;
+    # the swap animation used to hide the beast 4 seconds in every 7)
+    rm=b.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
+    rm.goto(URL);rm.evaluate("s=>localStorage.setItem('sharkchase.v1',s)",seed);rm.goto(URL+'#home');rm.reload();rm.wait_for_timeout(600);rm.click('#h-vchase');rm.wait_for_timeout(600)
+    st=rm.evaluate("""[...document.querySelectorAll('#home-pool .ppack.still .gtv')].map(g=>[getComputedStyle(g).opacity,[g,...g.querySelectorAll('*')].filter(e=>getComputedStyle(e).animationName!=='none').length])""")
+    print('reduced motion lanes:',st)
+    if not st or any(o!='1' or n for o,n in st):errs.append('reduced motion: a beast lane animates or is hidden')
     print(errs)

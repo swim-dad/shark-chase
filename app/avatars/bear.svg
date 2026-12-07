@@ -7,7 +7,6 @@
   <radialGradient id="gbg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#ffb347"/><stop offset=".45" stop-color="#f0541e"/><stop offset="1" stop-color="#7a0d14"/></radialGradient>
   <linearGradient id="gfur" x1="0" x2="1"><stop offset="0" stop-color="#3b2312"/><stop offset=".35" stop-color="#7a4a26"/><stop offset=".55" stop-color="#9a6436"/><stop offset=".8" stop-color="#6b3f1f"/><stop offset="1" stop-color="#3b2312"/></linearGradient>
   <linearGradient id="gchest" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b98451"/><stop offset="1" stop-color="#8a5a31"/></linearGradient>
-  <linearGradient id="gjam" x1="0" x2="1"><stop offset="0" stop-color="#6e0f19"/><stop offset=".5" stop-color="#e0303f"/><stop offset="1" stop-color="#6e0f19"/></linearGradient>
   <radialGradient id="geye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2b0"/><stop offset=".45" stop-color="#ffb21f"/><stop offset="1" stop-color="#ff5a1f"/></radialGradient>
 </defs>
 <rect width="400" height="560" fill="url(#gbg)"/>
@@ -17,16 +16,6 @@
 <path d="M70 492 L330 492 L344 520 L56 520Z" fill="#e8edf2" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 520 L344 520 L340 560 L60 560Z" fill="#9fb0bf" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M70 492 L330 492" stroke="#0b63b6" stroke-width="8"/>
 <text x="200" y="548" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="30" fill="#06090f">4</text>
-<!-- legs -->
-<path d="M150 400 C140 440 128 470 118 492 L182 492 C186 470 190 440 192 410Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M250 400 C260 440 272 470 282 492 L218 492 C214 470 210 440 208 410Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M112 492 C110 478 130 470 150 472 C170 470 188 478 186 492Z M214 492 C212 478 230 470 250 472 C270 470 290 478 288 492Z" fill="#2c180a" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M122 488 l-4 10 M136 486 l-2 11 M150 486 l0 11 M164 486 l2 11 M236 486 l-2 11 M250 486 l0 11 M264 486 l2 11 M278 488 l4 10" stroke="#f4ecdb" stroke-width="5"/>
-<path d="M158 440 C150 460 146 474 144 486 M242 440 C250 460 254 474 256 486" fill="none" stroke="#06090f" stroke-width="3" opacity=".6"/>
-<!-- jammers -->
-<path d="M130 350 L270 350 L262 432 L206 438 L200 406 L194 438 L138 432Z" fill="url(#gjam)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M136 368 L140 428 M264 368 L260 428" stroke="#06090f" stroke-width="7"/>
-<path d="M200 352 L200 404" stroke="#06090f" stroke-width="3" opacity=".5"/>
 <!-- torso -->
 <path d="M110 236 C96 270 104 320 128 354 L272 354 C296 320 304 270 290 236 C270 206 236 194 200 194 C164 194 130 206 110 236Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M142 238 C160 222 186 220 198 236 C192 262 168 270 146 262Z M258 238 C240 222 214 220 202 236 C208 262 232 270 254 262Z" fill="url(#gchest)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
@@ -34,6 +23,16 @@
 <path d="M112 240 C104 280 110 320 128 352 L150 352 C132 320 126 280 132 246Z" fill="url(#ghx)" opacity=".6"/>
 <path d="M288 240 C296 280 290 320 272 352 L250 352 C268 320 274 280 268 246Z" fill="url(#ghx2)" opacity=".6"/>
 <path d="M128 214 l-8 -12 M150 202 l-5 -13 M176 196 l-2 -13 M224 196 l2 -13 M250 202 l5 -13 M272 214 l8 -12" stroke="#06090f" stroke-width="4"/>
+<!-- hips and legs: one fur piece laid over the bottom of the torso, outlined only down the outer sides and the
+     inner thighs, so there's no waistband or hem (the beasts wear only a cap) -->
+<path d="M110 326 C112 364 124 404 140 440 C134 460 126 476 118 492 L182 492 C186 470 190 450 194 436 Q200 428 206 436 C210 450 214 470 218 492 L282 492 C274 476 266 460 260 440 C276 404 288 364 290 326Z" fill="url(#gfur)"/>
+<path d="M110 326 C112 364 124 404 140 440 C134 460 126 476 118 492 M182 492 C186 470 190 450 194 436 Q200 428 206 436 C210 450 214 470 218 492 M290 326 C288 364 276 404 260 440 C266 460 274 476 282 492" fill="none" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M132 360 C130 394 138 420 150 436 L168 438 C152 414 146 386 150 356Z" fill="url(#ghx)" opacity=".55"/>
+<path d="M268 360 C270 394 262 420 250 436 L232 438 C248 414 254 386 250 356Z" fill="url(#ghx2)" opacity=".55"/>
+<path d="M146 392 C156 412 170 426 188 432 M254 392 C244 412 230 426 212 432" fill="none" stroke="#06090f" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M112 492 C110 478 130 470 150 472 C170 470 188 478 186 492Z M214 492 C212 478 230 470 250 472 C270 470 290 478 288 492Z" fill="#2c180a" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M122 488 l-4 10 M136 486 l-2 11 M150 486 l0 11 M164 486 l2 11 M236 486 l-2 11 M250 486 l0 11 M264 486 l2 11 M278 488 l4 10" stroke="#f4ecdb" stroke-width="5"/>
+<path d="M158 440 C150 460 146 474 144 486 M242 440 C250 460 254 474 256 486" fill="none" stroke="#06090f" stroke-width="3" opacity=".6"/>
 <!-- arms: flexed up, claws out -->
 <g class="avarm1">
 <path d="M118 238 C88 244 62 262 52 292 C46 310 66 322 80 310 C90 290 104 278 128 272Z" fill="url(#gfur)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
@@ -70,9 +69,6 @@
 <path d="M248 140 C238 132 224 132 216 142 C226 150 240 150 248 140Z" fill="#06090f"/><ellipse cx="232" cy="141" rx="9" ry="5" fill="url(#geye)"/><circle cx="230" cy="141" r="2.4" fill="#06090f"/>
 <path d="M144 124 L188 136 M256 124 L212 136" stroke="#06090f" stroke-width="10"/>
 <path d="M236 110 L226 162" stroke="#e8b48a" stroke-width="4"/><path d="M228 122 l10 2 M226 134 l10 2 M224 146 l10 2" stroke="#e8b48a" stroke-width="3"/>
-<!-- goggles pushed up on the cap -->
-<path d="M146 118 C170 110 230 110 254 118" fill="none" stroke="#06090f" stroke-width="7"/>
-<rect x="166" y="104" width="28" height="16" rx="8" fill="#ffd166" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="206" y="104" width="28" height="16" rx="8" fill="#ffd166" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <!-- speed flecks -->
 <path d="M24 420 l40 -10 M18 448 l56 -12 M330 412 l46 10 M322 440 l58 12" stroke="#fff3d6" stroke-width="5" opacity=".8"/>
 </svg>

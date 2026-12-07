@@ -114,7 +114,7 @@ $('cards').innerHTML='';
     if(x.k==='goat'){pos=90;gap=`You beat the shark by <span class="num">${gapTxt(x.gap)}</span>.`;badge='<span class="c-badge st-goat">GOAT</span>'}
     else if(x.k==='beast'){pos=88-Math.min(x.pct,10)*6.8;const l=nerves(ev,x);gap=`Beast mode: just <span class="num">${gapTxt(x.gap)}</span> to catch the shark.${l>1?` <span class="nerv">${l===3?'You\'re on its tail.':'It\'s sweating.'}</span>`:''}`;badge='<span class="c-badge st-beast">Beast mode</span>'}
     else if(x.k==='shark'){pos=88-Math.min(x.pct,10)*6.8;const n=seasonPBs(a);gap=`The shark is <span class="num">${gapTxt(x.gap)}</span> ahead.${n?` <span class="ctrain">${gapTxt(toBeast(ev,x))} more for ${BNAME(ev)} mode.</span>`:''}`;
-      if(n)badge=`<span class="c-badge st-train" title="${n} new best${n>1?'s':''} this season">In training</span>`}
+      if(n)badge=`<span class="c-badge st-power" title="${n} new best${n>1?'s':''} this season">Powering up</span>`}
     else gap='No shark time for this event in this age group yet.';
     const lv=levelOf(ev,b.s);
     c.innerHTML=`<div class="c-top"><h3 class="c-ev">${isFav(ev)?'<span class="c-star" aria-label="Favorite">★</span> ':''}${esc(ev)}</h3>${badge}</div>
@@ -176,29 +176,29 @@ function seasonDrops(rows=D()){const ss=seasonStart();let tot=0,n=0;
   evsWith(rows).forEach(ev=>{const a=good(rows,ev),pre=bestOf(a.filter(r=>r.d.t<ss)),now=bestOf(a);if(pre&&now&&now.s<pre.s-.004){tot+=pre.s-now.s;n++}});return{tot,n}}
 const dropTxt=d=>d.n?`This season: ${gapTxt(d.tot)} dropped across ${d.n} event${d.n>1?'s':''}.`:'';
 function snapBests(rows=D()){const m={};evsWith(rows).forEach(ev=>{const b=bestOf(good(rows,ev)),x=statusOf(ev,b);m[ev]={b,k:x.k,x}});return m}
-// ----- what a new best means, by how far the shark is: in training (more than the beast % behind), beast mode unlocked,
+// ----- what a new best means, by how far the shark is: powering up (more than the beast % behind), beast mode unlocked,
 // the hunt (already in beast mode: the shark gets nervous in 3 steps, at the beast %, a third of it and a sixth of it), GOAT -----
 const ART=__TRAINART__;   // data: URIs (built from app/avatars/gen_train.py output), so copies never share SVG ids
 {const ab=document.querySelector('.appbar'),abh=()=>document.documentElement.style.setProperty('--abh',(innerWidth>=1024?0:ab.offsetHeight)+'px');new ResizeObserver(abh).observe(ab);addEventListener('resize',abh)}
 document.querySelectorAll('.su-faces img[data-face]').forEach(i=>{i.src=ART[i.dataset.face+'_face']||ART[i.dataset.face]});
-const BNAME=ev=>beastFor(ev)==='orca'?'Orca':'Grizzly';
+const BNAME=ev=>AV[beastFor(ev)].name;
 function nerves(ev,x){if(!x||x.k!=='beast')return 0;const p=pctFor(ev);return x.pct<=p/6?3:x.pct<=p/3?2:1}
 const toBeast=(ev,x)=>x&&x.k==='shark'?x.gap-x.t.s*pctFor(ev)/100:0;   // seconds still to cut for beast mode
 function seasonPBs(a){const ss=seasonStart();let n=0;a.slice().sort((p,q)=>p.d.t-q.d.t).forEach((r,i,s)=>{if(r.d.t<ss)return;const prior=bestOf(s.slice(0,i));if(prior&&r.s<prior.s-.004)n++});return n}
 const NERVE=['','The shark glanced back!','The shark is sweating!','You\'re on its tail!'];
 function resHero(h){const box=$('res-hero'),m=$('res-meter');box.hidden=m.hidden=!h;if(!h)return null;
-  const{k,ev,r,was,x}=h,N=BNAME(ev),bk=beastFor(ev)==='orca'?'orca':'bear',p=pctFor(ev),wx=was&&was.x&&was.x.k!=='none'?was.x:null;
-  box.className='res-hero rh-'+k+(k==='hunt'&&h.l===3?' rh-hunt3':'');$('res-art').src=k==='training'?ART[bk+'_train']:k==='unlocked'?ART[bk]:h.l===3?ART['nerv3_'+bk]:ART['nerv'+h.l];
-  $('res-art').alt=k==='training'?`Your ${N} training`:k==='unlocked'?`Your ${N} in beast mode`:h.l===3?`The shark panicking, your ${N}'s shadow behind it`:'The shark looking nervous';
-  $('res-stk').textContent=k==='training'?'New best!':`${N} mode`;
+  const{k,ev,r,was,x}=h,N=BNAME(ev),bk=beastFor(ev),p=pctFor(ev),wx=was&&was.x&&was.x.k!=='none'?was.x:null;
+  box.className='res-hero rh-'+k+' rh-'+bk+(k==='hunt'&&h.l===3?' rh-hunt3':'');$('res-art').src=k==='power'?ART[bk+'_power']:k==='unlocked'?ART[bk]:h.l===3?ART['nerv3_'+bk]:ART['nerv'+h.l];
+  $('res-art').alt=k==='power'?`Your ${N} powering up toward beast mode`:k==='unlocked'?`Your ${N} in beast mode`:h.l===3?`The shark panicking, your ${N}'s shadow behind it`:'The shark looking nervous';
+  $('res-stk').textContent=k==='power'?'New best!':`${N} mode`;
   let L,fill,mark,a,b,msg;
-  if(k==='training'){L=Math.max(wx?wx.pct:0,x.pct+p,p*2);fill=1-x.pct/L;mark=1-p/L;a=wx?`Was ${wx.pct.toFixed(1)}% behind`:'';b=`Now ${x.pct.toFixed(1)}% · beast at ${p}%`;msg=`${gapTxt(toBeast(ev,x))} more and your ${N} goes beast mode.`}
+  if(k==='power'){L=Math.max(wx?wx.pct:0,x.pct+p,p*2);fill=1-x.pct/L;mark=1-p/L;a=wx?`Was ${wx.pct.toFixed(1)}% behind`:'';b=`Now ${x.pct.toFixed(1)}% · beast at ${p}%`;msg=`${gapTxt(toBeast(ev,x))} more and your ${N} goes beast mode.`}
   else{L=Math.max(wx?wx.gap:0,x.gap*2,.01);fill=1-x.gap/L;mark=1;a=wx?`Was ${gapTxt(wx.gap)} behind`:'';b=`Now ${gapTxt(x.gap)} · the shark`;
     msg=`${gapTxt(x.gap)} from catching ${x.t.label==='Your own time'?'your own time':x.t.label} ${fmt(x.t.s)}.`+(k==='unlocked'?` You're within ${p}% now.`:h.l===3?' One more swim like that.':' Keep closing in.')}
-  $('rm-k').textContent=`${ev} · ${k==='training'?'training to beast mode':'closing in on the shark'}`;
+  $('rm-k').textContent=`${ev} · ${k==='power'?'powering up to beast mode':'closing in on the shark'}`;
   $('rm-fill').style.width=Math.round(Math.max(.04,Math.min(1,fill))*100)+'%';$('rm-mark').style.left=`calc(${Math.round(mark*100)}% - 2px)`;
   $('rm-a').textContent=a;$('rm-b').textContent=b;$('rm-m').textContent=msg;
-  return k==='training'?`Your ${N} got stronger!`:k==='unlocked'?`${N} mode unlocked!`:NERVE[h.l]}
+  return k==='power'?`Your ${N} is powering up!`:k==='unlocked'?`${N} mode unlocked!`:NERVE[h.l]}
 function burst(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=box||document.body,b=document.createElement('div');b.className='burst'+(box?' in':'');b.setAttribute('aria-hidden','true');
   const C=['#ffd166','#ff5d8f','#4cc9f0','#7bd389','#b388ff','#ff9f1c'];
   b.innerHTML=Array.from({length:18},(_,i)=>{const a=(i/18)*Math.PI*2+Math.random()*.3,r=70+Math.random()*70;return`<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r-40)}px;--r:${Math.round(Math.random()*540)}deg;background:${C[i%6]}"></i>`}).join('');
@@ -217,7 +217,7 @@ function showResults(ids,before){if(!ids.length)return;if(PAR())return parResult
         if(x.k==='goat'&&(!was||was.k!=='goat')){tags.push(['goat','Caught the shark!']);goats.push({ev,b,x})}
         else if(x.k==='beast'&&(!was||was.k==='shark')){tags.push(['beast',`${BNAME(ev)} mode unlocked`]);beasts++;heroes.push({...h,k:'unlocked',rank:3e3-x.pct})}
         else if(pb&&x.k==='beast'){const l=nerves(ev,x);tags.push(['hunt',l===3?'On its tail':l===2?'Shark is sweating':'Shark glanced back']);heroes.push({...h,k:'hunt',l,rank:2e3+l*100-x.pct})}
-        else if(pb&&x.k==='shark'){tags.push(['train',`${BNAME(ev)} in training`]);heroes.push({...h,k:'training',rank:1e3-x.pct})}}
+        else if(pb&&x.k==='shark'){tags.push(['power',`${BNAME(ev)} powering up`]);heroes.push({...h,k:'power',rank:1e3-x.pct})}}
       else if(r.s!=null&&b&&!r.relay&&r.s-b.s<.005&&r.id!==b.id)tags.push(['tie','Tied your best']);
       out.push({r,tags})})});
   out.sort((a,b)=>b.tags.length-a.tags.length||(ORDER.indexOf(a.r.event)+1||99)-(ORDER.indexOf(b.r.event)+1||99));
@@ -304,7 +304,7 @@ $('g-save').addEventListener('click',()=>{const by=$('g-by').value;if(by&&Date.p
 
 // ----- Home hero: a big rotating message with the beast, shark or GOAT. Minimize per phone (DEV.heroMin).
 // For 2 days after a scheduled meet with no times yet, the "How did <meet> go?" panel (#home-meet) takes its place. -----
-const HCOL={goat:'#4b1d7a',nerv1:'#0e6e74',nerv2:'#0e6e74',nerv3_bear:'#0e6e74',nerv3_orca:'#0e6e74',shark:'#0e6e74',bear:'#b4500a',orca:'#0a4f8f',bear_train:'#b4500a',orca_train:'#0a4f8f'};
+const HCOL={goat:'#4b1d7a',nerv1:'#0e6e74',nerv2:'#0e6e74',nerv3_bear:'#0e6e74',nerv3_orca:'#0e6e74',shark:'#0e6e74',bear:'#b4500a',orca:'#0a4f8f',bear_power:'#b4500a',orca_power:'#0a4f8f',badger:'#8a5a00',badger_power:'#8a5a00',turtle:'#0b6b70',turtle_power:'#0b6b70',nerv3_badger:'#0e6e74',nerv3_turtle:'#0e6e74'};
 let HLINES=[],HI=0,HTIMER=null,HSIG='';
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // alert slides go first: new GOATs (until opened), then new bests from the last 7 days (one per event, newest first)
@@ -315,7 +315,7 @@ function heroAlerts(st,rows){const A=[];
   const ng=new Set(NEWGOATS.map(o=>o.ev)),pbs=[];
   st.forEach(o=>{const{ev,a,b,x}=o;if(ng.has(ev)||!b||b.d.t<T-7*DAY)return;const prev=bestOf(a.filter(r=>r.d.t<b.d.t));if(!prev||prev.s-b.s<.005)return;
     const l=nerves(ev,x),bk=beastFor(ev);
-    pbs.push({t:b.d.t,alert:'pb',id:b.id,art:x.k==='beast'?(l===3?'nerv3_'+bk:'nerv'+Math.max(1,l)):x.k==='goat'?'goat':bk+'_train',stk:'New best!',pre:`${ev} · ${fmt(b.s)}`,big:`${gapTxt(prev.s-b.s)} faster`,
+    pbs.push({t:b.d.t,alert:'pb',id:b.id,art:x.k==='beast'?(l===3?'nerv3_'+bk:'nerv'+Math.max(1,l)):x.k==='goat'?'goat':bk+'_power',stk:'New best!',pre:`${ev} · ${fmt(b.s)}`,big:`${gapTxt(prev.s-b.s)} faster`,
       post:x.k==='goat'?'Still the GOAT.':x.k==='beast'?`${gapTxt(x.gap)} from the ${ev} shark.${l>1?' It\'s sweating.':''}`:x.k==='shark'?`${gapTxt(toBeast(ev,x))} more for ${BNAME(ev)} mode.`:'',
       btn:'See your swim ›',act:()=>{location.hash=evHash(ev)}})});
   return A.concat(pbs.sort((a,b)=>b.t-a.t))}
@@ -325,7 +325,9 @@ function lastMeetDrop(rows){const a=rows.filter(r=>!r.relay&&r.s!=null&&r.d);if(
   const last=a.reduce((m,r)=>r.d.t>m.d.t?r:m),meet=last.meet,day=last.d.t,at=a.filter(r=>r.meet===meet&&Math.abs(r.d.t-day)<=3*DAY);
   let best=null;at.forEach(r=>{const prev=bestOf(a.filter(x=>x.event===r.event&&x.d.t<r.d.t-.5*DAY&&!(x.meet===meet&&Math.abs(x.d.t-day)<=3*DAY)));
     if(prev&&prev.s-r.s>.004&&(!best||prev.s-r.s>best.d))best={ev:r.event,d:prev.s-r.s}});return best}
-function heroLines(st,rows){const p=P(),L=heroAlerts(st,rows),goats=st.filter(o=>o.x.k==='goat').map(o=>o.ev),beasts=st.filter(o=>o.x.k==='beast').length;
+// the swimmer's own beast: the one their events turn into most (ties: Grizzly, Honey, Orca, Turtle)
+function topBeast(evs){const n={};evs.forEach(e=>{const k=beastFor(e);n[k]=(n[k]||0)+1});return BEASTS.reduce((m,k)=>(n[k]||0)>(n[m]||0)?k:m,'bear')}
+function heroLines(st,rows){const p=P(),mb=topBeast(st.map(o=>o.ev)),L=heroAlerts(st,rows),goats=st.filter(o=>o.x.k==='goat').map(o=>o.ev),beasts=st.filter(o=>o.x.k==='beast').length;
   const ng=new Set(NEWGOATS.map(o=>o.ev)),pbEv=new Set(L.filter(h=>h.alert==='pb').map(h=>h.pre.split(' · ')[0]));
   if(goats.some(e=>!ng.has(e)))L.push({art:'goat',pre:'You\'re the',big:'GOAT',post:goats.length<=3?`in the ${andList(goats)}.`:`in ${goats.length} events.`});
   // HOME-22: name the events where the shark is sweating (the hunt, CHASE nerves level 2+), else the beast-mode events
@@ -333,10 +335,10 @@ function heroLines(st,rows){const p=P(),L=heroAlerts(st,rows),goats=st.filter(o=
   const few=a=>a.length<=2,bigOf=a=>few(a)?andList(a):`${a.length} events`;
   if(sw.length)L.push({art:sw.length===1&&nerves(bev.find(o=>o.ev===sw[0]).ev,bev.find(o=>o.ev===sw[0]).x)===3?'nerv3_'+beastFor(sw[0]):'nerv2',pre:'The shark is sweating in your',big:bigOf(sw),post:few(sw)?'Keep hunting. It knows you\'re coming.':andList(sw)+'.'});
   else if(beasts)L.push({art:'nerv1',pre:'Beast mode in your',big:bigOf(bm),post:few(bm)?'The shark knows you\'re coming.':andList(bm)+'.'});
-  const ld=lastMeetDrop(rows);if(ld&&!pbEv.has(ld.ev))L.push({art:beastFor(ld.ev)+'_train',pre:'Last meet you cut',big:gapTxt(ld.d),post:`off your ${ld.ev}.`});
-  const dr=seasonDrops(rows);if(dr.n&&dr.tot>.004)L.push({art:'orca',pre:'This season:',big:gapTxt(dr.tot),post:'dropped. Keep it up.'});
+  const ld=lastMeetDrop(rows);if(ld&&!pbEv.has(ld.ev))L.push({art:beastFor(ld.ev)+'_power',pre:'Last meet you cut',big:gapTxt(ld.d),post:`off your ${ld.ev}.`});
+  const dr=seasonDrops(rows);if(dr.n&&dr.tot>.004)L.push({art:mb,pre:'This season:',big:gapTxt(dr.tot),post:'dropped. Keep it up.'});
   const m=upcomingMeets()[0];if(m){const d=Math.round((m.t-T)/DAY);L.push({art:'shark',pre:d<=0?`${m.meet} is`:`${m.meet} in`,big:d<=0?'Today':d===1?'1 day':`${d} days`,post:d<=0?'Go catch a shark.':'The shark will be there.'})}
-  L.push({art:'bear',pre:'Keep it up,',big:p.name,post:'Every swim gets you closer.'});return L}
+  L.push({art:mb,pre:'Keep it up,',big:p.name,post:'Every swim gets you closer.'});return L}
 function paintHero(){const h=HLINES[HI%HLINES.length];if(!h)return;const bg=HCOL[h.art]||'#0a4f8f',hero=$('home-hero');
   $('hero-art').src=ART[h.art]||ART.shark;hero.style.setProperty('--hbg',bg);hero.classList.toggle('alert',!!h.alert);
   $('hero-stk').hidden=!h.stk;$('hero-stk').textContent=h.stk||'';$('hero-act').hidden=!h.btn;$('hero-act').textContent=h.btn||'';
