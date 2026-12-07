@@ -27,7 +27,7 @@ with sync_playwright() as p:
     check('rows untouched',len(v['rows'])==len(seed['rows']))
     check('one swimmer: no chip, Sync keeps its word',pg.is_hidden('#ab-team') and pg.is_visible('#ab-sync span'))
     check('one swimmer: name line still in the header',pg.is_visible('#m-who'))
-    # NAV-05 / TEAM-17: the Swimmers tab is there with one swimmer too
+    # NAV-07 / TEAM-17: the Swimmers tab is there with one swimmer too
     check('Swimmers tab with one swimmer',pg.is_visible('.tabbar a[href="#team"]'))
     pg.click('.tabbar a[href="#team"]');pg.wait_for_timeout(300)
     check('Swimmers lists the one swimmer, with details and cuts',pg.locator('.tm-row').count()==1 and pg.is_visible('#m-facts') and pg.is_visible('#m-std') and pg.is_visible('#tm-open'))

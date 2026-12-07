@@ -117,7 +117,7 @@ Function declarations are hoisted, so calling main.js *functions* from event han
 
 ```
 app/index_src.html   page shell, setup form, data tables (USA, NYSPHSAA, NYSECT), setup logic, launch + intro flow
-app/main.html        main app markup: tabs Home · Goals · Add · Meets · Swimmers (NAV-05; Results `#races` sits inside Meets,
+app/main.html        main app markup: tabs Home · Goals · Add times · Meets · Swimmers (NAV-07; Results `#races` sits inside Meets,
                      Swimmers is `#team`), Settings (`#more`, from ⚙ `#ab-set`), Sync, event page (goal planner lives here)
 DECISIONS.md         decision ledger: what the app does and why (read before building)
 CHANGELOG.md         one entry per PR; the build turns it into the app's version and What's new (REL-04)
@@ -128,7 +128,7 @@ app/strengths.js     Strengths view, backup reminder, install help
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot and reminder, per-phone access levels, goal-date repair
 app/team.js          several swimmers (TEAM): switchTo(), roster(), Team screen and grown-up comparisons, add/remove a swimmer
 app/paste_team.js    paste team results (ADD-07): tpParse() reads a results page under its event headings, tpMatch() matches names to the
-                     swimmers on the phone, tpRender()/tpSave() in Add → Paste results (TP state; PREV stays for one swimmer's paste)
+                     swimmers on the phone, tpRender()/tpSave() in Add times → Paste results (TP state; PREV stays for one swimmer's paste)
 app/review.js        sync format 3 and the review (SYNC-07–20): payload(), normFile(), buildPlan() → calls, applyPlan(), the review dialog (#rv),
                      files waiting to be checked, who's behind per phone, Undo last load
 app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
@@ -216,7 +216,7 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
 
 ## Gotchas learned the hard way
 
-- **Tabs (NAV-05):** the swimmer's details (`#m-facts`, `#m-edit`, team name) and the Shark times table (`#m-std`) live on
+- **Tabs (NAV-07):** the swimmer's details (`#m-facts`, `#m-edit`, team name) and the Shark times table (`#m-std`) live on
   Swimmers (`#tm-me` in `#v-team`), not Settings; `renderTeam()` calls `renderMore()` to fill them. The name chip (`#ab-team`)
   is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. Tests that need What's new out of the way call `newsDone()`.
 - **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`

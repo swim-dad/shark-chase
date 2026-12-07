@@ -164,7 +164,7 @@ $('tm-cmp').querySelector('.tm-sort').addEventListener('click',e=>{const b=e.tar
 // a row opens that swimmer: their event page for one event, else their Home
 $('tm-tab').addEventListener('click',e=>{const tr=e.target.closest('tr[data-sid]');if(!tr)return;const sid=tr.dataset.sid,ev=TMEV;
   if(sid!==S.sid){switchTo(sid,'home');toast(`Now showing ${P().name}.`)}location.hash=ev?evHash(ev).slice(1):'home'});
-// NAV-05: the name chip switches swimmers from a short menu; the Swimmers tab is where you see and manage everyone
+// NAV-07: the name chip switches swimmers from a short menu; the Swimmers tab is where you see and manage everyone
 function abMenu(open){const m=$('ab-menu'),b=$('ab-team');if(open==null)open=m.hidden;
   if(open){m.innerHTML=roster().map(x=>`<button type="button" role="menuitem" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span>${esc(x.p.name)}</span>${x.open?'<b aria-hidden="true">✓</b>':''}</button>`).join('')+'<a role="menuitem" href="#team">All swimmers ›</a>';
     m.style.top=(b.offsetTop+b.offsetHeight+6)+'px';vMenu(false)}   // one menu at a time (VIEW-37)

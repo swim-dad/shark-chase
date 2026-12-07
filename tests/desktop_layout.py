@@ -30,7 +30,7 @@ with sync_playwright() as p:
     check('cards 3 across',len(xs)>=3,xs)
     check('content beside the sidebar',box(pg,'#v-home')['x']>=248+30)
     pg.click('.tabbar a[href="#meets"]');pg.wait_for_timeout(400);pg.click('#v-meets .mr-seg a[href="#races"]');pg.wait_for_timeout(400)
-    check('sidebar tabs navigate; Results sits under Meets (NAV-05)',pg.evaluate('location.hash')=='#races' and pg.locator('.tabbar a[aria-current=page]').get_attribute('href')=='#meets')
+    check('sidebar tabs navigate; Results sits under Meets (NAV-07)',pg.evaluate('location.hash')=='#races' and pg.locator('.tabbar a[aria-current=page]').get_attribute('href')=='#meets')
     pg.goto(URL+'#event/100%20Free');pg.wait_for_timeout(1200)
     g,pool,ls=box(pg,'#e-goalbox'),box(pg,'#e-pool'),box(pg,'#e-list')
     check('goal in the right column',g['x']>pool['x']+pool['width'] and g['y']<pool['y'],(g,pool))
