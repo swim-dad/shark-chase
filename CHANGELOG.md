@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 63 · 2026-12-07 · normal
+- App: Grown-up view has a new Home: Coming up, Last meet and This season's goals, each with a big heading.
+- App: Every goal shows what it is with a colored tag: a USA standard like BB, Sectionals, your own cuts or a time you picked.
+- Grown-up Home rebuilt (VIEW-32–36): to-dos open under the next meet, cuts made in Last meet, goals closest first with kind tags.
+
 ## 45 · 2026-12-07 · silent
 - Security build: fonts inside the app, no Google Fonts (TECH-11); page rule (CSP) with its test (SEC-08); actions and Playwright pinned, monthly Dependabot (SEC-07); word check for real names (SEC-12).
 
