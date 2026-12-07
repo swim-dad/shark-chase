@@ -183,7 +183,7 @@ function saveSheet(){const ev=EV,b=bestOf(good(D(),ev)),by=$('e-by').value,o=GSH
   const sk=o?GSHARK:'time',lab=o?o.label:'Your own time',old=goalOf(ev),cur=pickOf(ev),same=cur&&(cur.shark||'time')===sk&&cur.target===t;
   $('gs').close();NEXT=null;
   commit(()=>{S.goals=(S.goals||[]).filter(g=>g.event!==ev);
-    S.goals.push({id:uid(),event:ev,shark:sk,sharkLabel:lab,target:t,by,start:same?cur.start:fmt(b.s),focus:GFOCUS,beast:$('f-avatar').value,beastPct:+$('e-gbp').value,created:same?cur.created:isoToday(),...(old&&old.dream?{dream:old.dream}:{})})},
+    S.goals.push({id:uid(),event:ev,shark:sk,sharkLabel:lab,target:t,by,start:same?cur.start:fmt(b.s),focus:GFOCUS,...beastRec(ev,$('f-avatar').value),beastPct:+$('e-gbp').value,created:same?cur.created:isoToday(),...(old&&old.dream?{dream:old.dream}:{})})},
     same?W(`Saved your ${ev} goal.`,`Saved the ${ev} goal.`):`New ${ev} ${W('shark','goal')}: ${o?lab+' '+t:W('your own time ','own time ')+t}.`,true)}
 function openCuts(){$('ac-name').value='';$('ac-paste').value='';$('ac-msg').textContent='';$('e-ac').textContent='';$('acut').showModal();$('acut-h').focus()}
 
@@ -275,7 +275,7 @@ $('e-dlink').addEventListener('click',()=>dreamOpen($('e-dbox').hidden));
 $('e-dgo').addEventListener('click',dream);$('e-dream').addEventListener('keydown',e=>{if(e.key==='Enter')dream()});
 // GOAL-17: one dream per event, kept on the goal record (shark 'def' when the event is on its default shark)
 $('e-dsave').addEventListener('click',()=>{if(!DREAM)return;const ev=EV,t=fmt(DREAM.tgt);
-  commit(()=>{let g=goalOf(ev);if(!g){g={id:uid(),event:ev,shark:'def',sharkLabel:'',target:'',by:'',start:'',focus:'',beast:beastFor(ev),beastPct:pctFor(ev),created:isoToday()};(S.goals=S.goals||[]).push(g)}g.dream=t},`Saved your ${ev} dream: ${t}.`,true);dreamOpen(false)});
+  commit(()=>{let g=goalOf(ev);if(!g){g={id:uid(),event:ev,shark:'def',sharkLabel:'',target:'',by:'',start:'',focus:'',...beastRec(ev),beastPct:pctFor(ev),created:isoToday()};(S.goals=S.goals||[]).push(g)}g.dream=t},`Saved your ${ev} dream: ${t}.`,true);dreamOpen(false)});
 $('e-ddel').addEventListener('click',()=>{const ev=EV;commit(()=>{const g=goalOf(ev);if(!g)return;if(g.shark==='def')S.goals=S.goals.filter(x=>x!==g);else g.dream=''},`Removed your ${ev} dream.`,true);dreamOpen(false)});
 $('e-dgoal').addEventListener('click',()=>{if(!DREAM||!DREAM.cps.length)return;const c=DREAM.cps[0];openSheet('time',{s:Math.round(c.s*100)/100,by:isoOf(c.d)})});
 // GOAL-16: a set of cuts pasted from the ladder joins the profile's own cuts (same reader as setup)
@@ -313,7 +313,11 @@ $('mt-ics').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
 $('mt-print').addEventListener('click',()=>{if(!evsWith(D()).length){toast('Add some races first.');return}buildSheet();window.print()});
 $('r-chk').addEventListener('click',()=>{CHKONLY=!CHKONLY;renderRaces()});
 
-function beastHint(){$('av-hint').textContent=`Get within ${$('e-gbp').value}% of the ${EV} shark and you turn into this beast. Tap one to meet it.`}
+// the line under the beast row (CHASE-14): the swimmer's beast, or one just for this event
+function beastHint(){const ev=EV,k=$('f-avatar').value,n=AV[k].name,mine=myBeast();
+  $('av-hint').textContent=k===defaultBeast(ev)?`${n} is ${mine?'your beast':`your ${ev} beast`}. Get within ${$('e-gbp').value}% of the ${ev} shark and you turn into ${n}.`
+    :`${n} just for the ${ev}.${mine?` Your other events keep ${AV[mine].name}.`:''}`;
+  $('av-meet').textContent=`Meet ${n} ›`}
 $('e-gbp').addEventListener('change',beastHint);
 
 // every lane gets its own gradient ids, so a lane never borrows colors from a copy in a hidden view

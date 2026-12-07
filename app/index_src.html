@@ -402,8 +402,10 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   if(!ok){const f=document.querySelector('#setup .err:not(:empty)');if(f){f.previousElementSibling?.focus?.();f.scrollIntoView({block:'center'})}return}
   const prev=load()||{rows:[],goals:[],schedule:[]};
   const s={...prev,v:1,profile:{name,birth,sex,state:$('f-state').value,customCuts:customCuts||prev.profile?.customCuts||null,course:'SCY',target:$('f-target').value,sharks:CS.map(c=>({id:c.id,label:c.label,cuts:{...c.cuts}})),beastPct:prev.profile?.beastPct||3,created:prev.profile?.created||new Date().toISOString(),u:Date.now()}};
+  // the beast picked in the walkthrough is the swimmer's when the swimmer sets up (CHASE-14); Edit setup keeps the one they have
+  {const bst=prev.profile?prev.profile.beast:who==='swimmer'?ONB_PICK:null;if(BEASTS.includes(bst))s.profile.beast=bst}
   if(extra.length){s.sid=s.sid||newSid();const o={},order=[s.sid],col={[s.sid]:0};   // SETUP-09: everyone else waits in sharkchase.others (TEAM-02)
-    extra.forEach((x,k)=>{const d={v:1,sid:newSid(),profile:{...s.profile,name:x.name,birth:x.birth,sex:x.sex,sharks:s.profile.sharks.map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString()},rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0};o[d.sid]=d;order.push(d.sid);col[d.sid]=k+1});
+    extra.forEach((x,k)=>{const d={v:1,sid:newSid(),profile:{...s.profile,beast:undefined,name:x.name,birth:x.birth,sex:x.sex,sharks:s.profile.sharks.map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString()},rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0};o[d.sid]=d;order.push(d.sid);col[d.sid]=k+1});
     othersSave(o);teamSave({...teamGet(),order,col,next:order.length})}
   if(!save(s))err('e-restore','This browser is blocking storage, so the setup could not be saved. Try turning off private browsing.');
   DEV.view=who;saveDev();applyView();afterSetup(s)});

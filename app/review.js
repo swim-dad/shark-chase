@@ -64,14 +64,14 @@ function fieldTxt(coll,k,x){const v=x[k];
   if(k==='time'||k==='meet'||k==='event'||k==='date')return v||'—';
   if(k==='who'){if(!v)return'Everyone';const r=roster();return v.map(id=>(r.find(s=>s.sid===id)||{p:{name:'?'}}).p.name).join(', ')}
   if(k==='start')return v?`Starts ${v}`:'No start time';if(k==='where')return v||'No place';
-  if(k==='beast')return W(v==='orca'?'Orca':'Grizzly',`Beast: ${v}`);if(k==='beastPct')return`Within ${v}%`;if(k==='focus')return v?`Focus: ${v}`:'No focus';
+  if(k==='beast')return W(AV[v]?AV[v].name:String(v),`Beast: ${AV[v]?AV[v].name:v}`);if(k==='bown')return v?W('Own beast','Own beast for this event'):W('Your beast','The swimmer’s beast');if(k==='beastPct')return`Within ${v}%`;if(k==='focus')return v?`Focus: ${v}`:'No focus';
   return`${k}: ${typeof v==='object'?JSON.stringify(v):String(v??'—')}`}
 const choseTxt=(coll,k,x)=>k==='note'?(x.note?`the note “${x.note}”`:'no note'):fieldTxt(coll,k,x);
 function valTxt(coll,ks,x){const seen=new Set();return ks.map(k=>fieldTxt(coll,k,x)).filter(t=>!seen.has(t)&&seen.add(t)).join(' · ')}
 const stName=p=>p.state==='ny'?'NY high school':p.state==='custom'&&p.customCuts?p.customCuts.label:'No high school';
 function profTxt(p,ks){const MNL=['January','February','March','April','May','June','July','August','September','October','November','December'];
   return ks.map(k=>k==='name'?p.name:k==='birth'?`Born ${MNL[+(p.birth||'').slice(5,7)-1]||'?'} ${(p.birth||'').slice(0,4)}`:k==='sex'?p.sex:k==='state'||k==='customCuts'?stName(p)
-    :k==='target'?`Default goal ${SHARKNAME(p.target,p)}`:k==='sharks'?`${(p.sharks||[]).length} cut set${(p.sharks||[]).length===1?'':'s'}`:k==='favs'?`${(p.favs||[]).length} favorites`:k==='beastPct'?`Within ${p.beastPct}%`:k)
+    :k==='target'?`Default goal ${SHARKNAME(p.target,p)}`:k==='sharks'?`${(p.sharks||[]).length} cut set${(p.sharks||[]).length===1?'':'s'}`:k==='favs'?`${(p.favs||[]).length} favorites`:k==='beastPct'?`Within ${p.beastPct}%`:k==='beast'?(AV[p.beast]?`Beast: ${AV[p.beast].name}`:'No beast picked'):k)
     .filter((t,i,a)=>a.indexOf(t)===i).join(' · ')}
 const KIND={rows:['swim','swims'],goals:['goal','goals'],schedule:['meet','meets']};
 
@@ -165,7 +165,7 @@ function planProfile(P,sc){const lp=sc.doc.profile,vs=[{src:'you',x:lp}];sc.srcs
   const newest=vs.reduce((m,v)=>(v.x.u||0)>(m.x.u||0)?v:m,vs[0]);
   const cuts=newest.src!=='you'&&CUTKEYS.some(k=>!jeq(newest.x[k],lp[k]));
   if(!conc&&!cuts){if(newest.src!=='you'&&(newest.x.u||0)>(lp.u||0))sc.ops.push({prof:newest.x,phones:[newest.src]});return}
-  const D=[...distinct.values()],ks=['name','birth','sex','state','customCuts','target','sharks','favs','beastPct'].filter(k=>D.some(d=>!jeq(d.x[k],D[0].x[k])));
+  const D=[...distinct.values()],ks=['name','birth','sex','state','customCuts','target','sharks','favs','beastPct','beast'].filter(k=>D.some(d=>!jeq(d.x[k],D[0].x[k])));
   addCall(P,{sid:sc.sid,kind:'prof',coll:'profile',what:`${lp.name}'s details`,why:conc?'Changed on two phones':'These change which cuts apply',
     versions:D.map(d=>({label:profTxt(d.x,ks.length?ks:['name']),phones:d.phones,t:d.t,ops:[{prof:d.x}]}))})}
 

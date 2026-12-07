@@ -85,5 +85,5 @@ const TURTLE=`<svg class="beast" viewBox="0 -14 60 144"><defs><radialGradient id
 <path d="M30 30 L24 38 L24 48 L30 54 L36 48 L36 38Z M24 48 L24 60 L30 66 L36 60 L36 48 M30 66 L30 74 M24 38 L16 40 M36 38 L44 40 M24 56 L15 58 M36 56 L45 58 M26 64 L20 72 M34 64 L40 72" stroke="#2a1806" stroke-width="1.1" fill="none" stroke-linejoin="round"/>
 <path d="M20 36 Q26 30 34 30" stroke="#ffe7a8" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
 </svg>`;
-// which lane art each beast swims with (CHASE-04)
+// which lane art each beast swims with (CHASE-14)
 const LANEBEAST={bear:BEAST,orca:ORCA,badger:HONEY,turtle:TURTLE};

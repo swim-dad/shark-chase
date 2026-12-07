@@ -11,7 +11,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700)
-    # walkthrough: the last page's GOAT card opens the GOAT page, with confetti and fireworks (ONB-09)
+    # walkthrough: the last page's GOAT card opens the GOAT page, with confetti and fireworks (ONB-11)
     for _ in range(4):pg.click('#onb-next');pg.wait_for_timeout(450)
     pg.click('#onb-card-goat .bk-card');pg.wait_for_timeout(600)
     slide=pg.locator('#onb-det .onb-slide[data-k=goat]')
