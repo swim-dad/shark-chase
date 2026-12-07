@@ -55,6 +55,17 @@ page=page.replace('</style>',rd('launch','fin2.css')+rd('launch','fin2_keys.css'
 page=page.replace('<section class="launch" id="launch"','<section class="launch fin blue comic" id="launch"',1)
 page=page.replace('<p>Track your swims, set goals, and chase down your next cut.</p>','<p>'+TAG+'</p>',1)
 page=page.replace('__GBEAST__',GBEAST)
+# the fonts, inlined (TECH-11): latin subsets of the weights the app uses, no outside connection
+import base64
+FONTS=[('Barlow',400),('Barlow',500),('Barlow',600),('Barlow Condensed',600),('Barlow Condensed',700)]
+page=page.replace('__FONTS__',''.join("@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n"
+  %(f,w,base64.b64encode(open(os.path.join(A,'fonts',f.replace(' ','')+f'-{w}.woff2'),'rb').read()).decode()) for f,w in FONTS),1)
+# the page rule (SEC-08): only the one inline script the app ships may run, by its hash
+from csp_hash import rehash
+if len(re.findall(r'<script\b',page,re.I))!=1 or re.search(r'<script\b[^>]*\bsrc=',page,re.I):sys.exit('SEC-08: the page must have exactly one inline <script> and no outside scripts')
+CSP=("default-src 'none'; script-src __HASH__; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; "
+     "connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'")
+page=rehash(page.replace('__CSP__',CSP,1))
 left=re.findall(r'__[A-Z]+__',page)
 if left:sys.exit('unfilled placeholders: '+', '.join(sorted(set(left))))
 
@@ -67,5 +78,5 @@ h=hashlib.sha1(page.encode())
 for f in sorted(os.listdir(os.path.join(D,'icons'))):h.update(open(os.path.join(D,'icons',f),'rb').read())
 ver='sc-'+h.hexdigest()[:10]   # the service worker version: changes whenever the page or icons change
 with open(os.path.join(D,'sw.js'),'w',encoding='utf-8') as f:f.write(rd('sw_src.js').replace('__VERSION__',ver).replace('__APPVER__',str(NOTE_LIST[0]['v'])))
-for a,b in (('manifest.webmanifest','manifest.webmanifest'),('LICENSE','LICENSE'),('site_README.md','README.md')):shutil.copy(os.path.join(A,a),os.path.join(D,b))
+for a,b in (('manifest.webmanifest','manifest.webmanifest'),('LICENSE','LICENSE'),('site_README.md','README.md'),(os.path.join('fonts','OFL.txt'),'FONTS-OFL.txt')):shutil.copy(os.path.join(A,a),os.path.join(D,b))
 print('built dist/',ver,f'{len(page)//1024} KB')

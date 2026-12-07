@@ -1,0 +1,1 @@
+playwright==1.63.0   # pinned (SEC-07); Dependabot proposes updates monthly

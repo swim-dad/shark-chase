@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- page rule (SEC-08): nothing loads from or is sent to another site, and only the script the app ships runs.
+     build.py fills in the script's hash. tests/csp.py fails if this is missing or loosened. -->
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a4f8f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,9 +19,9 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Shark Chase</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Barlow + Barlow Condensed ship inside the page (TECH-11, SIL Open Font License: app/fonts/OFL.txt) */
+__FONTS__
 /* VOICE: a friendly coach for swim families: short, warm, plain; never preachy.
    IDEA: looking down into a pool where the app's three characters hang out between races.
    PICTURE: top-down water with a lane rope, the bear lounging on a float, the goat paddling, the shark slowly circling them.
