@@ -26,6 +26,9 @@ on top of anything that merged meanwhile and set the date to the merge day.
 - App: Every goal shows what it is with a colored tag: a USA standard like BB, Sectionals, your own cuts or a time you picked.
 - Grown-up Home rebuilt (VIEW-32–36): to-dos open under the next meet, cuts made in Last meet, goals closest first with kind tags.
 
+## 62 · 2026-12-07 · silent
+- Beast mode is a soft glow plus drawn wisps instead of a slow filter, so beast pages and results open straight away (LOOK-16).
+
 ## 45 · 2026-12-07 · silent
 - Security build: fonts inside the app, no Google Fonts (TECH-11); page rule (CSP) with its test (SEC-08); actions and Playwright pinned, monthly Dependabot (SEC-07); word check for real names (SEC-12).
 
