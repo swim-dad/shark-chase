@@ -119,7 +119,7 @@ replaced IDs.
 
 | ID | Decision | Why | Where | Test | Status | Since |
 |---|---|---|---|---|---|---|
-| NAV-07 | Tabs: Home, Goals, Add times, Meets, Swimmers, the same whether the phone has one swimmer or thirty. The Add tab reads "Add times" (with its plus) and the screen it opens is titled "Add times"; on a computer the yellow button reads "+ Add times". Results lives inside Meets ("Coming up \| Results" at the top of both; the route stays `#races`). More becomes Settings, opened from ⚙ in the app bar next to Sync (on a computer, a Settings link at the bottom of the sidebar): view, sync, intro, install help, backup, start over, About, What's new. Rows that say "More" now mean Settings, except the Shark times table (MORE-05), which moved to Swimmers. | "Add" alone could mean a swimmer, a meet, a goal or cuts; this tab only adds times. ("Times" alone sounded like where you look times up, which is Results.) Most used first: progress, goals and adding times after a meet. Goals is the heart of the app and had no tab; Results is mostly lookup and already grouped by meet; the team gets a place that doesn't depend on one swimmer's name. | `.tabbar`, `.mr-seg`, `#ab-set` in `main.html` | `nav_tabs.py`, `layout_audit.py` | live | 2026-12-07 · #PR |
+| NAV-07 | Tabs: Home, Goals, Add times, Meets, Swimmers, the same whether the phone has one swimmer or thirty. The Add tab reads "Add times" (with its plus) and the screen it opens is titled "Add times"; on a computer the yellow button reads "+ Add times". Results lives inside Meets ("Coming up \| Results" at the top of both; the route stays `#races`). More becomes Settings, opened from ⚙ in the app bar next to Sync (on a computer, a Settings link at the bottom of the sidebar): view, sync, intro, install help, backup, start over, About, What's new. Rows that say "More" now mean Settings, except the Shark times table (MORE-05), which moved to Swimmers. | "Add" alone could mean a swimmer, a meet, a goal or cuts; this tab only adds times. ("Times" alone sounded like where you look times up, which is Results.) Most used first: progress, goals and adding times after a meet. Goals is the heart of the app and had no tab; Results is mostly lookup and already grouped by meet; the team gets a place that doesn't depend on one swimmer's name. | `.tabbar`, `.mr-seg`, `#ab-set` in `main.html` | `nav_tabs.py`, `layout_audit.py` | live | 2026-12-07 · #64 |
 | NAV-06 | Details of the new tabs: on a computer Settings is a sidebar link instead of the ⚙ (the sidebar has no room for a third icon next to the name chip); Meets and Results are both titled "Meets" with the switch underneath; on Swimmers, Compare comes before the open swimmer's details and Shark times. CJ confirmed 2026-12-07. | Keeps every screen's main thing at the top. | `main.html`, `main.css` | `nav_tabs.py` | live | 2026-12-07 · #51 |
 | NAV-02 | The phone header (app bar, setup bar) is flat, with no drop shadow. | — | `main.css` | — | live | 2026-12-04 · #16 |
 | NAV-03 | On iPhone the status-bar area is the header blue, from the page background; the Home Screen app doesn't use the translucent status bar style. | iOS 26 tints from the page and blurs translucent bars. | `index_src.html`, `main.css` | — | live | 2026-12-05 · #19 |
@@ -440,6 +440,13 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | LOOK-13 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as thin white wisps of light around the beast, focus lines and glowing locked-in eyes (Honey keeps her lightning). | LOOK-16 | 2026-12-07 |
 
 ## Log
+
+### 2026-12-07 · Add tab reads "Add times"
+- PR: https://github.com/swim-dad/shark-chase/pull/64
+- CJ asked for "Add times" after a mock checked it fits at 320px.
+- Added: NAV-07
+- Replaced: NAV-05 → NAV-07
+- Changed in place: SETUP-09, ADD-07 (wording)
 
 ### 2026-12-07 · Beast mode: soft glow and drawn wisps
 - PR: https://github.com/swim-dad/shark-chase/pull/62

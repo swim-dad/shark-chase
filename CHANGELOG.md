@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 64 · 2026-12-07 · silent
+- The Add tab and its screen read "Add times" (NAV-07); the sidebar's Settings gear shows its spokes again.
+
 ## 62 · 2026-12-07 · silent
 - Beast mode is a soft glow plus drawn wisps instead of a slow filter, so beast pages and results open straight away (LOOK-16).
 
