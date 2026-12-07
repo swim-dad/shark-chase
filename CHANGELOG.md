@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 53 · 2026-12-07 · silent
+- Beast pages open straight away; the beast-mode wisps switch on just after instead of holding up the page (LOOK-13).
+
 ## 52 · 2026-12-07 · big · goals
 Title: New beasts!
 - App: Meet Honey the honey badger and Turtle the sea turtle. Pick one as the beast for any event when you set its goal.
