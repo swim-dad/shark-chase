@@ -348,7 +348,7 @@ replaced IDs.
 | VIEW-27 | In grown-up view on a narrow phone (420px or less) the swimmer's name and age group leave the app bar and the title gets a little smaller, to make room for the pill. | The pill and Sync don't fit beside it. | `parent.css` | — | live | 2026-12-06 · #35 |
 | VIEW-28 | The one-time line (VIEW-06) stays on parent Home until it's closed with ×. Choosing Grown-up in setup doesn't show it. | Setup already explained the view. | `DEV.parIntro` | `parent_view.py` | live | 2026-12-06 · #35 |
 | VIEW-29 | In grown-up view the times chart labels the cut line "Default cut" when there's no goal and leaves it off when there is one (the goal line already has its label). The results screen's "Set next goals" shows after a new best or a cut. | — | `drawChart()`, `parResults()` | `parent_view.py` | live | 2026-12-06 · #35 |
-| VIEW-30 | Parent Home shows every notice at once, split into two cards. **To do**, the things to act on, each with its button: "Add times from <meet>" (Add), unsent swims (Send), backup (Back up), things to check (Review), "N events have no goal" (Set goals); "Nothing to do right now." when empty. **News**, right under it, the things to know, with blue dots instead of orange: cuts made (VIEW-12), What's new (VIEW-13), the birthday age-up line; the card only shows when there is news. Swimmer view keeps one notice at a time (HOME-21). | A to-do list should only hold things to do; news mixed in made it read as a list of chores. | `NEWSK`, To do and News in `renderParHome()` | `parent_view.py` | live | 2026-12-07 · #PR |
+| VIEW-30 | Parent Home shows every notice at once, split into two cards. **To do**, the things to act on, each with its button: "Add times from <meet>" (Add), unsent swims (Send), backup (Back up), things to check (Review), "N events have no goal" (Set goals); "Nothing to do right now." when empty. **News**, right under it, the things to know, with blue dots instead of orange: cuts made (VIEW-12), What's new (VIEW-13), the birthday age-up line; the card only shows when there is news. Swimmer view keeps one notice at a time (HOME-21). | A to-do list should only hold things to do; news mixed in made it read as a list of chores. | `NEWSK`, To do and News in `renderParHome()` | `parent_view.py` | live | 2026-12-07 · #49 |
 
 ## TEAM · Several swimmers
 
@@ -423,7 +423,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 ## Log
 
 ### 2026-12-07 · Grown-up Home: To do and News
-- PR: #PR
+- PR: https://github.com/swim-dad/shark-chase/pull/49
 - Added: VIEW-30 (CJ asked for the split; blue dots for News, News right under To do, and the card hidden when empty were
   decided while building, please confirm)
 - Replaced: VIEW-11 → VIEW-30

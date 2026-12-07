@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 49 · 2026-12-07 · silent
+- Grown-up Home: the To do list is split in two. To do keeps things to act on; cuts made, What's new and the birthday line move to a News card under it (VIEW-30, replaces VIEW-11).
+
 ## 47 · 2026-12-07 · normal
 - App: When the same swim or goal changed on two phones, you now choose which to keep. Got files from several phones? Check them all at once.
 - App: Several swimmers on this phone? Pick who goes in the file you send. Loaded the wrong file? Undo last load is on the Sync screen.
