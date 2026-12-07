@@ -51,7 +51,7 @@ function renderNews(){$('news-ver').textContent=`You have ${verTxt(NOTES[0])}.`;
   newsDone()}
 // version on the Sync screen, with the other phones' versions (REL-03, REL-18)
 function syncVer(){if(!$('d-ver'))return;const ps=Object.values(DEV.peers).filter(p=>p.ver).sort((a,b)=>b.mergedAt-a.mergedAt).slice(0,3);
-  $('d-ver').textContent=`This phone: Version ${VER}.`+ps.map(p=>` ${p.name}: Version ${p.ver}${isNewer(p.ver)?' (newer: open the app online to update this one)':''}.`).join('')}
+  $('d-ver').textContent=`This device: Version ${VER}.`+ps.map(p=>` ${p.name}: Version ${p.ver}${isNewer(p.ver)?' (newer: open the app online to update this one)':''}.`).join('')}
 
 // "New version ready · Update" (REL-19): an app left open for days checks when it comes back to the screen.
 // sw.js carries the version (build.py); the service worker lets this request through to the network.

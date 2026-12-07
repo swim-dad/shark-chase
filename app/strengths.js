@@ -34,7 +34,7 @@ function renderStrengths(rows,st,box=$('home-str')){const cut=T-365*DAY,p=P();
 function backupNotice(){const n=S.rows.length,days=S.lastBackup?Math.floor((Date.now()-Date.parse(S.lastBackup))/DAY):null,snz=S.backupSnooze&&Date.parse(S.backupSnooze)>Date.now();
   const due=n>=5&&!snz&&(days==null||(days>=30&&(S.dirty||0)>0)||(S.dirty||0)>=25);
   $('home-bk').hidden=!due;if(!due)return;
-  $('home-bk-t').innerHTML=days==null?`<b>Save a backup?</b> Everything lives only on this ${/iPhone|iPad|Android/i.test(navigator.userAgent)?'phone':'device'}. A backup file keeps ${n} races safe and moves them to a new phone.`:`<b>Time for a backup.</b> ${S.dirty} change${S.dirty>1?'s':''} since the last one on ${MN[new Date(S.lastBackup).getMonth()]} ${new Date(S.lastBackup).getDate()}.`}
+  $('home-bk-t').innerHTML=days==null?`<b>Save a backup?</b> Everything lives only on this ${/iPhone|iPad|Android/i.test(navigator.userAgent)?'phone':'device'}. A backup file keeps ${n} races safe and moves them to a new device.`:`<b>Time for a backup.</b> ${S.dirty} change${S.dirty>1?'s':''} since the last one on ${MN[new Date(S.lastBackup).getMonth()]} ${new Date(S.lastBackup).getDate()}.`}
 $('home-bk-save').addEventListener('click',()=>$('m-export').click());
 $('home-bk-later').addEventListener('click',()=>{S.backupSnooze=new Date(Date.now()+7*DAY).toISOString();persist();$('home-bk').hidden=true});
 

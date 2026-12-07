@@ -20,6 +20,9 @@ with sync_playwright() as p:
     check('next meet in the sidebar',pg.is_visible('#side-next') and 'v. Hillcrest' in pg.inner_text('#side-next'),pg.inner_text('#side-next'))
     nm,nav=box(pg,'#side-next'),box(pg,'.tabbar')
     check('next meet clear of tabs and sample bar',nm['y']>=nav['y']+nav['height'] and nm['y']+nm['height']<=sb['y'],(nm,nav,sb))
+    # VIEW-37: the view switch and the device's name sit between the swimmer and the tabs
+    vs,dv,ch=box(pg,'.ab-vseg'),box(pg,'#ab-dev'),box(pg,'#ab-team')
+    check('view switch under the swimmer, device name under it, tabs below',vs and dv and ch['y']+ch['height']<=vs['y'] and vs['y']+vs['height']<=dv['y'] and dv['y']+dv['height']<=tb['y'],(ch,vs,dv,tb))
     check('Home opens on the shark chase',pg.is_visible('#home-pool .plane'))
     pg.screenshot(path=OUT+'/desk_home_chase.png')
     pg.click('#h-vcards');pg.wait_for_timeout(300)

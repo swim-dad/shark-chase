@@ -202,13 +202,15 @@ __LAUNCH_STAGE__
       <p class="hint">When you're done, tap <b>Erase sample</b> in the yellow bar at the top. You'll come back here to set up your own swimmer or restore a backup.</p>
     </div>
     <div class="su-have"><p class="su-h">Already use Shark Chase?</p>
-    <details class="joinbox" id="join-box"><summary><b>Joining from another phone?</b> Load their file instead of setting up.</summary>
-      <p class="hint">On the phone that already has Shark Chase, tap <b>Sync</b> at the top and tap <b>Send my changes</b>. Send the file to this phone by Messages or AirDrop, save it to Files, then load it here.</p>
-      <div class="field whofield" role="radiogroup" aria-labelledby="l-jwho"><span class="legend" id="l-jwho">Who uses this phone?</span>
+    <details class="joinbox" id="join-box"><summary><b>Joining from another device?</b> Load their file instead of setting up.</summary>
+      <p class="hint">On the device that already has Shark Chase, tap <b>Sync</b> at the top and tap <b>Send my changes</b>. Send the file to this device by Messages or AirDrop, save it to Files, then load it here.</p>
+      <div class="field whofield" role="radiogroup" aria-labelledby="l-jwho"><span class="legend" id="l-jwho">Who uses this device?</span>
       <label class="who"><input type="radio" name="jwho" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
       <label class="who"><input type="radio" name="jwho" value="parent"><span><b><i class="heat-ic"></i>Grown-up</b>The same app, plainer: goals, meets and results, without the game.</span></label>
-      <p class="hint">You can do everything in either view and switch anytime in Settings.</p>
+      <p class="hint">You can do everything in either view and switch anytime at the top of the app.</p>
       <p class="err" id="e-jwho"></p></div>
+      <div class="field su-devf"><label for="f-jdev">Name for this device</label><input id="f-jdev" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer">
+      <p class="hint">The other devices see it when you sync.</p></div>
       <label class="btn pri" for="f-restore" id="f-joinfile" style="display:flex;align-items:center;justify-content:center">Load their file</label>
       <div class="field" style="margin-top:12px"><label for="f-joincode">Or paste the text they sent</label><textarea id="f-joincode" rows="2" placeholder="Starts with SHARKCHASE…" autocomplete="off"></textarea></div>
       <button class="btn" type="button" id="f-joingo">Load pasted text</button>
@@ -224,12 +226,14 @@ __LAUNCH_STAGE__
       <details class="aboutmore"><summary>Read more</summary><div class="about-note"></div></details></div></div>
     </aside>
     <div class="su-main">
-    <p class="su-sec">1 · This phone</p>
-    <div class="field whofield" role="radiogroup" aria-labelledby="l-who"><span class="legend" id="l-who">Who uses this phone?</span>
+    <p class="su-sec">1 · This device</p>
+    <div class="field whofield" role="radiogroup" aria-labelledby="l-who"><span class="legend" id="l-who">Who uses this device?</span>
       <label class="who"><input type="radio" name="who" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
       <label class="who"><input type="radio" name="who" value="parent"><span><b><i class="heat-ic"></i>Grown-up</b>The same app, plainer: goals, meets and results, without the game.</span></label>
-      <p class="hint">You can do everything in either view and switch anytime in Settings.</p>
+      <p class="hint">You can do everything in either view and switch anytime at the top of the app.</p>
       <p class="err" id="e-who"></p></div>
+    <div class="field su-devf"><label for="f-dev">Name for this device</label><input id="f-dev" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer">
+      <p class="hint">Other devices see it when you sync, like "3 changes from Mom's phone".</p></div>
     <p class="su-sec" id="su-sec2">2 · The swimmer</p>
     <p class="hint su-whohint" id="su-whohint" hidden>Add your swimmer. Have more than one, or coach a team? Add everyone now, or later from Swimmers. You'll switch between them with a tap.</p>
     <div class="su-grid su-swc" id="su-sw1">
@@ -264,7 +268,7 @@ __CSFIELD__
     <details><summary>More options</summary>
       <div class="field"><label for="f-course">Pool</label><select id="f-course"><option value="SCY" selected>Short course yards (SCY)</option><option value="LCM" disabled>Long course meters (coming later)</option></select></div>
     </details>
-    <p class="notice tm-note" id="su-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but phones share by passing files, so a big team means a lot of sending. Coaching a big team? After setup, paste your team's results in Add times and we'll add each swimmer for you.</p>
+    <p class="notice tm-note" id="su-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but devices share by passing files, so a big team means a lot of sending. Coaching a big team? After setup, paste your team's results in Add times and we'll add each swimmer for you.</p>
     <button class="btn pri" type="submit" id="su-go">Start chasing</button>
     </div>
   </form>
@@ -337,14 +341,23 @@ function buildGrid(cuts){const g=$('cut-grid');g.innerHTML='';CUT_EVENTS.forEach
 $('f-state').addEventListener('change',stateUI);document.querySelectorAll('input[name=sex]').forEach(r=>r.addEventListener('change',stateUI));
 __AVJS__
 buildGrid({});csLoad({});stateUI();
+// SYNC-21: setup asks for this device's name. A swimmer's own device is filled in as "Sam's phone" (or iPad, tablet, computer)
+// until someone types in it; a grown-up's starts empty (it's their name, not the kid's).
+function devKind(){const ua=navigator.userAgent||'';if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return'iPad';
+  if(matchMedia('(pointer:coarse)').matches)return Math.min(screen.width,screen.height)>=600?'tablet':'phone';return'computer'}
+function devAuto(){const f=$('f-dev'),who=(document.querySelector('input[name=who]:checked')||{}).value,n=$('f-name').value.trim();
+  if(f.value&&f.value!==f.dataset.auto)return;const v=who==='swimmer'&&n?`${n}'s ${devKind()}`.slice(0,24):'';f.value=v;f.dataset.auto=v}
+$('f-dev').addEventListener('input',()=>{delete $('f-dev').dataset.auto});
+$('f-name').addEventListener('input',devAuto);
 function fill(p){$('f-name').value=p.name||'';$('f-birth').value=p.bguess?'':p.birth||'';   // ADD-07: a guessed birth month must be filled in
   birthUI();document.querySelectorAll('input[name=sex]').forEach(r=>r.checked=r.value===p.sex);
   document.querySelectorAll('input[name=who]').forEach(r=>r.checked=!!p.name&&typeof DEV!=='undefined'&&r.value===(DEV.view||'swimmer'));   // VIEW-04
+  $('f-dev').value=p.name&&typeof DEV!=='undefined'?DEV.name||'':'';delete $('f-dev').dataset.auto;devAuto();
   $('f-state').value=p.state||'none';$('f-cutname').value=p.customCuts?.label||'';buildGrid(p.customCuts?.cuts||{});csLoad(p);stateUI();suMode()}
 function showReady(s){const p=s.profile,a=ageAt(p.birth,T),nb=nextBday(p.birth),na=ageAt(p.birth,nb),d=new Date(nb);
   const gu=typeof DEV!=='undefined'&&DEV.view==='parent',team=roster(),many=team.length>1;
   $('r-hi').textContent=gu?"You're set!":`You're set, ${p.name}!`;
-  $('r-line').textContent=many?`${team.map(x=>x.p.name).join(', ').replace(/, ([^,]*)$/,' and $1')} are on this phone. Add times for each one, and switch between them with a tap on the name at the top.`
+  $('r-line').textContent=many?`${team.map(x=>x.p.name).join(', ').replace(/, ([^,]*)$/,' and $1')} are on this device. Add times for each one, and switch between them with a tap on the name at the top.`
     :gu?`Add ${p.name}'s times and the app shows how close each event is to its goal.`:`The shark is waiting. Add some times and it'll show which events you're close to catching.`;
   const facts=[['Age now',String(a)],['Age group',`${agFor(a)} ${p.sex}`],['Next birthday',`Turns ${na} in ${MN[d.getUTCMonth()]} ${d.getUTCFullYear()}`+(agFor(na)!==agFor(a)?` (moves up to ${agFor(na)})`:'')],['Default goal',SHARKNAME(p.target,p)],['High school cuts',p.state==='ny'?`New York (NYSPHSAA), ${p.sex}`:p.state==='custom'&&p.customCuts?`${p.customCuts.label} (${Object.keys(p.customCuts.cuts).length} events)`:'None']];
   if(many){facts[4][1]=facts[4][1].replace(/, (boys|girls)$/,'');facts.splice(0,3,...team.map(x=>{const a=ageAt(x.p.birth,T);return[x.p.name,`${a} · ${agFor(a)} ${x.p.sex}`]}))}
@@ -377,7 +390,7 @@ function suAdd(){const i=++SUN,c=document.createElement('div');c.className='su-g
 function suNumber(){suCards().forEach((c,k)=>c.querySelector('.su-swh b').textContent=`Swimmer ${k+2}`);$('su-sw1').classList.toggle('su-has',suCards().length>0)}
 $('su-addsw').addEventListener('click',suAdd);
 $('su-more').addEventListener('click',e=>{const b=e.target.closest('.su-rm');if(!b)return;b.closest('.su-swx').remove();suNumber();suMode();$('su-addsw').focus()});
-document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',suMode));
+document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',()=>{suMode();devAuto()}));
 // the extra swimmers: checked like the first one; returns [{name,birth,sex}] or null with the errors shown
 function suExtra(){if(!suGU())return[];let ok=true;const out=[],names=[($('f-name').value||'').trim().toLowerCase()];
   suCards().forEach(c=>{const name=c.querySelector('.sx-name').value.trim(),m=c.querySelector('.sx-mon').value,y=c.querySelector('.sx-year').value,sex=(c.querySelector('input[type=radio]:checked')||{}).value,e=[];
@@ -408,11 +421,11 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
     extra.forEach((x,k)=>{const d={v:1,sid:newSid(),profile:{...s.profile,beast:undefined,name:x.name,birth:x.birth,sex:x.sex,sharks:s.profile.sharks.map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString()},rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0};o[d.sid]=d;order.push(d.sid);col[d.sid]=k+1});
     othersSave(o);teamSave({...teamGet(),order,col,next:order.length})}
   if(!save(s))err('e-restore','This browser is blocking storage, so the setup could not be saved. Try turning off private browsing.');
-  DEV.view=who;saveDev();applyView();afterSetup(s)});
+  DEV.view=who;const dn=$('f-dev').value.trim().slice(0,24);if(dn)DEV.name=dn;saveDev();applyView();afterSetup(s)});   // SYNC-21
 // a backup, or a sync file / text from the other phone: both carry the profile and everything else
 function restoreFrom(raw){const f=normFile(raw);   // REL-18: throws 'newer' for a file from a newer format
     const sw=f.swimmers.filter(x=>x.profile&&x.profile.name&&/^\d{4}-\d{2}$/.test(x.profile.birth||''));if(!sw.length)throw new Error();
-    if(f.dev&&typeof DEV!=='undefined'&&f.dev!==DEV.id){DEV.peers[f.dev]={name:f.who||'Another phone',got:f.sent||Date.now(),mergedAt:Date.now(),ver:f.ver||0,ack:f.got&&f.got[DEV.id]?+f.got[DEV.id]:0,sids:sw.map(x=>x.sid).filter(Boolean)};saveDev()}
+    if(f.dev&&typeof DEV!=='undefined'&&f.dev!==DEV.id){DEV.peers[f.dev]={name:f.who||'Another device',got:f.sent||Date.now(),mergedAt:Date.now(),ver:f.ver||0,ack:f.got&&f.got[DEV.id]?+f.got[DEV.id]:0,sids:sw.map(x=>x.sid).filter(Boolean)};saveDev()}
     // a backup or a file with several swimmers sets them all up (SYNC-08, MORE-06); the first one opens
     const doc=x=>({v:1,sid:x.sid||newSid(),profile:x.profile,rows:x.rows,goals:x.goals,dismissed:x.dismissed,tomb:x.tomb,pdel:x.pdel,lastBackup:null,dirty:0});
     const s={...doc(sw[0]),schedule:f.schedule,tomb:{...f.mtomb,...sw[0].tomb},pdel:{...f.mpdel,...sw[0].pdel}};
@@ -424,7 +437,7 @@ function restoreFrom(raw){const f=normFile(raw);   // REL-18: throws 'newer' for
 $('f-restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;err('e-restore');err('e-join');
   try{restoreFrom(JSON.parse(await f.text()))}
   catch(x){err($('join-box').open?'e-join':'e-restore',x&&x.message==='newer'?NEWER_MSG:'That file isn’t a Shark Chase backup or changes file.')}e.target.value=''});
-$('f-joingo').addEventListener('click',async()=>{err('e-join');const t=$('f-joincode').value;if(!t.trim()){err('e-join','Paste the text from the other phone first.');return}
+$('f-joingo').addEventListener('click',async()=>{err('e-join');const t=$('f-joincode').value;if(!t.trim()){err('e-join','Paste the text from the other device first.');return}
   try{restoreFrom(await fromCode(t));$('f-joincode').value=''}catch(x){err('e-join',x&&x.message==='newer'?NEWER_MSG:'That text isn’t a Shark Chase code. Copy the whole thing, starting with SHARKCHASE.')}});
 $('r-edit').addEventListener('click',()=>{const s=load();if(s)fill(s.profile);$('ready').hidden=true;$('setup').hidden=false;$('f-name').focus()});
 __MAIN_JS__
