@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 66 · 2026-12-07 · silent
+- Settings button and the goal gear on Home's catch cards are now a toothed gear; the old circle-with-rays read as a sun.
+
 ## 65 · 2026-12-07 · normal
 - App: Switch between swimmer and grown-up view from the button at the top (the swimmer or the heat sheet).
 - App: Give this device a name, like "Mom's phone" or "Family computer", so the others know who sent changes. Sync sends each device only the swimmers it has.
