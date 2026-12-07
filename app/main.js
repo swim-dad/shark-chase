@@ -227,7 +227,7 @@ function showResults(ids,before){if(!ids.length)return;if(PAR())return parResult
   $('res-h').textContent=hh&&!goats.length?hh:goats.length?(goats.length>1?`${goats.length} sharks caught!`:`You caught the ${goats[0].ev} shark!`):pbs?`${pbs} new best${pbs>1?'s':''}!`:beasts?'Beast mode!':added.length>1?'Swims added':'Swim added';
   $('res-drop').textContent=dropTxt(seasonDrops(rows))||(pbs?'':'Every race counts. The next one could be the drop.');
   $('res-list').innerHTML=out.map(({r,tags})=>`<li class="rs${tags.length?' hit':''}"><span class="rs-ev">${esc(r.event)}</span><b class="rs-t">${esc(r.time)}</b>${tags.length?`<span class="rs-tags">${tags.map(([k,t])=>`<i class="tg tg-${k}">${esc(t)}</i>`).join('')}</span>`:''}</li>`).join('');
-  const u=unsent();$('res-sync').hidden=!u;if(u)$('res-sync-t').textContent=unsentTxt(u)+' Send them so both phones match.';
+  const u=unsent();$('res-sync').hidden=!u;if(u)$('res-sync-t').textContent=unsentTxt(u)+' Send them so the devices match.';
   RESGOATS=goats;$('res-goat').hidden=!goats.length;$('res-goat').textContent=goats.length>1?'See the GOATs':'See the GOAT';
   $('res-goals').hidden=!!goats.length||DEV.access==='view'||!pbs||!added.some(r=>{const g=goalFor(r.event);return!g||goalProgress(g,bestOf(good(rows,r.event))).hit});
   $('res').showModal();$('res-h').focus();if(pbs||goats.length||beasts)setTimeout(()=>burst($('res-burst')),120)}
@@ -252,7 +252,7 @@ function meetNotice(){MEETQ=meetDue();$('home-meet').hidden=!MEETQ;if(!MEETQ)ret
   $('home-meet-go').textContent=`Add my ${m.meet.length>22?'meet':m.meet} times`}
 $('home-meet-go').addEventListener('click',()=>{if(!MEETQ)return;useMeet(MEETQ);location.hash='add'});
 $('home-meet-x').addEventListener('click',()=>{if(!MEETQ)return;const id='meet:'+MEETQ.id;commit(()=>{S.dismissed=[...(S.dismissed||[]),id]},'Hidden. You can still add times from the Add tab.',true)});
-function syncNotice(){const u=unsent(),snz=DEV.syncSnooze&&DEV.syncSnooze>Date.now();$('home-sync').hidden=!u||snz||DEV.access==='view';if(!$('home-sync').hidden)$('home-sync-t').innerHTML=`<b>${esc(unsentTxt(u))}</b> Send them so both phones match.`}
+function syncNotice(){const u=unsent(),snz=DEV.syncSnooze&&DEV.syncSnooze>Date.now();$('home-sync').hidden=!u||snz||DEV.access==='view';if(!$('home-sync').hidden)$('home-sync-t').innerHTML=`<b>${esc(unsentTxt(u))}</b> Send them so the devices match.`}
 $('home-sync-go').addEventListener('click',()=>$('s-send').click());
 $('home-sync-x').addEventListener('click',()=>{DEV.syncSnooze=Date.now()+DAY;saveDev();renderHome()});
 // only one notice on Home at a time, most important first

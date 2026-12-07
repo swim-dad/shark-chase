@@ -6,7 +6,7 @@ let DEV=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(DKEY)||'null')}ca
   d=d&&d.id?d:{id:'d'+Math.random().toString(36).slice(2,10),name:'',access:'full',peers:{}};d.peers=d.peers||{};delete d.pin;return d})();
 function saveDev(){if(PREVIEW)return;try{localStorage.setItem(DKEY,JSON.stringify(DEV))}catch(e){}}
 saveDev();
-const devName=()=>DEV.name||'this phone';
+const devName=()=>DEV.name||'this device';
 const body=o=>{const r={};Object.keys(o).sort().forEach(k=>{if(!META.has(k))r[k]=o[k]});return r};
 const fstamp=(x,k)=>(x.fu&&x.fu[k]!=null)?x.fu[k]:(x.c||0);  // a field never changed since the item was made dates from its creation
 function snapCols(){const o={};COLS.forEach(c=>o[c]=new Map((S[c]||[]).map(x=>[x.id,JSON.stringify(body(x))])));return o}
@@ -25,33 +25,45 @@ async function fromCode(t){const m=String(t).match(/SHARKCHASE([01]):([A-Za-z0-9
   let b=Uint8Array.from(atob(m[2].replace(/\s/g,'')),c=>c.charCodeAt(0));
   if(m[1]==='1'){if(!window.DecompressionStream)throw new Error('old browser');b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
   return JSON.parse(new TextDecoder().decode(b))}
-const slugify=t=>String(t).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'phone';
+const slugify=t=>String(t).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'device';
 // ----- send (SYNC-07, SYNC-08, SYNC-15): which swimmers go in the file, and which phones it's for -----
+// SYNC-23: the swimmers in the file follow the devices ticked: each device gets the swimmers it has. A device we haven't
+// heard from yet (or none ticked) gets everyone. Ticking swimmers by hand keeps them until the devices change again.
+function swFromDevices(force){const box=$('s-sw');if(!multi()||(!force&&box.dataset.hand))return;const r=new Set(roster().map(x=>x.sid));let want=null;
+  const ids=[...document.querySelectorAll('#s-phones input:checked')].map(i=>i.value);
+  if(ids.length&&ids.every(id=>DEV.peers[id]&&(DEV.peers[id].sids||[]).length)){want=new Set();ids.forEach(id=>DEV.peers[id].sids.forEach(x=>{if(r.has(x))want.add(x)}));if(!want.size)want=null}
+  box.querySelectorAll('input').forEach(i=>i.checked=!want||want.has(i.value));if(force)delete box.dataset.hand;whoLineSend()}
+$('s-phones').addEventListener('change',()=>swFromDevices(true));
 function sendSids(){if(!multi())return[S.sid];return[...document.querySelectorAll('#s-sw input:checked')].map(i=>i.value)}
 function renderSendWho(){const m=multi();$('s-swbox').hidden=!m;if(!m){$('s-who').textContent='';return}
   const r=roster(),box=$('s-sw'),keep=new Set([...box.querySelectorAll('input:not(:checked)')].map(i=>i.value));
   if(box.dataset.n!==String(r.length)){keep.clear();box.dataset.n=r.length}
   box.innerHTML=r.map(x=>`<label class="wchk"><input type="checkbox" value="${esc(x.sid)}"${keep.has(x.sid)?'':' checked'}> ${esc(x.p.name)}</label>`).join('');whoLineSend()}
 function whoLineSend(){const ids=sendSids(),r=roster(),n=ids.map(id=>(r.find(x=>x.sid===id)||{p:{}}).p.name).filter(Boolean),all=ids.length===r.length;
-  $('s-who').textContent=!n.length?'Tick at least one swimmer.':`This file has ${andList(n.map(x=>x+"'s"))} swims.`+(all?'':` Only send it to ${n.length===1?n[0]+"'s family":'their families'}.`);
+  $('s-who').textContent=!n.length?'Tick at least one swimmer.':`This file has ${andList(n.map(x=>x+"'s"))} swims.`+(all||!$('s-sw').dataset.hand?'':` Only send it to ${n.length===1?n[0]+"'s family":'their families'}.`);
   $('s-send').disabled=$('s-copy').disabled=!n.length}
-$('s-sw').addEventListener('change',whoLineSend);
+$('s-sw').addEventListener('change',()=>{$('s-sw').dataset.hand=1;whoLineSend()});
 function sendName(ids){const r=roster(),n=ids.length===r.length&&r.length>1?(teamGet().name||'team'):ids.map(id=>(r.find(x=>x.sid===id)||{p:{name:''}}).p.name).join('-');return`shark-chase-${slugify(n)}-from-${slugify(devName())}-${isoToday()}.json`}
-$('s-send').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;const text=JSON.stringify(payload({sids:ids})),name=sendName(ids);
+// SYNC-21: a file always says who it's from, so a device with no name is asked for one at its first Send
+function needName(then){if(DEV.name)return false;const b=$('s-nmbox');b.hidden=false;b.dataset.then=then;   // the Send buttons on Home and Results land here too
+  if(location.hash!=='#sync'){location.hash='sync';setTimeout(()=>{b.scrollIntoView({block:'center'});$('s-nm').focus({preventScroll:true})},80)}else $('s-nm').focus();return true}
+function takeName(){const v=$('s-nm').value.trim().slice(0,24);if(!v)return false;DEV.name=v;saveDev();$('s-nmbox').hidden=true;$('s-nm').value='';applyAccess();return true}
+$('s-nm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const t=$('s-nmbox').dataset.then;if(takeName())$(t==='copy'?'s-copy':'s-send').click()}});
+$('s-send').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;if(!DEV.name&&!takeName()&&needName('send'))return;const text=JSON.stringify(payload({sids:ids})),name=sendName(ids);
   const done=()=>{S.lastBackup=new Date().toISOString();S.dirty=0;S.backupSnooze=null;markSent();persist();renderAll()};
-  try{const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Shark Chase changes'});done();toast('Sent. On the other phone, open Shark Chase → Sync.');return}}
+  try{const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Shark Chase changes'});done();toast('Sent. On the other device, open Shark Chase → Sync.');return}}
   catch(e){if(e&&e.name==='AbortError')return}
-  download(name,text,'application/json');done();toast('Saved the changes file. Send it to the other phone by AirDrop, Messages or email.')});
-$('s-copy').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;const code=await toCode(payload({sids:ids}));
-  markSent();renderAll();try{await navigator.clipboard.writeText(code);$('s-codeout').hidden=true;toast('Copied. Paste it in a message to the other phone.')}
-  catch(e){$('s-codeout').hidden=false;$('s-codeout').value=code;$('s-codeout').focus();$('s-codeout').select();toast('Copy the highlighted text and send it to the other phone.')}});
+  download(name,text,'application/json');done();toast('Saved the changes file. Send it to the other device by AirDrop, Messages or email.')});
+$('s-copy').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;if(!DEV.name&&!takeName()&&needName('copy'))return;const code=await toCode(payload({sids:ids}));
+  markSent();renderAll();try{await navigator.clipboard.writeText(code);$('s-codeout').hidden=true;toast('Copied. Paste it in a message to the other device.')}
+  catch(e){$('s-codeout').hidden=false;$('s-codeout').value=code;$('s-codeout').focus();$('s-codeout').select();toast('Copy the highlighted text and send it to the other device.')}});
 // ----- get changes: pick one or several files, then check them all at once (SYNC-09) -----
 $('s-file').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';$('e-sync').textContent='';const bad=[];
   for(const f of fs){try{PENDING_FILES.push({f:normFile(JSON.parse(await f.text()),f.name)})}catch(x){bad.push(x&&x.message==='newer'?NEWER_MSG:`${f.name} isn't a Shark Chase changes file or backup.`)}}
   $('e-sync').textContent=[...new Set(bad)].join(' ');renderFiles()});
-$('s-merge').addEventListener('click',async()=>{$('e-sync').textContent='';const t=$('s-paste').value;if(!t.trim()){$('e-sync').textContent='Paste the text from the other phone first.';return}
+$('s-merge').addEventListener('click',async()=>{$('e-sync').textContent='';const t=$('s-paste').value;if(!t.trim()){$('e-sync').textContent='Paste the text from the other device first.';return}
   try{PENDING_FILES.push({f:normFile(await fromCode(t),'Pasted text')});$('s-paste').value='';runCheck(PENDING_FILES.map(x=>x.f))}
-  catch(x){$('e-sync').textContent=x&&x.message==='newer'?NEWER_MSG:x&&x.message==='old browser'?'This phone\'s browser is too old to read that text. Send the file instead.':'That text isn\'t a Shark Chase code. Copy the whole thing, starting with SHARKCHASE.'}});
+  catch(x){$('e-sync').textContent=x&&x.message==='newer'?NEWER_MSG:x&&x.message==='old browser'?'This device\'s browser is too old to read that text. Send the file instead.':'That text isn\'t a Shark Chase code. Copy the whole thing, starting with SHARKCHASE.'}});
 // a backup goes through the same review (MORE-06)
 $('m-import').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';$('e-import').textContent='';if(!f)return;
   try{runCheck([normFile(JSON.parse(await f.text()),f.name)])}catch(x){$('e-import').textContent=x&&x.message==='newer'?NEWER_MSG:'That file isn\'t a Shark Chase backup or race list.'}},true);
@@ -63,10 +75,10 @@ function markSent(){const ids=[...document.querySelectorAll('#s-phones input:che
   DEV.syncSnooze=0;saveDev();syncDot()}
 // the header Sync button: an orange dot while any phone is behind
 function syncDot(){const L=peerList().filter(x=>x.n),on=!!L.length&&DEV.access!=='view',u=unsent();$('ab-dot').hidden=!on;
-  $('ab-sync').setAttribute('aria-label',on?'Sync with another phone. '+(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'Sync with another phone');
-  if($('m-syncst'))$('m-syncst').textContent=on?(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'Send and receive changes, name this phone'}
+  $('ab-sync').setAttribute('aria-label',on?'Sync with another device. '+(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'Sync with another device');
+  if($('m-syncst'))$('m-syncst').textContent=on?(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'Send and receive changes, name this device'}
 // Home's reminder: new swims added here that a phone hasn't got, naming those phones
-function unsent(){if(!S)return null;const L=peerList().filter(x=>x.swims);if(!L.length)return null;return{n:Math.max(...L.map(x=>x.swims)),peers:L.map(x=>phName(x.p.name||'Another phone')),peer:phName(L[0].p.name||'Another phone')}}
+function unsent(){if(!S)return null;const L=peerList().filter(x=>x.swims);if(!L.length)return null;return{n:Math.max(...L.map(x=>x.swims)),peers:L.map(x=>phName(x.p.name||'Another device')),peer:phName(L[0].p.name||'Another device')}}
 const unsentTxt=u=>`${u.n} new swim${u.n>1?'s':''} ${u.n>1?'aren\'t':'isn\'t'} on ${andList(u.peers||[u.peer])} yet.`;
 
 // ----- what this phone can change -----
@@ -75,11 +87,12 @@ function applyAccess(){document.body.dataset.access=DEV.access;
   document.querySelectorAll('input[name=acc]').forEach(r=>r.checked=r.value===DEV.access);
   if($('d-name')&&document.activeElement!==$('d-name'))$('d-name').value=DEV.name||'';
   const ps=Object.values(DEV.peers).sort((a,b)=>b.mergedAt-a.mergedAt);
-  if($('d-peers'))$('d-peers').textContent=ps.length?'':'Not synced with another phone yet.';$('d-peers').hidden=!!ps.length;
-  if(S){renderPhones();renderSendWho();renderFiles()}$('s-undo').hidden=!hasUndo();
+  if($('d-peers'))$('d-peers').textContent=ps.length?'':'Not synced with another device yet.';$('d-peers').hidden=!!ps.length;
+  devLine();
+  if(S){renderPhones();renderSendWho();renderFiles();swFromDevices()}$('s-undo').hidden=!hasUndo();
   syncVer()}
 document.addEventListener('change',e=>{if(e.target.name!=='acc')return;const v=e.target.value;if(v===DEV.access)return;
-  DEV.access=v;DEV.pin='';saveDev();applyAccess();renderAll();toast(v==='full'?'This phone can change everything.':`This phone is now set to ${ACC[v].toLowerCase()}.`)});
+  DEV.access=v;DEV.pin='';saveDev();applyAccess();renderAll();toast(v==='full'?'This device can change everything.':`This device is now set to ${ACC[v].toLowerCase()}.`)});
 $('d-name').addEventListener('change',()=>{DEV.name=$('d-name').value.trim().slice(0,24);saveDev();applyAccess()});
 // edit dialog follows the access level
 function edAccess(){const a=DEV.access;['ed-date','ed-ev','ed-time','ed-meet'].forEach(id=>$(id).disabled=a!=='full');$('ed-note').disabled=a==='view';
