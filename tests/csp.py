@@ -19,8 +19,8 @@ d={}
 for part in csp.split(';'):
     w=part.split()
     if w:d[w[0]]=w[1:]
-scripts=re.findall(r'<script>(.*?)</script>',page,re.S)
-check('exactly one inline script, no script src',len(scripts)==1 and not re.search(r'<script\b[^>]*\bsrc=',page))
+scripts=re.findall(r'<script>(.*?)</script>',page,re.S|re.I)
+check('exactly one inline script, no script src',len(scripts)==1 and not re.search(r'<script\b[^>]*\bsrc=',page,re.I))
 h="'sha256-%s'"%base64.b64encode(hashlib.sha256(scripts[0].encode()).digest()).decode() if scripts else ''
 # SEC-08: loosening any of these needs CJ (SEC-14). Change this list only with a ledger row.
 WANT={'default-src':["'none'"],'script-src':[h],'style-src':["'unsafe-inline'"],'img-src':["'self'",'data:','blob:'],

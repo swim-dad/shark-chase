@@ -58,7 +58,7 @@ page=page.replace('__FONTS__',''.join("@font-face{font-family:'%s';font-style:no
   %(f,w,base64.b64encode(open(os.path.join(A,'fonts',f.replace(' ','')+f'-{w}.woff2'),'rb').read()).decode()) for f,w in FONTS),1)
 # the page rule (SEC-08): only the one inline script the app ships may run, by its hash
 from csp_hash import rehash
-if len(re.findall(r'<script\b',page))!=1 or re.search(r'<script\b[^>]*\bsrc=',page):sys.exit('SEC-08: the page must have exactly one inline <script> and no outside scripts')
+if len(re.findall(r'<script\b',page,re.I))!=1 or re.search(r'<script\b[^>]*\bsrc=',page,re.I):sys.exit('SEC-08: the page must have exactly one inline <script> and no outside scripts')
 CSP=("default-src 'none'; script-src __HASH__; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; "
      "connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'")
 page=rehash(page.replace('__CSP__',CSP,1))
