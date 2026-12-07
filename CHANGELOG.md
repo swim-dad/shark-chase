@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 69 · 2026-12-07 · normal
+- App: Your name is now a button at the top, next to Shark Chase, even with one swimmer. Tap it to see your age group, your details, or to add a swimmer.
+- App: The meet sheet is now called the goal card. Print it from Meets.
+- Swimmer chip on every device (TEAM-20), menu with age group, Swimmer details / All swimmers and Add a swimmer; 23px title on narrow phones for everyone (VIEW-40); sidebar Sync icon only, level with the chip (SYNC-27); meet sheet → goal card (MEETS-08, MEETS-09).
+
 ## 68 · 2026-12-07 · normal
 - App: Sync moved out of the top bar to make room. Find it first in Settings, or in the menu under the swimmer or heat-sheet button.
 - App: Home now tells you when another device is missing your swims (tap Send), or when nothing has come in from one for a week (tap Get).
