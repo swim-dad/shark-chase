@@ -43,6 +43,9 @@ with sync_playwright() as p:
         tb,vb,gb=[pg.locator(s).bounding_box() for s in ('#ab-team','#ab-view','#ab-set')]
         check(f'one swimmer at {w}px: chip, view button and gear on one row, no overlap',tb['x']+tb['width']<=vb['x'] and vb['x']+vb['width']<=gb['x'] and abs(tb['y']+tb['height']/2-vb['y']-vb['height']/2)<4 and gb['x']+gb['width']<=w,(tb,vb,gb))
         pg.screenshot(path=OUT+f'/team_one_header_{w}.png',clip={'x':0,'y':0,'width':w,'height':120})
+    pg.set_viewport_size({'width':1280,'height':800});pg.wait_for_timeout(200)
+    cb,sb=[pg.locator(x).bounding_box() for x in ('#ab-team','#ab-sync')]
+    check('computer, one swimmer: chip in the sidebar, Sync icon only, level with it (TEAM-20, SYNC-27)',pg.is_visible('#ab-team') and pg.is_hidden('#ab-sync span') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and cb['x']+cb['width']<sb['x'],(cb,sb))
     pg.set_viewport_size({'width':390,'height':844})
     # NAV-07 / TEAM-17: the Swimmers tab is there with one swimmer too
     check('Swimmers tab with one swimmer',pg.is_visible('.tabbar a[href="#team"]'))
@@ -192,7 +195,7 @@ with sync_playwright() as p:
     bx=pc.locator('#ab-team').bounding_box();sb=pc.locator('#ab-sync').bounding_box()
     check('computer: Sync stays in the sidebar (SYNC-24), icon only (SYNC-27)',pc.is_visible('#ab-sync svg') and pc.is_hidden('#ab-sync span'))
     cb,sb=[pc.locator(x).bounding_box() for x in ('#ab-team','#ab-sync')]
-    check('computer, one swimmer: chip shows, Sync level with it and clear of it (TEAM-20, SYNC-27)',pc.evaluate("document.querySelectorAll('.tm-row').length")==1 and pc.is_visible('#ab-team') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and cb['x']+cb['width']<sb['x'],(cb,sb))
+    check('computer: Sync level with the chip and clear of it (TEAM-20, SYNC-27)',pc.is_visible('#ab-team') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and cb['x']+cb['width']<sb['x'],(cb,sb))
     check('computer: chip in the sidebar, clear of Sync',bx and bx['x']<248 and bx['x']+bx['width']<=sb['x']+1 or (bx and bx['y']>=sb['y']+sb['height']-1),(bx,sb))
     pc.screenshot(path=OUT+'/team_view_1280.png')
 
