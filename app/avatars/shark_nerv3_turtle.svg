@@ -43,13 +43,11 @@
   <!-- near pectoral fin: low on the flank, tucked behind the jaw -->
   <path d="M96 304 C72 336 46 372 14 418 C54 410 86 382 104 350Z" fill="#6c8294" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M90 326 C70 352 52 376 34 400" fill="none" stroke="#c8dbe6" stroke-width="4" stroke-linecap="round"/>
-  <!-- open jaws, right at you -->
-  <path d="M100 340 C106 406 138 454 178 458 C218 454 250 404 258 342 C222 358 134 358 100 340Z" fill="#dfe8ee" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M114 346 C142 356 214 356 244 348 C238 398 210 436 178 442 C146 436 120 398 114 346Z" fill="#5a0a12" stroke="#06090f" stroke-width="4.5" stroke-linejoin="round"/>
-  <path d="M148 396 C162 388 196 388 210 396 C202 422 190 432 178 434 C166 432 154 422 148 396Z" fill="#a3182a"/>
-  <path d="M116 348 L124 366 L130 351 L138 372 L146 354 L154 376 L162 355 L170 378 L178 356 L186 378 L194 355 L202 376 L210 354 L218 372 L226 352 L234 366 L242 349 C214 356 144 356 116 348Z" fill="#fbf7ea" stroke="#06090f" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M132 402 L142 388 L148 408 L158 394 L164 418 L172 402 L178 426 L184 402 L192 418 L198 394 L208 408 L214 388 L224 402 C212 424 194 438 178 440 C162 438 144 424 132 402Z" fill="#fbf7ea" stroke="#06090f" stroke-width="2.6" stroke-linejoin="round"/>
-    <!-- wide worried eyes, glancing back -->
+    <!-- gritted teeth: a forced grin -->
+  <path d="M104 344 C140 360 218 360 254 344 C250 384 222 402 180 404 C138 402 108 384 104 344Z" fill="#fbf7ea" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M110 368 C150 380 210 380 248 368" fill="none" stroke="#06090f" stroke-width="4"/>
+  <path d="M126 352 L128 392 M146 356 L147 398 M164 358 L164 402 M182 358 L182 403 M200 358 L199 402 M218 356 L216 398 M236 352 L233 390" stroke="#06090f" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- wide worried eyes, glancing back -->
   <ellipse cx="122" cy="306" rx="20" ry="17" fill="#fff" stroke="#06090f" stroke-width="4"/><circle cx="112" cy="310" r="5" fill="#06090f"/>
   <path d="M102 300 L142 284" stroke="#06090f" stroke-width="7" stroke-linecap="round"/>
   <ellipse cx="244" cy="308" rx="18" ry="15" fill="#fff" stroke="#06090f" stroke-width="4"/><circle cx="234" cy="312" r="4.5" fill="#06090f"/>

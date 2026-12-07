@@ -37,13 +37,12 @@ bear=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="av
 <path d="M112 492 C110 478 130 470 150 472 C170 470 188 478 186 492Z M214 492 C212 478 230 470 250 472 C270 470 290 478 288 492Z" fill="#2c180a" {ST}/>
 <path d="M122 488 l-4 10 M136 486 l-2 11 M150 486 l0 11 M164 486 l2 11 M236 486 l-2 11 M250 486 l0 11 M264 486 l2 11 M278 488 l4 10" stroke="#f4ecdb" stroke-width="5"/>
 <path d="M158 440 C150 460 146 474 144 486 M242 440 C250 460 254 474 256 486" fill="none" stroke="{O}" stroke-width="3" opacity=".6"/>
-<!-- hips: just fur, no clothes (the beasts wear only a cap) -->
-<path d="M126 340 C122 380 132 414 146 438 L196 442 L200 424 L204 442 L254 438 C268 414 278 380 274 340Z" fill="url(#gfur)" {ST}/>
+<!-- hips: just fur, no clothes (the beasts wear only a cap); torso and hips are one shape so nothing reads as shorts -->
+
+<!-- torso -->
+<path d="M110 236 C96 270 104 320 128 352 C122 386 132 416 146 440 C172 448 228 448 254 440 C268 416 278 386 272 352 C296 320 304 270 290 236 C270 206 236 194 200 194 C164 194 130 206 110 236Z" fill="url(#gfur)" {ST}/>
 <path d="M132 360 C130 394 138 420 150 436 L168 438 C152 414 146 386 150 356Z" fill="url(#ghx)" opacity=".55"/>
 <path d="M268 360 C270 394 262 420 250 436 L232 438 C248 414 254 386 250 356Z" fill="url(#ghx2)" opacity=".55"/>
-<path d="M200 400 L200 424" stroke="{O}" stroke-width="3" opacity=".5"/>
-<!-- torso -->
-<path d="M110 236 C96 270 104 320 128 354 L272 354 C296 320 304 270 290 236 C270 206 236 194 200 194 C164 194 130 206 110 236Z" fill="url(#gfur)" {ST}/>
 <path d="M142 238 C160 222 186 220 198 236 C192 262 168 270 146 262Z M258 238 C240 222 214 220 202 236 C208 262 232 270 254 262Z" fill="url(#gchest)" {ST}/>
 <path d="M200 270 L200 348 M176 286 L224 286 M174 310 L226 310 M176 332 L224 332" stroke="{O}" stroke-width="3.5" opacity=".7"/>
 <path d="M112 240 C104 280 110 320 128 352 L150 352 C132 320 126 280 132 246Z" fill="url(#ghx)" opacity=".6"/>

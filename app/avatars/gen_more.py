@@ -57,14 +57,14 @@ badger=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" class="
 <path d="M254 430 C266 452 276 474 284 492 L216 492 C214 474 210 452 206 436Z" fill="url(#hfur)" {ST}/>
 <path d="M110 492 C108 478 128 470 150 472 C170 470 190 478 188 492Z M212 492 C210 478 230 470 250 472 C272 470 292 478 290 492Z" fill="#121218" {ST}/>
 <path d="M120 488 l-4 10 M134 486 l-2 11 M148 486 l0 11 M162 486 l2 11 M238 486 l-2 11 M252 486 l0 11 M266 486 l2 11 M280 488 l4 10" stroke="#f4ecdb" stroke-width="5"/>
-<!-- hips: just fur -->
-<path d="M128 356 C124 390 134 418 146 440 L196 444 L200 426 L204 444 L254 440 C266 418 276 390 272 356Z" fill="url(#hfur)" {ST}/>
+<!-- hips: just fur, one shape with the torso (no shorts line) -->
+
+<!-- torso: black, with the silver mantle down both sides -->
+<path d="M120 250 C100 290 108 336 130 366 C124 396 134 422 146 442 C172 450 228 450 254 442 C266 422 276 396 270 366 C292 336 300 290 280 250 C262 232 236 226 200 226 C164 226 138 232 120 250Z" fill="url(#hfur)" {ST}/>
+<path d="M120 250 C138 236 160 230 174 232 C152 262 142 312 138 378 C110 348 102 292 120 250Z" fill="url(#hsil)" {ST}/>
+<path d="M280 250 C262 236 240 230 226 232 C248 262 258 312 262 378 C290 348 298 292 280 250Z" fill="url(#hsil)" {ST}/>
 <path d="M134 372 C132 400 140 424 150 438 L166 440 C152 418 148 392 150 368Z" fill="url(#hhx)" opacity=".5"/>
 <path d="M266 372 C268 400 260 424 250 438 L234 440 C248 418 252 392 250 368Z" fill="url(#hhx2)" opacity=".5"/>
-<!-- torso: black, with the silver mantle down both sides -->
-<path d="M120 250 C100 290 108 336 132 368 L268 368 C292 336 300 290 280 250 C262 232 236 226 200 226 C164 226 138 232 120 250Z" fill="url(#hfur)" {ST}/>
-<path d="M120 250 C138 236 160 230 174 232 C152 262 142 300 142 366 L132 368 C108 336 100 290 120 250Z" fill="url(#hsil)" {ST}/>
-<path d="M280 250 C262 236 240 230 226 232 C248 262 258 300 258 366 L268 368 C292 336 300 290 280 250Z" fill="url(#hsil)" {ST}/>
 <path d="M124 262 C116 296 120 330 134 360 L142 360 C140 320 144 292 152 266Z" fill="url(#hhx)" opacity=".5"/>
 <path d="M276 262 C284 296 280 330 266 360 L258 360 C260 320 256 292 248 266Z" fill="url(#hhx2)" opacity=".5"/>
 <path d="M200 258 L200 360 M178 284 L222 284 M176 308 L224 308 M178 332 L222 332" stroke="#4c4c5c" stroke-width="3.5"/>

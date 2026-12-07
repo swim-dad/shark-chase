@@ -1,15 +1,13 @@
 """New-best art, built from the same shapes as the beasts and the shark (gen.py, gen_shark.py):
-  bear_train.svg            the Grizzly in training: curling a dumbbell, flexing, sweatband, sweat flying
-  orca_train.svg            the Orca in training: leaping a hurdle in the water, sweatband on
+  <beast>_power.svg         powering up (a new best, still short of beast mode): calm, locked-in face, the first faint wisps
+                            of the beast-mode aura, a gold charge ring two-thirds full (bear, badger, orca, turtle)
   shark_nerv1.svg           the hunt, step 1 (in beast mode): worried brows, eyes sliding sideways, forced grin
   shark_nerv2.svg           step 2: sweating
   shark_nerv3_bear.svg      step 3: panicking, GULP!, the Grizzly's huge shadow with glowing eyes behind it
   shark_nerv3_orca.svg      step 3 with the Orca's shadow and eye patch
-  badger_train.svg          Honey in training: pounding a heavy bag, POW!, sweatband over the cap
-  turtle_train.svg          Turtle in training: towing a drag chute, lap after lap (lap counter), sweatband
   shark_nerv3_badger.svg    step 3 with Honey's shadow: low wide head, burning slit eyes, claws up
   shark_nerv3_turtle.svg    step 3 with Turtle's shadow: the huge shell gliding over, one gold eye
-Run: python3 app/avatars/gen_train.py"""
+Run: python3 app/avatars/gen_train.py (after gen.py and gen_more.py)"""
 import os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 import gen,gen_shark,gen_more
@@ -19,45 +17,6 @@ def out(name,svg):
     if 'preserveAspectRatio' not in svg[:300]:svg=svg.replace('viewBox="0 0 400 560"','viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice"',1)
     open(os.path.join(HERE,name),'w').write(svg)
 drop=lambda x,y,s=1:f'<path d="M{x} {y} c{-8*s:.0f} {12*s:.0f} {-8*s:.0f} {20*s:.0f} 0 {20*s:.0f} c{8*s:.0f} 0 {8*s:.0f} {-8*s:.0f} 0 {-20*s:.0f}Z"/>'
-
-# ---------- Grizzly in training ----------
-bear=gen.bear
-a=bear.index('<g class="avarm1">');b=bear.index('</g>',a)+4
-curl=f'''<g>
-<path d="M118 238 C88 244 62 262 52 292 C46 310 66 322 80 310 C90 290 104 278 128 272Z" fill="url(#gfur)" {ST}/>
-<path d="M52 292 C40 262 42 222 58 186 C68 172 88 176 88 194 C80 222 80 254 86 298Z" fill="url(#gfur)" {ST}/>
-<path d="M60 286 C52 256 54 222 64 196" fill="none" stroke="#c99a66" stroke-width="4" opacity=".8"/>
-<rect x="6" y="160" width="124" height="14" rx="5" fill="#cfd8e0" {ST}/>
-<rect x="4" y="124" width="26" height="86" rx="7" fill="#2b3440" {ST}/><rect x="108" y="128" width="22" height="78" rx="7" fill="#2b3440" {ST}/>
-<path d="M12 134 L12 200 M116 138 L116 196" stroke="#6c7a88" stroke-width="4" stroke-linecap="round"/>
-<path d="M44 182 C40 158 60 146 80 152 C96 158 98 180 88 192 C74 200 54 198 44 182Z" fill="#3b2312" {ST}/>
-<path d="M52 158 C56 172 60 176 64 178 M66 152 C70 166 72 172 76 176 M80 154 C82 166 84 172 88 176" fill="none" stroke="{O}" stroke-width="4"/>
-</g>'''
-sweatB=f'''<g fill="#9ee2ff" stroke="{O}" stroke-width="3.5">{drop(112,70)}{drop(292,66)}{drop(96,104,.75)}{drop(308,100,.75)}</g>
-<path d="M28 116 l-16 -10 M34 96 l-10 -16 M372 116 l16 -10 M366 96 l10 -16" stroke="#fff3d6" stroke-width="5" stroke-linecap="round"/>
-<path d="M138 128 C170 116 230 116 262 128 L262 140 C230 128 170 128 138 140Z" fill="#ffd166" {ST}/>'''
-out('bear_train.svg',(bear[:a]+curl+bear[b:]).replace('</svg>',sweatB+'</svg>'))
-
-# ---------- Orca in training: over a hurdle ----------
-orca,ob=gen.orca,gen.orca_body
-band=f'<path d="M312 -64 L334 -62 L338 56 L316 58Z" fill="#ffd166" {ST}/>'
-a=orca.index('<!-- the orca, breaching');b=orca.index('<path d="M300 520 l60')
-hurdle=f'''<!-- hurdle standing in the water -->
-<path d="M150 476 L150 372 M262 476 L262 372" stroke="{O}" stroke-width="13" stroke-linecap="round"/>
-<path d="M150 476 L150 372 M262 476 L262 372" stroke="#e8edf2" stroke-width="6" stroke-linecap="round"/>
-<path d="M126 476 L174 476 M238 476 L286 476" stroke="{O}" stroke-width="8" stroke-linecap="round"/>
-<rect x="132" y="350" width="148" height="30" rx="4" fill="#fff" {ST}/>
-<path d="M160 352 L150 378 M196 352 L186 378 M232 352 L222 378 M268 352 L258 378" stroke="#e63946" stroke-width="14"/>
-<rect x="132" y="350" width="148" height="30" rx="4" fill="none" {ST}/>
-<!-- takeoff splash, landing ripples, a trail of drops along the jump -->
-<path d="M10 476 C14 446 34 432 46 452 C52 420 76 414 84 446 C94 426 116 430 116 470 C80 486 40 488 10 476Z" fill="#fff" {ST}/>
-<path d="M300 474 C330 466 370 466 396 474" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-<g fill="#fff" stroke="{O}" stroke-width="3">{drop(70,380,.75)}{drop(96,330,.65)}{drop(128,296,.65)}{drop(60,420,.65)}</g>
-<path d="M60 340 C110 230 250 200 330 290" fill="none" stroke="#bfe9ff" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" opacity=".8"/>
-<g transform="translate(78 228) rotate(10) scale(.62)">{ob}{band}</g>
-<path d="M330 120 l20 -16 M352 150 l26 -8 M318 96 l8 -24" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
-'''
-out('orca_train.svg',orca[:a]+hurdle+orca[b:])
 
 # ---------- the nervous shark ----------
 svg_s,body_s=gen_shark.svg,gen_shark.body
@@ -95,50 +54,6 @@ shadowO=f'''<g opacity=".75"><path d="M-40 300 C-20 200 120 120 300 130 C380 136
 for k,sh in (('bear',shadowB),('orca',shadowO)):
     out(f'shark_nerv3_{k}.svg',nervous(True).replace(SHARKG,sh+SHARKG,1).replace('</svg>',sweat(lots)+gulp+'</svg>'))
 
-# ---------- Honey in training: the heavy bag ----------
-hb=gen_more.badger
-a=hb.index('<g class="avarm1">');b=hb.index('</g>',a)+4
-punch=f"""<g>
-<path d="M6 0 L6 120" stroke="{O}" stroke-width="8"/><path d="M6 0 L6 120" stroke="#9aa3b2" stroke-width="3" stroke-dasharray="8 6"/>
-<g transform="translate(-6 0) rotate(-9 6 120)"><path d="M-40 120 L52 120 L56 150 L56 372 C56 392 -44 392 -44 372 L-44 150Z" fill="#c1121f" {ST}/>
-<path d="M-44 150 L56 150 M-44 344 L56 344" stroke="{O}" stroke-width="5"/><path d="M-30 166 L-30 330" stroke="#ff6b6b" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>
-<path d="M124 258 C104 262 84 266 66 268 C52 270 50 290 64 294 C84 292 104 290 128 290Z" fill="url(#hfur)" {ST}/>
-<path d="M36 286 C30 270 40 258 56 258 C72 258 80 270 76 284 C72 298 44 300 36 286Z" fill="#121218" {ST}/>
-<path d="M46 262 l-6 -10 M56 260 l-2 -12 M66 262 l2 -11" stroke="#f4ecdb" stroke-width="5" stroke-linecap="round"/>
-<path d="M30 248 L4 226 L18 256 L-8 260 L22 274 L0 296 L32 286 L30 312 L44 286Z" fill="#ffd166" {ST.replace('6"','4"')}/>
-<text x="104" y="100" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-style="italic" font-size="52" fill="#fff" stroke="{O}" stroke-width="4" paint-order="stroke" transform="rotate(-12 104 100)">POW!</text>
-<path d="M88 284 l22 -2 M90 298 l20 4 M86 270 l20 -8" stroke="#fff3d6" stroke-width="4" stroke-linecap="round"/>
-</g>"""
-bandH=f"""<path d="M126 158 C156 144 244 144 274 158 L276 172 C246 158 154 158 124 172Z" fill="#ffd166" {ST.replace('6"','4.5"')}/>
-<g fill="#9ee2ff" stroke="{O}" stroke-width="3.5">{drop(118,114)}{drop(290,108)}{drop(304,150,.75)}{drop(100,150,.7)}</g>"""
-ht=hb[:a]+punch+hb[b:]
-ht=ht.replace('<path d="M40 52 L80 52 L62 102 L90 102 L36 182 L52 122 L26 122Z"/>','')
-ht=ht.replace('<circle cx="170" cy="186" r="26" fill="url(#hfxglow)"/><circle cx="230" cy="186" r="26" fill="url(#hfxglow)"/>','')  # no glow yet: that's for beast mode
-ht=ht.replace('<!-- furious eyes -->',bandH+'\n<!-- furious eyes -->')
-out('badger_train.svg',ht)
-
-# ---------- Turtle in training: towing a drag chute ----------
-tt=gen_more.turtle
-band_t=f'<path d="M128 -32 L144 -32 L146 32 L130 32Z" fill="#ffd166" {ST.replace("6\"","4\"")}/>'
-chute=f"""<!-- the drag chute, pulling back on a short line from the tail -->
-<path d="M71 382 L82 428" stroke="{O}" stroke-width="6" stroke-linecap="round"/><path d="M71 382 L82 428" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-<g transform="translate(58 474) rotate(45) scale(.82)">
-<path d="M-44 0 L0 -60 M44 0 L0 -60 M-16 6 L0 -60 M16 6 L0 -60" stroke="#fff" stroke-width="2.5"/>
-<path d="M-46 0 C-46 40 -24 62 0 62 C24 62 46 40 46 0 C30 10 -30 10 -46 0Z" fill="#e63946" {ST}/>
-<path d="M-16 7 C-16 30 -10 52 0 62 C10 52 16 30 16 7" fill="#fff" stroke="{O}" stroke-width="3"/>
-<path d="M-46 0 C-30 -8 30 -8 46 0 C30 10 -30 10 -46 0Z" fill="#7a0d18" {ST.replace('6"','4"')}/></g>
-<path d="M-6 520 C10 524 30 526 46 524 M-10 500 l30 -4" stroke="#e6fffb" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-<!-- lap counter -->
-<g transform="translate(296 44) rotate(6)"><rect x="0" y="0" width="86" height="92" rx="8" fill="#fff" {ST}/><rect x="8" y="8" width="70" height="20" fill="#1d3557"/>
-<text x="43" y="24" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="17" fill="#fff">LAP</text>
-<text x="43" y="80" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="50" fill="{O}">63</text></g>
-<g fill="#9ee2ff" stroke="{O}" stroke-width="3.5">{drop(346,170,.8)}{drop(372,200,.65)}</g>
-"""
-tt=tt.replace('<!-- calm, locked-in eye','  '+band_t+'\n  <!-- calm, locked-in eye')
-tt=tt.replace('<!-- glide lines -->','<!-- tow line + chute -->\n'+chute+'<!-- glide lines -->')
-tt=tt.replace('<circle cx="330" cy="120" r="6"/><circle cx="350" cy="92" r="4"/><circle cx="318" cy="70" r="5"/>','')
-out('turtle_train.svg',tt)
-
 # ---------- the hunt, step 3: Honey's and Turtle's shadows ----------
 shadowH=f"""<g opacity=".74" fill="#021417"><circle cx="-4" cy="70" r="34"/><circle cx="232" cy="70" r="34"/>
 <path d="M-70 210 C-80 110 20 50 114 48 C208 50 308 110 298 210 C290 300 210 360 114 360 C18 360 -62 300 -70 210Z"/>
@@ -151,4 +66,43 @@ shadowT=f"""<g transform="translate(500 0) scale(-1 1)"><g opacity=".74" fill="#
 <circle cx="431" cy="136" r="26" fill="#ffd34d" opacity=".25"/><path d="M408 130 C424 120 446 124 456 140 C442 150 422 150 408 130Z" fill="#ffd34d"/><path d="M402 120 L458 132" stroke="#021417" stroke-width="9" stroke-linecap="round"/></g>"""
 for k,sh in (('badger',shadowH),('turtle',shadowT)):
     out(f'shark_nerv3_{k}.svg',nervous(True).replace(SHARKG,sh+SHARKG,1).replace('</svg>',sweat(lots)+gulp+'</svg>'))
+
+# ---------- powering up: a new best that isn't beast mode yet ----------
+# Calm versions of the standing beasts (no lightning, rage puffs, speed flecks or eye glow), with a closed, focused mouth:
+# the roar is saved for beast mode. The beast-mode aura shows faintly behind the beast, inside a gold charge ring.
+import math,random,re
+from gen_more import auradef
+def cut(s,a,b,new=''):
+    i=s.index(a);j=s.index(b,i);return s[:i]+new+s[j:]
+pb=cut(gen.bear,'<!-- speed flecks -->','</svg>')
+pb=cut(pb,'<path d="M176 178 C186 172','<!-- eyes + brow + scar -->',f'<path d="M180 188 C190 182 210 182 220 188" fill="none" stroke="{O}" stroke-width="5" stroke-linecap="round"/><path d="M212 186 L215 195 L219 185Z" fill="#fff" stroke="{O}" stroke-width="2" stroke-linejoin="round"/>\n')
+ph=gen_more.badger
+ph=cut(ph,'<!-- lightning: pure intensity -->','<!-- starting block -->')
+ph=ph.replace('<circle cx="170" cy="186" r="26" fill="url(#hfxglow)"/><circle cx="230" cy="186" r="26" fill="url(#hfxglow)"/>','')
+ph=cut(ph,'<path d="M164 216 C178 212','</svg>',f'<path d="M174 228 C188 222 212 222 226 228" fill="none" stroke="{O}" stroke-width="5" stroke-linecap="round"/><path d="M216 226 L219 236 L223 225Z" fill="#fff" stroke="{O}" stroke-width="2" stroke-linejoin="round"/>\n')
+P={'bear':(pb,'<!-- legs -->','</svg>',False,(200,290)),'badger':(ph,'<!-- short stocky legs','</svg>',False,(200,300)),
+   'orca':(gen.orca,'<g clip-path="url(#oup)">','</g></g>',True,(230,300)),'turtle':(gen_more.turtle,'<g transform="translate(178 320)','<!-- glide lines -->',False,(200,320))}
+def ring(cx,cy,r,frac,col):
+    a0=-90;a1=a0+360*frac
+    pt=lambda a,rr=r:(cx+rr*math.cos(math.radians(a)),cy+rr*math.sin(math.radians(a)))
+    x0,y0=pt(a0);x1,y1=pt(a1);big=1 if frac>.5 else 0;arc=f'M{x0:.1f} {y0:.1f} A{r} {r} 0 {big} 1 {x1:.1f} {y1:.1f}'
+    ticks=''.join(f'<path d="M{pt(a)[0]:.1f} {pt(a)[1]:.1f} L{pt(a,r+14)[0]:.1f} {pt(a,r+14)[1]:.1f}" stroke="{col}" stroke-width="3" opacity="{.9 if a<=a1 else .3}"/>' for a in range(-90,270,15))
+    return (f'<g><circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{O}" stroke-width="16" opacity=".35"/>'
+      f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="5" opacity=".25" stroke-dasharray="2 10"/>'
+      f'<path d="{arc}" fill="none" stroke="{col}" stroke-width="16" stroke-linecap="round" opacity=".35" filter="url(#pblur)"/>'
+      f'<path d="{arc}" fill="none" stroke="{col}" stroke-width="8" stroke-linecap="round"/><path d="{arc}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>'
+      f'{ticks}<circle cx="{x1:.1f}" cy="{y1:.1f}" r="11" fill="#fff" stroke="{col}" stroke-width="5"/><circle cx="{x1:.1f}" cy="{y1:.1f}" r="22" fill="{col}" opacity=".3" filter="url(#pblur)"/></g>')
+def motes(seed,col):   # sparks drifting up toward the beast
+    r=random.Random(seed);s=''
+    for i in range(16):
+        x=r.uniform(30,370);y=r.uniform(300,520)
+        s+=f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r.uniform(2,4.5):.1f}" fill="{col}" opacity="{r.uniform(.5,.95):.2f}"/><path d="M{x:.0f} {y+6:.0f} l0 {r.uniform(12,26):.0f}" stroke="{col}" stroke-width="2" opacity=".35" stroke-linecap="round"/>'
+    return s
+for n,(k,(svg,a,b,incl,(cx,cy))) in enumerate(P.items()):
+    s=svg.replace('</defs>',auradef('pa'+k,'#e0fbff' if k=='orca' else '#ffffff',11,edge='#5a2a00' if k in('bear','badger') else None)
+                  +'<filter id="pblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>\n</defs>',1)
+    i=s.index(a);j=s.index(b,i)+(len(b) if incl else 0)
+    s=s[:i]+f'<g filter="url(#pa{k})" opacity=".6">'+s[i:j]+'</g>\n'+s[i:]     # faint aura copy behind the beast
+    m=re.search(r'<rect width="400" height="560" fill="url\(#.dots\)"[^>]*/>',s);s=s[:m.end()]+ring(cx,cy,176,.68,'#ffd166')+s[m.end():]
+    out(f'{k}_power.svg',s.replace('</svg>',motes(7+n*13,'#fff3b0')+'</svg>'))
 print('ok')
