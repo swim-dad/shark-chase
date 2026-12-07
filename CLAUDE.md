@@ -132,7 +132,7 @@ app/paste_team.js    paste team results (ADD-07): tpParse() reads a results page
 app/review.js        sync format 3 and the review (SYNC-07–20): payload(), normFile(), buildPlan() → calls, applyPlan(), the review dialog (#rv),
                      files waiting to be checked, who's behind per phone, Undo last load
 app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
-app/parent.js        grown-up view (VIEW; the code says "parent"): PAR()/W() for parent words, renderParHome(), parResults(), parGoalCard(), parSheet(), the switch,
+app/parent.js        grown-up view (VIEW; the code says "parent"): PAR()/W() for parent words, renderParHome() (Coming up, Last meet, goals with goalKind() tags), parResults(), parGoalCard(), parSheet(), the switch,
                      the heat-sheet icon (HEAT, filled into every .heat-ic); parent.css hides swimmer-only parts with body[data-view=parent]
 app/sample.js        sample swimmer "Nitro" (made-up 13-year-old boy) and teammates Jet and Blaze (SAMPLE-06, sampleLoad()) loaded from setup, yellow sample bar, erase back to setup
 app/chase_assets.js  top-down lane SVGs: swimmer, shark, BEAST (bear), HONEY, ORCA, TURTLE, GOAT; `LANEBEAST` maps a beast key to its lane art
@@ -164,8 +164,8 @@ private/             the swimmer's real data (gitignored). Tests use it if prese
 open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets through `meetsSorted()`/`meetFor()`).
 `sharkchase.team` = `{order, col, next, name?, removed?}`: swimmer order, avatar colors, team name, swimmers removed here (TEAM-12)
 (`sample: true` only while the sample swimmer is loaded; sample row ids start with `smp-`)
-`sharkchase.device` = `{id, name, access: full|goals|view, view: swimmer|parent, parIntro, parGoat, parPb, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
-`view` = swimmer or grown-up view (VIEW-01; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made that parent view's progress already closed; `parPb` = {sid: ids of the new bests it closed} (VIEW-30);
+`sharkchase.device` = `{id, name, access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
+`view` = swimmer or grown-up view (VIEW-01; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made whose "New cuts made" box parent view already closed (VIEW-12; an old `parPb` key is unused);
 `sentAt` = last time this phone sent its changes, for the "N new swims aren't on Mom's phone yet" reminder)
 `sharkchase.goats` = `{event: shark seconds}`: GOATs this phone already celebrated (per phone, never synced)
 `sharkchase.news` = `{seen, first?, firstFor?}`: the version this phone has caught up to, and when the What's new card
