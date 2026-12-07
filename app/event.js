@@ -16,7 +16,7 @@ function renderPool(box,list){stopPool();
     const swX=done?SKL+gapPx:0,skX=done?0:SWL+gapPx,packW=SWL+gapPx+SKL;
     const pack=document.createElement('div');pack.className='ppack';
     const stk=STROKE(x.e),cls=stk==='IM'?'st-fly':'st-'+stk.toLowerCase();
-    pack.innerHTML=uniqIds(`<div class="rot ${cls}${done||beast?' gswap':''}${beast?' bswap':''}"${stk==='IM'?' data-im="1"':''} style="transform:translate(${swX+SWL}px,-14px) rotate(90deg)">${done||beast?`<span class="swv">${SWSVG}</span><span class="gtv">${done?GOAT:(LANEBEAST[beastFor(x.e)]||BEAST)}</span>${done?'<i class="ghalo"></i>':''}<i class="poof"></i>`:SWSVG}</div><div class="rot" style="transform:translate(${skX+SKL}px,-17px) rotate(90deg)">${SKSVG}</div>`+(done?'<i class="spd"></i><i class="spd s2"></i><i class="spd s3"></i>':'<i class="poo"></i><i class="poo p2"></i><i class="poo p3"></i>'),`${box.id}${i}`);
+    pack.innerHTML=uniqIds(`<div class="rot ${cls}${done||beast?' gswap':''}${beast?' bswap':''}"${stk==='IM'?' data-im="1"':''} style="transform:translate(${swX+SWL}px,-14px) rotate(90deg)">${done||beast?`<span class="swv">${SWSVG}</span><span class="gtv">${done?GOAT:(LANEBEAST[x.beast||beastFor(x.e)]||BEAST)}</span>${done?'<i class="ghalo"></i>':''}<i class="poof"></i>`:SWSVG}</div><div class="rot" style="transform:translate(${skX+SKL}px,-17px) rotate(90deg)">${SKSVG}</div>`+(done?'<i class="spd"></i><i class="spd s2"></i><i class="spd s3"></i>':'<i class="poo"></i><i class="poo p2"></i><i class="poo p3"></i>'),`${box.id}${i}`);
     water.appendChild(pack);
     pack.querySelectorAll('.poo').forEach(el=>{el.style.left=(skX+4)+'px';el.style.top='-3px'});
     pack.querySelectorAll('.spd').forEach(el=>el.style.left=(SKL+6)+'px');
