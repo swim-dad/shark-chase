@@ -384,7 +384,22 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .ab-team svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ab-team:hover{background:rgba(255,255,255,.22)}.ab-team[aria-current]{background:#ffd166;color:#06090f}
 .ab-team:focus-visible{outline:3px solid #fff;outline-offset:2px}
-body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* TEAM-19: icon only with 2+ swimmers */
+body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* TEAM-19: icon only with 2+ swimmers (computer sidebar) */
+@media(max-width:1023px){.ab-sync{display:none}}   /* SYNC-24: on phones and tablets Sync lives in Settings, Home's strip and the view menu */
+.ab-set .ab-dot{top:-1px;right:-1px}
+/* SYNC-24: Home's sync strip, full width under the app bar (a rounded bar on a computer) */
+.sstrip{display:flex;align-items:center;gap:10px;width:calc(100% + 2*max(5vw,16px));box-sizing:border-box;margin:-18px calc(-1*max(5vw,16px)) 16px;min-height:48px;padding:8px max(5vw,16px);border:0;border-bottom:2px solid #ff6b3d;background:#fff4ec;color:var(--ink,#06090f);font:inherit;font-size:15px;line-height:1.3;text-align:left;cursor:pointer}
+.sstrip[hidden]{display:none}.sstrip svg{width:19px;height:19px;flex:none;color:#c2410c}
+.sstrip span{flex:1;min-width:0}.sstrip b{flex:none;color:#c2410c;white-space:nowrap}
+.sstrip:hover{background:#ffeadb}.sstrip:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#home-sync:not([hidden])~.hero,#home-sync:not([hidden])~.hero-bar{margin-top:0}
+/* SYNC-25: the Sync card at the top of Settings */
+.m-sph{list-style:none;margin:6px 0 4px;padding:0}.m-sph[hidden]{display:none}
+.m-sph li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.m-sph li:first-child{border-top:0}
+.m-sph b.bad{color:#c2410c}.m-sph b.good{color:#2b7a3b}
+.m-scard .bkbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.m-scard .bkbtns .btn{flex:1 1 140px;width:auto}
+.m-smore{display:inline-block;margin-top:12px;font-weight:700;color:var(--deep);text-decoration:none}
+#m-sme b{color:var(--ink,#06090f)}
 .tm-list{margin:6px 0 18px}
 .tm-row{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}.tm-row:last-child{border-bottom:1px solid var(--line)}
 .tm-row.open{background:var(--card);border-radius:10px;border-color:transparent}.tm-row.open+.tm-row{border-top-color:transparent}
@@ -419,7 +434,7 @@ body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* 
 .bnote{border:0;border-left:4px solid var(--gold);color:var(--ink);display:block;width:100%;text-align:left;font:inherit;cursor:pointer;margin:0 0 12px}
 /* NAV-07: settings gear in the app bar, the swimmer switch menu, Meets' Coming up | Results */
 .ab-in{position:relative}
-.ab-set{display:inline-grid;place-items:center;align-self:center;flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
+.ab-set{position:relative;display:inline-grid;place-items:center;align-self:center;flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
 .ab-set svg{width:19px;height:19px}.ab-set:hover{background:rgba(255,255,255,.22)}.ab-set[aria-current]{background:#ffd166;color:#06090f}
 .ab-set:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ab-menu{position:absolute;z-index:30;min-width:220px;background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:6px 0;font-size:16px}
@@ -432,6 +447,7 @@ body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* 
 .mr-seg a[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .tm-me{margin-top:18px}
 @media(min-width:1024px){.ab-set{display:none}
+  .sstrip{width:100%;margin:0 0 18px;border:2px solid #ff6b3d;border-radius:14px;padding:8px 16px}
   .tm-me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}.tm-me>.panel{margin:0}}
 .appbar:has(.ab-menu:not([hidden])){z-index:9}
 .tabbar a.tb-set{display:none}@media(min-width:1024px){.tabbar a.tb-set{display:flex}}

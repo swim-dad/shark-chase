@@ -9,10 +9,11 @@ body[data-view=parent] .par-only{display:block}
 .ab-view~.ab-sync{margin-left:0}
 body[data-view=parent] .ab-vsw,body:not([data-view=parent]) .ab-vpar{display:none}
 .ab-vmenu i{line-height:0}.ab-vmenu i svg{width:26px;height:26px}
-.ab-vmenu a.ab-vdev{flex-direction:column;align-items:flex-start;gap:0}.ab-vdev small{font-weight:400;font-size:13px;color:var(--mute)}
+.ab-vmenu a.ab-vsync{position:relative}.ab-vsync svg{width:22px;height:22px;flex:none}.ab-vsync .ab-dot{position:static;margin-left:-4px;border-color:#fff}
+.ab-vmenu a.ab-vdev{margin-top:0;flex-direction:column;align-items:flex-start;gap:0}.ab-vdev small{font-weight:400;font-size:13px;color:var(--mute)}
 .ab-vseg,.ab-dev{display:none}
 .ab-in{align-items:center}
-@media(max-width:420px){.ab-in{gap:6px}.ab-team{margin-left:2px}body.multi .ab-name{font-size:23px;white-space:nowrap}}
+@media(max-width:420px){.ab-in{gap:6px}.ab-team{margin-left:2px}body.multi .ab-name{font-size:23px;white-space:nowrap;flex:none}}
 @media(min-width:1024px){.ab-view,.ab-vmenu{display:none!important}
   .ab-vseg{display:flex;position:absolute;left:0;right:0;top:106px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
   .ab-vseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px;border:0;border-radius:999px;background:none;color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
@@ -27,7 +28,7 @@ body[data-view=parent] .ab-vsw,body:not([data-view=parent]) .ab-vpar{display:non
 .heat-ic{flex:none;display:inline-block;font-style:normal;line-height:0;vertical-align:middle}
 .heat-ic svg{width:22px;height:22px}
 /* parent Home replaces everything else on Home (VIEW-32) */
-body[data-view=parent] #v-home>:not(#par-home):not(h2):not(#h-birth){display:none!important}
+body[data-view=parent] #v-home>:not(#par-home):not(h2):not(#h-birth):not(#home-sync){display:none!important}
 body[data-view=parent] #v-event #e-seg,body[data-view=parent] #v-event #e-chase,body[data-view=parent] #v-event #e-bridge{display:none!important}
 body[data-view=parent] #v-event #e-chart{display:block!important}
 .ph-cols{display:block}

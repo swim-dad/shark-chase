@@ -22,7 +22,7 @@ def fake(notes,name):
 seed=json.loads(open(SEED).read());seed['schedule']=[]   # no "How did the meet go?" in front of the card
 NK="sharkchase.news"
 news=lambda pg:pg.evaluate(f"JSON.parse(localStorage.getItem('{NK}'))")
-NOTES_IDS=['home-news','home-sync','home-bk','home-chk','home-bday']
+NOTES_IDS=['home-news','home-bk','home-chk','home-bday']
 shown=lambda pg:pg.evaluate("ids=>ids.filter(i=>!document.getElementById(i).hidden)",NOTES_IDS)
 def existing(pg,url,newsval=None):  # a phone that already has a swimmer
     pg.goto(url);pg.evaluate("s=>localStorage.setItem('sharkchase.v1',s)",json.dumps(seed))
