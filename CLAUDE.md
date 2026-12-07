@@ -139,6 +139,7 @@ app/chase_assets.js  top-down lane SVGs: swimmer, shark, BEAST (bear), HONEY, OR
 app/avatars/         full-body beast art + generators (gen.py bear+orca, gen_more.py Honey (badger*) + Turtle + the swimming/aura art,
                      gen_shark.py, gen_goat.py → goat.svg + goat_cel.svg, topdown.py lane orca,
                      gen_train.py → {bear,badger,orca,turtle}_power (powering up) + shark_nerv1/2/3_<beast> (the hunt); gen.py, gen_more.py and gen_shark.py are importable),
+                     gen_wisps.py (run last: swaps the slow aura filter in the swim and _power art for a soft glow + drawn wisps, LOOK-16),
                      beast page dialog, walkthrough (onb.*), beast cards for the planner (avatars.html)
 app/sharks/          "your own cuts": named sets pasted from anywhere, paste parser csParse()
 app/launch/          comic launch scene generator + its CSS/animation keyframes
@@ -241,9 +242,12 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
   hidden element, the visible copy's `url(#gradient)` resolves to the hidden one and renders without fills.
   Every repeated drawing gets unique ids: build.py `prefix()` for planner cards, onb.js per-slide prefix,
   event.js `uniqIds()` per chase lane. Do the same for any new repeated art.
-- **Beast aura (gen_more.py `auradef()`)** outputs only the glow and wisps, not the drawing it filters: put the filter on a
-  copy of the beast placed *behind* it, or the beast disappears. gen_train.py cuts the beasts out of the generated SVGs by
-  text markers (`<!-- torso -->` etc.), so renaming a comment in gen.py/gen_more.py breaks the powering-up art; rerun both.
+- **Beast aura.** gen_more.py/gen_train.py still draw it with `auradef()` (a ~40-step SVG filter of noise, displacement and
+  dilation, on a copy of the beast placed *behind* it: the filter outputs only the glow, so on the beast itself it would vanish).
+  That filter took a phone up to a second to paint, so `gen_wisps.py` must run after them: it reads each silhouette in Chromium and
+  rewrites the aura as one blur (the glow) plus three drawn wispy paths (LOOK-16), ~25-50 ms to paint. `per_event_beast.py` fails
+  if feTurbulence, feDisplacementMap or feMorphology reach the page. gen_train.py cuts the beasts out of the generated SVGs by
+  text markers (`<!-- torso -->` etc.), so renaming a comment in gen.py/gen_more.py breaks the powering-up art; rerun all three.
 - Tests reading text styled with `text-transform` should use `text_content()`: `inner_text()` returns it uppercased.
 - Routing: `route()` must pass the **full** hash (`event/100%20Free`) to `showMain`, or reloading an event page
   lands on Home.

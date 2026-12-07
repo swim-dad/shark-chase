@@ -10,29 +10,7 @@
   <linearGradient id="ofin" x1="0" x2="1"><stop offset="0" stop-color="#05080b"/><stop offset=".6" stop-color="#1c2731"/><stop offset="1" stop-color="#2f3e4b"/></linearGradient>
   <radialGradient id="oeye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9fbff"/><stop offset=".5" stop-color="#5fd3ff"/><stop offset="1" stop-color="#0a6ea8"/></radialGradient>
   <linearGradient id="owater" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a9bd8"/><stop offset="1" stop-color="#063a74"/></linearGradient>
-<filter id="paorca" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-  <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feGaussianBlur in="d" stdDeviation="3" result="rim"/>
-  <feFlood flood-color="#e0fbff" flood-opacity=".55"/><feComposite in2="rim" operator="in" result="glow"/>
-  <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="a0"/><feMorphology in="SourceAlpha" operator="dilate" radius="4.4" result="b0"/>
-  <feComposite in="b0" in2="a0" operator="out" result="r0"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="11" result="n0"/>
-  <feDisplacementMap in="r0" in2="n0" scale="22" xChannelSelector="R" yChannelSelector="G" result="w0"/>
-  <feOffset in="w0" dy="-3" result="o0"/><feGaussianBlur in="o0" stdDeviation=".6" result="s0"/>
-  <feFlood flood-color="#e0fbff" flood-opacity="0.95"/><feComposite in2="s0" operator="in" result="l0"/>
-  <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="a1"/><feMorphology in="SourceAlpha" operator="dilate" radius="9.4" result="b1"/>
-  <feComposite in="b1" in2="a1" operator="out" result="r1"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="16" result="n1"/>
-  <feDisplacementMap in="r1" in2="n1" scale="38" xChannelSelector="R" yChannelSelector="G" result="w1"/>
-  <feOffset in="w1" dy="-8" result="o1"/><feGaussianBlur in="o1" stdDeviation=".6" result="s1"/>
-  <feFlood flood-color="#e0fbff" flood-opacity="0.7"/><feComposite in2="s1" operator="in" result="l1"/>
-  <feMorphology in="SourceAlpha" operator="dilate" radius="14" result="a2"/><feMorphology in="SourceAlpha" operator="dilate" radius="15.4" result="b2"/>
-  <feComposite in="b2" in2="a2" operator="out" result="r2"/>
-  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="1" seed="21" result="n2"/>
-  <feDisplacementMap in="r2" in2="n2" scale="58" xChannelSelector="R" yChannelSelector="G" result="w2"/>
-  <feOffset in="w2" dy="-14" result="o2"/><feGaussianBlur in="o2" stdDeviation=".6" result="s2"/>
-  <feFlood flood-color="#e0fbff" flood-opacity="0.45"/><feComposite in2="s2" operator="in" result="l2"/>
-  <feMerge><feMergeNode in="glow"/><feMergeNode in="l2"/><feMergeNode in="l1"/><feMergeNode in="l0"/><feMergeNode in="l0"/></feMerge>
-</filter><filter id="pblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="paorca" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feFlood flood-color="#e0fbff"/><feComposite in2="b" operator="in"/></filter><filter id="pblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
 </defs>
 <rect width="400" height="560" fill="url(#obg)"/>
 <path d="M220 250 L1120 250 L1111 378Z M220 250 L1084 504 L1039 624Z M220 250 L977 737 L900 839Z M220 250 L809 930 L707 1007Z M220 250 L594 1069 L474 1114Z M220 250 L348 1141 L220 1150Z M220 250 L92 1141 L-34 1114Z M220 250 L-154 1069 L-267 1007Z M220 250 L-369 930 L-460 839Z M220 250 L-537 737 L-599 624Z M220 250 L-644 504 L-671 378Z M220 250 L-680 250 L-671 122Z M220 250 L-644 -4 L-599 -124Z M220 250 L-537 -237 L-460 -339Z M220 250 L-369 -430 L-267 -507Z M220 250 L-154 -569 L-34 -614Z M220 250 L92 -641 L220 -650Z M220 250 L348 -641 L474 -614Z M220 250 L594 -569 L707 -507Z M220 250 L809 -430 L900 -339Z M220 250 L977 -237 L1039 -124Z M220 250 L1084 -4 L1111 122Z " fill="#bfe9ff" opacity="0.16"/>
@@ -76,7 +54,7 @@
   <!-- highlight -->
   <path d="M300 -50 C350 -50 400 -38 430 -16" fill="none" stroke="#9fd6f0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
 </g></g>
-<g filter="url(#paorca)" opacity=".6"><g clip-path="url(#oup)"><g transform="translate(96 514) rotate(-55) scale(.9)">
+<!-- aura: soft glow + drawn wisps (gen_wisps.py, LOOK-16) --><g opacity=".6"><g filter="url(#paorca)" opacity=".7"><g clip-path="url(#oup)"><g transform="translate(96 514) rotate(-55) scale(.9)">
   <!-- tail flukes -->
   <path d="M10 0 C-20 -20 -50 -44 -86 -58 C-74 -34 -60 -14 -48 0 C-60 14 -74 34 -86 58 C-50 44 -20 20 10 0Z" fill="#0d1218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
   <!-- pectoral fin (far) -->
@@ -108,7 +86,7 @@
   <path d="M338 50 C334 80 320 106 298 124" fill="none" stroke="#5d7488" stroke-width="3.5" stroke-linecap="round"/>
   <!-- highlight -->
   <path d="M300 -50 C350 -50 400 -38 430 -16" fill="none" stroke="#9fd6f0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-</g></g></g>
+</g></g></g><path d="M351 319C352 320 354 326 355 329C356 333 357 336 358 340C358 344 358 347 358 351C358 355 358 358 357 362C356 366 355 369 354 373C353 376 350 381 349 383 M135 356C135 356 133 353 132 352C130 350 129 349 127 348C125 346 124 345 122 343C120 341 118 340 116 338C114 336 111 334 108 332C106 331 102 329 99 326C96 324 93 322 89 319C85 316 80 313 75 310C69 306 61 302 55 298C50 293 42 288 42 284C41 280 46 276 51 274C57 272 67 272 75 271C84 271 92 271 100 271C107 272 115 273 121 274C127 274 135 276 138 276 M177 282C178 281 179 280 180 280C181 279 181 278 182 278C183 277 184 276 185 275C186 274 186 273 187 272C188 271 189 269 189 268C190 266 191 264 192 263C193 261 194 259 195 258C196 256 198 255 199 253C201 251 202 249 204 248C205 246 207 243 209 241C211 239 213 236 215 234C217 231 220 229 222 227C225 224 228 221 231 219C234 216 238 213 242 210C245 206 250 203 254 200C259 196 267 191 269 190 M344 185C345 188 347 195 348 200C348 205 348 211 347 216C347 222 346 227 345 232C344 237 342 242 341 247C339 252 337 257 336 261C335 265 333 269 333 273C333 276 335 280 336 282" fill="none" stroke="#e0fbff" stroke-width="2.4" stroke-linecap="round" opacity="0.95"/><path d="M363 314C364 316 366 321 366 325C367 329 368 333 368 337C368 340 368 344 368 348C367 352 366 356 365 359C364 363 363 367 361 370C359 374 359 378 356 380C352 383 345 385 342 386 M131 354C130 353 127 351 125 350C123 348 121 347 119 345C117 344 115 342 113 341C111 339 109 337 107 335C105 333 103 331 100 329C98 326 95 324 92 322C89 319 86 317 83 314C79 311 75 308 69 304C64 300 55 296 49 291C43 286 35 280 34 276C33 272 37 268 42 265C47 262 57 261 65 260C73 259 81 259 89 259C96 259 104 260 110 260C117 261 123 261 129 262C134 263 139 264 144 265C148 266 153 267 156 268C160 269 163 270 165 270C168 271 170 271 171 271C173 270 174 270 175 269C175 268 176 267 177 266C178 264 178 263 179 262C180 260 181 259 181 258C182 256 183 255 184 253C185 252 186 250 187 248C188 246 189 245 190 243C191 241 192 240 194 238C195 236 197 235 198 233C200 231 201 230 203 228C205 226 207 223 209 221C211 219 214 216 216 213C218 211 221 209 224 206C227 204 230 201 233 198C237 196 240 193 244 190C248 187 253 185 257 182C262 179 267 176 272 173C277 170 283 167 289 165C295 163 301 161 306 160C312 159 318 159 323 159C329 159 334 160 339 162C343 164 347 167 350 171C353 175 354 180 355 185C355 191 355 197 354 202C354 208 353 214 352 220C351 225 349 231 347 236C345 241 343 247 341 251C340 256 338 260 337 264C337 268 339 271 340 274C341 277 344 280 346 283C348 286 350 289 352 292C354 296 357 301 358 303" fill="none" stroke="#e0fbff" stroke-width="2" stroke-linecap="round" opacity="0.72"/><path d="M374 331C374 333 373 339 372 343C372 347 370 351 369 354C367 358 366 362 364 365C362 369 362 373 359 376C356 378 348 381 346 382 M123 352C123 351 121 348 120 346C118 344 117 343 115 341C113 339 112 337 110 335C108 334 106 332 103 330C100 328 98 326 94 323C91 321 87 319 83 316C78 314 74 311 69 308C64 304 59 301 52 296C46 292 36 287 30 281C24 276 15 269 14 265C13 260 18 255 24 252C29 249 40 248 49 246C58 245 67 245 76 245C84 245 93 245 100 246C108 246 117 248 120 248 M176 235C177 235 179 233 180 233C182 232 183 231 185 230C186 229 188 229 189 228C191 227 192 226 194 225C195 224 197 223 198 221C200 220 201 218 203 216C205 214 207 211 209 208C211 205 214 202 216 198C219 195 222 191 225 188C228 184 232 181 236 177C240 174 244 170 248 167C253 163 258 160 263 157C268 153 273 150 279 148C285 145 291 143 296 141C302 139 308 138 314 138C320 138 325 138 331 139C336 140 341 141 346 144C350 146 354 150 357 154C359 158 360 164 361 170C363 175 363 181 363 187C363 193 362 201 362 204" fill="none" stroke="#e0fbff" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/></g>
 <g clip-path="url(#oup)"><g transform="translate(96 514) rotate(-55) scale(.9)">
   <!-- tail flukes -->
   <path d="M10 0 C-20 -20 -50 -44 -86 -58 C-74 -34 -60 -14 -48 0 C-60 14 -74 34 -86 58 C-50 44 -20 20 10 0Z" fill="#0d1218" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
