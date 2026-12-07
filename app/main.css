@@ -202,6 +202,7 @@ dialog.res::backdrop{background:rgba(3,15,30,.6)}
 .res-hero{position:relative;margin:-22px -20px 14px;height:240px;overflow:hidden;border-bottom:4px solid #06090f;background:#0b5fa8}
 .res-hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .res-hero.rh-hunt img{object-position:50% 62%}.res-hero.rh-hunt3{height:280px}.res-hero.rh-hunt3 img{object-position:50% 42%}.res-hero.rh-unlocked img{object-position:50% 25%}.res-hero.rh-training img{object-position:50% 22%}
+.res-hero.rh-unlocked.rh-bear img{object-position:50% 50%}.res-hero.rh-training.rh-turtle img{object-position:50% 42%}
 .res-stk{position:absolute;right:12px;top:12px;margin:0;background:#ffd166;color:#06090f;border:3px solid #06090f;border-radius:10px;padding:6px 10px;font:italic 700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;transform:rotate(6deg)}
 .res-meter{background:light-dark(#fff4e6,#2c1d10);border-radius:12px;padding:12px 14px;margin:0 0 12px}
 .res-hero.rh-hunt~.res-meter,.res-hero.rh-unlocked~.res-meter{background:light-dark(#d8f5ef,#0f2e2a)}

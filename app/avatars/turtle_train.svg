@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <pattern id="thx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0V7" stroke="#06090f" stroke-width="1.6"/></pattern>
+  <pattern id="thx2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path d="M0 0V7" stroke="#06090f" stroke-width="1.4"/></pattern>
+  <pattern id="tdots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5" cy="5" r="1.9" fill="#06090f"/></pattern>
+
+  <radialGradient id="tbg" cx=".55" cy=".05" r="1"><stop offset="0" stop-color="#9ff0e4"/><stop offset=".4" stop-color="#14a0a6"/><stop offset="1" stop-color="#03263f"/></radialGradient>
+  <linearGradient id="tskin" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b9cf62"/><stop offset=".5" stop-color="#7ea23a"/><stop offset="1" stop-color="#4a7420"/></linearGradient>
+  <radialGradient id="tshell" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#d7a95a"/><stop offset=".55" stop-color="#9a6a2a"/><stop offset="1" stop-color="#5c3a14"/></radialGradient>
+  <linearGradient id="tsand" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8d49a"/><stop offset="1" stop-color="#a88a4a"/></linearGradient>
+</defs>
+<rect width="400" height="560" fill="url(#tbg)"/>
+<path d="M240 -60 L1140 -60 L1135 34Z M240 -60 L1120 127 L1096 218Z M240 -60 L1062 306 L1019 390Z M240 -60 L968 469 L909 542Z M240 -60 L842 609 L769 668Z M240 -60 L690 719 L606 762Z M240 -60 L518 796 L427 820Z M240 -60 L334 835 L240 840Z M240 -60 L146 835 L53 820Z M240 -60 L-38 796 L-126 762Z M240 -60 L-210 719 L-289 668Z M240 -60 L-362 609 L-429 542Z M240 -60 L-488 469 L-539 390Z M240 -60 L-582 306 L-616 218Z M240 -60 L-640 127 L-655 34Z M240 -60 L-660 -60 L-655 -154Z M240 -60 L-640 -247 L-616 -338Z M240 -60 L-582 -426 L-539 -510Z M240 -60 L-488 -589 L-429 -662Z M240 -60 L-362 -729 L-289 -788Z M240 -60 L-210 -839 L-126 -882Z M240 -60 L-38 -916 L53 -940Z M240 -60 L146 -955 L240 -960Z M240 -60 L334 -955 L427 -940Z M240 -60 L518 -916 L606 -882Z M240 -60 L690 -839 L769 -788Z M240 -60 L842 -729 L909 -662Z M240 -60 L968 -589 L1019 -510Z M240 -60 L1062 -426 L1096 -338Z M240 -60 L1120 -247 L1135 -154Z " fill="#e6fffb" opacity="0.14"/>
+<rect width="400" height="560" fill="url(#tdots)" opacity=".14"/>
+<!-- the surface far above -->
+<path d="M-10 26 C40 16 80 34 140 24 C200 14 250 34 310 22 C350 14 380 24 410 20 L410 -10 L-10 -10Z" fill="#c8fbf2" opacity=".55"/>
+<!-- sand and sea grass -->
+<path d="M-10 512 C70 496 150 520 230 506 C300 494 360 512 410 504 L410 570 L-10 570Z" fill="url(#tsand)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-10" y="500" width="420" height="70" fill="url(#thx)" opacity=".18"/>
+<g fill="#2f8a4a" stroke="#06090f" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 512 C20 470 40 440 30 400 C48 436 46 470 44 510Z"/><path d="M48 512 C52 476 70 456 66 420 C84 454 74 486 62 512Z"/>
+<path d="M342 508 C336 474 352 450 346 420 C362 450 360 480 356 508Z"/><path d="M362 508 C368 482 382 468 380 440 C394 466 386 490 374 508Z"/></g>
+<!-- bubble trail -->
+<g fill="#e6fffb" fill-opacity=".35" stroke="#06090f" stroke-width="3"><circle cx="70" cy="380" r="9"/><circle cx="52" cy="340" r="6"/><circle cx="84" cy="316" r="4.5"/><circle cx="40" cy="290" r="7"/>
+<circle cx="66" cy="250" r="4"/></g>
+<!-- the turtle, swimming up and to the right -->
+<g transform="translate(178 320) rotate(-30) scale(1.08)">
+  <!-- rear flippers -->
+  <path d="M-80 46 C-104 64 -124 84 -134 106 C-108 104 -86 88 -70 64Z" fill="url(#tskin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M-80 -46 C-104 -64 -124 -84 -134 -106 C-108 -104 -86 -88 -70 -64Z" fill="url(#tskin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- front flippers: long, one mid-stroke, one swept back -->
+  <path d="M60 -50 C62 -104 34 -152 -36 -190 C-20 -150 -2 -110 16 -58Z" fill="url(#tskin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M46 -86 C30 -120 8 -146 -18 -166" fill="none" stroke="#e9f0b8" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <path d="M30 -80 l6 -4 l6 4 l-2 6 l-8 0Z" fill="#3e6a1e" opacity=".75"/><path d="M18 -108 l6 -4 l6 4 l-2 6 l-8 0Z" fill="#3e6a1e" opacity=".75"/><path d="M4 -132 l6 -4 l6 4 l-2 6 l-8 0Z" fill="#3e6a1e" opacity=".75"/><path d="M40 -110 l6 -4 l6 4 l-2 6 l-8 0Z" fill="#3e6a1e" opacity=".75"/>
+  <path d="M62 50 C92 92 110 140 104 198 C86 152 62 112 26 58Z" fill="url(#tskin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 84 l6 -4 l6 4 l-2 6 l-8 0Z" fill="#3e6a1e" opacity=".75"/><path d="M74 112 l6 -4 l6 4 l-2 6 l-8 0Z" fill="#3e6a1e" opacity=".75"/><path d="M84 144 l6 -4 l6 4 l-2 6 l-8 0Z" fill="#3e6a1e" opacity=".75"/><path d="M50 104 l6 -4 l6 4 l-2 6 l-8 0Z" fill="#3e6a1e" opacity=".75"/>
+  <!-- neck + head -->
+  <path d="M90 -28 C118 -32 140 -32 158 -28 C188 -24 206 -10 206 4 C204 20 186 30 158 30 C138 30 116 28 90 28Z" fill="url(#tskin)" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 -30 C124 -10 124 12 120 28" fill="none" stroke="#06090f" stroke-width="3" opacity=".5"/>
+  <path d="M146 -30 L160 -18 L176 -26 M150 30 L164 18 L180 24 M160 -18 L164 18" fill="none" stroke="#3e6a1e" stroke-width="3"/>
+  <!-- hooked beak -->
+  <path d="M196 -4 C206 -4 212 4 208 12 C204 18 194 18 188 14Z" fill="#c9b36a" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M186 14 C192 16 200 16 206 12" fill="none" stroke="#06090f" stroke-width="3"/>
+    <path d="M128 -32 L144 -32 L146 32 L130 32Z" fill="#ffd166" stroke="#06090f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- calm, locked-in eye: heavy lid, straight ahead -->
+  <path d="M152 -10 C158 -20 176 -20 182 -8 C176 2 158 2 152 -10Z" fill="#fff6d8" stroke="#06090f" stroke-width="3.5"/>
+  <circle cx="171" cy="-8" r="5" fill="#06090f"/><circle cx="173" cy="-10" r="1.8" fill="#fff"/>
+  <path d="M150 -12 C158 -18 176 -18 184 -10 L184 -14 C176 -24 156 -24 150 -14Z" fill="#4f7d24" stroke="#06090f" stroke-width="3"/>
+  <path d="M148 -16 L186 -12" stroke="#06090f" stroke-width="5" stroke-linecap="round"/>
+  <!-- shell -->
+  <ellipse cx="-10" cy="0" rx="114" ry="88" fill="#3a2410" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M-124 0 L-110 -10 M-118 -34 L-100 -36 M-100 -60 L-84 -56 M-70 -78 L-58 -68 M-34 -86 L-28 -74 M6 -88 L6 -76 M44 -80 L38 -70 M76 -62 L66 -54 M96 -34 L84 -32 M-118 34 L-100 36 M-100 60 L-84 56 M-70 78 L-58 68 M-34 86 L-28 74 M6 88 L6 76 M44 80 L38 70 M76 62 L66 54 M96 34 L84 32" stroke="#a07a3a" stroke-width="3.5"/>
+  <ellipse cx="-10" cy="0" rx="100" ry="75" fill="url(#tshell)" stroke="#06090f" stroke-width="4.5"/>
+  <path d="M-54 -12 L-60 -67 M-54 12 L-60 67 M-18 -12 L-20 -75 M-18 12 L-20 75 M18 -12 L20 -72 M18 12 L20 72 M54 -12 L60 -58 M54 12 L60 58 " stroke="#06090f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-90 0 L-82 -24 L-62 -24 L-54 0 L-62 24 L-82 24Z M-54 0 L-46 -24 L-26 -24 L-18 0 L-26 24 L-46 24Z M-18 0 L-10 -24 L10 -24 L18 0 L10 24 L-10 24Z M18 0 L26 -24 L46 -24 L54 0 L46 24 L26 24Z M52 0 L60 -24 L80 -24 L88 0 L80 24 L60 24Z" fill="#c9a04e" stroke="#06090f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-96 20 C-80 56 -40 72 0 74 C40 72 70 56 86 30 L86 74 L-96 74Z" fill="url(#thx)" opacity=".45"/>
+  <path d="M-70 -54 C-40 -68 0 -70 30 -64" fill="none" stroke="#ffe7a8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <g fill="#e7c477" opacity=".7"><circle cx="-56" cy="-34" r="5"/><circle cx="-14" cy="-40" r="4"/><circle cx="20" cy="-34" r="5"/><circle cx="-80" cy="30" r="4"/><circle cx="44" cy="30" r="4"/></g>
+</g>
+<!-- tow line + chute -->
+<!-- the drag chute, pulling back on a short line from the tail -->
+<path d="M71 382 L82 428" stroke="#06090f" stroke-width="6" stroke-linecap="round"/><path d="M71 382 L82 428" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<g transform="translate(58 474) rotate(45) scale(.82)">
+<path d="M-44 0 L0 -60 M44 0 L0 -60 M-16 6 L0 -60 M16 6 L0 -60" stroke="#fff" stroke-width="2.5"/>
+<path d="M-46 0 C-46 40 -24 62 0 62 C24 62 46 40 46 0 C30 10 -30 10 -46 0Z" fill="#e63946" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-16 7 C-16 30 -10 52 0 62 C10 52 16 30 16 7" fill="#fff" stroke="#06090f" stroke-width="3"/>
+<path d="M-46 0 C-30 -8 30 -8 46 0 C30 10 -30 10 -46 0Z" fill="#7a0d18" stroke="#06090f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M-6 520 C10 524 30 526 46 524 M-10 500 l30 -4" stroke="#e6fffb" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<!-- lap counter -->
+<g transform="translate(296 44) rotate(6)"><rect x="0" y="0" width="86" height="92" rx="8" fill="#fff" stroke="#06090f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="8" y="8" width="70" height="20" fill="#1d3557"/>
+<text x="43" y="24" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="17" fill="#fff">LAP</text>
+<text x="43" y="80" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="50" fill="#06090f">63</text></g>
+<g fill="#9ee2ff" stroke="#06090f" stroke-width="3.5"><path d="M346 170 c-6 10 -6 16 0 16 c6 0 6 -6 0 -16Z"/><path d="M372 200 c-5 8 -5 13 0 13 c5 0 5 -5 0 -13Z"/></g>
+<!-- glide lines -->
+<path d="M30 452 l70 -40 M60 478 l56 -32 M14 420 l46 -26" stroke="#e6fffb" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+</svg>

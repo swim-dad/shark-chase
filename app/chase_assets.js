@@ -50,7 +50,7 @@ const ORCA=`<svg class="beast" viewBox="0 -14 60 144"><defs><radialGradient id="
 <path d="M24 1.5 C27 4 33 4 36 1.5 C34 6 26 6 24 1.5Z" fill="#7a0d18"/><path d="M25 2 l1 1.8 l1 -1.6 l1 1.9 l1 -1.8 l1 1.9 l1 -1.8 l1 1.9 l1 -1.8 l1 1.6 l1 -1.8" fill="none" stroke="#fff" stroke-width=".7"/>
 <path d="M30 6 C30 20 30 30 30 34" stroke="#56707f" stroke-width="1.2" opacity=".7" fill="none"/>
 </svg>`;
-// Honey (top-down): black with the badger's silver stripe down the back, purple cap, long claws, glowing eyes
+// Honey (top-down): black with the badger's silver stripe from crown to tail (no cap), long claws, glowing eyes
 const HONEY=`<svg class="beast" viewBox="0 -14 60 144"><defs><radialGradient id="heyeglow"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
 <linearGradient id="hstripe" x1="0" x2="1"><stop offset="0" stop-color="#9aa3b2"/><stop offset=".5" stop-color="#f4f6f9"/><stop offset="1" stop-color="#9aa3b2"/></linearGradient></defs>
 <g class="cl c3"><path d="M21 84 L11 99" stroke="#15151c" stroke-width="8" stroke-linecap="round"/><path d="M8 102 q-3 1 -4 4 M10 103 q-1 2 -1 5 M12 103 q1 2 1 5" stroke="#efe6d3" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>
@@ -63,7 +63,7 @@ const HONEY=`<svg class="beast" viewBox="0 -14 60 144"><defs><radialGradient id=
 <path d="M24 46 q6 -3 12 0 M24 58 q6 -3 12 0 M25 70 q5 -3 10 0" stroke="#8a93a2" stroke-width="1.1" fill="none" stroke-linecap="round"/>
 <circle cx="19.5" cy="23" r="2.6" fill="#dfe3ea"/><circle cx="40.5" cy="23" r="2.6" fill="#dfe3ea"/>
 <ellipse cx="30" cy="21" rx="11" ry="10" fill="#1d1d26"/>
-<path d="M19.5 25 Q20 15 30 14.5 Q40 15 40.5 25 Q36 31 30 31 Q24 31 19.5 25Z" fill="#8f3be0"/><path d="M24 19 q5 -3 11 -1" stroke="#c9a2f2" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M21 27 Q21 17 30 15 Q39 17 39 27 Q35 33 30 34 Q25 33 21 27Z" fill="url(#hstripe)"/><path d="M25 22 q5 -2 10 0" stroke="#8a93a2" stroke-width="1" fill="none" stroke-linecap="round"/>
 <path d="M21.5 15.5 L28 18.5 M38.5 15.5 L32 18.5" stroke="#05050a" stroke-width="2.2" stroke-linecap="round"/>
 <circle cx="25.6" cy="17.2" r="3.4" fill="url(#heyeglow)"/><circle cx="34.4" cy="17.2" r="3.4" fill="url(#heyeglow)"/><circle cx="25.6" cy="17.2" r="1" fill="#fff3c4"/><circle cx="34.4" cy="17.2" r="1" fill="#fff3c4"/>
 <ellipse cx="30" cy="10" rx="5.4" ry="5.6" fill="#2c2c36"/><ellipse cx="30" cy="6.8" rx="2.6" ry="1.8" fill="#05050a"/>

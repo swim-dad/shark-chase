@@ -183,14 +183,13 @@ const ART=__TRAINART__;   // data: URIs (built from app/avatars/gen_train.py out
 document.querySelectorAll('.su-faces img[data-face]').forEach(i=>{i.src=ART[i.dataset.face+'_face']||ART[i.dataset.face]});
 const BNAME=ev=>AV[beastFor(ev)].name;
 // Honey and Turtle don't have training or hunt art yet: they use their full picture for training and the plain sweating shark for the hunt
-['badger','turtle'].forEach(k=>{ART[k+'_train']=ART[k+'_train']||ART[k];ART['nerv3_'+k]=ART['nerv3_'+k]||ART.nerv2});
 function nerves(ev,x){if(!x||x.k!=='beast')return 0;const p=pctFor(ev);return x.pct<=p/6?3:x.pct<=p/3?2:1}
 const toBeast=(ev,x)=>x&&x.k==='shark'?x.gap-x.t.s*pctFor(ev)/100:0;   // seconds still to cut for beast mode
 function seasonPBs(a){const ss=seasonStart();let n=0;a.slice().sort((p,q)=>p.d.t-q.d.t).forEach((r,i,s)=>{if(r.d.t<ss)return;const prior=bestOf(s.slice(0,i));if(prior&&r.s<prior.s-.004)n++});return n}
 const NERVE=['','The shark glanced back!','The shark is sweating!','You\'re on its tail!'];
 function resHero(h){const box=$('res-hero'),m=$('res-meter');box.hidden=m.hidden=!h;if(!h)return null;
   const{k,ev,r,was,x}=h,N=BNAME(ev),bk=beastFor(ev),p=pctFor(ev),wx=was&&was.x&&was.x.k!=='none'?was.x:null;
-  box.className='res-hero rh-'+k+(k==='hunt'&&h.l===3?' rh-hunt3':'');$('res-art').src=k==='training'?ART[bk+'_train']:k==='unlocked'?ART[bk]:h.l===3?ART['nerv3_'+bk]:ART['nerv'+h.l];
+  box.className='res-hero rh-'+k+' rh-'+bk+(k==='hunt'&&h.l===3?' rh-hunt3':'');$('res-art').src=k==='training'?ART[bk+'_train']:k==='unlocked'?ART[bk]:h.l===3?ART['nerv3_'+bk]:ART['nerv'+h.l];
   $('res-art').alt=k==='training'?`Your ${N} training`:k==='unlocked'?`Your ${N} in beast mode`:h.l===3?`The shark panicking, your ${N}'s shadow behind it`:'The shark looking nervous';
   $('res-stk').textContent=k==='training'?'New best!':`${N} mode`;
   let L,fill,mark,a,b,msg;
