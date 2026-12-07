@@ -22,9 +22,6 @@ body[data-view=parent] #v-event #e-chart{display:block!important}
 .ph-cols{display:block}
 .ph-card{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 14px}
 .ph-h{font:700 13px/1.2 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 8px}
-details.ph-card>summary.ph-h{cursor:pointer;margin:0;list-style:none;font-size:15px;color:var(--deep);text-transform:none;letter-spacing:0}
-details.ph-card>summary::-webkit-details-marker{display:none}
-details.ph-card[open]>summary{margin-bottom:8px}
 #ph-str-in .panel{background:var(--bg);margin:10px 0}
 .ph-sub{margin:-4px 0 6px;font-size:14px;color:var(--mute)}
 .ph-todo,.ph-swims{list-style:none;margin:0;padding:0}

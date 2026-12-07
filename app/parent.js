@@ -62,13 +62,14 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   else meet=`<a class="ph-meet ph-nomeet" href="#meets"><b>No meet on the schedule</b><span>${full?'Add one in Meets ›':'Meets ›'}</span></a>`;
   const nb=nextBday(p.birth),na=ageAt(p.birth,nb),days=Math.round((nb-T)/DAY);
   const bday=agFor(na)!==agNow()&&days<=120?`<p class="ph-bday">${esc(p.name)} turns ${na} in ${MN[new Date(nb).getUTCMonth()]} and moves up to ${agFor(na)}. USA cuts get faster then.</p>`:'';
-  const tdh=m?`Before then <span>· ${td.length?`${td.length} thing${td.length>1?'s':''} to do`:'nothing to do'}</span>`:`To do <span>· ${td.length||'nothing right now'}</span>`;
+  const nTd=td.length?`${td.length} thing${td.length>1?'s':''} to do`:'nothing right now';   // "Before then" only when every to-do can be done before the next meet
+  const tdh=m&&!mq?`Before then <span>· ${nTd}</span>`:`To do <span>· ${nTd}</span>`;
   const todo=`<h4 class="ph-tdh">${tdh}</h4>${td.length?`<ul class="ph-todo" id="ph-td">${td.map(t=>`<li><span class="ph-box" aria-hidden="true"></span><span class="ph-tx">${t.html}</span>${t.x?`<button type="button" class="ph-x${t.x==='×'?'':' ph-xt'}" data-x="${t.k}">${esc(t.x)}</button>`:''}<button type="button" class="ph-go" data-go="${t.k}">${t.act}</button></li>`).join('')}</ul>`:''}`;
   const up=`<section class="ph-part ph-up" id="ph-up" aria-labelledby="ph-up-h"><h3 class="ph-sh" id="ph-up-h">Coming up</h3>${meet}${bday}${todo}</section>`;
   // ---- Last meet (VIEW-34): every swim with its tags, a summary, then cuts made (VIEW-12) ----
-  const ind=rows.filter(r=>!r.relay&&r.s!=null&&r.d),lt=ind.reduce((a,r)=>r.d.t>a.d.t?r:a,ind[0]);let last='';
+  const ind=rows.filter(r=>!r.relay&&r.s!=null&&r.d),lt=ind.reduce((a,r)=>r.d.t>a.d.t?r:a,ind[0]),lt0=lt;let last='';   // a cut made at another meet names it (VIEW-34)
   const pg=DEV.parGoat||{},made=live.filter(o=>o.x.k==='goat'&&goatsSeen()[o.ev]!==o.x.t.s&&pg[o.ev]!==o.x.t.s);   // VIEW-12: never marks them celebrated
-  const cuts=made.length?`<div class="ph-made" id="ph-made"><p><b>New ${made.length>1?'cuts':'cut'} made ✓</b><span>${made.map(o=>esc(`${o.ev} ${srcName(o.x.t.label)}`)).join(' · ')}</span></p><button type="button" class="ph-x" data-x="made" aria-label="Close">×</button></div>`:'';
+  const cuts=made.length?`<div class="ph-made" id="ph-made"><p><b>New ${made.length>1?'cuts':'cut'} made ✓</b><span>${made.map(o=>esc(`${o.ev} ${srcName(o.x.t.label)}${o.b.meet&&(!lt0||o.b.meet!==lt0.meet)?` at ${o.b.meet}`:''}`)).join(' · ')}</span></p><button type="button" class="ph-x" data-x="made" aria-label="Close">×</button></div>`:'';
   if(lt){const list=ind.filter(r=>r.meet===lt.meet&&r.d.t>lt.d.t-4*DAY&&r.d.t<=lt.d.t).sort((a,b)=>(ORDER.indexOf(a.event)+1||99)-(ORDER.indexOf(b.event)+1||99)).map(r=>[r,swimTags(r,rows)]);
     const npb=list.filter(([,t])=>t.some(x=>x[0]==='pb')).length,nmade=list.filter(([,t])=>t.some(x=>x[0]==='made')).length;
     const chips=[`${list.length} swim${list.length>1?'s':''}`,npb&&`${npb} new best${npb>1?'s':''}`,nmade&&`${nmade} cut${nmade>1?'s':''} made`].filter(Boolean);
@@ -78,13 +79,15 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
       <a class="ph-more" href="#races">All results ›</a>${cuts}</section>`}
   else last=cuts;
   // ---- This season's goals (VIEW-35): closest first, a tag for the kind of goal, made ones last, then events with no goal ----
-  const gl=live.filter(o=>goalFor(o.ev)).map(o=>({...o,sn:sharkNow(o.ev),g:goalFor(o.ev)})).filter(o=>o.sn&&o.b);
+  const gl0=live.filter(o=>goalFor(o.ev)).map(o=>({...o,sn:sharkNow(o.ev),g:goalFor(o.ev)}));
+  const gl=gl0.filter(o=>o.sn&&o.x.k!=='none'),notime=gl0.filter(o=>!o.sn||o.x.k==='none');   // a goal with no time now (e.g. not in this age group) still shows
   const todoG=gl.filter(o=>o.x.k!=='goat').sort((a,b)=>a.x.pct-b.x.pct),doneG=gl.filter(o=>o.x.k==='goat').sort((a,b)=>ORDER.indexOf(a.ev)-ORDER.indexOf(b.ev));
   const tag=sn=>`<i class="pk pk-${goalKind(sn.key)}">${esc(srcName(sn.label))}</i>`;
   const grow=o=>{const q=goalProgress(o.g,o.b),by=o.g.by?`<span>by ${esc(byName(o.g))}</span>`:'';
     return`<li><a class="ph-g" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pg-top"><b class="pg-ev">${esc(o.ev)}</b>${tag(o.sn)}<b class="pg-gap">${gapS(o.x.gap)} to go</b></span>
       <span class="gbar"><i style="width:${Math.round(q.prog*100)}%"></i></span><span class="pg-bot"><span>Best <b>${esc(fmt(o.b.s))}</b> · goal <b>${esc(o.sn.t)}</b></span>${by}</span></a></li>`};
   const mrow=o=>`<li><a class="ph-g ph-gmade" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pg-top"><b class="pg-ev">${esc(o.ev)}</b>${tag(o.sn)}<span class="pg-best">${esc(fmt(o.b.s))}</span><b class="ok">✓ Made</b></span></a></li>`;
+  const nrow=o=>`<li><a class="ph-g ph-gnot" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pg-top"><b class="pg-ev">${esc(o.ev)}</b><span class="pg-best">No goal time for ${esc(agNow())} · tap to change it</span></span></a></li>`;
   const kinds=KINDS.filter(([k])=>gl.some(o=>goalKind(o.sn.key)===k));
   const key=kinds.length?`<p class="ph-key" aria-label="Kinds of goal">${kinds.map(([k,n])=>`<i class="pk pk-${k}">${n}</i>`).join('')}</p>`:'';
   let nog='';
@@ -94,8 +97,8 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
       ${can?'<button type="button" class="ph-go" data-go="goals">Set goals ›</button>':''}</details>`}
   const old=st.length-live.length;
   const goals=`<section class="ph-part" id="ph-goals" aria-labelledby="ph-goals-h"><h3 class="ph-sh" id="ph-goals-h">This season's goals</h3>
-    <p class="ph-sub">${gl.length?`${gl.length} set · closest first. The colored tag is the kind of goal.`:`No goals set yet.${can?' Pick one for each event, from a USA standard to a time you choose.':''}`}</p>${key}
-    ${gl.length?`<ul class="ph-gl">${todoG.map(grow).join('')}${doneG.map(mrow).join('')}</ul>`:''}${nog}
+    <p class="ph-sub">${gl0.length?`${gl0.length} set · closest first. The colored tag is the kind of goal.`:`No goals set yet.${can?' Pick one for each event, from a USA standard to a time you choose.':''}`}</p>${key}
+    ${gl0.length?`<ul class="ph-gl">${todoG.map(grow).join('')}${doneG.map(mrow).join('')}${notime.map(nrow).join('')}</ul>`:''}${nog}
     ${old?`<p class="ph-foot">${old} event${old>1?'s':''} not swum in the last year ${old>1?'are':'is'} in Results.</p>`:''}
     <details class="ph-str" id="ph-str"${PARSTR.open?' open':''}><summary>Strengths: which strokes are strongest ›</summary><div id="ph-str-in"></div></details></section>`;
   box.innerHTML=intro+`<div class="ph-cols"><div class="ph-l">${up}${last}</div><div class="ph-r">${goals}</div></div>`+wn;
