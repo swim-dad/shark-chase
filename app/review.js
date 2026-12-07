@@ -209,9 +209,8 @@ function applyPlan(P){const now=Date.now(),me=DEV.name||'Another device',touched
   P.files.forEach(f=>{if(!f.dev||f.dev===DEV.id)return;const p=DEV.peers[f.dev]||{};
     DEV.peers[f.dev]={...p,name:f.who||p.name||'Another device',got:Math.max(p.got||0,f.sent||now),mergedAt:now,ver:f.ver||0,ack:Math.max(p.ack||0,f.got&&f.got[DEV.id]?+f.got[DEV.id]:0),
       sids:f.swimmers.map(s=>s.sid).filter(Boolean)}});
-  saveDev();persist();if($('m-who'))$('m-who').textContent=`${P_()}`;
+  saveDev();persist();
   return cnt}
-const P_=()=>`${P().name} · ${agNow()}`;
 function planSummary(P,cnt){const r=roster(),nm=sid=>sid==='team'?'Team meets':(r.find(x=>x.sid===sid)||{p:{name:'?'}}).p.name,many=r.length>1||Object.keys(cnt).length>1,out=[];
   Object.entries(cnt).forEach(([sid,c])=>{const bits=[];['rows','goals','schedule'].forEach(k=>{const [one,more]=KIND[k],n=(x,w)=>x?`${x} ${w}`:'';
       bits.push(n(c[k+'.add'],c[k+'.add']>1?`new ${more}`:`new ${one}`),n(c[k+'.upd'],`${one} update${c[k+'.upd']>1?'s':''}`),n(c[k+'.del'],`${one} removal${c[k+'.del']>1?'s':''}`))});

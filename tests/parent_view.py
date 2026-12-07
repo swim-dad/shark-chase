@@ -37,7 +37,7 @@ with sync_playwright() as p:
     pg.click('#sb-view');pg.wait_for_timeout(600)
     check('sample bar switches to parent view',pg.evaluate("document.body.dataset.view")=='parent' and pg.inner_text('#sb-view')=='Try swimmer view')
     check('parent Home replaces the hero, catches and lanes',pg.is_visible('#par-home') and not pg.is_visible('#home-hero') and not pg.is_visible('#home-catch') and not pg.is_visible('#home-pool'))
-    # the sample has teammates (SAMPLE-06), so the title is smaller (VIEW-38)
+    # the sample has teammates (SAMPLE-06), so the title is smaller (VIEW-40)
     check('view button shows the heat sheet (VIEW-37)',pg.is_visible('#ab-view .heat-ic svg') and not pg.is_visible('#ab-view .sw-ic svg') and 'grown-up' in pg.get_attribute('#ab-view','aria-label'))
     check('one-time line on the first switch (VIEW-06)',pg.is_visible('.ph-intro') and "You've earned this" in pg.inner_text('.ph-intro'))
     ph=pg.inner_text('#par-home')

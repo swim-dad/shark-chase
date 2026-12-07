@@ -19,7 +19,6 @@ html.ios-app,html.ios-app body,html.ios-app #main{min-height:100vh;min-height:10
 .ab-sync:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ab-dot{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#ff6b3d;border:2px solid var(--deep)}.ab-dot[hidden]{display:none}
 .golink{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}.golink b{color:var(--deep);font-size:17px}.golink b::after{content:" ›"}.golink span{color:var(--muted,#5b6b7a);font-size:15px}
-.ab-who{font-size:15px;color:#d8e8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .views{max-width:760px;margin:0 auto;padding:18px max(5vw,16px) 24px}
 .vh{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:4px 0 4px}
 .sh{font:700 22px/1.15 "Barlow Condensed",sans-serif;margin:0 0 10px}
@@ -234,8 +233,7 @@ details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding
   .appbar{position:fixed;left:0;right:auto;top:0;bottom:0;width:248px;box-sizing:border-box;padding:24px 22px;box-shadow:none;z-index:6}
   .ab-in{display:block;max-width:none}
   .ab-name{display:block;font-size:30px}
-  .ab-who{display:block;margin-top:8px;white-space:normal;padding-right:86px}
-  .ab-sync{position:absolute;right:22px;top:58px}
+  .ab-sync{position:absolute;right:0;top:42px}   /* level with the swimmer chip (TEAM-20) */
   .tabbar{left:16px;right:auto;top:118px;bottom:auto;width:216px;transform:none;flex-direction:column;gap:4px;background:none;border:0;border-radius:0;padding:0;z-index:7}
   .tabbar a{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;min-height:44px;border-radius:10px;font-size:16px;color:#d6e4f2}
   .tabbar a:hover{background:rgba(255,255,255,.08)}
@@ -384,7 +382,7 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .ab-team svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ab-team:hover{background:rgba(255,255,255,.22)}.ab-team[aria-current]{background:#ffd166;color:#06090f}
 .ab-team:focus-visible{outline:3px solid #fff;outline-offset:2px}
-body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* SYNC-24: icon only with 2+ swimmers (computer sidebar) */
+.ab-sync{padding:5px 8px}.ab-sync span{display:none}   /* SYNC-27: icon only next to the swimmer chip (computer sidebar) */
 @media(max-width:1023px){.ab-sync{display:none}}   /* SYNC-24: on phones and tablets Sync lives in Settings, Home's strip and the view menu */
 .ab-set .ab-dot{top:-1px;right:-1px}
 /* SYNC-24: Home's sync strip, full width under the app bar (a rounded bar on a computer) */
@@ -441,7 +439,8 @@ body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* 
 .ab-menu[hidden]{display:none}
 .ab-menu button,.ab-menu a{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:44px;padding:8px 14px;border:0;background:none;font:inherit;font-weight:600;color:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .ab-menu button:hover,.ab-menu a:hover{background:var(--card)}.ab-menu [aria-current]{background:var(--card)}.ab-menu b{margin-left:auto;color:var(--blue)}
-.ab-menu a{border-top:1px solid var(--line);color:var(--blue);margin-top:4px}
+.ab-menu a{border-top:1px solid var(--line);color:var(--blue);margin-top:4px}.ab-menu a.ab-madd{border-top:0;margin-top:0}
+.ab-menu span small{display:block;font-size:13px;font-weight:500;color:var(--mute)}   /* TEAM-20: the open swimmer's age group */
 .mr-seg{margin:6px 0 16px}
 .mr-seg a{display:grid;place-items:center;font-weight:600;min-height:44px;border-radius:8px;color:var(--mute);text-decoration:none}
 .mr-seg a[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}

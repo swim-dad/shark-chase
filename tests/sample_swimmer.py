@@ -19,7 +19,9 @@ with sync_playwright() as p:
     check('sample saved',s and s.get('sample') is True and len(s['rows'])>=50 and len(s['goals'])==7 and len(s['schedule'])==8,s and (s.get('sample'),len(s['rows'])))
     check('main app open on Home',pg.is_visible('#v-home') and pg.evaluate('location.hash')=='#home',pg.evaluate('location.hash'))
     check('yellow bar shown',pg.is_visible('#samplebar'))
-    check('Nitro is 13',pg.inner_text('#m-who').strip()=='Nitro · 13-14',pg.inner_text('#m-who'))
+    pg.click('#ab-team');pg.wait_for_timeout(150)
+    check('Nitro is 13 (age group in the chip menu, TEAM-20)','Nitro' in pg.inner_text('#ab-team') and '13-14 boys' in pg.inner_text('#ab-menu [aria-current]'),pg.inner_text('#ab-menu'))
+    pg.keyboard.press('Escape')
     check('all race ids are sample ids',all(r['id'].startswith('smp-') for r in s['rows']))
     pg.wait_for_timeout(3500);pg.screenshot(path=OUT+'/sample_home.png')
 

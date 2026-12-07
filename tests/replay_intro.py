@@ -11,7 +11,7 @@ with sync_playwright() as p:
     pg.click('#l-go');pg.wait_for_timeout(1700);print('onb',pg.is_visible('#onb'))
     for i in range(2):pg.click('#onb-next');pg.wait_for_timeout(700)
     pg.click('#onb-next');pg.wait_for_timeout(400)
-    print('back on more',pg.is_visible('#v-more'),'setup hidden',not pg.is_visible('#f-name'),'name kept',pg.inner_text('#m-who'),'focus',pg.evaluate('document.activeElement.id'))
+    print('back on more',pg.is_visible('#v-more'),'setup hidden',not pg.is_visible('#f-name'),'name kept',pg.inner_text('#ab-team'),'focus',pg.evaluate('document.activeElement.id'))
     pg.goto(URL+'#more');pg.wait_for_timeout(400)
     # Settings → How it works opens the three screens straight away, no launch, and ends with Done (ONB-17)
     def need(label,ok,got=''):

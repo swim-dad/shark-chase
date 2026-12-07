@@ -40,7 +40,7 @@
 .mt-e{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;border-radius:8px}.mt-e:hover b{text-decoration:underline}
 .mt-x{font:inherit;background:none;border:0;color:var(--mute);font-size:18px;width:44px;height:44px;cursor:pointer;border-radius:8px}.mt-x:hover{background:var(--card)}
 .tog{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:15px}.tog input{width:20px;height:20px;min-height:0}
-/* printable meet sheet */
+/* printable goal card (MEETS-08) */
 #print-sheet{display:none}
 @media print{
   @page{size:landscape;margin:12mm}
@@ -100,7 +100,7 @@ input:disabled,select:disabled{opacity:.75;background:var(--card)}
 .sopt.beat{opacity:.62}.sopt.own b{font-size:18px}
 .gc-k{margin:0;font:700 14px Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--deep)}
 .gc-pct{width:auto;flex:none;min-height:36px;border:1px solid var(--line);border-radius:999px;padding:0 8px;background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif}
-/* Meets tab (MEETS-03..05): intro, big yellow Add meet that opens the form in place, meet sheet card, then the list */
+/* Meets tab (MEETS-03, MEETS-08, MEETS-09): intro, big yellow Add meet that opens the form in place, goal card, then the list */
 .mt-intro{font-size:16px;line-height:1.45;margin:0 0 14px}
 .mt-addbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:19px;font-weight:700;background:#ffd166;color:#06090f;border:2px solid #06090f;border-radius:12px;box-shadow:3px 3px 0 #06090f;margin:0 0 14px}
 .mt-addbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}

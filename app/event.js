@@ -210,15 +210,15 @@ function dream(){$('e-dbtns').hidden=true;const n=normTime($('e-dream').value),t
 // ----- meets -----
 function meetsSorted(){return(S.schedule||[]).filter(meetFor).map(m=>({...m,t:pdate(m.date)?.t})).filter(m=>m.t!=null).sort((a,b)=>a.t-b.t)}
 const upcomingMeets=()=>meetsSorted().filter(m=>m.t>=T);
-// MEETS-03..05: the intro is full until there are meets, then one line; the meet sheet card waits (dashed, no Print)
+// MEETS-03, MEETS-08, MEETS-09: the intro is full until there are meets, then one line; the goal card waits (dashed, no Print)
 // until there's a meet and a race; the list and its heading show once there are meets.
-const MT_INTRO='Add your season’s meets. Each one becomes a goal date, a one-tap pick when you add times, and a reminder on Home to add times after it. Your meet sheet is built from them too.';
-const MT_LINE='Your meets set goal dates and fill your meet sheet.';
+const MT_INTRO='Add your season’s meets. Each one becomes a goal date, a one-tap pick when you add times, and a reminder on Home to add times after it. Your goal card is built from them too.';
+const MT_LINE='Your meets set goal dates and fill your goal card.';
 function renderMeets(){const all=meetsSorted(),past=$('mt-past').checked,list=all.filter(m=>past||m.t>=T),any=all.length>0,races=evsWith(D()).length>0;
   $('mt-intro').textContent=any?MT_LINE:MT_INTRO;
   $('mt-sheet').classList.toggle('wait',!(any&&races));
-  $('mt-sheet-t').textContent=!any?'Add a meet and your meet sheet will be ready here: every event, your best time, the shark to beat, and space to write times at each meet. Print it for the pool deck.'
-    :!races?'Add some races and your meet sheet will be ready here: every event, your best time, the shark to beat, and space to write times at each meet.'
+  $('mt-sheet-t').textContent=!any?'Add a meet and your goal card will be ready here: every event, your best time, the shark to beat, and space to write times at each meet. Print it for the pool deck.'
+    :!races?'Add some races and your goal card will be ready here: every event, your best time, the shark to beat, and space to write times at each meet.'
     :'Every event, your best time, the shark to beat, and space to write times at each meet.';
   $('mt-lh').hidden=$('mt-pastbox').hidden=!any;$('mt-lh').textContent=past?'All meets':'Upcoming meets';
   $('mt-list').innerHTML=list.length?list.map(m=>{const d=Math.round((m.t-T)/DAY);return`<div class="mt${m.t<T?' past':''}"><div class="mt-d"><b>${MN[new Date(m.t).getUTCMonth()]}</b>${new Date(m.t).getUTCDate()}</div>${DEV.access==='full'?`<button type="button" class="mt-b mt-e" data-id="${esc(m.id)}" aria-label="Edit ${esc(m.meet)}">`:'<div class="mt-b">'}<b>${esc(m.meet)}</b><span>${esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()])}${m.start?' · '+esc(m.start):''}${m.where?' · '+esc(m.where):''}${esc(whoLine(m))}${d>=0?` · ${d===0?'today':d===1?'tomorrow':'in '+d+' days'}`:''}</span>${DEV.access==='full'?'</button>':'</div>'}<button type="button" class="mt-x full-only" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.meet)}">✕</button></div>`}).join('')
@@ -236,7 +236,7 @@ function buildSheet(){const p=P(),rows=D(),evs=evsWith(rows),meets=upcomingMeets
   const cols=meets.length?meets:[{meet:'',t:null},{meet:'',t:null},{meet:'',t:null},{meet:'',t:null}];
   const head=`<tr><th>Event</th><th>Best</th><th>Date</th>${cols.map(m=>`<th>${m.t?`${esc(m.meet)}<br><small>${shortDate(m.t)}</small>`:'Meet:<br><small>&nbsp;</small>'}</th>`).join('')}<th>Shark</th></tr>`;
   const body=evs.map(ev=>{const b=bestOf(good(rows,ev)),t=target(ev);return`<tr><td><b>${esc(ev)}</b></td><td>${fmt(b.s)}</td><td>${esc(shortDate(b.d.t))} '${String(new Date(b.d.t).getUTCFullYear()).slice(2)}</td>${cols.map(()=>'<td class="w"></td>').join('')}<td>${t?fmt(t.s):'—'}</td></tr>`}).join('')+[1,2].map(()=>`<tr><td class="w"></td><td></td><td></td>${cols.map(()=>'<td class="w"></td>').join('')}<td></td></tr>`).join('');
-  $('print-sheet').innerHTML=`<h1>${esc(p.name)}'s meet sheet</h1><p>${esc(ag)} ${esc(p.sex)} · Shark = each event's goal (${esc(SHARKFALL(p))} without one) · Printed ${MN[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}</p><table>${head}${body}</table><p class="ps">Write your time in the box after each race. Circle it if it's a new best!</p>`}
+  $('print-sheet').innerHTML=`<h1>${esc(p.name)}'s goal card</h1><p>${esc(ag)} ${esc(p.sex)} · Shark = each event's goal (${esc(SHARKFALL(p))} without one) · Printed ${MN[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}</p><table>${head}${body}</table><p class="ps">Write your time in the box after each race. Circle it if it's a new best!</p>`}
 
 // ----- data checks -----
 function checks(){const rows=D(),out=[],dis=new Set(S.dismissed||[]);
