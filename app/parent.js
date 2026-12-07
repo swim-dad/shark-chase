@@ -35,14 +35,15 @@ $('sb-view').addEventListener('click',()=>{setView(PAR()?'swimmer':'parent');loc
 function vMenu(open){const m=$('ab-vmenu'),b=$('ab-view');if(open==null)open=m.hidden;
   if(open){const par=PAR(),it=(v,ic,t)=>{const on=(v==='parent')===par;return`<button type="button" role="menuitemradio" aria-checked="${on}" data-v="${v}"><i class="${v==='parent'?'heat-ic':'sw-ic'}">${ic}</i><span>${t}</span>${on?'<b aria-hidden="true">✓</b>':''}</button>`};
     m.innerHTML=it('swimmer',SWIMI,'Swimmer view')+it('parent',HEAT,'Grown-up view')+`<a role="menuitem" href="#sync" class="ab-vdev"><small>This device</small><span>${DEV.name?esc(DEV.name):'Name this device'} ›</span></a>`;
-    m.style.top=(b.offsetTop+b.offsetHeight+6)+'px'}
+    m.style.top=(b.offsetTop+b.offsetHeight+6)+'px';abMenu(false)}   // one menu at a time
   m.hidden=!open;b.setAttribute('aria-expanded',String(open));
   if(open){const box=m.offsetParent||document.body,max=box.clientWidth-m.offsetWidth-8;m.style.left=Math.max(4,Math.min(b.offsetLeft+b.offsetWidth-m.offsetWidth,max))+'px'}}
 $('ab-view').addEventListener('click',e=>{e.stopPropagation();vMenu();if(!$('ab-vmenu').hidden&&e.detail===0)$('ab-vmenu').querySelector('[aria-checked=true]').focus()});
-$('ab-vmenu').addEventListener('click',e=>{const x=e.target.closest('[data-v]');vMenu(false);if(x)setView(x.dataset.v)});
+$('ab-vmenu').addEventListener('click',e=>{const x=e.target.closest('[data-v]'),d=e.target.closest('.ab-vdev');vMenu(false);if(x)setView(x.dataset.v);
+  if(d){e.preventDefault();location.hash='sync';setTimeout(()=>{$('m-device').scrollIntoView({block:'center'});$('d-name').focus({preventScroll:true})},80)}});
 document.addEventListener('click',e=>{if(!$('ab-vmenu').hidden&&!e.target.closest('#ab-vmenu,#ab-view'))vMenu(false)});
 document.addEventListener('keydown',e=>{const m=$('ab-vmenu');if(m.hidden)return;if(e.key==='Escape'){vMenu(false);$('ab-view').focus();return}
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const it=[...m.querySelectorAll('[role^=menuitem]')],i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const it=[...m.querySelectorAll('[role^=menuitem]')],i=it.indexOf(document.activeElement);it[i<0?(e.key==='ArrowDown'?0:it.length-1):(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
 window.addEventListener('hashchange',()=>vMenu(false));
 document.querySelectorAll('.ab-vseg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
 // SYNC-22: the device's name in the sidebar, and at the top of Sync with its view and access level

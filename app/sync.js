@@ -45,15 +45,16 @@ function whoLineSend(){const ids=sendSids(),r=roster(),n=ids.map(id=>(r.find(x=>
 $('s-sw').addEventListener('change',()=>{$('s-sw').dataset.hand=1;whoLineSend()});
 function sendName(ids){const r=roster(),n=ids.length===r.length&&r.length>1?(teamGet().name||'team'):ids.map(id=>(r.find(x=>x.sid===id)||{p:{name:''}}).p.name).join('-');return`shark-chase-${slugify(n)}-from-${slugify(devName())}-${isoToday()}.json`}
 // SYNC-21: a file always says who it's from, so a device with no name is asked for one at its first Send
-function needName(){if(DEV.name)return false;const b=$('s-nmbox');b.hidden=false;$('s-nm').focus();return true}
+function needName(then){if(DEV.name)return false;const b=$('s-nmbox');b.hidden=false;b.dataset.then=then;   // the Send buttons on Home and Results land here too
+  if(location.hash!=='#sync'){location.hash='sync';setTimeout(()=>{b.scrollIntoView({block:'center'});$('s-nm').focus({preventScroll:true})},80)}else $('s-nm').focus();return true}
 function takeName(){const v=$('s-nm').value.trim().slice(0,24);if(!v)return false;DEV.name=v;saveDev();$('s-nmbox').hidden=true;$('s-nm').value='';applyAccess();return true}
-$('s-nm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(takeName())$('s-send').click()}});
-$('s-send').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;if(!DEV.name&&!takeName()&&needName())return;const text=JSON.stringify(payload({sids:ids})),name=sendName(ids);
+$('s-nm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const t=$('s-nmbox').dataset.then;if(takeName())$(t==='copy'?'s-copy':'s-send').click()}});
+$('s-send').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;if(!DEV.name&&!takeName()&&needName('send'))return;const text=JSON.stringify(payload({sids:ids})),name=sendName(ids);
   const done=()=>{S.lastBackup=new Date().toISOString();S.dirty=0;S.backupSnooze=null;markSent();persist();renderAll()};
   try{const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Shark Chase changes'});done();toast('Sent. On the other device, open Shark Chase → Sync.');return}}
   catch(e){if(e&&e.name==='AbortError')return}
   download(name,text,'application/json');done();toast('Saved the changes file. Send it to the other device by AirDrop, Messages or email.')});
-$('s-copy').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;if(!DEV.name&&!takeName()&&needName())return;const code=await toCode(payload({sids:ids}));
+$('s-copy').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;if(!DEV.name&&!takeName()&&needName('copy'))return;const code=await toCode(payload({sids:ids}));
   markSent();renderAll();try{await navigator.clipboard.writeText(code);$('s-codeout').hidden=true;toast('Copied. Paste it in a message to the other device.')}
   catch(e){$('s-codeout').hidden=false;$('s-codeout').value=code;$('s-codeout').focus();$('s-codeout').select();toast('Copy the highlighted text and send it to the other device.')}});
 // ----- get changes: pick one or several files, then check them all at once (SYNC-09) -----

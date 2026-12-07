@@ -167,7 +167,7 @@ $('tm-tab').addEventListener('click',e=>{const tr=e.target.closest('tr[data-sid]
 // NAV-05: the name chip switches swimmers from a short menu; the Swimmers tab is where you see and manage everyone
 function abMenu(open){const m=$('ab-menu'),b=$('ab-team');if(open==null)open=m.hidden;
   if(open){m.innerHTML=roster().map(x=>`<button type="button" role="menuitem" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span>${esc(x.p.name)}</span>${x.open?'<b aria-hidden="true">✓</b>':''}</button>`).join('')+'<a role="menuitem" href="#team">All swimmers ›</a>';
-    m.style.top=(b.offsetTop+b.offsetHeight+6)+'px'}
+    m.style.top=(b.offsetTop+b.offsetHeight+6)+'px';vMenu(false)}   // one menu at a time (VIEW-37)
   m.hidden=!open;b.setAttribute('aria-expanded',String(open));
   if(open){const box=m.offsetParent||document.body,max=box.clientWidth-m.offsetWidth-8;m.style.left=Math.max(4,Math.min(b.offsetLeft,max))+'px'}}
 $('ab-team').addEventListener('click',e=>{e.stopPropagation();abMenu();if(!$('ab-menu').hidden&&e.detail===0)$('ab-menu').querySelector('[role=menuitem]').focus()});   // keyboard opens land on the first name
