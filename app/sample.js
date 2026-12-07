@@ -50,22 +50,48 @@ function sampleState(){
     {id:'smp-m6',date:txt(34),start:'4:30 PM',meet:'v. Eastport',type:'HS dual',where:'Home pool',home:true,url:''},
     {id:'smp-m7',date:txt(48),start:'',meet:'Club Champs Qualifier',type:'Club meet',where:'',home:false,url:''},
     {id:'smp-m8',date:range(66,68),start:'',meet:'Sectionals',type:'HS championship',where:'Central Aquatic Center',home:false,url:''}];
-  return{v:1,sample:true,profile:{name:'Nitro',birth:`${by}-${String(bm).padStart(2,'0')}`,sex:'boys',state:'ny',customCuts:null,course:'SCY',target:'B',
+  return{v:1,sid:'smp-nitro',sample:true,profile:{name:'Nitro',birth:`${by}-${String(bm).padStart(2,'0')}`,sex:'boys',state:'ny',customCuts:null,course:'SCY',target:'B',
       sharks:[{id:'club',label:'Club champs cuts',cuts:{'50 Free':'27.00','100 Free':'59.50','100 Back':'1:10.50','100 Fly':'1:12.00','200 IM':'2:30.00'}}],
       beastPct:3,created:new Date().toISOString(),u:Date.now()},
     rows,goals,schedule,dismissed:[],tomb:{},lastBackup:Date.now(),dirty:0}}
+// SAMPLE-06: two lighter made-up teammates, so families and coaches can see Team and the grown-up comparisons.
+// Jet (a girl, turned 11 about two months ago, club meets) and Blaze (a boy of 16, high school meets). Nitro opens first.
+function sampleMates(){const DAY0=864e5,at=off=>new Date(T+off*DAY0);
+  const txt=off=>{const d=at(off);return`${MN[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`},iso=off=>at(off).toISOString().slice(0,10);
+  const born=(age,ago)=>{let y=today.getFullYear()-age,m=today.getMonth()+1-ago;if(m<1){m+=12;y--}return`${y}-${String(m).padStart(2,'0')}`};
+  const mk=(sid,tag,name,birth,sex,meets,goals)=>{let n=0;const rows=[];
+    meets.forEach(([ago,meet,type,list])=>list.forEach(([event,time,note])=>rows.push({id:`smp-${tag}-${String(++n).padStart(3,'0')}`,date:txt(-ago),event,meet,type,time,note:note||''})));
+    return{v:1,sid,sample:true,profile:{name,birth,sex,state:'ny',customCuts:null,course:'SCY',target:'B',sharks:[],beastPct:3,created:new Date().toISOString(),u:Date.now()},
+      rows,goals:goals.map(([event,shark,sharkLabel,target,byOff,start,focus,beast])=>({id:`smp-${tag}-g-${event.replace(/\s+/g,'-')}`,event,shark,sharkLabel,target,by:iso(byOff),start,focus,beast,beastPct:3,created:iso(-30)})),
+      dismissed:[],tomb:{},lastBackup:Date.now(),dirty:0}};
+  return[mk('smp-jet','j','Jet',born(11,2),'girls',[
+      [150,'Fall Classic','Club meet',[['50 Free','34.80'],['100 Free','1:16.40'],['50 Back','40.10']]],
+      [90,'Fall Kickoff','Club meet',[['50 Free','33.60'],['100 Free','1:14.20'],['50 Back','39.20'],['100 IM','1:27.30']]],
+      [62,'Harvest Invitational','Club meet',[['50 Free','32.90'],['50 Breast','44.80'],['100 IM','1:25.10']]],
+      [40,'Thanksgiving Classic','Club meet',[['50 Free','32.10'],['100 Free','1:11.00'],['50 Back','38.20']]]],
+      [['50 Free','A','USA A','31.69',48,'32.90','Breakout before the flags','bear'],['100 Free','time','Your own time','1:10.00',48,'1:11.00','Strong last 25','bear']]),
+    mk('smp-blaze','b','Blaze',born(16,7),'boys',[
+      [430,'Winter Open','Club meet',[['50 Free','24.60'],['100 Free','54.10'],['200 Free','1:59.40']]],
+      [24,'v. Riverside','HS dual',[['50 Free','23.90'],['100 Free','52.80'],['100 Fly','58.90']]],
+      [12,'v. Lakeview','HS dual',[['200 Free','1:55.60'],['100 Fly','58.10']]],
+      [5,'Holiday Invitational','HS invitational',[['50 Free','23.40'],['100 Free','51.60'],['200 Free','1:53.20'],['100 Fly','57.40']]]],
+      [['100 Free','sect','NY Sectionals','49.89',68,'52.80','Hold the kick on the way home','bear'],['200 Free','time','Your own time','1:50.00',68,'1:55.60','Negative split','orca']])]}
+// Nitro, open, with his teammates on the phone (SAMPLE-06)
+function sampleLoad(){const s=sampleState(),mates=sampleMates();if(!save(s))return null;
+  const o={};mates.forEach(m=>o[m.sid]=m);othersSave(o);
+  teamSave({order:[s.sid,...mates.map(m=>m.sid)],col:{[s.sid]:0,...Object.fromEntries(mates.map((m,i)=>[m.sid,i+1]))},next:mates.length+1});return s}
 // the New GOAT banner remembers what it showed; a fresh or reset sample starts over
 const goatsForget=()=>{try{localStorage.removeItem('sharkchase.goats')}catch(x){}};
-const sampleOwn=()=>S&&S.sample?(S.rows||[]).filter(r=>!String(r.id).startsWith('smp-')).length:0;
+const sampleOwn=()=>S&&S.sample?[S,...Object.values(othersGet())].reduce((n,d)=>n+(d.rows||[]).filter(r=>!String(r.id).startsWith('smp-')).length,0):0;
 function sampleUI(){const s=load();$('sb-where').textContent=/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent)?'phone':'device';$('sample-box').hidden=!!s;$('samplebar').hidden=!(s&&s.sample);
   const b=$('sb-erase'),r=$('sb-reset');delete b.dataset.armed;delete r.dataset.armed;b.textContent='Erase sample';r.textContent='Reset sample'}
 // put Nitro back the way he started (asks for a second tap if races of your own would be lost)
 $('sb-reset').addEventListener('click',()=>{const r=$('sb-reset'),own=sampleOwn();
   if(own&&!r.dataset.armed){r.dataset.armed=1;r.textContent=`Tap again to reset, removing ${own} race${own===1?'':'s'} you added`;return}
-  const s=sampleState();if(!save(s))return;goatsForget();fill(s.profile);afterSetup(s);sampleUI();window.scrollTo(0,0);
-  toast('Nitro is back to his original races, goals and meets.')});
-$('f-sample').addEventListener('click',()=>{if(load())return;const s=sampleState();
-  if(!save(s)){err('e-restore','This browser is blocking storage, so the sample could not be loaded. Try turning off private browsing.');return}
+  teamForget();const s=sampleLoad();if(!s)return;goatsForget();fill(s.profile);afterSetup(s);sampleUI();window.scrollTo(0,0);
+  toast('Nitro and his teammates are back to their original races, goals and meets.')});
+$('f-sample').addEventListener('click',()=>{if(load())return;teamForget();const s=sampleLoad();
+  if(!s){err('e-restore','This browser is blocking storage, so the sample could not be loaded. Try turning off private browsing.');return}
   goatsForget();$('s-erased').hidden=true;fill(s.profile);history.replaceState(null,'','#home');afterSetup(s);sampleUI();
   toast('Nitro is a sample swimmer. Look around, then erase him from the yellow bar when you\'re ready.')});
 $('sb-erase').addEventListener('click',()=>{const b=$('sb-erase'),own=sampleOwn();

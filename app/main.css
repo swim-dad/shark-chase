@@ -402,3 +402,17 @@ body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* 
   .ab-team[hidden]{display:none}
   #v-team{max-width:820px}
 }
+/* paste team results (ADD-07) */
+.tp-hint{margin:6px 0 10px}
+.tpp{display:grid;gap:6px;background:var(--card);border-radius:10px;padding:10px 12px;margin:0 0 10px;border-left:4px solid var(--ok)}
+.tpp.ask{border-left-color:var(--gold)}.tpp.skip{border-left-color:var(--line)}.tpp.skip .tpp-n{opacity:.7}
+.tpp-h{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,46%);gap:10px;align-items:center}
+.tpp-n{display:grid;min-width:0}.tpp-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpp-n span{font-size:13px;color:var(--mute)}
+.tpp-h select{min-height:40px;padding:6px 8px;font-size:15px;width:100%}
+.tpp .tav-new{background:var(--line);color:var(--ink)}
+.tpp-st{margin:0;font-size:13px;color:var(--mute)}.tpp.ask .tpp-st{color:var(--ink);font-weight:600}
+.tpr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+.tpr input{width:20px;height:20px;min-height:0;margin:0}.tpr b{font-variant-numeric:tabular-nums}.tpr.off{opacity:.6}
+.tpr-f{grid-column:2/-1;font-size:13px;color:var(--mute)}.tpr-f:empty{display:none}
+.bnote[hidden]{display:none!important}
+.bnote{border:0;border-left:4px solid var(--gold);color:var(--ink);display:block;width:100%;text-align:left;font:inherit;cursor:pointer;margin:0 0 12px}
