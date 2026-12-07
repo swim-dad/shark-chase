@@ -92,7 +92,7 @@ textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabbar a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;min-height:58px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none}
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tabbar a[href="#more"] svg{fill:currentColor;stroke:none}.tabbar a[href="#home"] svg{fill:none}
+.tabbar a[href="#home"] svg{fill:none}
 .tabbar a[aria-current=page]{color:var(--blue)}
 .tabbar a[href="#add"] svg{background:var(--deep);color:#fff;border-radius:50%;padding:3px;width:30px;height:30px;margin-top:-4px}
 @media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);width:600px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}}
@@ -417,7 +417,7 @@ body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* 
 .tpr-f{grid-column:2/-1;font-size:13px;color:var(--mute)}.tpr-f:empty{display:none}
 .bnote[hidden]{display:none!important}
 .bnote{border:0;border-left:4px solid var(--gold);color:var(--ink);display:block;width:100%;text-align:left;font:inherit;cursor:pointer;margin:0 0 12px}
-/* NAV-05: settings gear in the app bar, the swimmer switch menu, Meets' Coming up | Results */
+/* NAV-07: settings gear in the app bar, the swimmer switch menu, Meets' Coming up | Results */
 .ab-in{position:relative}
 .ab-set{display:inline-grid;place-items:center;align-self:center;flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
 .ab-set svg{width:19px;height:19px}.ab-set:hover{background:rgba(255,255,255,.22)}.ab-set[aria-current]{background:#ffd166;color:#06090f}
