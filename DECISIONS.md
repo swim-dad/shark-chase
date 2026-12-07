@@ -276,7 +276,7 @@ replaced IDs.
 | LOOK-12 | No tap-through "I understand" screen, no terms or privacy policy page (those come with an App Store version, LATER-06), and nothing in the walkthrough. | Keeps the first run fun; with no accounts a click-through records nothing; setup already shows the line. | — | `disclaimer.py` | live | 2026-12-05 · #31 |
 | LOOK-14 | Grizzly's and Honey's fur runs from the torso into the legs as one piece, outlined only down the sides and inner thighs, so it never reads as shorts. | CJ: they looked like they wore shorts. | `gen.py`, `gen_more.py` | — | live | 2026-12-07 · #52 |
 | LOOK-15 | In the chase lanes Honey wears her silver back stripe as a crown, not a swim cap. Still lanes (reduced motion) keep the beast visible. | — | `HONEY` in `chase_assets.js`, `.still` in `chase.css` | `per_event_beast.py` | live | 2026-12-07 · #52 |
-| LOOK-16 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as a soft glow hugging the beast with three wispy lines of light floating off it (drawn lines, not a live filter; Grizzly and Honey keep a dark edge under each line; none in the water below an above-water beast), focus lines and glowing locked-in eyes (Honey keeps her lightning). | CJ picked option F (soft glow + drawn wisps): the live wisp filter took a phone up to a second to paint, so beast pages and results opened late; this paints in ~25-50 ms and keeps the look. Mockups: beast mode options sheet (A-F). | `gen_wisps.py`, `bear_swim.svg`, `badger_b.svg`, `orca_fx.svg`, `turtle_fx.svg`, `*_power.svg` | `per_event_beast.py` | live | 2026-12-07 · #PR |
+| LOOK-16 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as a soft glow hugging the beast with three wispy lines of light floating off it (drawn lines, not a live filter; Grizzly and Honey keep a dark edge under each line; none in the water below an above-water beast), focus lines and glowing locked-in eyes (Honey keeps her lightning). | CJ picked option F (soft glow + drawn wisps): the live wisp filter took a phone up to a second to paint, so beast pages and results opened late; this paints in ~25-50 ms and keeps the look. Mockups: beast mode options sheet (A-F). | `gen_wisps.py`, `bear_swim.svg`, `badger_b.svg`, `orca_fx.svg`, `turtle_fx.svg`, `*_power.svg` | `per_event_beast.py` | live | 2026-12-07 · #62 |
 
 ## REL · Versions and release notes
 
@@ -439,6 +439,11 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | LOOK-13 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as thin white wisps of light around the beast, focus lines and glowing locked-in eyes (Honey keeps her lightning). | LOOK-16 | 2026-12-07 |
 
 ## Log
+
+### 2026-12-07 · Beast mode: soft glow and drawn wisps
+- PR: https://github.com/swim-dad/shark-chase/pull/62
+- Added: LOOK-16 (CJ picked option F)
+- Replaced: LOOK-13
 
 ### 2026-12-07 · New tabs: Home · Goals · Add · Meets · Swimmers
 - PR: https://github.com/swim-dad/shark-chase/pull/51
