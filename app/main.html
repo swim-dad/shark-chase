@@ -270,20 +270,29 @@
   <section class="view" id="v-sync" aria-labelledby="h-sync" hidden>
     <h2 id="h-sync" class="vh">Sync</h2>
     <div class="panel" id="m-sync">
-      <h3 class="sh">Sync with another phone</h3>
-      <p class="hint">For a parent and swimmer who both use Shark Chase. After a meet, tap <b>Send my changes</b> and share the file by Messages or AirDrop; open it on the other phone. It works both ways: the newer change to each race, goal or meet wins, and nothing is lost when you each change different things.</p>
+      <h3 class="sh">Sync with other phones</h3>
+      <p class="hint">After a meet, tap <b>Send my changes</b> and share the file by Messages or AirDrop (a group text works); open it on the other phones. Changes come in on their own. When the same thing changed on two phones, or a swim looks typed twice, you choose which to keep.</p>
       <p class="bkstat" id="d-peers"></p>
+      <div class="field s-phonebox" id="s-phonebox" hidden><span class="legend" id="l-sph">Phones</span><div class="wchks s-phones" id="s-phones" role="group" aria-labelledby="l-sph"></div>
+        <p class="hint">Ticked phones count as sent once you send. <a href="#sync" id="s-behind">Pick everyone who's behind</a></p></div>
+      <div class="field" id="s-swbox" hidden><span class="legend" id="l-ssw">Swimmers in the file</span><div class="wchks" id="s-sw" role="group" aria-labelledby="l-ssw"></div><p class="hint" id="s-who"></p></div>
       <p class="hint full-only">Another swimmer in the family? <a class="tm-addlink" href="#team">+ Add a swimmer</a></p>
       <button class="btn pri" type="button" id="s-send">Send my changes</button>
       <button class="btn" type="button" id="s-copy" style="margin-top:10px">Copy my changes as text</button>
       <textarea id="s-codeout" rows="3" readonly hidden aria-label="Changes as text"></textarea>
-      <h4 class="sh2">Got changes from the other phone?</h4>
-      <div class="field"><label for="s-paste">Paste the text</label><textarea id="s-paste" rows="3" placeholder="Starts with SHARKCHASE…" autocomplete="off"></textarea></div>
+      <h4 class="sh2">Got changes from other phones?</h4>
+      <p class="hint">Got files from several phones? Choose them all, then check them together.</p>
+      <input id="s-file" class="vis-hide" type="file" accept=".json,application/json" multiple>
+      <ul class="s-flist" id="s-flist" hidden></ul>
+      <label class="btn" for="s-file" id="s-fpick">Choose files</label>
+      <button class="btn pri" type="button" id="s-check" hidden>Check 1 file</button>
+      <p class="hint">On iPhone, save the files from Messages or AirDrop to Files first, then choose them here.</p>
+      <div class="field" style="margin-top:16px"><label for="s-paste">Or paste the text</label><textarea id="s-paste" rows="3" placeholder="Starts with SHARKCHASE…" autocomplete="off"></textarea></div>
       <button class="btn" type="button" id="s-merge">Load pasted changes</button>
-      <div class="field" style="margin-top:16px"><label for="s-file">Or open the changes file</label><input id="s-file" type="file" accept=".json,application/json">
-        <p class="hint">On iPhone, save the file from Messages or AirDrop to Files first, then choose it here.</p></div>
       <p class="err" id="e-sync" role="alert"></p>
       <div class="notice" id="s-result" role="status" hidden></div>
+      <button class="btn pri" type="button" id="s-sendback" hidden></button>
+      <button class="btn" type="button" id="s-undo" hidden>Undo last load</button>
     </div>
     <div class="panel" id="m-device">
       <h3 class="sh">This phone</h3>
@@ -429,6 +438,16 @@ __GBEAST__
     </form>
   </dialog>
 
+  <!-- the review: calls on a phone (SYNC-12), a grid on a computer (SYNC-13) -->
+  <dialog id="rv" aria-labelledby="rv-h">
+    <div class="rv-in">
+      <h3 id="rv-h" class="sh" tabindex="-1">Check the changes</h3>
+      <p class="hint" id="rv-sub"></p>
+      <div class="seg2 rv-tabs" role="tablist" aria-label="Show"><button type="button" role="tab" id="rv-t1" aria-selected="true"></button><button type="button" role="tab" id="rv-t2" aria-selected="false"></button></div>
+      <div id="rv-body"></div>
+    </div>
+    <div class="rv-foot"><button class="btn" type="button" id="rv-auto">Use the picks for everything</button><span class="rv-btns"><button class="btn" type="button" id="rv-cancel">Cancel</button><button class="btn pri" type="button" id="rv-save">Save</button></span></div>
+  </dialog>
   <dialog id="mted" aria-labelledby="mted-h">
     <form id="mted-f" method="dialog" novalidate>
       <h3 id="mted-h" class="sh" tabindex="-1" style="outline:none">Edit meet</h3>

@@ -21,6 +21,12 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 47 · 2026-12-07 · normal
+- App: When the same swim or goal changed on two phones, you now choose which to keep. Got files from several phones? Check them all at once.
+- App: Several swimmers on this phone? Pick who goes in the file you send. Loaded the wrong file? Undo last load is on the Sync screen.
+- App: Open Shark Chase online on every phone so they all have this version. Older copies can't read the new files.
+- Several swimmers, stage 2: sync format 3 (several swimmers per file, what each phone has received, pick records), several files checked at once, the review on a phone (list) and a computer (grid), majority picks, calls that travel, Send picks swimmers and phones, who's behind per phone, Undo last load, 5+ removals ask (SYNC-07–20, MORE-06).
+
 ## 46 · 2026-12-06 · silent
 - ESLint on the built app in every PR check (TECH-14); sessions run /code-review before a PR; SECURITY.md ticks (SEC-05, SEC-13 live). No app changes.
 
