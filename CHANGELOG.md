@@ -21,6 +21,13 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 52 · 2026-12-07 · big · goals
+Title: New beasts!
+- App: Meet Honey the honey badger and Turtle the sea turtle. Pick one as the beast for any event when you set its goal.
+- App: Your beasts swim now, and they light up when you hit beast mode.
+- App: New best but not in beast mode yet? Your beast is powering up, and the meter shows how close you are.
+- Grizzly and Honey fur fixed (no shorts line); Honey's lane cap is now a crown; reduced motion keeps beasts visible in still lanes.
+
 ## 50 · 2026-12-07 · silent
 - Ledger: CJ confirmed SETUP-10, TEAM-16, SYNC-19, SYNC-20 and ADD-08.
 
