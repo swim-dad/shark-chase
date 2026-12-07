@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 50 · 2026-12-07 · silent
+- Ledger: CJ confirmed SETUP-10, TEAM-16, SYNC-19, SYNC-20 and ADD-08.
+
 ## 48 · 2026-12-07 · normal
 - App: Got a whole meet's results? Paste them in Add: names are matched to the swimmers on this phone, you check them, and every swim lands in the right swimmer.
 - App: New names from the results can be added as swimmers. Fill in their birth month afterwards for USA cuts.

@@ -423,7 +423,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 ## Log
 
 ### 2026-12-07 · Confirmed: setup, team comparisons, review and paste details
-- PR: https://github.com/swim-dad/shark-chase/pull/PRNUM
+- PR: https://github.com/swim-dad/shark-chase/pull/50
 - Confirmed by CJ (were "decided while building"): SETUP-10, TEAM-16, SYNC-19, SYNC-20, ADD-08. Still waiting: TEAM-14, TEAM-15.
 
 ### 2026-12-07 · Several swimmers, stage 3: paste team results and the sample team
