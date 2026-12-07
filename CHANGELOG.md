@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 65 · 2026-12-07 · normal
+- App: Switch between swimmer and grown-up view from the button at the top (the swimmer or the heat sheet).
+- App: Give this device a name, like "Mom's phone" or "Family computer", so the others know who sent changes. Sync sends each device only the swimmers it has.
+- Header view button and menu (VIEW-37), device names in setup, Sync and the sidebar (SYNC-21–23), "device" instead of "phone" (LOOK-17).
+
 ## 64 · 2026-12-07 · silent
 - The Add tab and its screen read "Add times" (NAV-07); the sidebar's Settings gear shows its spokes again.
 
