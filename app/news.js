@@ -3,7 +3,7 @@
 // This file runs first in the main script, because sync.js and setup use VER and FORMAT at load. -----
 // The version is the PR number. "Seen" is the top entry this phone has caught up to; everything above it in the
 // list is new. Going by list order, not by number, means a PR that merges later with a lower number still counts as new.
-const NOTES=__NOTES__,VER=NOTES[0].v,FORMAT=2,NKEY='sharkchase.news';   // FORMAT: the sync/backup data format this copy reads
+const NOTES=__NOTES__,VER=NOTES[0].v,FORMAT=3,NKEY='sharkchase.news';   // FORMAT: the sync/backup data format this copy reads
 const NEWER_MSG='That was saved by a newer Shark Chase. Open the app online to update it, then try again.';
 const verDate=e=>{const[y,m,d]=e.date.split('-');return`${MN[+m-1]} ${+d}, ${y}`};
 const verTxt=e=>`Version ${e.v} · ${verDate(e)}`;

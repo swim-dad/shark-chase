@@ -126,6 +126,7 @@ with sync_playwright() as p:
     ctx2=b.new_context(viewport={'width':390,'height':844});B=ctx2.new_page();B.on('pageerror',lambda e:errs.append(str(e)))
     B.goto(URL);B.wait_for_timeout(300);s0=st(pg);s0['profile']['favs']=[];s0['profile']['u']=1;B.evaluate("s=>localStorage.setItem('sharkchase.v1',JSON.stringify(s))",s0);B.goto(URL+'#home');B.wait_for_timeout(900)
     B.goto(URL+'#sync');B.wait_for_timeout(200);B.fill('#s-paste',code);B.click('#s-merge');B.wait_for_timeout(500)
+    if B.is_visible('#rv'):B.click('#rv-save');B.wait_for_timeout(400)   # two phones that never synced: settings differ, so the review asks (SYNC-10)
     check('favorites arrive on the other phone',st(B)['profile'].get('favs')==['50 Back'],st(B)['profile'].get('favs'))
     # view-only phone: no stars, no Plan buttons
     B.evaluate("const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.access='view';localStorage.setItem('sharkchase.device',JSON.stringify(d))");B.goto(URL+'#home');B.reload();B.wait_for_timeout(900)

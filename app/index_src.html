@@ -261,7 +261,7 @@ __CSFIELD__
     <details><summary>More options</summary>
       <div class="field"><label for="f-course">Pool</label><select id="f-course"><option value="SCY" selected>Short course yards (SCY)</option><option value="LCM" disabled>Long course meters (coming later)</option></select></div>
     </details>
-    <p class="notice tm-note" id="su-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but phones share by passing files, so a big team means a lot of sending.</p>
+    <p class="notice tm-note" id="su-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but phones share by passing files, so a big team means a lot of sending. Coaching a big team? After setup, paste your team's results in Add and we'll add each swimmer for you.</p>
     <button class="btn pri" type="submit" id="su-go">Start chasing</button>
     </div>
   </form>
@@ -334,7 +334,8 @@ function buildGrid(cuts){const g=$('cut-grid');g.innerHTML='';CUT_EVENTS.forEach
 $('f-state').addEventListener('change',stateUI);document.querySelectorAll('input[name=sex]').forEach(r=>r.addEventListener('change',stateUI));
 __AVJS__
 buildGrid({});csLoad({});stateUI();
-function fill(p){$('f-name').value=p.name||'';$('f-birth').value=p.birth||'';birthUI();document.querySelectorAll('input[name=sex]').forEach(r=>r.checked=r.value===p.sex);
+function fill(p){$('f-name').value=p.name||'';$('f-birth').value=p.bguess?'':p.birth||'';   // ADD-07: a guessed birth month must be filled in
+  birthUI();document.querySelectorAll('input[name=sex]').forEach(r=>r.checked=r.value===p.sex);
   document.querySelectorAll('input[name=who]').forEach(r=>r.checked=!!p.name&&typeof DEV!=='undefined'&&r.value===(DEV.view||'swimmer'));   // VIEW-04
   $('f-state').value=p.state||'none';$('f-cutname').value=p.customCuts?.label||'';buildGrid(p.customCuts?.cuts||{});csLoad(p);stateUI();suMode()}
 function showReady(s){const p=s.profile,a=ageAt(p.birth,T),nb=nextBday(p.birth),na=ageAt(p.birth,nb),d=new Date(nb);
@@ -404,14 +405,16 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   if(!save(s))err('e-restore','This browser is blocking storage, so the setup could not be saved. Try turning off private browsing.');
   DEV.view=who;saveDev();applyView();afterSetup(s)});
 // a backup, or a sync file / text from the other phone: both carry the profile and everything else
-function restoreFrom(s){if(s&&Number(s.v)>FORMAT)throw new Error('newer');   // REL-18
-    if(!s||!s.profile||!s.profile.name||!/^\d{4}-\d{2}$/.test(s.profile.birth||''))throw new Error();
-    s.rows=Array.isArray(s.rows)?s.rows:[];s.goals=Array.isArray(s.goals)?s.goals:[];s.schedule=Array.isArray(s.schedule)?s.schedule:[];s.tomb=s.tomb||{};
-    if(s.from&&s.from.id&&typeof DEV!=='undefined'&&s.from.id!==DEV.id){DEV.peers[s.from.id]={name:s.from.name||'Another phone',got:s.sent||Date.now(),mergedAt:Date.now(),ver:s.ver||0};saveDev()}
-    // a whole-phone backup also carries the other swimmers and the team (MORE-06)
-    const oth=s.others&&typeof s.others==='object'?s.others:null,tm=s.team&&typeof s.team==='object'?s.team:null,gs=typeof s.goats==='string'?s.goats:null;
-    ['kind','from','sent','exported','ver','others','team','goats'].forEach(k=>delete s[k]);s.v=1;
-    if(oth){if(s.sid)delete oth[s.sid];othersSave(oth);if(tm)teamSave(tm)}if(gs)try{localStorage.setItem('sharkchase.goats',gs)}catch(x){}
+function restoreFrom(raw){const f=normFile(raw);   // REL-18: throws 'newer' for a file from a newer format
+    const sw=f.swimmers.filter(x=>x.profile&&x.profile.name&&/^\d{4}-\d{2}$/.test(x.profile.birth||''));if(!sw.length)throw new Error();
+    if(f.dev&&typeof DEV!=='undefined'&&f.dev!==DEV.id){DEV.peers[f.dev]={name:f.who||'Another phone',got:f.sent||Date.now(),mergedAt:Date.now(),ver:f.ver||0,ack:f.got&&f.got[DEV.id]?+f.got[DEV.id]:0,sids:sw.map(x=>x.sid).filter(Boolean)};saveDev()}
+    // a backup or a file with several swimmers sets them all up (SYNC-08, MORE-06); the first one opens
+    const doc=x=>({v:1,sid:x.sid||newSid(),profile:x.profile,rows:x.rows,goals:x.goals,dismissed:x.dismissed,tomb:x.tomb,pdel:x.pdel,lastBackup:null,dirty:0});
+    const s={...doc(sw[0]),schedule:f.schedule,tomb:{...f.mtomb,...sw[0].tomb},pdel:{...f.mpdel,...sw[0].pdel}};
+    if(sw.length>1){const o={};sw.slice(1).forEach(x=>{const d=doc(x);if(x.goatsSeen)d.goatsSeen=x.goatsSeen;o[d.sid]=d});othersSave(o);
+      const t=f.team&&f.team.order?f.team:{order:[s.sid,...Object.keys(o)]};teamSave({...t,col:t.col||Object.fromEntries([s.sid,...Object.keys(o)].map((id,i)=>[id,i])),next:t.next||sw.length})}
+    else if(f.team&&f.team.name)teamSave(f.team);
+    if(f.goats)try{localStorage.setItem('sharkchase.goats',f.goats)}catch(x){}
     if(!save(s))throw new Error();fill(s.profile);afterSetup(s)}
 $('f-restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;err('e-restore');err('e-join');
   try{restoreFrom(JSON.parse(await f.text()))}

@@ -102,13 +102,13 @@ with sync_playwright() as p:
 
     # changes files (SYNC-07/08): carry the swimmer's id and their meets; land in the right swimmer
     pl=pg.evaluate("payload()")
-    check('changes file carries the swimmer id',pl.get('sid')==SAM)
+    check('changes file carries the swimmer id (format 3)',pl.get('v')==3 and [x['sid'] for x in pl.get('swimmers',[])]==[SAM])
     alexFile=pg.evaluate(f"(()=>{{const d={OTH}['{ALEX}'];return{{kind:'sharkchase',v:2,from:{{id:'dOther',name:'Mom\\'s phone'}},sent:Date.now(),sid:'{ALEX}',profile:d.profile,rows:[...d.rows,{{id:'rA1',date:'Jan 16, 2027',event:'50 Free',meet:'Winter Dual',type:'',time:'31.20',note:'',u:Date.now(),c:Date.now()}}],goals:[],schedule:[],tomb:{{}}}}}})()")
     pg.goto(URL+'#sync');pg.wait_for_timeout(300)
     pg.evaluate("f=>handleIncoming(f)",alexFile);pg.wait_for_timeout(600)
     v=pg.evaluate(V1)
     check("Alex's file opens Alex and adds her swim",v['sid']==ALEX and any(r['id']=='rA1' for r in v['rows']))
-    check('summary names her',pg.inner_text('#s-result').startswith('Alex:'),pg.inner_text('#s-result'))
+    check('summary names her','Alex: 1 new swim' in pg.inner_text('#s-result'),pg.inner_text('#s-result'))
     nrows=len(pg.evaluate(V1)['rows'])
     maxFile={**alexFile,'sid':'sZZZZZ','profile':{**alexFile['profile'],'name':'Max','birth':'2011-07'},'rows':[{'id':'rM1','date':'Jan 16, 2027','event':'50 Free','meet':'X','type':'','time':'29.00','note':''}]}
     pg.evaluate("f=>handleIncoming(f)",maxFile);pg.wait_for_timeout(400)
@@ -150,7 +150,7 @@ with sync_playwright() as p:
     pg.goto(URL+'#more');pg.wait_for_timeout(300)
     with pg.expect_download() as dl:pg.click('#m-export')
     bk=json.loads(open(dl.value.path()).read())
-    check('backup carries the other swimmers and the team',SAM in bk.get('others',{}) and bk.get('team',{}).get('name')=='Lane 4 Sharks')
+    check('backup carries the other swimmers and the team',SAM in [x['sid'] for x in bk.get('swimmers',[])] and bk.get('kind')=='backup' and bk.get('team',{}).get('name')=='Lane 4 Sharks')
     bp=OUT+'/_team_backup.json';open(bp,'w').write(json.dumps(bk))
     pg.evaluate("localStorage.clear()");pg.goto(URL);pg.reload();pg.wait_for_timeout(600)
     pg.evaluate("document.getElementById('launch').hidden=true");pg.set_input_files('#f-restore',bp);pg.wait_for_timeout(900)

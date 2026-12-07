@@ -1,0 +1,51 @@
+/* SYNC-09: files waiting to be checked */
+.s-flist{list-style:none;margin:0 0 10px;padding:0}
+.s-flist li{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-radius:10px;margin:0 0 6px}
+.s-flist li>span{flex:1;min-width:0;display:flex;flex-direction:column}.s-flist small{color:var(--mute);font-size:13px}
+.s-fx{font:inherit;font-size:22px;line-height:1;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}
+#s-fpick{display:flex;align-items:center;justify-content:center}
+#s-check,#s-sendback,#s-undo{margin-top:10px}
+/* SYNC-15: phones and who's behind */
+.s-phones{display:flex;flex-direction:column;gap:6px}
+.s-ph{display:flex;align-items:flex-start;gap:10px}.s-ph>span{display:flex;flex-direction:column}.s-ph small{color:var(--mute);font-size:13px}
+/* SYNC-12/13: the review */
+dialog#rv{border:0;padding:0;background:var(--bg);color:var(--ink);width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;display:none;flex-direction:column}
+dialog#rv[open]{display:flex}
+dialog#rv::backdrop{background:rgba(3,15,30,.6)}
+.rv-in{flex:1;overflow:auto;padding:20px 16px 12px}
+.rv-in h3{outline:none}
+.rv-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.rv-foot #rv-auto{flex:1 1 100%}
+.rv-btns{display:flex;gap:8px;flex:1 1 100%}.rv-btns .btn{flex:1}
+.rv-g{margin:0 0 18px}
+.rv-gh{display:flex;align-items:center;gap:8px;font-size:16px;margin:0 0 8px}
+.rv-c{border:0;margin:0 0 12px;padding:12px;background:var(--card);border-radius:12px}
+.rv-c legend{float:left;width:100%;padding:0;margin:0 0 8px;display:flex;flex-direction:column}
+.rv-c legend span{color:var(--mute);font-size:14px}
+.rv-c legend+*{clear:both}
+.rv-v{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;margin:0 0 6px;background:var(--bg);cursor:pointer}
+.rv-v input{margin:2px 0 0;width:20px;height:20px;flex:none;accent-color:var(--blue,#0a4f8f)}
+.rv-v span{display:flex;flex-direction:column;min-width:0}.rv-v small{color:var(--mute);font-size:13px}
+.rv-v:has(input:checked){border-color:var(--blue,#0a4f8f);background:light-dark(#eef4fb,#13263b)}
+.rv-bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.rv-bulk span:last-child{display:flex;gap:8px}
+.rv-clean{list-style:none;margin:0;padding:0}
+.rv-clean li{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-direction:column}.rv-clean small{color:var(--mute);font-size:13px}
+/* SYNC-13: the grid on a computer */
+.rv-grid{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.rv-grid table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums}
+.rv-grid th,.rv-grid td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.rv-grid thead th{border-top:0;font-size:13px;color:var(--mute);white-space:nowrap;min-width:140px}
+.rv-grid thead small{display:block;font-weight:400}
+.rv-grid .rv-what{position:sticky;left:0;background:var(--bg);min-width:240px;max-width:300px;z-index:1;box-shadow:1px 0 0 var(--line)}
+.rv-grid .rv-what small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.rv-grow th{background:var(--card);font-size:15px;position:sticky;left:0}
+.rv-grow th .tav{margin-right:8px;vertical-align:middle}
+.rv-cell,.rv-extra{font:inherit;text-align:left;width:100%;min-height:40px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.rv-cell.on,.rv-extra[aria-pressed=true]{border-color:var(--blue,#0a4f8f);background:light-dark(#dbe9f8,#163352);font-weight:600}
+.rv-extra{width:auto;margin-top:6px;font-size:13px}
+.rv-none{color:var(--mute)}
+@media(min-width:1024px){
+  dialog#rv{width:min(1180px,calc(100vw - 48px));height:auto;max-height:calc(100dvh - 48px);margin:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .rv-in{padding:24px 28px 12px}
+  .rv-foot{padding:14px 28px}.rv-foot #rv-auto{flex:0 1 auto;width:auto}.rv-btns{flex:0 0 auto;margin-left:auto}.rv-btns .btn{min-width:120px}}

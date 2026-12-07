@@ -18,11 +18,13 @@ python3 build.py                      # app/ -> dist/ (one self-contained index.
 python3 tests/run_all.py              # all browser tests against dist/ (Playwright + Chromium)
 python3 tests/run_all.py shark_goal   # one test
 python3 tests/ledger.py               # DECISIONS.md check only (no browser): duplicate IDs, bad rows, stale citations
+python3 tests/lint.py                 # ESLint on dist/ (build first), reported at app/ file:line; part of the suite (TECH-14)
 python3 -m http.server -d dist 8000   # preview at http://localhost:8000 (service worker needs http, not file://)
 python3 tools/make_test_copy.py       # private/test_index.html: the app with the swimmer's real data preloaded (never publish)
 ```
 
-Test setup, once: `pip install playwright && python -m playwright install chromium`.
+Test setup, once: `pip install playwright && python -m playwright install chromium`. The lint needs Node; it runs
+`npm ci --ignore-scripts` itself the first time (ESLint is pinned in `package-lock.json`, `node_modules/` is gitignored).
 Tests write screenshots to `tests/out/`. **Look at them** after visual changes; the tests check
 behavior and layout overlap, not whether a drawing looks right.
 
@@ -41,6 +43,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
   says so** ("merge it"). Merging to `main` deploys to the live site. After merging, wait for the Pages run and say it's live.
 - **Mock up first for big visual changes** (new screens, layout reworks); for small fixes, build it and show screenshots.
   Look at the screenshots yourself before saying something works (phone 390px wide and computer 1280px).
+- **Review before opening a PR:** run `/code-review` on the branch, fix what's real, and say in the PR what it found.
 - **Run the full suite before opening a PR**, with `private/` moved out of the repo while it runs, then put it back:
   `mv private /tmp/private_hold && python3 tests/run_all.py; mv /tmp/private_hold private` (check `private/` is back,
   even if the run is interrupted). A test passes when its last line is `[]`. Add or update tests for what you change.
@@ -72,9 +75,8 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
   (REL-13), not only in the PR body. Before merging: merge `main`, keep this PR's entry on top, set its date to the merge
   day. The PR check fails without an entry (`tools/changelog.py`, REL-15).
 - Keep CLAUDE.md current with how-to knowledge (commands, build, files, gotchas) in the same PR as the change.
-- Several swimmers per phone (families and teams): stage 1 (storage, switcher, Team screen), grown-up Team comparisons and
-  grown-up setup are built; see the ledger's log for what's left. Next: stage 2 (sync format 3 and the review), then ADD-07
-  (and the last sentence of SETUP-09's note), then SAMPLE-06.
+- Several swimmers per phone (families and teams) is fully built: switcher, Team and comparisons, grown-up setup, sync format 3
+  with the review, paste team results (ADD-07/08) and the sample team (SAMPLE-06).
 - **Security rules (SEC, SEC-14).** Never add a connection to another site, an outside script or library, loosen the
   page rule (SEC-08), or widen the deploy workflow's permissions without asking CJ first. Anything another family sends
   CJ (a sync file, a screenshot) goes in `private/`, never in the repo (SEC-12). `SECURITY.md` has the checklist of
@@ -87,7 +89,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+sample.js+parent.js |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css+review.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js |
 | `__AVPAGE__` | avatars/avpage.html (single beast page dialog) + avatars/onb.html (walkthrough) |
 | `__AVJS__` | avatars/avatars.js + avatars/onb.js + sharks/custom.js, with the full-body SVGs inlined as JS strings (beasts use the swimming art: bear_swim, badger_b, orca_fx, turtle_fx) |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
@@ -117,12 +119,16 @@ app/main.js          state, routing, Home, Races, More, target()/sharkTime()/sha
                      ABOUT: the disclaimer, written once, filled into More → About and setup's "Read more" (MORE-04)
 app/event.js         event page, chase lanes (renderPool), "Your goal" panel: shark ladder, pick sheet (`#gs`), dream mapper, add cuts (`#acut`); meet sheet
 app/strengths.js     Strengths view, backup reminder, install help
-app/sync.js          two-phone sync (send/merge files), per-phone access levels, goal-date repair
-app/team.js          several swimmers (TEAM): switchTo(), roster(), Team screen, add/remove a swimmer, which swimmer a file is for
+app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot and reminder, per-phone access levels, goal-date repair
+app/team.js          several swimmers (TEAM): switchTo(), roster(), Team screen and grown-up comparisons, add/remove a swimmer
+app/paste_team.js    paste team results (ADD-07): tpParse() reads a results page under its event headings, tpMatch() matches names to the
+                     swimmers on the phone, tpRender()/tpSave() in Add → Paste results (TP state; PREV stays for one swimmer's paste)
+app/review.js        sync format 3 and the review (SYNC-07–20): payload(), normFile(), buildPlan() → calls, applyPlan(), the review dialog (#rv),
+                     files waiting to be checked, who's behind per phone, Undo last load
 app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
 app/parent.js        grown-up view (VIEW; the code says "parent"): PAR()/W() for parent words, renderParHome(), parResults(), parGoalCard(), parSheet(), the switch,
                      the heat-sheet icon (HEAT, filled into every .heat-ic); parent.css hides swimmer-only parts with body[data-view=parent]
-app/sample.js        sample swimmer "Nitro" (made-up 13-year-old boy) loaded from setup, yellow sample bar, erase back to setup
+app/sample.js        sample swimmer "Nitro" (made-up 13-year-old boy) and teammates Jet and Blaze (SAMPLE-06, sampleLoad()) loaded from setup, yellow sample bar, erase back to setup
 app/chase_assets.js  top-down lane SVGs: swimmer, shark, BEAST (bear), HONEY, ORCA, TURTLE, GOAT; `LANEBEAST` maps a beast key to its lane art
 app/avatars/         full-body beast art + generators (gen.py bear+orca, gen_more.py Honey (badger*) + Turtle + the swimming/aura art,
                      gen_shark.py, gen_goat.py → goat.svg + goat_cel.svg, topdown.py lane orca,
@@ -132,6 +138,7 @@ app/sharks/          "your own cuts": named sets pasted from anywhere, paste par
 app/launch/          comic launch scene generator + its CSS/animation keyframes
 icons/               app icons (committed) + icons/tools to regenerate them
 tests/               Playwright scripts (see run_all.py for the list), fixtures/ (made-up sample data)
+eslint.config.mjs    ESLint rules (bugs only, TECH-14); package.json/package-lock.json pin it (dev only, never shipped)
 tools/changelog.py   reads CHANGELOG.md for build.py; `python3 tools/changelog.py <PR>` is the PR check
 tools/make_seed.py   rebuilds private/em_seed.json from private/em_rows.json + old board's schedule
 private/             the swimmer's real data (gitignored). Tests use it if present, else tests/fixtures/sample_*.json
@@ -153,12 +160,18 @@ open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets
 `sharkchase.news` = `{seen, first?, firstFor?}`: the version this phone has caught up to, and when the What's new card
 for `firstFor` was first shown (per phone, never synced). Notes above `seen` in CHANGELOG order are new; order, not number,
 because PRs can merge out of number order. No key and no swimmer → caught up (REL-16).
-Sync files and backups carry `v` (data format, `FORMAT` = 2 in news.js; a file with a higher `v` is refused) and `ver` (app version).
+Sync files and backups carry `v` (data format, `FORMAT` = 3 in news.js; a file with a higher `v` is refused) and `ver` (app version).
+Format 3: `{kind: sharkchase|backup, v, ver, from:{id,name}, sent, got:{phoneId: sent time of the last file from that phone this one
+loaded}, swimmers:[{sid, profile, rows, goals, dismissed, tomb, pdel}], schedule, mtomb, mpdel, team?, goats?}`. `normFile()` also reads
+format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race lists. Items can carry `pick` (a call made in the review:
+`{by, dev, t, was, of}`), and `pdel` lists removals made by calls, so other phones apply them without asking (SYNC-14).
+`DEV.peers[id]` = `{name, got, mergedAt, ver, ack (what that phone has of ours), sentAt, sids}` drives who's behind (SYNC-15).
+`sharkchase.undo` = a copy of everything from just before the last load (SYNC-17).
 
 - **profile**: `name, birth (YYYY-MM), sex (boys|girls), state (ny|custom|none), customCuts {label,cuts}`
   (custom HS state cut), `course: 'SCY'`, `target` = **default shark** for events with no goal
   (`B..AAAA | sect | state | c:<id>`), `sharks: [{id,label,cuts:{event:time}}]` (your own cuts),
-  `beastPct` (default 3), `favs` (favorite events), `u` (last change: the whole profile syncs newest-wins), `avatar` (legacy, unused).
+  `beastPct` (default 3), `bguess` (birth month guessed from pasted results, ADD-08; Edit setup shows it empty), `favs` (favorite events), `u` (last change: the whole profile syncs newest-wins), `avatar` (legacy, unused).
 - **rows** (races): `{id, date, event, meet, type, time, note, relay?...}`; times are text like `1:05.20`.
 - **goals**, one per event: `{id, event, shark, sharkLabel, target, by (YYYY-MM-DD goal date, or '' for no date), start,
   focus, beast: bear|orca, beastPct, created, dream?}`. `shark` is a standard key, `'time'` (own time) or `'def'`: a record
@@ -195,6 +208,13 @@ Sync files and backups carry `v` (data format, `FORMAT` = 2 in news.js; a file w
 - **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`
   for words, `.sw-only` to hide a block, or a `PAR()` branch. Grown-up view never marks GOATs celebrated (VIEW-12) and never
   opens the big What's new page (VIEW-13). Tests that submit setup must pick `input[name=who]` (VIEW-04).
+- **The merge (review.js)** never calls `P()` inside functions that take the plan, because the plan variable there is `P`
+  (it shadows the profile helper). Concurrency is "has phone B already seen phone A's change?" (`seenBy()`), from the file's
+  `got` and this phone's peers; two changes neither phone had seen are a call. Tests that sync two phones built from the same
+  data without peers will get a review (SYNC-19): click `#rv-save` if `#rv` is open.
+- **Pasting team results** saves into other swimmers without switching: `tpAsDoc()` points `S` at their doc to `stamp()` it, then
+  writes `sharkchase.others`. The sample now loads three swimmers, so a sample phone is `body.multi` (Sync icon only, the swimmer chip).
+- `#s-file` only lists files; `#s-check` runs them. `handleIncoming(obj)` (tests) and `#m-import` / `#s-merge` check straight away.
 - **Comparing swimmers** (`teamStats()` in team.js) points `S` at each swimmer in turn, read only, inside try/finally, so
   `target()`, `statusOf()` and `sharkNow()` work unchanged. Never save or render inside that loop.
 - **Setup's helpers vs main.js:** setup code in index_src.html runs before `__MAIN_JS__`, and `S` is null until setup is saved,
@@ -227,6 +247,8 @@ Sync files and backups carry `v` (data format, `FORMAT` = 2 in news.js; a file w
 - The beast page (`#avpage`, a plain section) would open *under* a modal dialog, so `showAv()` moves it into the open
   dialog (the pick sheet) and `closeAv()` moves it back.
 - Layout audit (`tests/layout_audit.py`) skips controls scrolled out of view inside a sideways scroller (the catch cards).
+- Lint (TECH-14): a function a test or main.js calls through `window.x=` (like onb.js's `onbUpd`) must be listed in
+  `eslint.config.mjs` globals, or `no-undef` fails. Don't silence a real `no-undef` that way: it's usually a typo.
 - Only network use: Google Fonts (Barlow, Barlow Condensed), until TECH-11 ships them inside the app. Everything else is inline.
 
 ## Look, voice and product decisions
