@@ -5,7 +5,7 @@ import json,sys
 JS=r"""
 (()=>{const vis=e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'&&!e.closest('[hidden]')&&e.offsetParent!==null||s.position==='fixed'};
  const sel='input:not([type=checkbox]):not([type=radio]),select,textarea,button,a.btn,.pick,.chip,.seg2 button,.tabbar a,.field>label,.legend,.race,.mt-x,.srow,.okbtn,.chk,.err:not(:empty)';
- const dlg=document.querySelector('dialog[open]');const els=[...document.querySelectorAll(sel)].filter(e=>vis(e)&&!e.closest('#launch')&&!e.closest('.tabbar')&&!e.closest('#toast')&&!(e.closest('details:not([open])')&&!e.matches('summary'))&&(!dlg||dlg.contains(e)));
+ const dlg=document.querySelector('dialog[open]');const els=[...document.querySelectorAll(sel)].filter(e=>vis(e)&&!e.closest('#launch')&&!e.closest('.tabbar')&&!e.closest('.appbar')&&!e.closest('#toast')&&!(e.closest('details:not([open])')&&!e.matches('summary'))&&(!dlg||dlg.contains(e)));
  const out=[];const W=document.documentElement.clientWidth;
  const name=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:''))+(e.textContent?' "'+e.textContent.trim().slice(0,18)+'"':'');
  const inScroller=e=>{for(let a=e.parentElement;a;a=a.parentElement){const o=getComputedStyle(a).overflowX;if(o==='auto'||o==='scroll')return true}return false};

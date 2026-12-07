@@ -1,18 +1,28 @@
 /* ---------- swimmer view and parent view (VIEW-01–24) ---------- */
-.ab-par,.par-only{display:none}
+.par-only{display:none}
 body[data-view=parent] .sw-only{display:none!important}
 body[data-view=parent] .par-only{display:block}
-/* VIEW-22: the "Parent view" pill next to the logo */
-body[data-view=parent] .ab-par{display:inline-flex;align-items:center;gap:4px;align-self:center;background:#ffd166;color:#06090f;border:2px solid #06090f;border-radius:999px;padding:1px 10px 1px 3px;font:700 13px/1 Barlow,sans-serif;text-decoration:none;box-shadow:2px 2px 0 #06090f;white-space:nowrap;min-height:30px;box-sizing:border-box}
-.ab-par .heat-ic svg{width:24px;height:24px;display:block}
-/* TEAM-06: with 2+ swimmers the pill is the heat-sheet icon only (its aria-label still says Grown-up view) */
-body.multi[data-view=parent] .ab-par{padding:1px 3px}body.multi[data-view=parent] .ab-par span{display:none}
-@media(min-width:1024px){body.multi[data-view=parent] .ab-team{display:inline-flex;vertical-align:middle;margin:0 0 0 8px;max-width:118px}}
-.ab-par:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* VIEW-37: the view button (the icon of the view this device is in) and its menu; on a computer, the two views written out */
+.ab-view{display:inline-grid;place-items:center;align-self:center;flex:none;width:32px;height:32px;box-sizing:border-box;margin-left:auto;padding:0;border-radius:50%;background:#ffd166;border:2px solid #06090f;cursor:pointer}
+.ab-view i{line-height:0}.ab-view i svg{width:23px;height:23px;display:block}
+.ab-view:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ab-view~.ab-sync{margin-left:0}
+body[data-view=parent] .ab-vsw,body:not([data-view=parent]) .ab-vpar{display:none}
+.ab-vmenu i{line-height:0}.ab-vmenu i svg{width:26px;height:26px}
+.ab-vmenu a.ab-vdev{flex-direction:column;align-items:flex-start;gap:0}.ab-vdev small{font-weight:400;font-size:13px;color:var(--mute)}
+.ab-vseg,.ab-dev{display:none}
 .ab-in{align-items:center}
-@media(max-width:420px){body[data-view=parent] .ab-who{display:none}
-  body[data-view=parent] .ab-in{gap:8px}body[data-view=parent] .ab-name{font-size:23px;white-space:nowrap}
-  body[data-view=parent] .ab-par{font-size:12px;padding:1px 8px 1px 2px}body[data-view=parent] .ab-par .heat-ic svg{width:22px;height:22px}}
+@media(max-width:420px){.ab-in{gap:6px}.ab-team{margin-left:2px}body.multi .ab-name{font-size:23px;white-space:nowrap}}
+@media(min-width:1024px){.ab-view,.ab-vmenu{display:none!important}
+  .ab-vseg{display:flex;position:absolute;left:0;right:0;top:106px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+  .ab-vseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px;border:0;border-radius:999px;background:none;color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
+  .ab-vseg button:hover{background:rgba(255,255,255,.12)}
+  .ab-vseg button[aria-pressed=true]{background:#ffd166;color:#06090f;font-weight:700;box-shadow:inset 0 0 0 2px #06090f}
+  .ab-vseg button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .ab-vseg i svg{width:22px;height:22px;display:block}.ab-vseg i{line-height:0}
+  .ab-dev{display:block;position:absolute;left:0;right:0;top:150px;font-size:13px;color:#d8e8f5;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ab-dev b{color:#fff}.ab-dev:hover{text-decoration:underline}
+  .tabbar{top:198px}.side-next{top:520px}}
 .heat-ic{flex:none;display:inline-block;font-style:normal;line-height:0;vertical-align:middle}
 .heat-ic svg{width:22px;height:22px}
 /* parent Home replaces everything else on Home (VIEW-32) */

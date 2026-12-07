@@ -62,7 +62,7 @@ with sync_playwright() as p:
     check('review opens',pg.is_visible('#rv'))
     body=pg.inner_text('#rv-body')
     check('calls grouped under Sam',"Sam · 4 calls" in body,body)
-    check('conflict, removal, duplicate and birth month are the calls',all(w in body for w in ('Changed on 2 phones','Removed on','Maybe the same swim','These change which cuts apply')),body)
+    check('conflict, removal, duplicate and birth month are the calls',all(w in body for w in ('Changed on 2 devices','Removed on','Maybe the same swim','These change which cuts apply')),body)
     check('versions labelled with phones',"Note: “Mom note”\nMom's · Alex's" in body and "Note: “Dad note”\nYours" in body,body)
     ch=lambda txt:pg.evaluate("t=>{const l=[...document.querySelectorAll('#rv .rv-v')].find(x=>x.innerText.includes(t));return l?l.querySelector('input').checked:null}",txt)
     check('starts on the version most phones have (SYNC-11)',ch('Mom note') and ch('59.40') and ch('Born May 2012'),(ch('Mom note'),ch('59.40'),ch('Born May 2012')))

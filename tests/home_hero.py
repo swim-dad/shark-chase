@@ -121,7 +121,7 @@ with sync_playwright() as p:
     pg.click('#fav-all');pg.wait_for_timeout(300)
     # favorites sync to the other phone
     pg.goto(URL+'#event/50%20Back');pg.wait_for_timeout(400);pg.click('#e-fav');pg.wait_for_timeout(300)
-    pg.goto(URL+'#sync');pg.wait_for_timeout(200);pg.click('#s-copy');pg.wait_for_timeout(400)
+    pg.goto(URL+'#sync');pg.wait_for_timeout(200);pg.fill('#d-name',"Sam's phone");pg.press('#d-name','Tab');pg.click('#s-copy');pg.wait_for_timeout(400)
     code=pg.input_value('#s-codeout') if pg.is_visible('#s-codeout') else pg.evaluate("navigator.clipboard.readText()")
     ctx2=b.new_context(viewport={'width':390,'height':844});B=ctx2.new_page();B.on('pageerror',lambda e:errs.append(str(e)))
     B.goto(URL);B.wait_for_timeout(300);s0=st(pg);s0['profile']['favs']=[];s0['profile']['u']=1;B.evaluate("s=>localStorage.setItem('sharkchase.v1',JSON.stringify(s))",s0);B.goto(URL+'#home');B.wait_for_timeout(900)

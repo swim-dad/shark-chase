@@ -1,6 +1,6 @@
 <section id="main" hidden>
   <header class="appbar">
-    <div class="ab-in"><b class="ab-name">Shark <span>Chase</span></b><a class="ab-par" id="ab-par" href="#more" aria-label="Grown-up view. Switch views in Settings"><i class="heat-ic"></i><span>Grown-up view</span></a><button type="button" class="ab-team" id="ab-team" aria-haspopup="true" aria-expanded="false" hidden></button><div class="ab-menu" id="ab-menu" role="menu" hidden></div><a class="ab-sync" id="ab-sync" href="#sync" aria-label="Sync with another phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sync</span><i class="ab-dot" id="ab-dot" hidden></i></a><a class="ab-set" id="ab-set" href="#more" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a><span class="ab-who" id="m-who"></span></div>
+    <div class="ab-in"><b class="ab-name">Shark <span>Chase</span></b><button type="button" class="ab-team" id="ab-team" aria-haspopup="true" aria-expanded="false" hidden></button><div class="ab-menu" id="ab-menu" role="menu" hidden></div><button type="button" class="ab-view" id="ab-view" aria-haspopup="true" aria-expanded="false" aria-label="View: swimmer. Change view"><i class="sw-ic ab-vsw"></i><i class="heat-ic ab-vpar"></i></button><div class="ab-menu ab-vmenu" id="ab-vmenu" role="menu" aria-label="View" hidden></div><a class="ab-sync" id="ab-sync" href="#sync" aria-label="Sync with another device"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sync</span><i class="ab-dot" id="ab-dot" hidden></i></a><a class="ab-set" id="ab-set" href="#more" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a><span class="ab-who" id="m-who"></span><div class="ab-vseg" role="group" aria-label="View"><button type="button" id="ab-vs-sw" data-v="swimmer" aria-pressed="true"><i class="sw-ic"></i>Swimmer</button><button type="button" id="ab-vs-par" data-v="parent" aria-pressed="false"><i class="heat-ic"></i>Grown-up</button></div><a class="ab-dev" id="ab-dev" href="#sync"></a></div>
     <div class="side-next" id="side-next" hidden></div>
   </header>
   <div class="samplebar" id="samplebar" role="note" hidden>
@@ -100,7 +100,7 @@
 
     <div id="p-paste" role="tabpanel" aria-labelledby="t-paste" hidden>
       <p class="hint" style="margin-top:0">Copy times from SwimCloud, the USA Swimming Data Hub, a meet results page, or a spreadsheet, then paste them here. Shark Chase picks out the events, times and dates.</p>
-      <p class="hint">Got a whole meet's results? Paste them all: names are matched to the swimmers on this phone, and you check them before anything is added.</p>
+      <p class="hint">Got a whole meet's results? Paste them all: names are matched to the swimmers on this device, and you check them before anything is added.</p>
       <details class="cutbox how"><summary>How to copy from SwimCloud</summary>
         <ol><li>Open the swimmer's profile on SwimCloud and go to <b>Times</b>.</li><li>Select the whole list of swims (press and hold, then drag), and copy.</li><li>Paste it in the box below.</li></ol>
         <p class="hint">If a line has no meet or date, the ones you fill in below are used.</p></details>
@@ -236,7 +236,7 @@
     <div class="tm-cols"><div class="tm-l">
     <p class="hint" id="tm-sub"></p>
     <div class="tm-list" id="tm-list"></div>
-    <p class="notice tm-note" id="tm-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but phones share by passing files, so a big team means a lot of sending.</p>
+    <p class="notice tm-note" id="tm-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but devices share by passing files, so a big team means a lot of sending.</p>
     <button class="btn mt-addbtn full-only" type="button" id="tm-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a swimmer</button>
     <div class="mt-form full-only" id="tm-form" hidden>
       <div class="mt-fhead"><h3 class="sh" id="tm-fh" tabindex="-1">Add a swimmer</h3><button class="mt-close" type="button" id="tm-close">Close <span aria-hidden="true">✕</span></button></div>
@@ -253,7 +253,7 @@
         <button class="btn pri" type="button" id="tm-add">Add swimmer</button>
       </div>
       <div id="tm-p2" role="tabpanel" aria-labelledby="tm-t2" hidden>
-        <p class="hint" style="margin-top:0">Got a backup or changes file from another phone with this swimmer on it? Choose it to add them here, with their races, goals and meets.</p>
+        <p class="hint" style="margin-top:0">Got a backup or changes file from another device with this swimmer on it? Choose it to add them here, with their races, goals and meets.</p>
         <input id="tm-file" class="vis-hide" type="file" accept=".json,application/json">
         <label class="btn pri" for="tm-file">Choose the file</label>
         <p class="hint">On iPhone, save the file from Messages or AirDrop to Files first, then choose it here.</p>
@@ -261,7 +261,7 @@
       </div>
     </div>
     <button class="btn tm-del full-only" type="button" id="tm-del" hidden></button>
-    <p class="hint" id="tm-delhint" hidden>Removing a swimmer takes them off this phone only. Their races stay on any other phone that has them.</p>
+    <p class="hint" id="tm-delhint" hidden>Removing a swimmer takes them off this device only. Their races stay on any other device that has them.</p>
     </div>
     <!-- TEAM-07/08: grown-up view only, plain stats across the team -->
     <section class="tm-cmp ph-card" id="tm-cmp" aria-labelledby="tm-ch" hidden>
@@ -291,19 +291,21 @@
   </section>
   <section class="view" id="v-sync" aria-labelledby="h-sync" hidden>
     <h2 id="h-sync" class="vh">Sync</h2>
+    <button type="button" class="panel s-me" id="s-me"><i class="sw-ic"></i><i class="heat-ic"></i><span><b id="s-me-n"></b><small id="s-me-d"></small></span><em id="s-me-e">Edit</em></button>
     <div class="panel" id="m-sync">
-      <h3 class="sh">Sync with other phones</h3>
-      <p class="hint">After a meet, tap <b>Send my changes</b> and share the file by Messages or AirDrop (a group text works); open it on the other phones. Changes come in on their own. When the same thing changed on two phones, or a swim looks typed twice, you choose which to keep.</p>
+      <h3 class="sh">Sync with other devices</h3>
+      <p class="hint">After a meet, tap <b>Send my changes</b> and share the file by Messages or AirDrop (a group text works); open it on the other devices. Changes come in on their own. When the same thing changed on two devices, or a swim looks typed twice, you choose which to keep.</p>
       <p class="bkstat" id="d-peers"></p>
-      <div class="field s-phonebox" id="s-phonebox" hidden><span class="legend" id="l-sph">Phones</span><div class="wchks s-phones" id="s-phones" role="group" aria-labelledby="l-sph"></div>
-        <p class="hint">Ticked phones count as sent once you send. <a href="#sync" id="s-behind">Pick everyone who's behind</a></p></div>
+      <div class="field s-phonebox" id="s-phonebox" hidden><span class="legend" id="l-sph">Devices</span><div class="wchks s-phones" id="s-phones" role="group" aria-labelledby="l-sph"></div>
+        <p class="hint">Ticked devices count as sent once you send. <a href="#sync" id="s-behind">Pick everyone who's behind</a></p></div>
       <div class="field" id="s-swbox" hidden><span class="legend" id="l-ssw">Swimmers in the file</span><div class="wchks" id="s-sw" role="group" aria-labelledby="l-ssw"></div><p class="hint" id="s-who"></p></div>
       <p class="hint full-only">Another swimmer in the family? <a class="tm-addlink" href="#team">+ Add a swimmer</a></p>
+      <div class="field s-nmbox" id="s-nmbox" hidden><label for="s-nm">Name this device first</label><input id="s-nm" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer"><p class="hint">So the other devices know who the changes are from.</p></div>
       <button class="btn pri" type="button" id="s-send">Send my changes</button>
       <button class="btn" type="button" id="s-copy" style="margin-top:10px">Copy my changes as text</button>
       <textarea id="s-codeout" rows="3" readonly hidden aria-label="Changes as text"></textarea>
-      <h4 class="sh2">Got changes from other phones?</h4>
-      <p class="hint">Got files from several phones? Choose them all, then check them together.</p>
+      <h4 class="sh2">Got changes from other devices?</h4>
+      <p class="hint">Got files from several devices? Choose them all, then check them together.</p>
       <input id="s-file" class="vis-hide" type="file" accept=".json,application/json" multiple>
       <ul class="s-flist" id="s-flist" hidden></ul>
       <label class="btn" for="s-file" id="s-fpick">Choose files</label>
@@ -317,13 +319,13 @@
       <button class="btn" type="button" id="s-undo" hidden>Undo last load</button>
     </div>
     <div class="panel" id="m-device">
-      <h3 class="sh">This phone</h3>
-      <div class="field"><label for="d-name">Name for this phone</label><input id="d-name" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Sam's phone"><p class="hint">Shown on the other phone when you sync.</p></div>
-      <div class="field" role="radiogroup" aria-labelledby="l-acc"><span class="legend" id="l-acc">What this phone can change</span>
+      <h3 class="sh">This device</h3>
+      <div class="field"><label for="d-name">Name for this device</label><input id="d-name" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer"><p class="hint">Shown on the other devices when you sync, like "3 changes from Mom's phone".</p></div>
+      <div class="field" role="radiogroup" aria-labelledby="l-acc"><span class="legend" id="l-acc">What this device can change</span>
         <label class="acc"><input type="radio" name="acc" value="full"><span><b>Everything</b>Add, edit and delete races, goals and meets.</span></label>
-        <label class="acc"><input type="radio" name="acc" value="goals"><span><b>Goals and notes</b>Set goals and add notes to races. Race times come from the other phone.</span></label>
+        <label class="acc"><input type="radio" name="acc" value="goals"><span><b>Goals and notes</b>Set goals and add notes to races. Race times come from the other device.</span></label>
         <label class="acc"><input type="radio" name="acc" value="view"><span><b>View only</b>See everything, including the shark chase. Change nothing.</span></label></div>
-      <div class="field" role="radiogroup" aria-labelledby="l-view"><span class="legend" id="l-view">View on this phone</span>
+      <div class="field" role="radiogroup" aria-labelledby="l-view"><span class="legend" id="l-view">View on this device</span>
         <label class="acc"><input type="radio" name="dview" value="swimmer"><span><b>Swimmer view</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
         <label class="acc"><input type="radio" name="dview" value="parent"><span><b>Grown-up view</b>The same app, plainer: goals, meets and results, without the game.</span></label>
         <p class="hint" id="d-view"></p></div>
@@ -337,9 +339,9 @@
       <div class="seg2 mv-seg" role="group" aria-labelledby="mv-h"><button type="button" id="mv-sw" aria-pressed="true">Swimmer</button><button type="button" id="mv-par" aria-pressed="false"><i class="heat-ic"></i>Grown-up</button></div>
       <p class="hint">Grown-up view: plain numbers, no chase. Same data, same buttons.</p>
       <p class="mv-joke"><i class="heat-ic"></i><span>Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span></p>
-      <p class="hint">Syncing works the same in either view: phones share everything, whichever view each one uses.</p>
+      <p class="hint">Syncing works the same in either view: devices share everything, whichever view each one uses.</p>
     </div>
-    <a class="panel golink" id="m-synclink" href="#sync"><b>Sync with another phone</b><span id="m-syncst">Send and receive changes, name this phone</span></a>
+    <a class="panel golink" id="m-synclink" href="#sync"><b>Sync with another device</b><span id="m-syncst">Send and receive changes, name this device</span></a>
     <div class="panel">
       <h3 class="sh">The intro</h3>
       <p class="hint">See the launch screen and the shark, Grizzly, Orca and GOAT pages again. Nothing is erased.</p>
@@ -354,7 +356,7 @@
     </div>
     <div class="panel">
       <h3 class="sh">Backup</h3>
-      <p class="hint">Everything lives on this device only. Save a backup now and then, and after big meets. A backup file also moves everything to a new phone.</p>
+      <p class="hint">Everything lives on this device only. Save a backup now and then, and after big meets. A backup file also moves everything to a new device.</p>
       <p class="bkstat" id="m-bkstat"></p>
       <button class="btn pri" type="button" id="m-export">Save a backup file</button>
       <button class="btn" type="button" id="m-csv" style="margin-top:10px">Download races as a spreadsheet (CSV)</button>

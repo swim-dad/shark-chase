@@ -164,7 +164,7 @@ private/             the swimmer's real data (gitignored). Tests use it if prese
 open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets through `meetsSorted()`/`meetFor()`).
 `sharkchase.team` = `{order, col, next, name?, removed?}`: swimmer order, avatar colors, team name, swimmers removed here (TEAM-12)
 (`sample: true` only while the sample swimmer is loaded; sample row ids start with `smp-`)
-`sharkchase.device` = `{id, name, access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
+`sharkchase.device` = `{id, name (the device's name, asked in setup and at the first Send, SYNC-21), access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
 `view` = swimmer or grown-up view (VIEW-01; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made whose "New cuts made" box parent view already closed (VIEW-12; an old `parPb` key is unused);
 `sentAt` = last time this phone sent its changes, for the "N new swims aren't on Mom's phone yet" reminder)
 `sharkchase.goats` = `{event: shark seconds}`: GOATs this phone already celebrated (per phone, never synced)
@@ -222,6 +222,12 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
 - **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`
   for words, `.sw-only` to hide a block, or a `PAR()` branch. Grown-up view never marks GOATs celebrated (VIEW-12) and never
   opens the big What's new page (VIEW-13). Tests that submit setup must pick `input[name=who]` (VIEW-04).
+- **View button and device name (VIEW-37, SYNC-21–23).** The app bar's `#ab-view` (phone) and the sidebar's `.ab-vseg` + `#ab-dev`
+  (computer) live in parent.js (`vMenu()`, `devLine()`); `devLine()` also fills Sync's `#s-me` and is called from `applyAccess()`
+  at load, before parent.js's consts exist, so it must not read `HEAT`/`SWIMI` (the icons are static `.heat-ic`/`.sw-ic` in the
+  markup). The sidebar's view switch and device line are absolutely placed, so `.tabbar` and `.side-next` start lower (parent.css);
+  `desktop_layout.py` checks they stay clear. Tests that Send or Copy on a device with no name get the "Name this device first"
+  box (`#s-nmbox`): fill `#d-name` (or `#s-nm`) first. Copy says "device", not "phone" (LOOK-17).
 - **The merge (review.js)** never calls `P()` inside functions that take the plan, because the plan variable there is `P`
   (it shadows the profile helper). Concurrency is "has phone B already seen phone A's change?" (`seenBy()`), from the file's
   `got` and this phone's peers; two changes neither phone had seen are a call. Tests that sync two phones built from the same
