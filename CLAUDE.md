@@ -118,7 +118,8 @@ Function declarations are hoisted, so calling main.js *functions* from event han
 ```
 app/index_src.html   page shell, setup form, data tables (USA, NYSPHSAA, NYSECT), setup logic, launch + intro flow
 app/main.html        main app markup: tabs Home · Goals · Add times · Meets · Swimmers (NAV-07; Results `#races` sits inside Meets,
-                     Swimmers is `#team`), Settings (`#more`, from ⚙ `#ab-set`), Sync, event page (goal planner lives here)
+                     Swimmers is `#team`), Settings (`#more`, from ⚙ `#ab-set`), Sync (`#sync`: no app-bar button on a phone, SYNC-24;
+                     opened from Settings' Sync card, Home's strip or the view menu), event page (goal planner lives here)
 DECISIONS.md         decision ledger: what the app does and why (read before building)
 CHANGELOG.md         one entry per PR; the build turns it into the app's version and What's new (REL-04)
 app/main.js          state, routing (route() lights the tab: races → Meets, news → Settings), Home, Results, Settings, target()/sharkTime()/sharkOpts()/statusOf(), commit/undo,
@@ -126,7 +127,8 @@ app/main.js          state, routing (route() lights the tab: races → Meets, ne
                      ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
 app/event.js         event page, chase lanes (renderPool), "Your goal" panel: shark ladder, pick sheet (`#gs`), dream mapper, add cuts (`#acut`); meet sheet
 app/strengths.js     Strengths view, backup reminder, install help
-app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot and reminder, per-phone access levels, goal-date repair
+app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot (on ⚙ on a phone), Home's sync strip
+                     (`syncStrip()`), Settings' Sync card (`syncCard()`), per-phone access levels, goal-date repair
 app/team.js          several swimmers (TEAM): switchTo(), roster(), Team screen and grown-up comparisons, add/remove a swimmer
 app/paste_team.js    paste team results (ADD-07): tpParse() reads a results page under its event headings, tpMatch() matches names to the
                      swimmers on the phone, tpRender()/tpSave() in Add times → Paste results (TP state; PREV stays for one swimmer's paste)
@@ -167,7 +169,7 @@ open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets
 (`sample: true` only while the sample swimmer is loaded; sample row ids start with `smp-`)
 `sharkchase.device` = `{id, name (the device's name, asked in setup and at the first Send, SYNC-21), access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
 `view` = swimmer or grown-up view (VIEW-01; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made whose "New cuts made" box parent view already closed (VIEW-12; an old `parPb` key is unused);
-`sentAt` = last time this phone sent its changes, for the "N new swims aren't on Mom's phone yet" reminder)
+`sentAt` = last time this phone sent its changes, for Home's "Mom's phone is missing N swims" strip; `syncSnooze` is no longer used)
 `sharkchase.goats` = `{event: shark seconds}`: GOATs this phone already celebrated (per phone, never synced)
 `sharkchase.news` = `{seen, first?, firstFor?}`: the version this phone has caught up to, and when the What's new card
 for `firstFor` was first shown (per phone, never synced). Notes above `seen` in CHANGELOG order are new; order, not number,
@@ -226,6 +228,9 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
 - **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`
   for words, `.sw-only` to hide a block, or a `PAR()` branch. Grown-up view never marks GOATs celebrated (VIEW-12) and never
   opens the big What's new page (VIEW-13). Tests that submit setup must pick `input[name=who]` (VIEW-04).
+- **Sync on a phone (SYNC-24–26).** `#ab-sync` is hidden below 1024px (it's the sidebar's button on a computer); the dot that matters
+  on a phone is `#ab-setdot` on ⚙. Home's strip `#home-sync` sits first in `#v-home`, outside `NOTICES`, and shows in grown-up view too
+  (parent.css lets it through). Tests that check "a device is behind" on a phone look at `#ab-setdot` and `#home-sync`.
 - **View button and device name (VIEW-37, SYNC-21–23).** The app bar's `#ab-view` (phone) and the sidebar's `.ab-vseg` + `#ab-dev`
   (computer) live in parent.js (`vMenu()`, `devLine()`); `devLine()` also fills Sync's `#s-me` and is called from `applyAccess()`
   at load, before parent.js's consts exist, so it must not read `HEAT`/`SWIMI` (the icons are static `.heat-ic`/`.sw-ic` in the

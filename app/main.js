@@ -126,7 +126,7 @@ $('cards').innerHTML='';
   if(olderBox)$('cards').after(olderBox);document.querySelectorAll('#v-home .older').forEach(d=>d!==olderBox&&d.remove());
   const ck=checks().length;$('home-chk').hidden=!ck;if(ck)$('home-chk').textContent=`${ck} thing${ck>1?'s':''} to check in your races. Tap to review.`;
   const chase=$('h-vchase').getAttribute('aria-pressed')==='true',strv=$('h-vstr').getAttribute('aria-pressed')==='true';$('cards').hidden=chase||strv;$('home-pool').hidden=!chase||!evs.length;$('home-str').hidden=!strv;document.querySelectorAll('#v-home .older').forEach(d=>d.hidden=chase||strv);if(strv)renderStrengths(rows,st);
-  backupNotice();goatNotice(st);meetNotice();newsNotice();syncNotice();oneNotice();newsShown();renderHero(st,rows);renderCatch(st,cutoff);favNote(chase||!strv);
+  backupNotice();goatNotice(st);meetNotice();newsNotice();oneNotice();newsShown();renderHero(st,rows);renderCatch(st,cutoff);favNote(chase||!strv);
   if(chase)renderPool($('home-pool'),st.filter(o=>o.x.t&&o.l.d.t>=cutoff&&(!favOn()||isFav(o.ev))).map(o=>({e:o.ev,p:o.b,t:o.x.t})));else stopPool();
   $('home-seg').hidden=!evs.length;
   $('home-std').textContent=evs.length?`Each event's shark is its goal. Events without a goal use ${SHARKFALL(p)} for ${agNow()} ${p.sex}. Set a goal on any event to pick its shark and beast.`:''}
@@ -252,11 +252,8 @@ function meetNotice(){MEETQ=meetDue();$('home-meet').hidden=!MEETQ;if(!MEETQ)ret
   $('home-meet-go').textContent=`Add my ${m.meet.length>22?'meet':m.meet} times`}
 $('home-meet-go').addEventListener('click',()=>{if(!MEETQ)return;useMeet(MEETQ);location.hash='add'});
 $('home-meet-x').addEventListener('click',()=>{if(!MEETQ)return;const id='meet:'+MEETQ.id;commit(()=>{S.dismissed=[...(S.dismissed||[]),id]},'Hidden. You can still add times from the Add tab.',true)});
-function syncNotice(){const u=unsent(),snz=DEV.syncSnooze&&DEV.syncSnooze>Date.now();$('home-sync').hidden=!u||snz||DEV.access==='view';if(!$('home-sync').hidden)$('home-sync-t').innerHTML=`<b>${esc(unsentTxt(u))}</b> Send them so the devices match.`}
-$('home-sync-go').addEventListener('click',()=>$('s-send').click());
-$('home-sync-x').addEventListener('click',()=>{DEV.syncSnooze=Date.now()+DAY;saveDev();renderHome()});
 // only one notice on Home at a time, most important first
-const NOTICES=['home-news','home-sync','home-bk','home-chk','home-bday'];   // HOME-21 (new GOATs and the meet prompt live in the hero now)
+const NOTICES=['home-news','home-bk','home-chk','home-bday'];   // HOME-28 (new GOATs and the meet prompt live in the hero; the sync reminder is its own strip, SYNC-24)
 function oneNotice(){let shown=false;NOTICES.forEach(id=>{if(!$(id).hidden){if(shown)$(id).hidden=true;shown=true}})}
 
 // ----- Add form: one-tap meets (scheduled ones from the last 10 days and the next 2) and usual events -----
@@ -520,7 +517,7 @@ function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hid
 function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}if(v!=='event'&&v!=='home')stopPool();
   if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}
   if(v==='home'&&TAB!=='home')HI=0;   // Home opens on the first hero slide, alerts first (HOME-16)
-  TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const tv=v==='event'?'home':v==='races'?'meets':v==='news'?'more':v==='sync'?'':v;$('ab-set').toggleAttribute('aria-current',v==='more'||v==='news');if(v!=='team'){TMOPEN=false;TMDEL=false}$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const tv=v==='event'?'home':v==='races'?'meets':v==='news'?'more':v==='sync'?'':v;$('ab-set').toggleAttribute('aria-current',v==='more'||v==='news'||v==='sync');if(v!=='team'){TMOPEN=false;TMDEL=false}$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   renderAll();window.scrollTo(0,0)}
 function showMain(v){S=teamFix(load());if(!S)return;sampleUI();$('launch').hidden=true;document.body.style.overflow='';$('app').hidden=true;$('main').hidden=false;$('m-who').textContent=`${P().name} · ${agNow()}`;
   if(!$('a-date').value)$('a-date').value=isoToday();if(!$('a-ev').options.length)$('a-ev').innerHTML=evOptions('50 Free');

@@ -25,7 +25,7 @@ with sync_playwright() as p:
     v=pg.evaluate(V1);SAM=v.get('sid')
     check('older swimmer gets a permanent id',bool(SAM) and SAM.startswith('s'),SAM)
     check('rows untouched',len(v['rows'])==len(seed['rows']))
-    check('one swimmer: no chip, Sync keeps its word',pg.is_hidden('#ab-team') and pg.is_visible('#ab-sync span'))
+    check('one swimmer: no chip, no Sync button in the phone bar (SYNC-24)',pg.is_hidden('#ab-team') and pg.is_hidden('#ab-sync'))
     check('one swimmer: name line still in the header',pg.is_visible('#m-who'))
     # NAV-07 / TEAM-17: the Swimmers tab is there with one swimmer too
     check('Swimmers tab with one swimmer',pg.is_visible('.tabbar a[href="#team"]'))
@@ -49,9 +49,9 @@ with sync_playwright() as p:
     check('meets moved with the open swimmer',[m['id'] for m in v['schedule']]==['m1'])
     check('team order and colors',pg.evaluate(TEAM)['order']==[SAM,ALEX])
 
-    # header chip and icon-only Sync (TEAM-18, TEAM-19, SYNC-16)
+    # header chip (TEAM-18); Sync is in Settings and the view menu on a phone (SYNC-24)
     check('chip shows Alex',pg.is_visible('#ab-team') and 'Alex' in pg.inner_text('#ab-team'))
-    check('Sync is icon only',pg.is_hidden('#ab-sync span') and pg.is_visible('#ab-sync svg'))
+    check('no Sync button in the phone bar',pg.is_hidden('#ab-sync'))
     check('name line hidden (the chip says it)',pg.is_hidden('#m-who'))
     pg.goto(URL+'#home');pg.wait_for_timeout(500);pg.screenshot(path=OUT+'/team_header_390.png')
 
@@ -141,7 +141,7 @@ with sync_playwright() as p:
     pg.click(f'.tm-x[data-sid="{ALEX}"]');pg.wait_for_timeout(500)
     check('Alex is off this phone',ALEX not in pg.evaluate(OTH) and pg.evaluate(V1)['sid']==SAM)
     check('remembered as removed',ALEX in pg.evaluate(TEAM).get('removed',{}))
-    check('back to one swimmer: chip gone, Sync word back',pg.is_hidden('#ab-team') and pg.is_visible('#ab-sync span'))
+    check('back to one swimmer: chip gone',pg.is_hidden('#ab-team'))
     pg.goto(URL+'#sync');pg.wait_for_timeout(200)
     pg.evaluate("f=>handleIncoming(f)",alexFile);pg.wait_for_timeout(400)
     check('a later file for her is skipped','Skipped Alex' in pg.inner_text('#s-result') and pg.evaluate(V1)['sid']==SAM,pg.inner_text('#s-result'))
@@ -171,6 +171,7 @@ with sync_playwright() as p:
     pc=ctx.new_page();pc.set_viewport_size({'width':1280,'height':800});pc.on('pageerror',lambda e:errs.append(str(e)))
     pc.goto(URL+'#team');pc.wait_for_timeout(900)
     bx=pc.locator('#ab-team').bounding_box();sb=pc.locator('#ab-sync').bounding_box()
+    check('computer: Sync stays in the sidebar, icon only with 2+ swimmers (SYNC-24)',pc.is_visible('#ab-sync svg') and pc.is_hidden('#ab-sync span'))
     check('computer: chip in the sidebar, clear of Sync',bx and bx['x']<248 and bx['x']+bx['width']<=sb['x']+1 or (bx and bx['y']>=sb['y']+sb['height']-1),(bx,sb))
     pc.screenshot(path=OUT+'/team_view_1280.png')
 

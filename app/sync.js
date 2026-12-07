@@ -72,13 +72,34 @@ $('m-import').addEventListener('change',async e=>{const f=e.target.files[0];e.ta
 // sending marks the phones it's for (SYNC-15); with no phones known yet, the phone remembers when it last sent
 function markSent(){const ids=[...document.querySelectorAll('#s-phones input:checked')].map(i=>i.value),now=Date.now();
   if(ids.length)ids.forEach(id=>{if(DEV.peers[id])DEV.peers[id].sentAt=now});else if(!Object.keys(DEV.peers).length)DEV.sentAt=now;else Object.values(DEV.peers).forEach(p=>p.sentAt=now);
-  DEV.syncSnooze=0;saveDev();syncDot()}
-// the header Sync button: an orange dot while any phone is behind
-function syncDot(){const L=peerList().filter(x=>x.n),on=!!L.length&&DEV.access!=='view',u=unsent();$('ab-dot').hidden=!on;
-  $('ab-sync').setAttribute('aria-label',on?'Sync with another device. '+(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'Sync with another device');
-  if($('m-syncst'))$('m-syncst').textContent=on?(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'Send and receive changes, name this device'}
+  saveDev();syncDot()}
+// the orange dot while any device is behind: on ⚙ on a phone (SYNC-24), on the sidebar's Sync on a computer
+function syncDot(){const L=peerList().filter(x=>x.n&&live(x.p)),on=!!L.length&&DEV.access!=='view',u=unsent(),t=on?(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'';
+  $('ab-dot').hidden=$('ab-setdot').hidden=!on;$('ab-sync').setAttribute('aria-label','Sync with another device'+(t?'. '+t:''));$('ab-set').setAttribute('aria-label','Settings'+(t?'. '+t:''));
+  syncStrip();syncCard()}
+// SYNC-24: Home's sync strip, under the app bar, until it's done (no Later): swims a device is missing (Send), else a device
+// that has sent files here before but nothing for 7 days (Get). A device silent for 60 days is taken as gone and not asked about.
+const QUIET=7*DAY,GONE=60*DAY,cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const live=p=>!p.mergedAt||Date.now()-p.mergedAt<GONE;   // a device silent for 60 days: no strip or dot for it
+const quietPeers=()=>{const now=Date.now();return Object.values(DEV.peers).filter(p=>p.mergedAt&&now-p.mergedAt>=QUIET&&now-p.mergedAt<GONE)};
+function syncStrip(){const b=$('home-sync'),u=DEV.access==='view'?null:unsent(),q=u?[]:quietPeers();b.hidden=!u&&!q.length;if(b.hidden)return;b.dataset.go=u?'send':'get';
+  if(u){$('home-sync-t').textContent=cap1(`${andList(u.peers)} ${u.peers.length>1?'are':'is'} missing ${u.n} swim${u.n>1?'s':''}`);$('home-sync-go').textContent='Send ›'}
+  else{const d=Math.floor((Date.now()-Math.max(...q.map(p=>p.mergedAt)))/DAY);$('home-sync-t').textContent=`Nothing from ${andList(q.map(p=>phName(p.name||'Another device')))} in ${d} days`;$('home-sync-go').textContent='Get ›'}}
+$('home-sync').addEventListener('click',()=>{if($('home-sync').dataset.go==='send')sendTo(x=>x.swims&&live(x.p));else goGet()});
+// Send from Home or Settings: draw the Sync screen's lists first (they may not exist yet), tick the devices this is for, then send
+function sendTo(want){renderPhones();renderSendWho();const L=peerList();document.querySelectorAll('#s-phones input').forEach(i=>{const x=L.find(y=>y.id===i.value);i.checked=!!x&&!!want(x)});swFromDevices(true);$('s-send').click()}
+function goGet(){location.hash='sync';setTimeout(()=>$('s-geth').scrollIntoView({block:'start'}),80)}
+function goDev(){location.hash='sync';setTimeout(()=>{$('m-device').scrollIntoView({block:'center'});$('d-name').focus({preventScroll:true})},80)}
+// SYNC-25: Sync is the first card in Settings: this device, each device and what it's missing, Send and Get, then the Sync screen
+function syncCard(){if(!S)return;const L=peerList(),pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+  $('m-sme').innerHTML=DEV.name?`This device: <b>${esc(DEV.name)}</b> · ${esc(ACC[DEV.access]||'Everything')}`:'This device has no name yet. <a href="#sync" id="m-sname">Name it ›</a>';
+  $('m-sph').hidden=!L.length;$('m-syncst').hidden=!!L.length;
+  $('m-sph').innerHTML=L.map(x=>`<li><span>${esc(cap1(phName(x.p.name||'Another device')))}</span>${x.swims?`<b class="bad">missing ${pl(x.swims,'swim')}</b>`:x.n?`<b class="bad">missing ${pl(x.n,'change')}</b>`:'<b class="good">has your changes</b>'}</li>`).join('')}
+$('m-ssend').addEventListener('click',()=>sendTo(x=>x.n));
+$('m-sget').addEventListener('click',goGet);
+$('m-sme').addEventListener('click',e=>{if(e.target.closest('#m-sname')){e.preventDefault();goDev()}});
 // Home's reminder: new swims added here that a phone hasn't got, naming those phones
-function unsent(){if(!S)return null;const L=peerList().filter(x=>x.swims);if(!L.length)return null;return{n:Math.max(...L.map(x=>x.swims)),peers:L.map(x=>phName(x.p.name||'Another device')),peer:phName(L[0].p.name||'Another device')}}
+function unsent(){if(!S)return null;const L=peerList().filter(x=>x.swims&&live(x.p));if(!L.length)return null;return{n:Math.max(...L.map(x=>x.swims)),peers:L.map(x=>phName(x.p.name||'Another device')),peer:phName(L[0].p.name||'Another device')}}
 const unsentTxt=u=>`${u.n} new swim${u.n>1?'s':''} ${u.n>1?'aren\'t':'isn\'t'} on ${andList(u.peers||[u.peer])} yet.`;
 
 // ----- what this phone can change -----

@@ -1,6 +1,6 @@
 <section id="main" hidden>
   <header class="appbar">
-    <div class="ab-in"><b class="ab-name">Shark <span>Chase</span></b><button type="button" class="ab-team" id="ab-team" aria-haspopup="true" aria-expanded="false" hidden></button><div class="ab-menu" id="ab-menu" role="menu" hidden></div><button type="button" class="ab-view" id="ab-view" aria-haspopup="true" aria-expanded="false" aria-label="View: swimmer. Change view"><i class="sw-ic ab-vsw"></i><i class="heat-ic ab-vpar"></i></button><div class="ab-menu ab-vmenu" id="ab-vmenu" role="menu" aria-label="View" hidden></div><a class="ab-sync" id="ab-sync" href="#sync" aria-label="Sync with another device"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sync</span><i class="ab-dot" id="ab-dot" hidden></i></a><a class="ab-set" id="ab-set" href="#more" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 4.9L10 2.2h4l.2 2.7 1.3.6 2-1.8 2.8 2.8-1.8 2 .6 1.3 2.7.2v4l-2.7.2-.6 1.3 1.8 2-2.8 2.8-2-1.8-1.3.6-.2 2.7h-4l-.2-2.7-1.3-.6-2 1.8-2.8-2.8 1.8-2-.6-1.3-2.7-.2v-4l2.7-.2.6-1.3-1.8-2 2.8-2.8 2 1.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a><span class="ab-who" id="m-who"></span><div class="ab-vseg" role="group" aria-label="View"><button type="button" id="ab-vs-sw" data-v="swimmer" aria-pressed="true"><i class="sw-ic"></i>Swimmer</button><button type="button" id="ab-vs-par" data-v="parent" aria-pressed="false"><i class="heat-ic"></i>Grown-up</button></div><a class="ab-dev" id="ab-dev" href="#sync"></a></div>
+    <div class="ab-in"><b class="ab-name">Shark <span>Chase</span></b><button type="button" class="ab-team" id="ab-team" aria-haspopup="true" aria-expanded="false" hidden></button><div class="ab-menu" id="ab-menu" role="menu" hidden></div><button type="button" class="ab-view" id="ab-view" aria-haspopup="true" aria-expanded="false" aria-label="View: swimmer. Change view"><i class="sw-ic ab-vsw"></i><i class="heat-ic ab-vpar"></i></button><div class="ab-menu ab-vmenu" id="ab-vmenu" role="menu" aria-label="View" hidden></div><a class="ab-sync" id="ab-sync" href="#sync" aria-label="Sync with another device"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sync</span><i class="ab-dot" id="ab-dot" hidden></i></a><a class="ab-set" id="ab-set" href="#more" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 4.9L10 2.2h4l.2 2.7 1.3.6 2-1.8 2.8 2.8-1.8 2 .6 1.3 2.7.2v4l-2.7.2-.6 1.3 1.8 2-2.8 2.8-2-1.8-1.3.6-.2 2.7h-4l-.2-2.7-1.3-.6-2 1.8-2.8-2.8 1.8-2-.6-1.3-2.7-.2v-4l2.7-.2.6-1.3-1.8-2 2.8-2.8 2 1.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><i class="ab-dot" id="ab-setdot" hidden></i></a><span class="ab-who" id="m-who"></span><div class="ab-vseg" role="group" aria-label="View"><button type="button" id="ab-vs-sw" data-v="swimmer" aria-pressed="true"><i class="sw-ic"></i>Swimmer</button><button type="button" id="ab-vs-par" data-v="parent" aria-pressed="false"><i class="heat-ic"></i>Grown-up</button></div><a class="ab-dev" id="ab-dev" href="#sync"></a></div>
     <div class="side-next" id="side-next" hidden></div>
   </header>
   <div class="samplebar" id="samplebar" role="note" hidden>
@@ -36,6 +36,7 @@
   </section>
   <section class="view" id="v-home" aria-labelledby="h-home">
     <h2 id="h-home" class="vh sr"></h2>
+    <button type="button" class="sstrip" id="home-sync" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="home-sync-t"></span><b id="home-sync-go"></b></button>
     <button type="button" class="notice bnote" id="h-birth" hidden><b>Add birth month for USA cuts.</b> Their age came from meet results, so USA cuts are a guess until then.</button>
     <div class="ph" id="par-home" hidden></div>
     <div class="hero" id="home-hero" hidden>
@@ -54,7 +55,6 @@
       <div class="catch-dots" id="catch-dots" aria-hidden="true"></div>
     </div>
     <div class="newsc" id="home-news" role="status" hidden><img class="nw-face" id="nw-face" alt=""><p class="nw-h" id="nw-h"></p><button type="button" class="nw-x" id="nw-x" aria-label="Close">×</button><ul class="nw-l" id="nw-l"></ul><a class="nw-all" href="#news">See all ›</a></div>
-    <div class="notice" id="home-sync" hidden><p id="home-sync-t"></p><div class="bkbtns"><button type="button" class="btn pri" id="home-sync-go">Send them</button><button type="button" class="btn" id="home-sync-x">Later</button></div></div>
     <div class="notice bk" id="home-bk" hidden><p id="home-bk-t"></p><div class="bkbtns"><button type="button" class="btn pri" id="home-bk-save">Save a backup now</button><button type="button" class="btn" id="home-bk-later">Remind me next week</button></div></div>
     <div class="notice" id="home-bday" hidden></div>
     <a class="notice chklink" id="home-chk" href="#races" hidden></a>
@@ -312,7 +312,7 @@
       <button class="btn pri" type="button" id="s-send">Send my changes</button>
       <button class="btn" type="button" id="s-copy" style="margin-top:10px">Copy my changes as text</button>
       <textarea id="s-codeout" rows="3" readonly hidden aria-label="Changes as text"></textarea>
-      <h4 class="sh2">Got changes from other devices?</h4>
+      <h4 class="sh2" id="s-geth">Got changes from other devices?</h4>
       <p class="hint">Got files from several devices? Choose them all, then check them together.</p>
       <input id="s-file" class="vis-hide" type="file" accept=".json,application/json" multiple>
       <ul class="s-flist" id="s-flist" hidden></ul>
@@ -342,6 +342,14 @@
   </section>
   <section class="view" id="v-more" aria-labelledby="h-more" hidden>
     <h2 id="h-more" class="vh">Settings</h2>
+    <div class="panel m-scard" id="m-scard">
+      <h3 class="sh">Sync</h3>
+      <p class="hint" id="m-sme"></p>
+      <ul class="m-sph" id="m-sph"></ul>
+      <p class="hint" id="m-syncst" hidden>Send your changes to another device, or get theirs. Both devices then have the same swims, goals and meets.</p>
+      <div class="bkbtns"><button type="button" class="btn pri" id="m-ssend">Send changes</button><button type="button" class="btn" id="m-sget">Get changes</button></div>
+      <a class="m-smore" id="m-synclink" href="#sync">More sync options ›</a>
+    </div>
     <div class="panel" id="m-view">
       <h3 class="sh" id="mv-h">View</h3>
       <div class="seg2 mv-seg" role="group" aria-labelledby="mv-h"><button type="button" id="mv-sw" aria-pressed="true">Swimmer</button><button type="button" id="mv-par" aria-pressed="false"><i class="heat-ic"></i>Grown-up</button></div>
@@ -349,7 +357,6 @@
       <p class="mv-joke"><i class="heat-ic"></i><span>Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span></p>
       <p class="hint">Syncing works the same in either view: devices share everything, whichever view each one uses.</p>
     </div>
-    <a class="panel golink" id="m-synclink" href="#sync"><b>Sync with another device</b><span id="m-syncst">Send and receive changes, name this device</span></a>
     <div class="panel">
       <h3 class="sh">The intro</h3>
       <p class="hint">See the launch screen and the shark, Grizzly, Orca and GOAT pages again. Nothing is erased.</p>
@@ -391,7 +398,7 @@
     <a href="#add" data-v="add" class="full-only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add times</a>
     <a href="#meets" data-v="meets"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Meets</a>
     <a href="#team" data-v="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/></svg>Swimmers</a>
-    <a href="#more" data-v="more" class="tb-set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg>Settings</a>
+    <a href="#more" data-v="more" class="tb-set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 4.9L10 2.2h4l.2 2.7 1.3.6 2-1.8 2.8 2.8-1.8 2 .6 1.3 2.7.2v4l-2.7.2-.6 1.3 1.8 2-2.8 2.8-2-1.8-1.3.6-.2 2.7h-4l-.2-2.7-1.3-.6-2 1.8-2.8-2.8 1.8-2-.6-1.3-2.7-.2v-4l2.7-.2.6-1.3-1.8-2 2.8-2.8 2 1.8z" stroke-linejoin="round"/><circle cx="12" cy="12" r="3"/></svg>Settings</a>
   </nav>
 
   <dialog id="res" class="res" aria-labelledby="res-h">

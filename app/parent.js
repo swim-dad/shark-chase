@@ -11,6 +11,7 @@ const HEAT='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width=
 document.querySelectorAll('.heat-ic').forEach(i=>i.innerHTML=HEAT);
 // VIEW-37: the swimmer-view icon, a freestyle swimmer (cap, goggles, arm over the water). No ids (it repeats).
 const SWIMI='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22.5c2.4-2 4.6-2 7 0s4.6 2 7 0 4.6-2 7 0 4.6 2 7 0V30H2z" fill="#5fc4ff" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 17.5C15 9 22 4.5 28 8.5" fill="none" stroke="#06090f" stroke-width="6" stroke-linecap="round"/><path d="M13.5 17.5C15 9 22 4.5 28 8.5" fill="none" stroke="#f6c89c" stroke-width="2.6" stroke-linecap="round"/><circle cx="10.5" cy="18" r="5.6" fill="#f6c89c" stroke="#06090f" stroke-width="2"/><path d="M4.9 18a5.6 5.6 0 0 1 11.2 0z" fill="#ff6b3d" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/><rect x="9.6" y="17.6" width="5.6" height="3.2" rx="1.4" fill="#1b2a3a" stroke="#06090f" stroke-width="1.4"/><path d="M2 22.5c2.4-2 4.6-2 7 0s4.6 2 7 0 4.6-2 7 0 4.6 2 7 0" fill="none" stroke="#06090f" stroke-width="2"/></svg>';
+const SYNCI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // SYNC-26: the view menu's Sync item
 document.querySelectorAll('.sw-ic').forEach(i=>i.innerHTML=SWIMI);
 
 // ----- switching (VIEW-05, VIEW-06) -----
@@ -34,13 +35,13 @@ $('sb-view').addEventListener('click',()=>{setView(PAR()?'swimmer':'parent');loc
 // On a computer the sidebar has the two views written out instead, and the device's name under them.
 function vMenu(open){const m=$('ab-vmenu'),b=$('ab-view');if(open==null)open=m.hidden;
   if(open){const par=PAR(),it=(v,ic,t)=>{const on=(v==='parent')===par;return`<button type="button" role="menuitemradio" aria-checked="${on}" data-v="${v}"><i class="${v==='parent'?'heat-ic':'sw-ic'}">${ic}</i><span>${t}</span>${on?'<b aria-hidden="true">✓</b>':''}</button>`};
-    m.innerHTML=it('swimmer',SWIMI,'Swimmer view')+it('parent',HEAT,'Grown-up view')+`<a role="menuitem" href="#sync" class="ab-vdev"><small>This device</small><span>${DEV.name?esc(DEV.name):'Name this device'} ›</span></a>`;
+    m.innerHTML=it('swimmer',SWIMI,'Swimmer view')+it('parent',HEAT,'Grown-up view')+`<a role="menuitem" href="#sync" class="ab-vsync">${SYNCI}<span>Sync</span><i class="ab-dot"${$('ab-setdot').hidden?' hidden':''}></i><b aria-hidden="true">›</b></a><a role="menuitem" href="#sync" class="ab-vdev"><small>This device</small><span>${DEV.name?esc(DEV.name):'Name this device'} ›</span></a>`;
     m.style.top=(b.offsetTop+b.offsetHeight+6)+'px';abMenu(false)}   // one menu at a time
   m.hidden=!open;b.setAttribute('aria-expanded',String(open));
   if(open){const box=m.offsetParent||document.body,max=box.clientWidth-m.offsetWidth-8;m.style.left=Math.max(4,Math.min(b.offsetLeft+b.offsetWidth-m.offsetWidth,max))+'px'}}
 $('ab-view').addEventListener('click',e=>{e.stopPropagation();vMenu();if(!$('ab-vmenu').hidden&&e.detail===0)$('ab-vmenu').querySelector('[aria-checked=true]').focus()});
 $('ab-vmenu').addEventListener('click',e=>{const x=e.target.closest('[data-v]'),d=e.target.closest('.ab-vdev');vMenu(false);if(x)setView(x.dataset.v);
-  if(d){e.preventDefault();location.hash='sync';setTimeout(()=>{$('m-device').scrollIntoView({block:'center'});$('d-name').focus({preventScroll:true})},80)}});
+  if(d){e.preventDefault();goDev()}});
 document.addEventListener('click',e=>{if(!$('ab-vmenu').hidden&&!e.target.closest('#ab-vmenu,#ab-view'))vMenu(false)});
 document.addEventListener('keydown',e=>{const m=$('ab-vmenu');if(m.hidden)return;if(e.key==='Escape'){vMenu(false);$('ab-view').focus();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const it=[...m.querySelectorAll('[role^=menuitem]')],i=it.indexOf(document.activeElement);it[i<0?(e.key==='ArrowDown'?0:it.length-1):(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
@@ -70,10 +71,9 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const st=evs.map(ev=>{const a=good(rows,ev);return{ev,a,b:bestOf(a),l:latestOf(a)}}).map(o=>({...o,x:statusOf(o.ev,o.b)}));
   const cutoff=T-365*DAY,live=st.filter(o=>o.l.d.t>=cutoff);
   if(!evs.length){box.innerHTML=`<div class="empty"><p><b>No races yet.</b> Add ${esc(poss(p.name))} times and every event shows up here with its goal.</p>${full?'<a class="btn pri" href="#add">Add race times</a>':''}</div>`;return}
-  // To do: things to act on, each with its button and its way out (VIEW-33, VIEW-25)
+  // To do: things to act on, each with its button and its way out (VIEW-39, VIEW-25)
   const td=[];const item=(k,html,act,x)=>td.push({k,html,act,x});
   const mq=meetDue();if(mq)item('meet',`Add times from <b>${esc(mq.meet)}</b>`,'Add','Not this one');
-  const u=unsent(),snz=DEV.syncSnooze&&DEV.syncSnooze>Date.now();if(u&&!snz&&DEV.access!=='view')item('sync',esc(unsentTxt(u)),'Send','Later');
   backupNotice();if(!$('home-bk').hidden)item('bk',S.lastBackup?`Time for a backup: ${S.dirty||0} change${S.dirty===1?'':'s'} since the last one.`:`Save a backup. Everything lives only on this ${/iPhone|iPad|Android/i.test(navigator.userAgent)?'phone':'device'}.`,'Back up','Next week');
   const ck=checks().length;if(ck)item('chk',`Check ${ck} result${ck>1?'s':''}`,'Review');
   const ng=live.filter(o=>!goalFor(o.ev));if(ng.length&&can)item('goals',`Set goals for ${ng.length} event${ng.length>1?'s':''}`,'Set goals');
@@ -81,7 +81,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const wn=nq?`<p class="ph-wn"><span><b>New in Shark Chase${nq.length>1?'':` (Version ${nq[0].v})`}:</b> ${nq.flatMap(e=>e.app).slice(0,4).map(esc).join(' ')}</span><button type="button" class="ph-go" data-go="news">See all ›</button><button type="button" class="ph-x" data-x="news" aria-label="Close">×</button></p>`:'';
   if(nq)parNewsShown(nq);
   const intro=DEV.parIntro===1?`<p class="ph-intro"><i class="heat-ic">${HEAT}</i><span><b>This is grown-up view: the same app without the chase. Switch back ${switchWhere()}.</b> Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span><button type="button" class="ph-x" data-x="intro" aria-label="Close">×</button></p>`:'';
-  // ---- Coming up (VIEW-32, VIEW-33): the next meet, the birthday, then the to-dos ----
+  // ---- Coming up (VIEW-32, VIEW-39): the next meet, the birthday, then the to-dos ----
   const m=upcomingMeets()[0];let meet='';
   if(m){const d=Math.round((m.t-T)/DAY),wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()];
     meet=`<a class="ph-meet" href="#meets"><span class="ph-when">${esc(`${wd} ${shortDate(m.t)} · ${d<=0?'today':d===1?'tomorrow':`in ${d} days`}`)}</span><b>${esc(m.meet)}</b><span>${[m.type,m.start,m.home===true?'home':m.home===false?'away':''].filter(Boolean).map(esc).join(' · ')}</span></a>`}
@@ -134,12 +134,12 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   box.onclick=e=>{const go=e.target.closest('[data-go]'),x=e.target.closest('[data-x]');
     if(go){const k=go.dataset.go;
       if(k==='meet'){useMeet(mq);location.hash='add'}else if(k==='news'){newsDone();location.hash='news'}
-      else if(k==='sync')$('s-send').click();else if(k==='bk')$('m-export').click();else if(k==='chk')location.hash='races';else if(k==='goals')openSeason()}
+      else if(k==='bk')$('m-export').click();else if(k==='chk')location.hash='races';else if(k==='goals')openSeason()}
     else if(x){const k=x.dataset.x;
       if(k==='intro'){DEV.parIntro=2;saveDev();renderHome()}
       else if(k==='made'){DEV.parGoat={...(DEV.parGoat||{})};made.forEach(o=>DEV.parGoat[o.ev]=o.x.t.s);saveDev();renderHome()}
       else if(k==='news'){newsDone();renderHome()}
-      else if(k==='sync')$('home-sync-x').click();else if(k==='bk')$('home-bk-later').click(),renderHome();
+      else if(k==='bk')$('home-bk-later').click(),renderHome();
       else if(k==='meet'){MEETQ=mq;$('home-meet-x').click()}}}}
 // a swim's plain tags: new best and a cut it made (VIEW-14, VIEW-34)
 function swimTags(r,rows){const prior=bestOf(good(rows,r.event).filter(o=>o.id!==r.id&&o.d.t<r.d.lo)),t=target(r.event),out=[];

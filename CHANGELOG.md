@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 68 · 2026-12-07 · normal
+- App: Sync moved out of the top bar to make room. Find it first in Settings, or in the menu under the swimmer or heat-sheet button.
+- App: Home now tells you when another device is missing your swims (tap Send), or when nothing has come in from one for a week (tap Get).
+- Sync leaves the phone app bar (SYNC-24): Home strip, dot on ⚙, Settings Sync card (SYNC-25), view menu item (SYNC-26); unsent swims left the notices (HOME-28) and grown-up To do (VIEW-39). The sidebar's Settings link gets the gear too.
+
 ## 67 · 2026-12-07 · normal
 - App: Pick your beast once: tap one in the intro, or in Swimmers → Your beast, and it's your beast in every event.
 - App: Want a different beast for one event? Pick it right in the goal sheet, under the goal date.
