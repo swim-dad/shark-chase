@@ -171,7 +171,7 @@ with sync_playwright() as p:
     pc=ctx.new_page();pc.set_viewport_size({'width':1280,'height':800});pc.on('pageerror',lambda e:errs.append(str(e)))
     pc.goto(URL+'#team');pc.wait_for_timeout(900)
     bx=pc.locator('#ab-team').bounding_box();sb=pc.locator('#ab-sync').bounding_box()
-    check('computer: Sync stays in the sidebar, icon only with 2+ swimmers (TEAM-19)',pc.is_visible('#ab-sync svg') and pc.is_hidden('#ab-sync span'))
+    check('computer: Sync stays in the sidebar, icon only with 2+ swimmers (SYNC-24)',pc.is_visible('#ab-sync svg') and pc.is_hidden('#ab-sync span'))
     check('computer: chip in the sidebar, clear of Sync',bx and bx['x']<248 and bx['x']+bx['width']<=sb['x']+1 or (bx and bx['y']>=sb['y']+sb['height']-1),(bx,sb))
     pc.screenshot(path=OUT+'/team_view_1280.png')
 

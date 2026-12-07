@@ -71,7 +71,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const st=evs.map(ev=>{const a=good(rows,ev);return{ev,a,b:bestOf(a),l:latestOf(a)}}).map(o=>({...o,x:statusOf(o.ev,o.b)}));
   const cutoff=T-365*DAY,live=st.filter(o=>o.l.d.t>=cutoff);
   if(!evs.length){box.innerHTML=`<div class="empty"><p><b>No races yet.</b> Add ${esc(poss(p.name))} times and every event shows up here with its goal.</p>${full?'<a class="btn pri" href="#add">Add race times</a>':''}</div>`;return}
-  // To do: things to act on, each with its button and its way out (VIEW-33, VIEW-25)
+  // To do: things to act on, each with its button and its way out (VIEW-39, VIEW-25)
   const td=[];const item=(k,html,act,x)=>td.push({k,html,act,x});
   const mq=meetDue();if(mq)item('meet',`Add times from <b>${esc(mq.meet)}</b>`,'Add','Not this one');
   backupNotice();if(!$('home-bk').hidden)item('bk',S.lastBackup?`Time for a backup: ${S.dirty||0} change${S.dirty===1?'':'s'} since the last one.`:`Save a backup. Everything lives only on this ${/iPhone|iPad|Android/i.test(navigator.userAgent)?'phone':'device'}.`,'Back up','Next week');
@@ -81,7 +81,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const wn=nq?`<p class="ph-wn"><span><b>New in Shark Chase${nq.length>1?'':` (Version ${nq[0].v})`}:</b> ${nq.flatMap(e=>e.app).slice(0,4).map(esc).join(' ')}</span><button type="button" class="ph-go" data-go="news">See all ›</button><button type="button" class="ph-x" data-x="news" aria-label="Close">×</button></p>`:'';
   if(nq)parNewsShown(nq);
   const intro=DEV.parIntro===1?`<p class="ph-intro"><i class="heat-ic">${HEAT}</i><span><b>This is grown-up view: the same app without the chase. Switch back ${switchWhere()}.</b> Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span><button type="button" class="ph-x" data-x="intro" aria-label="Close">×</button></p>`:'';
-  // ---- Coming up (VIEW-32, VIEW-33): the next meet, the birthday, then the to-dos ----
+  // ---- Coming up (VIEW-32, VIEW-39): the next meet, the birthday, then the to-dos ----
   const m=upcomingMeets()[0];let meet='';
   if(m){const d=Math.round((m.t-T)/DAY),wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()];
     meet=`<a class="ph-meet" href="#meets"><span class="ph-when">${esc(`${wd} ${shortDate(m.t)} · ${d<=0?'today':d===1?'tomorrow':`in ${d} days`}`)}</span><b>${esc(m.meet)}</b><span>${[m.type,m.start,m.home===true?'home':m.home===false?'away':''].filter(Boolean).map(esc).join(' · ')}</span></a>`}

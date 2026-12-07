@@ -384,7 +384,7 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .ab-team svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ab-team:hover{background:rgba(255,255,255,.22)}.ab-team[aria-current]{background:#ffd166;color:#06090f}
 .ab-team:focus-visible{outline:3px solid #fff;outline-offset:2px}
-body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* TEAM-19: icon only with 2+ swimmers (computer sidebar) */
+body.multi .ab-sync{padding:5px 8px}body.multi .ab-sync span{display:none}   /* SYNC-24: icon only with 2+ swimmers (computer sidebar) */
 @media(max-width:1023px){.ab-sync{display:none}}   /* SYNC-24: on phones and tablets Sync lives in Settings, Home's strip and the view menu */
 .ab-set .ab-dot{top:-1px;right:-1px}
 /* SYNC-24: Home's sync strip, full width under the app bar (a rounded bar on a computer) */

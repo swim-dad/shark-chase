@@ -253,7 +253,7 @@ function meetNotice(){MEETQ=meetDue();$('home-meet').hidden=!MEETQ;if(!MEETQ)ret
 $('home-meet-go').addEventListener('click',()=>{if(!MEETQ)return;useMeet(MEETQ);location.hash='add'});
 $('home-meet-x').addEventListener('click',()=>{if(!MEETQ)return;const id='meet:'+MEETQ.id;commit(()=>{S.dismissed=[...(S.dismissed||[]),id]},'Hidden. You can still add times from the Add tab.',true)});
 // only one notice on Home at a time, most important first
-const NOTICES=['home-news','home-bk','home-chk','home-bday'];   // HOME-21 (the sync reminder is its own strip, SYNC-24) (new GOATs and the meet prompt live in the hero now)
+const NOTICES=['home-news','home-bk','home-chk','home-bday'];   // HOME-28 (new GOATs and the meet prompt live in the hero; the sync reminder is its own strip, SYNC-24)
 function oneNotice(){let shown=false;NOTICES.forEach(id=>{if(!$(id).hidden){if(shown)$(id).hidden=true;shown=true}})}
 
 // ----- Add form: one-tap meets (scheduled ones from the last 10 days and the next 2) and usual events -----

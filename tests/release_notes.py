@@ -1,6 +1,6 @@
 """Versions and release notes (REL-01–19): the version in More and on Sync, the What's new list, the Home card
 (new phones start caught up, existing phones see it, one combined card after skipped versions, 7 days, ×),
-its place in the one-notice order (HOME-21), the big-update page with Try it / Later / Let's go, sync files
+its place in the one-notice order (HOME-28), the big-update page with Try it / Later / Let's go, sync files
 carrying the version and refusing a newer format, and the "New version ready" bar."""
 import os,sys,json,re,threading,functools,http.server;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
@@ -83,7 +83,7 @@ with sync_playwright() as p:
     pg.click('#home-news .nw-all');pg.wait_for_timeout(400)
     check('See all opens the list and marks it read',pg.evaluate('location.hash')=='#news' and news(pg)['seen']==39)
 
-    # HOME-21 / REL-20: a new GOAT is a hero slide (HOME-16), so the What's new card no longer waits for it
+    # HOME-28 / REL-20: a new GOAT is a hero slide (HOME-16), so the What's new card no longer waits for it
     pg.goto(u);pg.evaluate("s=>localStorage.setItem('sharkchase.v1',s)",json.dumps(seed));pg.evaluate(f"localStorage.setItem('{NK}',JSON.stringify({{seen:36}}))")
     pg.evaluate("localStorage.removeItem('sharkchase.goats')");pg.goto(u+'#home');pg.reload();pg.wait_for_timeout(700)
     if 'GOAT' in (pg.text_content('#hero-stk') or ''):
