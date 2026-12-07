@@ -24,6 +24,11 @@ on top of anything that merged meanwhile and set the date to the merge day.
 ## 64 · 2026-12-07 · silent
 - The Add tab and its screen read "Add times" (NAV-07); the sidebar's Settings gear shows its spokes again.
 
+## 63 · 2026-12-07 · normal
+- App: Grown-up view has a new Home: Coming up, Last meet and This season's goals, each with a big heading.
+- App: Every goal shows what it is with a colored tag: a USA standard like BB, Sectionals, your own cuts or a time you picked.
+- Grown-up Home rebuilt (VIEW-32–36): to-dos open under the next meet, cuts made in Last meet, goals closest first with kind tags.
+
 ## 62 · 2026-12-07 · silent
 - Beast mode is a soft glow plus drawn wisps instead of a slow filter, so beast pages and results open straight away (LOOK-16).
 

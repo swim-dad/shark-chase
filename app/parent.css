@@ -15,23 +15,18 @@ body.multi[data-view=parent] .ab-par{padding:1px 3px}body.multi[data-view=parent
   body[data-view=parent] .ab-par{font-size:12px;padding:1px 8px 1px 2px}body[data-view=parent] .ab-par .heat-ic svg{width:22px;height:22px}}
 .heat-ic{flex:none;display:inline-block;font-style:normal;line-height:0;vertical-align:middle}
 .heat-ic svg{width:22px;height:22px}
-/* parent Home replaces everything else on Home (VIEW-09) */
+/* parent Home replaces everything else on Home (VIEW-32) */
 body[data-view=parent] #v-home>:not(#par-home):not(h2):not(#h-birth){display:none!important}
 body[data-view=parent] #v-event #e-seg,body[data-view=parent] #v-event #e-chase,body[data-view=parent] #v-event #e-bridge{display:none!important}
 body[data-view=parent] #v-event #e-chart{display:block!important}
 .ph-cols{display:block}
 .ph-card{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 14px}
 .ph-h{font:700 13px/1.2 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 8px}
-details.ph-card>summary.ph-h{cursor:pointer;margin:0;list-style:none;font-size:15px;color:var(--deep);text-transform:none;letter-spacing:0}
-details.ph-card>summary::-webkit-details-marker{display:none}
-details.ph-card[open]>summary{margin-bottom:8px}
 #ph-str-in .panel{background:var(--bg);margin:10px 0}
 .ph-sub{margin:-4px 0 6px;font-size:14px;color:var(--mute)}
 .ph-todo,.ph-swims{list-style:none;margin:0;padding:0}
 .ph-todo li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.3}
 .ph-todo li:first-child{border-top:0;padding-top:2px}
-.ph-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#f08a24}
-.ph-f-pr .ph-dot{background:var(--blue,#0a4f8f)}   /* progress: blue, To do: orange (VIEW-30) */
 .ph-tx{flex:1;min-width:0}
 .ph-go{flex:none;font:600 15px Barlow,sans-serif;color:var(--blue,#0a4f8f);background:none;border:0;padding:8px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
 .ph-x{flex:none;font:600 20px/1 Barlow,sans-serif;color:var(--mute);background:none;border:0;min-width:36px;min-height:44px;cursor:pointer}
@@ -40,8 +35,6 @@ details.ph-card[open]>summary{margin-bottom:8px}
 .ph-intro b{display:block;margin-bottom:3px;font-size:15px}
 .ph-intro .heat-ic svg{width:40px;height:40px}
 .ph-intro .ph-x{color:#06090f;margin-left:auto}
-.ph-meet a{display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}
-.ph-meet b{font-size:17px}.ph-meet span{font-size:14px;color:var(--mute)}
 .ph-swims li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:15px}
 .ph-swims li:first-child a{border-top:0}
 .ps-t{font-variant-numeric:tabular-nums;text-align:right}
@@ -63,9 +56,9 @@ details.ph-card[open]>summary{margin-bottom:8px}
 .ph-tab .gap{color:light-dark(#b4570a,#ffb066);font-weight:600}
 .ok{color:light-dark(#16703d,#7fd8a4);font-weight:700}
 .ph-foot{margin:8px 0 0;font-size:13px;color:var(--mute)}
-/* VIEW-24: two columns on a computer */
+/* VIEW-36: two columns on a computer */
 @media(min-width:1024px){body[data-view=parent] .views:has(#par-home:not([hidden])){max-width:1080px}
-  .ph-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+  .ph-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
   .ph-tab{font-size:15px}}
 /* VIEW-05/23: the switch at the top of More */
 .mv-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -106,20 +99,59 @@ body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data
 .su-addsw{margin:0 0 6px}
 #setup.gu #su-note{margin:18px 0 14px}
 
-/* To do and <name>'s progress: big buttons with a count, closed until tapped (VIEW-31); What's new line (VIEW-30) */
-.ph-fold{padding:0}
-.ph-fold>summary,.ph-f-none{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 18px;margin:0;cursor:pointer;list-style:none;font:700 22px/1.2 Barlow,sans-serif;color:var(--ink)}
-.ph-fold>summary::-webkit-details-marker{display:none}
-.ph-fn{flex:1}
-.ph-cnt{min-width:34px;height:34px;padding:0 10px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;font:700 20px/1 Barlow,sans-serif;color:#fff;background:#d9700f}
-.ph-f-pr .ph-cnt{background:var(--blue)}
-.ph-chev{font-style:normal;font-size:28px;color:var(--mute);transition:transform .15s}
-.ph-fold[open] .ph-chev{transform:rotate(90deg)}
-.ph-fold[open]>summary{border-bottom:1px solid var(--line)}
-.ph-fold .ph-todo{padding:4px 18px 10px}
-.ph-fold .ph-todo li{font-size:17px}
-.ph-f-none{cursor:default}
-.ph-fz{font:500 17px Barlow,sans-serif;color:var(--mute)}
 .ph-wn{display:flex;align-items:center;gap:8px;margin:4px 0 14px;padding:4px 4px 4px 16px;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:1.35;color:var(--mute)}
 .ph-wn>span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ph-wn b{color:var(--ink)}
+
+/* Grown-up Home in three parts: Coming up, Last meet, This season's goals (VIEW-32–35) */
+.ph-part{margin:0 0 26px}
+.ph-sh{font:700 30px/1.1 'Barlow Condensed',Barlow,sans-serif;color:light-dark(var(--deep),#9cc4ff);margin:0 0 4px}
+.ph-part>.ph-sub{margin:0 0 10px;font-size:16px}
+.ph-up{background:var(--card);border-radius:16px;padding:16px 14px 14px}
+.ph-up .ph-sh{margin-bottom:12px}
+.ph-meet{display:flex;flex-direction:column;gap:1px;background:var(--bg);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;box-shadow:0 1px 0 var(--line)}
+.ph-when{font-size:14px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.02em}
+.ph-meet b{font-size:20px}.ph-meet>span:last-child{font-size:15px;color:var(--mute)}
+.ph-nomeet b{font-size:17px}
+.ph-bday{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:15px;line-height:1.35;box-shadow:0 1px 0 var(--line)}
+.ph-tdh{margin:18px 0 8px;font-size:17px}.ph-tdh span{font-weight:500;color:var(--mute)}
+.ph-up .ph-todo{background:var(--bg);border-radius:12px;box-shadow:0 1px 0 var(--line)}
+.ph-up .ph-todo li{padding:10px 12px;font-size:17px;gap:10px;flex-wrap:wrap}
+.ph-up .ph-todo li:first-child{padding-top:10px}
+.ph-box{flex:none;width:18px;height:18px;border:2px solid light-dark(#b4570a,#ffb066);border-radius:5px}
+.ph-up .ph-go{background:light-dark(#b4570a,#ffb066);color:light-dark(#fff,#1a0c00);border-radius:10px;padding:0 14px;min-height:44px;font-weight:700}
+.ph-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ph-chips span{background:var(--card);border-radius:999px;padding:5px 12px;font-size:15px;font-weight:600}
+.ph-chips span.good,.ph-made{background:light-dark(#e3f5ea,#123222);color:light-dark(#145c2e,#7fd8a4)}
+#ph-last .ph-swims{border:1px solid var(--line);border-radius:14px;padding:0 14px}
+#ph-last .ph-swims li a{font-size:17px;padding:11px 0}
+.ph-made{display:flex;align-items:flex-start;gap:8px;border-radius:14px;padding:10px 4px 10px 14px;margin:14px 0 0}
+.ph-made p{flex:1;margin:0;font-size:16px;line-height:1.35}.ph-made span{display:block;color:var(--ink)}
+.ph-made .ph-x{min-height:32px}
+/* the kind of goal (VIEW-35): blue USA, purple Sectionals / state, teal your own cuts, grey own time */
+.pk{font-style:normal;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.pk-usa{background:light-dark(#dbe9f6,#14304f);color:light-dark(#0a4f8f,#9cc4ff)}
+.pk-sect{background:light-dark(#ece4f8,#2e1d4a);color:light-dark(#5b2d9c,#cdb2f5)}
+.pk-club{background:light-dark(#d9f1ee,#0f3631);color:light-dark(#0d6b60,#7fd8cb)}
+.pk-own{background:light-dark(#eceff2,#24313d);color:light-dark(#3d4b57,#c6d2dc)}
+.ph-key{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.ph-key .pk{font-size:14px}
+.ph-gl{list-style:none;margin:0;padding:0}
+.ph-g{display:block;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.ph-gl li:first-child .ph-g{border-top:0}
+.pg-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pg-ev{font-size:17px}
+.pg-gap{margin-left:auto;font-size:15px;color:light-dark(#b4570a,#ffb066);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ph-g .gbar{display:block;height:8px;margin:8px 0 6px}.ph-g .gbar i{background:var(--blue)}
+.pg-bot{display:flex;gap:8px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.pg-bot>span:first-child{flex:1}.pg-bot b{color:var(--ink)}
+.pg-best{margin-left:auto;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ph-nog{margin-top:8px;background:var(--card);border-radius:12px}
+.ph-nog summary{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:44px;cursor:pointer;list-style:none;font-size:16px}
+.ph-nog summary::-webkit-details-marker{display:none}
+.ph-nog summary>span{flex:1}.ph-nog small{display:block;font-size:14px;color:var(--mute)}
+.ph-chev{font-style:normal;font-size:24px;color:var(--mute);transition:transform .15s}.ph-nog[open] .ph-chev{transform:rotate(90deg)}
+.ph-nog ul{list-style:none;margin:0;padding:0 14px}
+.ph-nog li a{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-size:15px;font-variant-numeric:tabular-nums}
+.ph-nog li a span{flex:1;color:var(--mute)}
+.ph-nog>.ph-go{margin:0 0 4px 10px}
+.ph-str{margin-top:14px}
+.ph-str>summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;color:var(--blue);min-height:44px;display:flex;align-items:center}
+.ph-str>summary::-webkit-details-marker{display:none}
