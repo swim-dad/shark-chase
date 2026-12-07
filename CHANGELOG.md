@@ -27,6 +27,10 @@ on top of anything that merged meanwhile and set the date to the merge day.
 - App: Got more than one swimmer? Tap the name at the top to switch, or open Swimmers to see everyone.
 - NAV-05, NAV-06, TEAM-17, TEAM-18: Swimmers tab holds details and Shark times; the chip opens a switch menu.
 
+## 49 · 2026-12-07 · normal
+- App: Grown-up view: Home now has two big buttons, To do and your swimmer's progress (cuts made, new bests, moving up an age group), each with a count. Tap one to see the list.
+- Grown-up Home: To do and <name>'s progress as big collapsed buttons with counts (VIEW-30, VIEW-31, replaces VIEW-11); What's new is a small line at the bottom (VIEW-13).
+
 ## 50 · 2026-12-07 · silent
 - Ledger: CJ confirmed SETUP-10, TEAM-16, SYNC-19, SYNC-20 and ADD-08.
 
