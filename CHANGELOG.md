@@ -21,8 +21,31 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
-## 45 · 2026-12-06 · silent
+## 45 · 2026-12-07 · silent
 - Security build: fonts inside the app, no Google Fonts (TECH-11); page rule (CSP) with its test (SEC-08); actions and Playwright pinned, monthly Dependabot (SEC-07); word check for real names (SEC-12).
+
+## 50 · 2026-12-07 · silent
+- Ledger: CJ confirmed SETUP-10, TEAM-16, SYNC-19, SYNC-20 and ADD-08.
+
+## 48 · 2026-12-07 · normal
+- App: Got a whole meet's results? Paste them in Add: names are matched to the swimmers on this phone, you check them, and every swim lands in the right swimmer.
+- App: New names from the results can be added as swimmers. Fill in their birth month afterwards for USA cuts.
+- App: The sample swimmer Nitro now has two teammates, Jet and Blaze, so you can try the Team screen.
+- Several swimmers, stage 3: paste team results (ADD-07, ADD-08), sample team (SAMPLE-06), setup's note finished (SETUP-09).
+
+## 47 · 2026-12-07 · normal
+- App: When the same swim or goal changed on two phones, you now choose which to keep. Got files from several phones? Check them all at once.
+- App: Several swimmers on this phone? Pick who goes in the file you send. Loaded the wrong file? Undo last load is on the Sync screen.
+- App: Open Shark Chase online on every phone so they all have this version. Older copies can't read the new files.
+- Several swimmers, stage 2: sync format 3 (several swimmers per file, what each phone has received, pick records), several files checked at once, the review on a phone (list) and a computer (grid), majority picks, calls that travel, Send picks swimmers and phones, who's behind per phone, Undo last load, 5+ removals ask (SYNC-07–20, MORE-06).
+
+## 46 · 2026-12-06 · silent
+- ESLint on the built app in every PR check (TECH-14); sessions run /code-review before a PR; SECURITY.md ticks (SEC-05, SEC-13 live). No app changes.
+
+## 44 · 2026-12-06 · normal
+- App: Grown-up view: Team now compares your swimmers, across all events or one event at a time.
+- App: Setting up as a grown-up? Add all your swimmers at once.
+- Team comparisons (TEAM-07, TEAM-08, TEAM-16): All events and one-event tables, closest to own goal first, Fastest toggle; rows open that swimmer. Grown-up setup asks "Who's swimming?" with a card per swimmer and "For everyone" (SETUP-09, SETUP-10, TEAM-13). Fix: an event page crashed when the goal sat off the top of the times chart.
 
 ## 42 · 2026-12-06 · silent
 - Decisions: security (SEC-01–14, TECH-11–13, HOME-25, SYNC-17, SYNC-18, REL-21), SECURITY.md checklist, security rules in CLAUDE.md. No app changes.

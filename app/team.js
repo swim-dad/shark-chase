@@ -4,7 +4,7 @@
 // S.schedule always holds the team's whole list and moves to whoever is open; meetFor() hides the ones a swimmer skips.
 // What this phone remembers per swimmer (sharkchase.goats) moves with them too (TEAM-14).
 const OKEY='sharkchase.others',TKEY='sharkchase.team';
-const newSid=()=>'s'+Math.random().toString(36).slice(2,10);
+const newSid=()=>'s'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('');   // permanent swimmer id (SYNC-07)
 const TCOL=['#ffd166','#9fd3f2','#c9e7b8','#f4c7d9','#d9c9f2','#f7b98b','#a8e0d4','#e3d39c'];   // TEAM-11: given out in order
 function othersGet(){if(PREVIEW)return{};try{return JSON.parse(localStorage.getItem(OKEY))||{}}catch(x){return{}}}
 function othersSave(o){if(PREVIEW)return true;try{Object.keys(o).length?localStorage.setItem(OKEY,JSON.stringify(o)):localStorage.removeItem(OKEY);return true}catch(x){return false}}
@@ -41,8 +41,7 @@ function newSwimmer(name,birth,sex){const p=P();
     sharks:(p.sharks||[]).map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString(),u:Date.now()},
     rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0}}
 function addSwimmer(doc,meets){const o=othersGet();o[doc.sid]=doc;if(!othersSave(o))return false;
-  const t=teamGet();t.order=[...(t.order||[]).filter(x=>x!==doc.sid),doc.sid];t.col=t.col||{};if(t.col[doc.sid]==null){t.col[doc.sid]=t.next||0;t.next=(t.next||0)+1}
-  if(t.removed)delete t.removed[doc.sid];teamSave(t);
+  tmEnroll(doc);
   if(meets&&meets.length){const have=new Set((S.schedule||[]).map(m=>m.id)),add=meets.filter(m=>m&&m.id&&!have.has(m.id)).map(m=>({...m,who:[doc.sid]}));
     if(add.length){S.schedule=[...(S.schedule||[]),...add];persist()}}
   return switchTo(doc.sid,'home')}
@@ -58,15 +57,7 @@ function renameSid(from,to){if(!from||!to||from===to)return;const t=teamGet();
   if(S.sid===from){S.sid=to;persist()}else{const o=othersGet();if(o[from]){o[to]={...o[from],sid:to};delete o[from];othersSave(o)}}
   t.order=(t.order||[]).map(x=>x===from?to:x);if(t.col&&t.col[from]!=null){t.col[to]=t.col[from];delete t.col[from]}teamSave(t);
   (S.schedule||[]).forEach(m=>{if(m.who)m.who=m.who.map(x=>x===from?to:x)});persist()}
-// which swimmer an incoming file is for (SYNC-07/08). Returns '' to merge into the open swimmer (after switching), or why not.
-function routeIncoming(inc){const p=inc&&inc.profile,fsid=inc&&inc.sid;if(!p||!p.name)return'';   // an old race list: into the open swimmer
-  const r=roster(),same=x=>x.p.birth===p.birth&&String(x.p.name||'').trim().toLowerCase()===String(p.name).trim().toLowerCase();
-  let hit=fsid&&r.find(x=>x.sid===fsid);
-  if(!hit&&fsid&&(teamGet().removed||{})[fsid])return`Skipped ${p.name} (removed from this phone). To add ${p.name} back, open Team, tap Add a swimmer, then From a file.`;
-  if(!hit){const m=r.filter(same);if(m.length===1)hit=m[0];else if(r.length===1&&(!fsid||r[0].p.birth===p.birth))hit=r[0]}
-  if(!hit)return`This file is for ${p.name}, who isn't on this phone, so nothing was loaded. To add ${p.name}, open Team, tap Add a swimmer, then From a file.`;
-  if(fsid&&fsid!==hit.sid&&fsid<hit.sid){renameSid(hit.sid,fsid);hit={...hit,sid:fsid}}
-  if(hit.sid!==S.sid)switchTo(hit.sid);return''}
+// which swimmer an incoming file is for: matchSw() in review.js (SYNC-07/08)
 
 // ----- header chip (TEAM-05) and icon-only Sync (TEAM-06, SYNC-16) -----
 function teamUI(){const m=multi();document.body.classList.toggle('multi',m);$('ab-team').hidden=!m;$('m-who').hidden=m;
@@ -89,9 +80,9 @@ function renderTeam(){const r=roster(),t=teamGet(),full=DEV.access==='full';
   $('h-team').textContent=r.length>1&&t.name?t.name:'Team';
   $('tm-sub').textContent=r.length>1?`${r.length} swimmers · tap one to switch`:W('Add a brother, sister or teammate. Each swimmer has their own races, goals and sharks; you switch between them with a tap.','Add a brother, sister or teammate. Each swimmer has their own races and goals; you switch between them with a tap.');
   $('tm-note').hidden=r.length<6;
-  $('tm-list').innerHTML=r.map(x=>{const a=ageAt(x.p.birth,T);return`<div class="tm-row${x.open?' open':''}"><button type="button" class="tm-b" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span class="tm-m"><b>${esc(x.p.name)}</b><span>${a} · ${agFor(a)} ${esc(x.p.sex)} · ${x.rows} swim${x.rows===1?'':'s'}</span></span><span class="tm-go">${x.open?'Open now':'›'}</span></button>${TMDEL&&full&&r.length>1?`<button type="button" class="tm-x" data-sid="${esc(x.sid)}">Remove</button>`:''}</div>`}).join('');
+  $('tm-list').innerHTML=r.map(x=>{const a=ageAt(x.p.birth,T);return`<div class="tm-row${x.open?' open':''}"><button type="button" class="tm-b" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span class="tm-m"><b>${esc(x.p.name)}</b><span>${x.p.bguess?'Add birth month for USA cuts':`${a} · ${agFor(a)} ${esc(x.p.sex)}`} · ${x.rows} swim${x.rows===1?'':'s'}</span></span><span class="tm-go">${x.open?'Open now':'›'}</span></button>${TMDEL&&full&&r.length>1?`<button type="button" class="tm-x" data-sid="${esc(x.sid)}">Remove</button>`:''}</div>`}).join('');
   $('tm-open').hidden=TMOPEN||!full;$('tm-form').hidden=!TMOPEN||!full;$('tm-del').hidden=!full||r.length<2;$('tm-del').textContent=TMDEL?'Done removing':'Remove a swimmer from this phone…';
-  $('tm-delhint').hidden=!TMDEL}
+  $('tm-delhint').hidden=!TMDEL;renderTeamCmp()}
 function tmForm(open,tab){TMOPEN=open;['e-tm','e-tmfile'].forEach(id=>$(id).textContent='');renderTeam();if(!open){$('tm-open').focus();return}
   tmTab(tab||'new');$('tm-fh').focus()}
 function tmTab(tab){const nw=tab==='new';$('tm-t1').setAttribute('aria-selected',nw);$('tm-t2').setAttribute('aria-selected',!nw);$('tm-p1').hidden=!nw;$('tm-p2').hidden=nw;
@@ -116,13 +107,58 @@ $('tm-add').addEventListener('click',()=>{const name=$('tm-name').value.trim(),m
   toast(W(`Added ${name}. Add some times and the shark chase starts.`,`Added ${name}. Add some times to get started.`))});
 // SYNC-08: the only way a file brings a new swimmer onto a phone that already has one
 $('tm-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';$('e-tmfile').textContent='';if(!f)return;
-  try{const s=JSON.parse(await f.text());if(Number(s.v)>FORMAT)throw new Error('newer');
-    if(!s||!s.profile||!s.profile.name||!/^\d{4}-\d{2}$/.test(s.profile.birth||''))throw new Error();
-    const r=roster(),dup=r.find(x=>(s.sid&&x.sid===s.sid)||(x.p.birth===s.profile.birth&&x.p.name.trim().toLowerCase()===s.profile.name.trim().toLowerCase()));
-    if(dup){$('e-tmfile').textContent=`${dup.p.name} is already on this phone. To load their changes, open Sync.`;return}
-    if(s.from&&s.from.id&&s.from.id!==DEV.id){DEV.peers[s.from.id]={name:s.from.name||'Another phone',got:s.sent||Date.now(),mergedAt:Date.now(),ver:s.ver||0};saveDev()}
-    const doc={v:1,sid:s.sid||newSid(),profile:s.profile,rows:Array.isArray(s.rows)?s.rows:[],goals:Array.isArray(s.goals)?s.goals:[],dismissed:Array.isArray(s.dismissed)?s.dismissed:[],tomb:s.tomb||{},lastBackup:null,dirty:0};
-    if(!addSwimmer(doc,Array.isArray(s.schedule)?s.schedule:[]))throw new Error();TMOPEN=false;toast(`Added ${doc.profile.name} with ${doc.rows.length} swim${doc.rows.length===1?'':'s'}.`)}
+  try{const F=normFile(JSON.parse(await f.text()),f.name),sw=F.swimmers.filter(x=>x.profile&&x.profile.name&&/^\d{4}-\d{2}$/.test(x.profile.birth||''));if(!sw.length)throw new Error();
+    const r=roster(),isHere=x=>r.find(y=>(x.sid&&y.sid===x.sid)||(y.p.birth===x.profile.birth&&y.p.name.trim().toLowerCase()===x.profile.name.trim().toLowerCase()));
+    const add=sw.filter(x=>!isHere(x));
+    if(!add.length){$('e-tmfile').textContent=`${andList(sw.map(x=>isHere(x).p.name))} ${sw.length>1?'are':'is'} already on this phone. To load their changes, open Sync.`;return}
+    if(F.dev&&F.dev!==DEV.id){const p=DEV.peers[F.dev]||{};DEV.peers[F.dev]={...p,name:F.who||'Another phone',got:Math.max(p.got||0,F.sent||Date.now()),mergedAt:Date.now(),ver:F.ver||0,ack:F.got&&F.got[DEV.id]?+F.got[DEV.id]:(p.ack||0),sids:sw.map(x=>x.sid).filter(Boolean)};saveDev()}
+    // SYNC-08: the only way a file brings new swimmers onto a phone that already has one; each comes with their meets
+    add.forEach(x=>{const doc={v:1,sid:x.sid||newSid(),profile:x.profile,rows:x.rows,goals:x.goals,dismissed:x.dismissed,tomb:x.tomb,pdel:x.pdel,lastBackup:null,dirty:0};
+      if(!addSwimmer(doc,F.schedule.filter(m=>!m.who||m.who.includes(x.sid))))throw new Error()});
+    TMOPEN=false;const n=add.reduce((k,x)=>k+x.rows.length,0);toast(`Added ${andList(add.map(x=>x.profile.name))} with ${n} swim${n===1?'':'s'}.`)}
   catch(x){$('e-tmfile').textContent=x&&x.message==='newer'?NEWER_MSG:'That file isn’t a Shark Chase backup or changes file.'}});
 $('a-who').addEventListener('change',()=>{const sid=$('a-who').value;if(switchTo(sid,'add'))toast(`Adding times for ${P().name}.`)});
 $('m-team').addEventListener('change',()=>{const t=teamGet();t.name=$('m-team').value.trim().slice(0,40);teamSave(t);toast(t.name?`Team name saved: ${t.name}.`:'Team name cleared.')});
+
+// ----- grown-up Team: plain stats across the team (TEAM-07, TEAM-08) -----
+// Every number is worked out the same way as that swimmer's own grown-up Home (VIEW-10): S is pointed at each swimmer
+// in turn (read only, nothing saved) so target(), statusOf() and sharkNow() see their profile and goals.
+let TMEV='',TMSORT='close';
+function teamStats(){const keep=S,o=othersGet(),out=[];
+  try{roster().forEach(x=>{S=x.open?keep:{...o[x.sid],schedule:keep.schedule||[]};const rows=D(),cut=T-365*DAY,ev={};
+    evsWith(rows).forEach(e=>{const a=good(rows,e),l=latestOf(a);if(l.d.t<cut)return;const b=bestOf(a);ev[e]={b,l,x:statusOf(e,b),g:goalFor(e),sn:sharkNow(e)}});
+    const L=Object.entries(ev),withG=L.filter(([,v])=>v.g),open=k=>([,v])=>k(v)&&v.x.k!=='goat'&&v.x.k!=='none';
+    const pick=a=>a.reduce((m,c)=>!m||c[1].x.pct<m[1].x.pct?c:m,null);
+    const cl=pick(L.filter(open(v=>v.g)))||pick(L.filter(open(v=>!v.g)));
+    const ind=rows.filter(r=>!r.relay&&r.s!=null&&r.d),lt=ind.length?latestOf(ind):null;
+    out.push({sid:x.sid,col:x.col,open:x.open,name:P().name,age:ageNow(),ag:agNow(),sex:P().sex,ev,
+      goals:withG.length,made:withG.filter(([,v])=>v.x.k==='goat').length,
+      close:cl?{ev:cl[0],gap:cl[1].x.gap,pct:cl[1].x.pct,nog:!cl[1].g}:null,last:lt?{meet:lt.meet,t:lt.d.t}:null})})}
+  finally{S=keep}return out}
+const togo=(gap,pct)=>`${(Math.round(gap*100)/100).toFixed(2)}<small>${(Math.round(pct*10)/10).toFixed(1)}%</small>`;
+function renderTeamCmp(){const box=$('tm-cmp'),r=roster(),show=PAR()&&r.length>1;box.hidden=!show;$('v-team').classList.toggle('cmp',show);if(!show)return;
+  const st=teamStats(),evs=ORDER.filter(e=>st.some(s=>s.ev[e])).concat([...new Set(st.flatMap(s=>Object.keys(s.ev)))].filter(e=>!ORDER.includes(e)));
+  if(TMEV&&!evs.includes(TMEV))TMEV='';
+  $('tm-ev').innerHTML=`<option value="">All events</option>`+evs.map(e=>`<option${e===TMEV?' selected':''}>${esc(e)}</option>`).join('');
+  box.querySelector('.tm-sort').hidden=!TMEV;box.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===TMSORT));
+  const who=s=>`<th scope="row"><span class="tc-n">${tav(s.name,s.col)}<span>${esc(s.name)}<small>${s.age} · ${esc(s.sex)}</small></span></span></th>`;
+  let html;
+  if(!TMEV){const L=[...st].sort((a,b)=>(a.close?a.close.pct:1e9)-(b.close?b.close.pct:1e9));   // TEAM-08: closest to their own goal first
+    html=`<table class="ph-tab tc-tab"><thead><tr><th scope="col">Swimmer</th><th scope="col">Goals</th><th scope="col">Closest goal</th><th scope="col">Last meet</th></tr></thead><tbody>${L.map(s=>`<tr data-sid="${esc(s.sid)}">${who(s)}
+      <td class="n">${s.goals} set<small>${s.made} made</small></td>
+      <td class="n${s.close&&s.close.nog?' nogc':''}">${s.close?`${esc(s.close.ev)}<small>${(Math.round(s.close.gap*100)/100).toFixed(2)} to go${s.close.nog?' · no goal yet':''}</small>`:s.goals&&s.made===s.goals?'<span class="ok">✓ all made</span>':'—'}</td>
+      <td>${s.last?`${esc(s.last.meet||'—')}<small>${esc(shortDate(s.last.t))}</small>`:'No races yet'}</td></tr>`).join('')}</tbody></table>
+      <p class="ph-foot">Closest goal is each swimmer's own goal with the least to go, in %. Pick an event to compare times.</p>`}
+  else{const L=st.filter(s=>s.ev[TMEV]),out=st.length-L.length,v=s=>s.ev[TMEV];
+    L.sort(TMSORT==='fast'?(a,b)=>v(a).b.s-v(b).b.s:(a,b)=>(v(a).x.k==='none'?1e9:v(a).x.pct)-(v(b).x.k==='none'?1e9:v(b).x.pct));
+    html=`<table class="ph-tab tc-tab"><thead><tr><th scope="col">Swimmer</th><th scope="col">Best</th><th scope="col">Goal</th><th scope="col">To go</th><th scope="col">By</th></tr></thead><tbody>${L.map(s=>{const e=v(s),made=e.x.k==='goat';
+      return`<tr data-sid="${esc(s.sid)}" class="${e.g?'':'nog'}${made?' made':''}">${who(s)}<td class="n">${esc(fmt(e.b.s))}<small>last ${esc(shortDate(e.l.d.t))}</small></td>
+      <td class="n">${e.sn?`${esc(e.sn.t)}<small>${esc(srcName(e.sn.label))}${e.g?'':' · no goal yet'}</small>`:'—'}</td>
+      <td class="n">${e.x.k==='none'?'—':made?'<span class="ok">✓ made</span>':`<span class="gap">${togo(e.x.gap,e.x.pct)}</span>`}</td><td>${e.g&&e.g.by?esc(shortDate(Date.parse(e.g.by))):'—'}</td></tr>`}).join('')}</tbody></table>
+      <p class="ph-foot">${TMSORT==='fast'?'Fastest first.':'Closest to their own goal first, in %, so ages and boys and girls compare fairly.'}${out?` ${out} swimmer${out>1?'s haven’t':' hasn’t'} swum it in the last year.`:''}</p>`}
+  $('tm-tab').innerHTML=html}
+$('tm-ev').addEventListener('change',()=>{TMEV=$('tm-ev').value;renderTeamCmp()});
+$('tm-cmp').querySelector('.tm-sort').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;TMSORT=b.dataset.sort;renderTeamCmp()});
+// a row opens that swimmer: their event page for one event, else their Home
+$('tm-tab').addEventListener('click',e=>{const tr=e.target.closest('tr[data-sid]');if(!tr)return;const sid=tr.dataset.sid,ev=TMEV;
+  if(sid!==S.sid){switchTo(sid,'home');toast(`Now showing ${P().name}.`)}location.hash=ev?evHash(ev).slice(1):'home'});

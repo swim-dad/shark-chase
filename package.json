@@ -1,0 +1,10 @@
+{
+  "name": "shark-chase-tools",
+  "private": true,
+  "description": "Dev tools only (ESLint, TECH-14). Nothing here ships in the app.",
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "globals": "17.15.0"
+  }
+}

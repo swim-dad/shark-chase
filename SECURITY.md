@@ -21,20 +21,29 @@ Tick each box when it's done, so later sessions know what's in place.
 - [ ] **Settings** → **Developer settings** → **Personal access tokens**: delete old tokens.
 
 ### The new home: `swim-dad` organization (TECH-12)
-- [ ] Repo **Settings** → **Pages** → Source: **GitHub Actions**. Check https://swim-dad.github.io/shark-chase/ loads.
-- [ ] The Claude GitHub App is installed on the organization, with access to `shark-chase`.
+- [x] Repo **Settings** → **Pages** → Source: **GitHub Actions**. Check https://swim-dad.github.io/shark-chase/ loads.
+- [x] The Claude GitHub App is installed on the organization, with access to `shark-chase`.
 - [ ] Organization **Settings** → **Authentication security** → **Require two-factor authentication**.
 
 ### Protect `main` (SEC-05)
-- [ ] Repo **Settings** → **Rules** → **Rulesets** → **New branch ruleset**: name `main`, Enforcement **Active**,
+- [x] Repo **Settings** → **Rules** → **Rulesets** → **New branch ruleset**: name `main`, Enforcement **Active**,
   target the default branch, **no bypass list** (not even admins). Turn on: **Restrict deletions**, **Block force
   pushes**, **Require a pull request before merging** (0 approvals is fine), **Require status checks to pass** →
   add the build-and-test check from `pages.yml`.
+  - Also on: **Require code scanning results** (CodeQL, high or higher) and **Require conversation resolution**.
+    The required check is **`build`** (the job name in `pages.yml`).
 - In an emergency, set the ruleset to Disabled for a minute, then back to Active.
 
+### Other repo settings
+- [x] **Settings** → **General** → Pull Requests: squash merging only, **Automatically delete head branches** on.
+- [x] **Settings** → **General** → Features: **Wiki** off.
+- [x] **Settings** → **Code security** → **CodeQL analysis**: default setup, query suite **Extended** (runs on PRs and weekly).
+- [x] **Settings** → **Actions** → **General**: Workflow permissions **Read repository contents**; fork pull request
+  workflows **Require approval for all external contributors**. (Sessions can't read these; CJ confirmed.)
+
 ### Code security (SEC-12, SEC-13)
-- [ ] Repo **Settings** → **Code security** → turn on **Secret scanning** and **Push protection**.
-- [ ] Same page → **Private vulnerability reporting** → **Enable**.
+- [x] Repo **Settings** → **Code security** → turn on **Secret scanning** and **Push protection**.
+- [x] Same page → **Private vulnerability reporting** → **Enable**.
 - [ ] Word list: on your computer, in the repo folder, run `python3 tools/private_words.py`. Cross out common words,
   then repo **Settings** → **Secrets and variables** → **Actions** → **New repository secret**, name `PRIVATE_WORDS`,
   one word or phrase per line (`#` lines are ignored). Rerun it when `private/` gets something new (for example a file
@@ -56,6 +65,7 @@ Tick each box when it's done, so later sessions know what's in place.
 | Page rule (Content Security Policy) and its test | SEC-08 | built |
 | Deploy actions and Playwright pinned, monthly Dependabot PR | SEC-07 | built |
 | Word check on every PR and deploy | SEC-12 | built; needs your `PRIVATE_WORDS` secret |
+| ESLint on the built app on every PR | TECH-14 | live |
 | Undo after loading a file; ask before big deletes | SYNC-17, SYNC-18 | to build |
 | Ask the browser to keep data; install card | SEC-09, HOME-25 | to build |
 | "Only send this to your own family's phones" | SEC-10 | to build |
