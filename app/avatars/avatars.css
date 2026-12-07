@@ -1,11 +1,16 @@
 /* ---------- Beast mode avatars ---------- */
-.avpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.avpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .avcard{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .avcard[aria-checked=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep)}
 .avcard:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.avthumb{display:block;aspect-ratio:4/4.2;overflow:hidden;background:#0a4f8f}.avthumb svg{display:block;width:100%;height:auto;margin-top:-4%}
-.avtxt{display:block;padding:8px 10px 10px}.avtxt b{display:block;font:700 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}.avtxt span{font-size:14px;color:var(--mute)}
-.avcheck{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;font-style:normal;font-weight:700;display:none;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.avthumb{display:block;aspect-ratio:1/1;overflow:hidden;background:#0a4f8f}.avthumb svg{display:block;width:100%;height:auto;margin-top:-8%}
+.avtxt{display:block;padding:6px 2px 7px;text-align:center}.avtxt b{display:block;font:700 italic 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.avthumb img{display:block;width:100%;height:auto;margin-top:-8%}
+.av-hint{margin:10px 0 0}
+#m-bpick{margin:10px 0 4px}.m-bown{margin-top:6px}.m-bown-h{margin:10px 0 4px;font-weight:700;font-size:14px}
+.m-bown-r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.av-meet{padding:4px 0;min-height:36px;font-weight:600}
+.av-best .av-type{background:#ffd166;color:#0b2a45}
+.avcheck{position:absolute;top:5px;right:5px;width:24px;height:24px;font-size:13px;border-radius:50%;background:var(--deep);color:#fff;font-style:normal;font-weight:700;display:none;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .avcard[aria-checked=true] .avcheck{display:flex}
 .avpage{position:fixed;inset:0;z-index:30;overflow-y:auto;background:#06121f;color:#fff;display:block}
 .avpage[hidden]{display:none}

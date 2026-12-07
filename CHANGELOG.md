@@ -26,6 +26,12 @@ on top of anything that merged meanwhile and set the date to the merge day.
 - App: Home now tells you when another device is missing your swims (tap Send), or when nothing has come in from one for a week (tap Get).
 - Sync leaves the phone app bar (SYNC-24): Home strip, dot on ⚙, Settings Sync card (SYNC-25), view menu item (SYNC-26); unsent swims left the notices (HOME-28) and grown-up To do (VIEW-39). The sidebar's Settings link gets the gear too.
 
+## 67 · 2026-12-07 · normal
+- App: Pick your beast once: tap one in the intro, or in Swimmers → Your beast, and it's your beast in every event.
+- App: Want a different beast for one event? Pick it right in the goal sheet, under the goal date.
+- App: Grizzly is now The Powerhouse and Honey The Fighter, and each beast shows the kind of race it's best for.
+- profile.beast and goal.bown (CHASE-14), names and best-for lines (CHASE-15), walkthrough pick (ONB-11), beast row in the sheet (GOAL-21).
+
 ## 66 · 2026-12-07 · silent
 - Settings button and the goal gear on Home's catch cards are now a toothed gear; the old circle-with-rays read as a sun.
 

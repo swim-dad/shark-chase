@@ -91,8 +91,18 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
 .bk-name{font:700 italic 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
 .bk-kind{font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd166}
 .bk-tag{font-size:13px;line-height:1.3;color:#c3d3e3;margin-top:3px}
-.bk-best{align-self:flex-start;margin-top:6px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.1);font:600 12px Barlow,sans-serif;color:#e8f1f8}
+.bk-best{align-self:flex-start;margin-top:6px;padding:3px 8px;border-radius:10px;line-height:1.3;background:rgba(255,255,255,.1);font:600 12px Barlow,sans-serif;color:#e8f1f8}
 .bk-go{margin-top:auto;padding-top:8px;font:700 14px Barlow,sans-serif;color:#ffd166}
+/* beast cards pick your beast (CHASE-14): the card is a pick button plus Meet it */
+.bk-sel{all:unset;box-sizing:border-box;display:flex;flex-direction:column;flex:1;cursor:pointer}
+.bk-sel:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+@media(hover:hover){.bk-beast:hover{border-color:#ffd166}}.bk-beast.on{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.5),0 5px 0 rgba(3,25,50,.45)}
+.bk-mine{align-self:flex-start;margin-top:8px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font:700 12px Barlow,sans-serif;color:#c3d3e3}
+.bk-beast.on .bk-mine{background:#ffd166;border-color:#ffd166;color:#0b2a45}
+.bk-beast .bk-go{margin:0;border:0;border-top:1px solid rgba(255,255,255,.14);background:none;text-align:left;padding:10px 12px;min-height:44px;cursor:pointer}
+.bk-beast .bk-go:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.onb-choose{width:100%;margin:4px 0 14px;background:#ffd166;color:#0b2a45;border:0;box-shadow:0 5px 0 rgba(0,0,0,.25)}.onb-choose[aria-pressed=true]{background:#e8f1f8}
+.av-best .av-type{background:#ffd166;color:#0b2a45}
 .bk-soon{border-style:dashed;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05);box-shadow:none;cursor:default}
 .bk-soon .bk-art{background:rgba(255,255,255,.04);border-bottom:3px dashed rgba(255,255,255,.2)}
 .bk-q{width:46%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px dashed rgba(255,255,255,.35);font:700 italic 56px/1 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.45)}

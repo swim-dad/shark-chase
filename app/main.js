@@ -295,8 +295,8 @@ $('g-save').addEventListener('click',()=>{const by=$('g-by').value;if(by&&Date.p
   const rows=D(),picks=[...$('g-rows').querySelectorAll('.sgr')].filter(r=>r.querySelector('input:checked')).map(r=>{const ev=r.dataset.ev,key=r.querySelector('select').value,o=sharkOpts(ev).find(x=>x.key===key);return o&&{ev,o}}).filter(Boolean);
   if(!picks.length){toast('Tick at least one event.');return}
   $('g-season').hidden=true;
-  commit(()=>{S.goals=S.goals||[];picks.forEach(({ev,o})=>{const old=goalFor(ev),rec=goalOf(ev);S.goals=S.goals.filter(g=>g.event!==ev);
-    S.goals.push({id:uid(),event:ev,shark:o.key,sharkLabel:o.label,target:o.t,by,start:fmt(bestOf(good(rows,ev)).s),focus:old?.focus||'',beast:beastFor(ev),beastPct:pctFor(ev),created:isoToday(),...(rec&&rec.dream?{dream:rec.dream}:{})})})},
+  commit(()=>{S.goals=S.goals||[];picks.forEach(({ev,o})=>{const old=goalFor(ev),rec=goalOf(ev),br=beastRec(ev);S.goals=S.goals.filter(g=>g.event!==ev);
+    S.goals.push({id:uid(),event:ev,shark:o.key,sharkLabel:o.label,target:o.t,by,start:fmt(bestOf(good(rows,ev)).s),focus:old?.focus||'',...br,beastPct:pctFor(ev),created:isoToday(),...(rec&&rec.dream?{dream:rec.dream}:{})})})},
     `Saved ${picks.length} goal${picks.length>1?'s':''}.${W(' Each one is a new shark to chase.','')}`,true);window.scrollTo(0,0)});
 
 // ----- Home hero: a big rotating message with the beast, shark or GOAT. Minimize per phone (DEV.heroMin).
@@ -488,12 +488,22 @@ function openEdit(id){const r=S.rows.find(x=>x.id===id);if(!r)return;EDIT=id;
 // ----- more -----
 function renderMore(){const p=P(),a=ageNow(),nb=nextBday(p.birth),na=ageAt(p.birth,nb);
   const facts=[['Name',p.name],['Age',`${a} (${agFor(a)} ${p.sex})`],['Next birthday',`Turns ${na} in ${MN[new Date(nb).getUTCMonth()]} ${new Date(nb).getUTCFullYear()}`],['Default goal',SHARKNAME(p.target,p)],['High school cuts',p.state==='ny'?'New York (NYSPHSAA)':p.state==='custom'&&p.customCuts?p.customCuts.label:'None']];
+  if(!PAR())facts.push(['Your beast',myBeast()?AV[myBeast()].name:'Not picked']);   // CHASE-14
   $('m-facts').innerHTML=facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   if(!$('m-ag').options.length){$('m-ag').innerHTML=['10 & under','11-12','13-14','15-16','17-18'].map(g=>`<option>${g}</option>`).join('');$('m-lv').innerHTML=LEVELS.map(l=>`<option>${l}</option>`).join('')}
   if(!$('m-ag').dataset.touched){$('m-ag').value=agNow();$('m-lv').value=/^(state|sect)$|^c:/.test(p.target)?'B':p.target}
   const lb=S.lastBackup?new Date(S.lastBackup):null;$('m-bkstat').textContent=lb?`Last backup: ${MN[lb.getMonth()]} ${lb.getDate()}, ${lb.getFullYear()}${S.dirty?` · ${S.dirty} change${S.dirty>1?'s':''} since`:' · up to date'}`:'No backup saved yet.';
   installUI();$('m-ver').textContent=verTxt(NOTES[0]);
-  renderStd()}
+  renderMyBeast();renderStd()}
+// ----- the swimmer's beast (CHASE-14): one beast for every event without its own; goals can pick another -----
+function setMyBeast(k){const p=S.profile;if(BEASTS.includes(k))p.beast=k;else delete p.beast;p.u=Date.now();persist();renderAll()}
+function renderMyBeast(){const mine=myBeast(),own=(S.goals||[]).map(g=>({ev:g.event,k:ownBeast(g)})).filter(o=>o.k&&o.k!==mine).sort((a,b)=>(ORDER.indexOf(a.ev)+1||99)-(ORDER.indexOf(b.ev)+1||99));
+  $('m-bnote').textContent=mine?`${AV[mine].name} is your beast in every event that doesn't have its own.`:'No beast picked yet, so 50s and 100s get the Grizzly and longer races get the Orca. Tap one to make it yours.';
+  $('m-bpick').innerHTML=BEASTS.map(k=>`<button type="button" class="avcard" data-mb="${k}" role="radio" aria-checked="${k===mine}"><span class="avthumb"><img src="${ART[k]}" alt=""></span><span class="avtxt"><b>${AV[k].name}</b></span><i class="avcheck" aria-hidden="true">✓</i></button>`).join('');
+  $('m-bmeet').textContent=`Meet ${AV[mine||'bear'].name} ›`;
+  $('m-bown').innerHTML=own.length?`<p class="m-bown-h">These events have their own beast</p>${own.map(o=>`<a class="m-bown-r" href="#event/${encodeURIComponent(o.ev)}"><span>${esc(o.ev)}</span><b>${AV[o.k].name}</b></a>`).join('')}<p class="fine tight">Change those on each event's goal.</p>`:''}
+$('m-bpick').addEventListener('click',e=>{const c=e.target.closest('[data-mb]');if(!c||DEV.access==='view')return;const k=c.dataset.mb;if(k===myBeast())return;setMyBeast(k);toast(`${AV[k].name} is your beast.`)});
+$('m-bmeet').addEventListener('click',()=>showAv(myBeast()||'bear',{cur:()=>myBeast(),pick:k=>{if(k!==myBeast())setMyBeast(k)},fe:'',ro:DEV.access==='view'}));
 function renderStd(){const p=P(),ag=$('m-ag').value,lv=$('m-lv').value,sc=p.state!=='none',se=!!sectCut('100 Free').t,mine=p.sharks||[];
   $('m-std-note').textContent=`USA Swimming ${lv} times for ${ag} ${p.sex}`+(sc?`, with ${p.state==='ny'?(se?'New York Sectionals (Division 1) and state cuts':'New York state cuts'):(p.customCuts?.label||'your state cuts')} where there is one`:'')+(mine.length?`, plus your own shark speeds`:'')+'.';
   const cols=[[`USA ${lv}`,ev=>usaCut(p.sex,ag,ev,lv)]];if(se)cols.push(['Sect.',ev=>sectCut(ev).t]);if(sc)cols.push(['State',ev=>stateCut(ev).t]);mine.forEach(c=>cols.push([c.label,ev=>c.cuts[ev]]));
