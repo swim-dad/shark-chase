@@ -20,7 +20,9 @@ function tpName(s){s=s.replace(/^\s*(?:\d{1,3}|-{1,3}|\*+)[.)]?\s+/,'');let m=s.
 function tpParse(text,meet,date){const out=[];let ev=null,sex=null,skip=false,started=false;
   String(text||'').split(/\r?\n/).map(l=>l.replace(/\t/g,' ').trim()).filter(Boolean).forEach(l=>{
     const tms=[...l.matchAll(TPTM)],em=l.match(TPEV),dm=l.match(TPDATE);
-    if(em&&!tms.length){started=true;skip=/relay/i.test(em[2]);ev=skip?null:normEvent(em[1]+' '+em[2]);
+    const head=/^#?\s*event\s+\d+/i.test(l);
+    if(head&&!em){started=true;ev=null;skip=true;return}   // diving and anything else that isn't a swim
+    if(em&&(!tms.length||head)){started=true;skip=/relay/i.test(em[2])||/^\d+\s*(m|meters?)\b/i.test(em[0])||/\b(lcm|scm|meters?)\b/i.test(l);ev=skip?null:normEvent(em[1]+' '+em[2]);
       sex=/\b(girls|women|female)\b/i.test(l)?'girls':/\b(boys|men|male)\b/i.test(l)?'boys':null;return}
     if(!tms.length){if(started)return;
       if(dm){date=normDate(dm[1]);const r=l.replace(dm[0],'').replace(/^[\s–-]+|[\s–-]+$/g,'').trim();if(r.length>3&&r.length<70&&!/page \d|meet manager/i.test(r))meet=r}
@@ -40,7 +42,7 @@ function tpMatch(people){const r=roster(),toks=x=>tpNorm(x.p.name).split(' ');
   // ADD-07: when the paste matches someone on the team, other names are probably other teams, so they start unticked
   const any=people.some(p=>p.how==='name'||p.how==='first');people.forEach(p=>{if(p.how==='new')p.to=any?'skip':'new'})}
 function teamRead(text,meet,date){TP=null;const rows=tpParse(text,meet,date),r=roster();if(!rows.length)return false;
-  const by=new Map();rows.forEach(x=>{const k=tpNorm(x.name);let p=by.get(k);if(!p)by.set(k,p={name:x.name,age:x.age,sex:x.sex,rows:[]});if(p.age==null)p.age=x.age;if(!p.sex)p.sex=x.sex;
+  const by=new Map();rows.forEach(x=>{const k=tpNorm(x.name)+'|'+(x.age||'');let p=by.get(k);if(!p)by.set(k,p={name:x.name,age:x.age,sex:x.sex,rows:[]});if(p.age==null)p.age=x.age;if(!p.sex)p.sex=x.sex;
     p.rows.push({event:x.event,time:x.time,on:null})});
   const people=[...by.values()],names=new Set(people.map(p=>tpNorm(p.name))),known=r.some(x=>names.has(tpNorm(x.p.name)));
   if(people.length<2&&!known)return false;
@@ -49,9 +51,9 @@ function teamRead(text,meet,date){TP=null;const rows=tpParse(text,meet,date),r=r
 // read the target swimmer's data with S pointed at them (like teamStats), never saving inside
 function tpWith(sid,fn){if(!sid||sid==='new'||sid==='skip'||sid===S.sid)return fn(sid===S.sid);const keep=S,o=othersGet();if(!o[sid])return fn(false);
   try{S={...o[sid],schedule:keep.schedule||[]};return fn(true)}finally{S=keep}}
-function tpCheck(){const date=normDate(TP.date);TP.people.forEach(p=>tpWith(p.to,have=>{const rows=have?D():[],fast={};
+function tpCheck(){const date=normDate(TP.date),have=new Set(roster().map(x=>x.sid));TP.people.forEach(p=>{if(p.to!=='new'&&p.to!=='skip'&&!have.has(p.to)){p.to='skip';p.how='set'}});TP.people.forEach(p=>tpWith(p.to,have=>{const rows=have?D():[],fast={};
   p.rows.forEach(q=>{const tm=raceTime(q.time);q.bad=!tm.ok||!isEvent(q.event);if(tm.ok)q.time=tm.t;
-    q.dup=!q.bad&&!!findDupe({event:q.event,time:q.time,date,id:''},rows);if(q.on==null||q.bad)q.on=!q.bad&&!q.dup;q.fl='';
+    q.dup=!q.bad&&(!!findDupe({event:q.event,time:q.time,date,id:''},rows)||p.rows.some(z=>z!==q&&z.event===q.event&&z.time===q.time&&p.rows.indexOf(z)<p.rows.indexOf(q)));if(q.on==null||q.bad)q.on=!q.bad&&!q.dup;q.fl='';
     const s=secs(q.time);if(q.on&&s!=null&&(!fast[q.event]||s<fast[q.event].s))fast[q.event]={q,s}});
   Object.entries(fast).forEach(([ev,{q,s}])=>{const b=bestOf(good(rows,ev)),t=have?target(ev):null,out=[];
     if(b&&s<b.s-.004)out.push(`<i class="tg tg-pb">New best · ${gapTxt(b.s-s)} faster</i>`);else if(!b)out.push('<i class="tg tg-first">First swim in this event</i>');
@@ -86,7 +88,7 @@ function tmEnroll(doc){const t=teamGet();t.order=[...(t.order||[]).filter(x=>x!=
 function tpAsDoc(doc,fn){const keep=S;try{S={...doc,rows:[...(doc.rows||[])],schedule:[]};fn();const out={...S};delete out.schedule;return out}finally{S=keep}}
 const tpAddTo=(doc,rows)=>tpAsDoc(doc,()=>{const b=snapCols();S.rows.push(...rows);stamp(b);S.dirty=(S.dirty||0)+1});
 const tpDrop=(doc,ids)=>tpAsDoc(doc,()=>{const b=snapCols();S.rows=S.rows.filter(r=>!ids.has(r.id));stamp(b)});
-function tpSave(){const date=normDate(TP.date),meet=String(TP.meet||'').trim();$('e-b').textContent='';
+function tpSave(){tpCheck();const date=normDate(TP.date),meet=String(TP.meet||'').trim();$('e-b').textContent='';
   if(!pdate(date)||!meet){$('e-b').textContent='Fill in the meet name and date above the swimmers.';$('b-rows').querySelector('.tp-h input').focus();return}
   const ages=TP.people.map(p=>p.age).filter(Boolean).sort((a,b)=>a-b),mid=ages.length?ages[ages.length>>1]:ageNow(),o=othersGet(),made=[],added=new Map();
   TP.people.forEach(p=>{if(p.to==='skip')return;const rows=p.rows.filter(q=>q.on&&!q.bad).map(q=>({id:uid(),date,event:q.event,meet,time:q.time,note:''}));if(!rows.length)return;

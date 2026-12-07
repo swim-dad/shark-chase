@@ -50,7 +50,7 @@ function sampleState(){
     {id:'smp-m6',date:txt(34),start:'4:30 PM',meet:'v. Eastport',type:'HS dual',where:'Home pool',home:true,url:''},
     {id:'smp-m7',date:txt(48),start:'',meet:'Club Champs Qualifier',type:'Club meet',where:'',home:false,url:''},
     {id:'smp-m8',date:range(66,68),start:'',meet:'Sectionals',type:'HS championship',where:'Central Aquatic Center',home:false,url:''}];
-  return{v:1,sid:'smp-nitro',sample:true,profile:{name:'Nitro',birth:`${by}-${String(bm).padStart(2,'0')}`,sex:'boys',state:'ny',customCuts:null,course:'SCY',target:'B',
+  return{v:1,sid:newSid(),sample:true,profile:{name:'Nitro',birth:`${by}-${String(bm).padStart(2,'0')}`,sex:'boys',state:'ny',customCuts:null,course:'SCY',target:'B',
       sharks:[{id:'club',label:'Club champs cuts',cuts:{'50 Free':'27.00','100 Free':'59.50','100 Back':'1:10.50','100 Fly':'1:12.00','200 IM':'2:30.00'}}],
       beastPct:3,created:new Date().toISOString(),u:Date.now()},
     rows,goals,schedule,dismissed:[],tomb:{},lastBackup:Date.now(),dirty:0}}
@@ -64,21 +64,21 @@ function sampleMates(){const DAY0=864e5,at=off=>new Date(T+off*DAY0);
     return{v:1,sid,sample:true,profile:{name,birth,sex,state:'ny',customCuts:null,course:'SCY',target:'B',sharks:[],beastPct:3,created:new Date().toISOString(),u:Date.now()},
       rows,goals:goals.map(([event,shark,sharkLabel,target,byOff,start,focus,beast])=>({id:`smp-${tag}-g-${event.replace(/\s+/g,'-')}`,event,shark,sharkLabel,target,by:iso(byOff),start,focus,beast,beastPct:3,created:iso(-30)})),
       dismissed:[],tomb:{},lastBackup:Date.now(),dirty:0}};
-  return[mk('smp-jet','j','Jet',born(11,2),'girls',[
+  return[mk(newSid(),'j','Jet',born(11,2),'girls',[
       [150,'Fall Classic','Club meet',[['50 Free','34.80'],['100 Free','1:16.40'],['50 Back','40.10']]],
       [90,'Fall Kickoff','Club meet',[['50 Free','33.60'],['100 Free','1:14.20'],['50 Back','39.20'],['100 IM','1:27.30']]],
       [62,'Harvest Invitational','Club meet',[['50 Free','32.90'],['50 Breast','44.80'],['100 IM','1:25.10']]],
       [40,'Thanksgiving Classic','Club meet',[['50 Free','32.10'],['100 Free','1:11.00'],['50 Back','38.20']]]],
-      [['50 Free','A','USA A','31.69',48,'32.90','Breakout before the flags','bear'],['100 Free','time','Your own time','1:10.00',48,'1:11.00','Strong last 25','bear']]),
-    mk('smp-blaze','b','Blaze',born(16,7),'boys',[
+      [['50 Free','BB','USA BB','31.69',48,'32.90','Breakout before the flags','bear'],['100 Free','time','Your own time','1:10.00',48,'1:11.00','Strong last 25','bear']]),
+    mk(newSid(),'b','Blaze',born(16,7),'boys',[
       [430,'Winter Open','Club meet',[['50 Free','24.60'],['100 Free','54.10'],['200 Free','1:59.40']]],
       [24,'v. Riverside','HS dual',[['50 Free','23.90'],['100 Free','52.80'],['100 Fly','58.90']]],
       [12,'v. Lakeview','HS dual',[['200 Free','1:55.60'],['100 Fly','58.10']]],
       [5,'Holiday Invitational','HS invitational',[['50 Free','23.40'],['100 Free','51.60'],['200 Free','1:53.20'],['100 Fly','57.40']]]],
-      [['100 Free','sect','NY Sectionals','49.89',68,'52.80','Hold the kick on the way home','bear'],['200 Free','time','Your own time','1:50.00',68,'1:55.60','Negative split','orca']])]}
+      [['100 Free','AA','USA AA','50.99',68,'52.80','Hold the kick on the way home','bear'],['200 Free','AAA','USA AAA','1:46.89',68,'1:55.60','Negative split','orca']])]}
 // Nitro, open, with his teammates on the phone (SAMPLE-06)
 function sampleLoad(){const s=sampleState(),mates=sampleMates();if(!save(s))return null;
-  const o={};mates.forEach(m=>o[m.sid]=m);othersSave(o);
+  const o={};mates.forEach(m=>o[m.sid]=m);if(!othersSave(o)){try{localStorage.removeItem(KEY)}catch(x){}return null}
   teamSave({order:[s.sid,...mates.map(m=>m.sid)],col:{[s.sid]:0,...Object.fromEntries(mates.map((m,i)=>[m.sid,i+1]))},next:mates.length+1});return s}
 // the New GOAT banner remembers what it showed; a fresh or reset sample starts over
 const goatsForget=()=>{try{localStorage.removeItem('sharkchase.goats')}catch(x){}};

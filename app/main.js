@@ -503,7 +503,7 @@ function renderStd(){const p=P(),ag=$('m-ag').value,lv=$('m-lv').value,sc=p.stat
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 const fileTag=()=>`${P().name.replace(/[^A-Za-z0-9]+/g,'-')}-${isoToday()}`;
 // ----- routing -----
-function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hidden=!P().bguess;meetsList();sideNext();teamUI();
+function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hidden=!P().bguess||DEV.access!=='full';meetsList();sideNext();teamUI();
   ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
 function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}if(v!=='event'&&v!=='home')stopPool();
   if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}

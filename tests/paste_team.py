@@ -89,6 +89,19 @@ with sync_playwright() as p:
             # nobody matches: everyone starts ticked as new
             seed(pg);paste(pg,HYTEK.replace('Smith, Sam','Brown, Lou').replace('Jones, Alex','Diaz, Ana'))
             check('no matches: all names start as new swimmers',pg.locator('.tpp select').evaluate_all("a=>a.every(s=>s.value==='new')"))
+            # diving, meters, a cut printed on the heading, and a swim pasted twice
+            seed(pg);paste(pg,HYTEK.replace('Event 4  Girls 50 Yard Freestyle','Event 4  Girls 50 Yard Freestyle   NYS: 27.39')+'''Event 6  Girls 1 mtr Diving
+  1 Jones, Alex              12 Shark Club                         98.45   16
+Event 7  Boys 100 Meter Freestyle
+  1 Smith, Sam               14 Shark Club               1:05.00      1:04.10
+Event 9  Boys 100 Yard Backstroke
+  1 Smith, Sam               14 Shark Club               1:06.00      1:05.20
+Event 9  Boys 100 Yard Backstroke
+  1 Smith, Sam               14 Shark Club               1:06.00      1:05.20
+''')
+            sam=person(pg,'Sam Smith').locator('.tpr');alex=person(pg,'Alex Jones').locator('.tpr')
+            check('diving and meter events left out; cut on the heading read as a heading',alex.count()==1 and '50 Free' in alex.inner_text() and sam.count()==3 and '1:04.10' not in person(pg,'Sam Smith').inner_text(),[alex.all_inner_texts(),sam.all_inner_texts()])
+            check('a swim pasted twice is ticked once',sam.nth(2).locator('input').is_checked()==False and 'Already here' in sam.nth(2).inner_text())
             # one swimmer's list keeps the usual review
             seed(pg);paste(pg,"50 Free   26.12   Winter Invitational   Jan 31, 2026\n100 Free  57.80  Winter Invitational  Jan 31, 2026")
             check('one-swimmer paste uses the usual review',pg.locator('.tpp').count()==0 and pg.locator('.pv').count()==2)
@@ -100,7 +113,7 @@ with sync_playwright() as p:
     pg.goto(URL);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(300)
     pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300);pg.click('#f-sample');pg.wait_for_timeout(1200)
     o=pg.evaluate(OTH);t=pg.evaluate(TM)
-    check('sample: Nitro opens first',pg.evaluate(V1)['profile']['name']=='Nitro' and t['order'][0]=='smp-nitro')
+    v=pg.evaluate(V1);check('sample: Nitro opens first',v['profile']['name']=='Nitro' and t['order'][0]==v['sid'] and len(t['order'])==3)
     check('sample: a girl and an older boy, lighter',sorted((d['profile']['name'],d['profile']['sex']) for d in o.values())==[('Blaze','boys'),('Jet','girls')] and all(len(d['rows'])<20 for d in o.values()))
     pg.goto(URL+'#team');pg.wait_for_timeout(400);check('sample: Team lists three',pg.locator('.tm-b').count()==3)
     pg.locator('.tm-b',has_text='Jet').click();pg.wait_for_timeout(500)
