@@ -104,7 +104,9 @@ with sync_playwright() as p:
     dv=pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.device'))")
     check('peers remember what they have',dv['peers']['dMom']['got']==T0+1000 and dv['peers']['dAlex']['ack']==T0)
     check('orange dot: phones are behind',pg.is_visible('#ab-dot'))
-    with pg.expect_download() as d:pg.click('#s-sendback')
+    pg.click('#s-sendback');pg.wait_for_timeout(200)
+    check('Send to … asks how (SYNC-31)',pg.is_visible('#sx-qr') and 'To Mom' in pg.text_content('#sx-sub'),pg.text_content('#sx-sub'))
+    with pg.expect_download() as d:pg.click('#sx-file')
     dadfile=json.loads(open(d.value.path()).read());fd=jf('dad.json',dadfile)
     check('after sending to both, nobody is behind',pg.is_hidden('#ab-dot') and pg.inner_text('#s-phones').count('has your changes')==2,pg.inner_text('#s-phones'))
     # Undo

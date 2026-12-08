@@ -234,7 +234,7 @@ function showResults(ids,before){if(!ids.length)return;if(PAR())return parResult
 $('res-ok').addEventListener('click',()=>$('res').close());
 $('res-goat').addEventListener('click',()=>{$('res').close();const g=RESGOATS.slice(),seen=goatsSeen();g.forEach(o=>seen[o.ev]=o.x.t.s);try{localStorage.setItem(GKEY,JSON.stringify(seen))}catch(x){}showCel(g)});
 $('res-goals').addEventListener('click',()=>{$('res').close();openSeason()});
-$('res-sync-go').addEventListener('click',()=>{$('res').close();$('s-send').click()});
+$('res-sync-go').addEventListener('click',()=>{$('res').close();sendTo(x=>x.swims&&live(x.p))});   // SYNC-31: asks how
 // one-race mode: everything added since opening Add counts as one batch for the results screen
 let BATCH=null;
 
@@ -529,7 +529,8 @@ function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=nu
 function showMain(v){S=teamFix(load());if(!S)return;sampleUI();$('launch').hidden=true;document.body.style.overflow='';$('app').hidden=true;$('main').hidden=false;
   if(!$('a-date').value)$('a-date').value=isoToday();if(!$('a-ev').options.length)$('a-ev').innerHTML=evOptions('50 Free');
   if(location.hash.slice(1)!==v)location.hash=v;else route()}
-function afterSetup(s){S=s;const hv=location.hash.slice(1);if(s.rows&&s.rows.length)showMain(VIEWS.includes(hv)||hv.startsWith('event/')?hv:'home');else{$('main').hidden=true;$('app').hidden=false;showReady(s)}}
+function afterSetup(s){S=s;const hv=location.hash.slice(1);if(s.rows&&s.rows.length)showMain(VIEWS.includes(hv)||hv.startsWith('event/')?hv:'home');else{$('main').hidden=true;$('app').hidden=false;showReady(s)}
+  shareIn()}   // SYNC-32: a file shared to the app while it was closed
 window.addEventListener('hashchange',route);
 // ----- wire up -----
 $('p-one').addEventListener('submit',e=>{e.preventDefault();addOne(false)});

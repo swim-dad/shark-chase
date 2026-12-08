@@ -92,7 +92,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css+review.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css+review.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
 | `__AVPAGE__` | avatars/avpage.html (single beast page dialog) + avatars/onb.html (walkthrough) |
 | `__AVJS__` | avatars/avatars.js + avatars/onb.js + sharks/custom.js, with the full-body SVGs inlined as JS strings (beasts use the swimming art: bear_swim, badger_b, orca_fx, turtle_fx) |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
@@ -136,6 +136,10 @@ app/paste_team.js    paste team results (ADD-07): tpParse() reads a results page
                      swimmers on the phone, tpRender()/tpSave() in Add times → Paste results (TP state; PREV stays for one swimmer's paste)
 app/review.js        sync format 3 and the review (SYNC-07–20): payload(), normFile(), buildPlan() → calls, applyPlan(), the review dialog (#rv),
                      files waiting to be checked, who's behind per phone, Undo last load
+app/qr.js            same-room sync (SYNC-29–32): the Send / Get chooser (`sxOpen()`, `#sx`), Show a code (`qrShow()`, `#qr`, parts
+                     take turns), Scan a code (`qsOpen()`, `#qs`, camera + jsQR or BarcodeDetector), files shared to the app (`shareIn()`)
+app/vendor/          the only outside code: qrcode-generator (draws QR) and jsQR (reads QR), copied unchanged; README has versions and
+                     hashes, `qr_sync.py` checks them. Updating one needs CJ (SEC-14)
 app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
 app/parent.js        grown-up view (VIEW; the code says "parent"): PAR()/W() for parent words, renderParHome() (Coming up, Last meet, goals with goalKind() tags), parResults(), parGoalCard(), parSheet(), the switch,
                      the heat-sheet icon (HEAT, filled into every .heat-ic); parent.css hides swimmer-only parts with body[data-view=parent]
@@ -185,6 +189,9 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
 `{by, dev, t, was, of}`), and `pdel` lists removals made by calls, so other phones apply them without asking (SYNC-14).
 `DEV.peers[id]` = `{name, got, mergedAt, ver, ack (what that phone has of ours), sentAt, sids}` drives who's behind (SYNC-15).
 `sharkchase.undo` = a copy of everything from just before the last load (SYNC-17).
+`sharkchase.arr` = `{_start, id: time, 'prof:'+sid: time}`: when items, removals and swimmer details arrived here from other devices, by this
+device's clock (per device, never synced). A code (QR or text) carries only items with `chAt(id,u)` after the ticked devices' `ack`
+(`codeBase()`); files always carry everything. A code like that has `base` and, for unchanged details, a stub profile with `pskip` (SYNC-29).
 
 - **profile**: `name, birth (YYYY-MM), sex (boys|girls), state (ny|custom|none), customCuts {label,cuts}`
   (custom HS state cut), `course: 'SCY'`, `target` = **default shark** for events with no goal
@@ -260,6 +267,10 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
   data without peers will get a review (SYNC-19): click `#rv-save` if `#rv` is open.
 - **Pasting team results** saves into other swimmers without switching: `tpAsDoc()` points `S` at their doc to `stamp()` it, then
   writes `sharkchase.others`. The sample now loads three swimmers, so a sample phone is `body.multi` (Sync icon only, the swimmer chip).
+- **Send and Get ask how (SYNC-31).** Home's strip, Settings' Send/Get, Results' "Send them" and `#s-sendback` open `#sx`; tests that
+  want a download click `#sx-file` after it (or `#s-send` on the Sync screen, which still shares/downloads straight away). A QR code's
+  parts can be read in a test with `libJsQR()` on `#qr-c`; `qr_sync.py` scans with Chromium's fake camera (a .y4m it writes from the
+  code). The share target needs the service worker, so that part of the test runs on a local http server, not file://.
 - `#s-file` only lists files; `#s-check` runs them. `handleIncoming(obj)` (tests) and `#m-import` / `#s-merge` check straight away.
 - **Comparing swimmers** (`teamStats()` in team.js) points `S` at each swimmer in turn, read only, inside try/finally, so
   `target()`, `statusOf()` and `sharkNow()` work unchanged. Never save or render inside that loop.

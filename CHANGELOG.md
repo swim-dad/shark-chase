@@ -21,6 +21,12 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 79 · 2026-12-08 · normal
+- App: In the same room? Tap Show a code and scan it on the other device. No files, no AirDrop.
+- App: Send changes and Get changes now ask how: a code, a file or text. A file you open loads straight away.
+- App: On Android, share a changes file to Shark Chase to load it.
+- QR codes for sync (SYNC-30) with only what changed since the other device last confirmed (SYNC-29); the Send/Get chooser (SYNC-31); Android share target (SYNC-32). Vendors qrcode-generator 2.0.4 and jsQR 1.4.0 (CJ okayed, SEC-14).
+
 ## 78 · 2026-12-08 · normal
 - App: Pick one event in Results and sort your swims by date or by time, fastest or slowest first.
 - App: Your best time now says PR everywhere.
