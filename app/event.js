@@ -236,7 +236,7 @@ function buildSheet(){const p=P(),rows=D(),evs=evsWith(rows),meets=upcomingMeets
   const cols=meets.length?meets:[{meet:'',t:null},{meet:'',t:null},{meet:'',t:null},{meet:'',t:null}];
   const head=`<tr><th>Event</th><th>Best</th><th>Date</th>${cols.map(m=>`<th>${m.t?`${esc(m.meet)}<br><small>${shortDate(m.t)}</small>`:'Meet:<br><small>&nbsp;</small>'}</th>`).join('')}<th>Shark</th></tr>`;
   const body=evs.map(ev=>{const b=bestOf(good(rows,ev)),t=target(ev);return`<tr><td><b>${esc(ev)}</b></td><td>${fmt(b.s)}</td><td>${esc(shortDate(b.d.t))} '${String(new Date(b.d.t).getUTCFullYear()).slice(2)}</td>${cols.map(()=>'<td class="w"></td>').join('')}<td>${t?fmt(t.s):'—'}</td></tr>`}).join('')+[1,2].map(()=>`<tr><td class="w"></td><td></td><td></td>${cols.map(()=>'<td class="w"></td>').join('')}<td></td></tr>`).join('');
-  $('print-sheet').innerHTML=`<h1>${esc(p.name)}'s goal card</h1><p>${esc(ag)} ${esc(p.sex)} · Shark = each event's goal (${esc(SHARKFALL(p))} without one) · Printed ${MN[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}</p><table>${head}${body}</table><p class="ps">Write your time in the box after each race. Circle it if it's a new best!</p>`}
+  $('print-sheet').innerHTML=`<h1>${esc(p.name)}'s goal card</h1><p>${esc(ag)} ${esc(p.sex)} · Shark = each event's goal (${esc(SHARKFALL(p))} without one) · Printed ${MN[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}</p><table>${head}${body}</table><p class="ps">Write your time in the box after each race. Circle it if you PR-ed!</p>`}
 
 // ----- data checks -----
 function checks(){const rows=D(),out=[],dis=new Set(S.dismissed||[]);

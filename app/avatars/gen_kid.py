@@ -5,7 +5,7 @@ Run: python3 app/avatars/gen_kid.py  -> app/avatars/kid_calm.svg, kid_charge.svg
 import os,sys
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 from gen import defs, rays, O, ST
-SK='#d9a07a'; SKD='#b07650'; CAP='url(#kcap)'
+SK='#c08259'; SKD='#965e3c'; CAP='url(#kcap)'
 BLOCK=f'''<path d="M70 492 L330 492 L344 520 L56 520Z" fill="#e8edf2" {ST}/><path d="M56 520 L344 520 L340 560 L60 560Z" fill="#9fb0bf" {ST}/>
 <path d="M70 492 L330 492" stroke="#8f3be0" stroke-width="8"/>
 <text x="200" y="548" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="700" font-size="30" fill="{O}">5</text>'''

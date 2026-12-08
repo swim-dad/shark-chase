@@ -98,7 +98,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const cuts=made.length?`<div class="ph-made" id="ph-made"><p><b>New ${made.length>1?'cuts':'cut'} made ✓</b><span>${made.map(o=>esc(`${o.ev} ${srcName(o.x.t.label)}${o.b.meet&&(!lt0||o.b.meet!==lt0.meet)?` at ${o.b.meet}`:''}`)).join(' · ')}</span></p><button type="button" class="ph-x" data-x="made" aria-label="Close">×</button></div>`:'';
   if(lt){const list=ind.filter(r=>r.meet===lt.meet&&r.d.t>lt.d.t-4*DAY&&r.d.t<=lt.d.t).sort((a,b)=>(ORDER.indexOf(a.event)+1||99)-(ORDER.indexOf(b.event)+1||99)).map(r=>[r,swimTags(r,rows)]);
     const npb=list.filter(([,t])=>t.some(x=>x[0]==='pb')).length,nmade=list.filter(([,t])=>t.some(x=>x[0]==='made')).length;
-    const chips=[`${list.length} swim${list.length>1?'s':''}`,npb&&`${npb} new best${npb>1?'s':''}`,nmade&&`${nmade} cut${nmade>1?'s':''} made`].filter(Boolean);
+    const chips=[`${list.length} swim${list.length>1?'s':''}`,npb&&`${npb} PR${npb>1?'s':''}`,nmade&&`${nmade} cut${nmade>1?'s':''} made`].filter(Boolean);
     last=`<section class="ph-part" id="ph-last" aria-labelledby="ph-last-h"><h3 class="ph-sh" id="ph-last-h">Last meet</h3><p class="ph-sub">${esc(lt.meet)} · ${esc(lt.date)}</p>
       <p class="ph-chips">${chips.map((c,i)=>`<span class="${i?'good':''}">${esc(c)}</span>`).join('')}</p>
       <ul class="ph-swims">${list.map(([r,tg])=>`<li><a href="${evHash(r.event)}"><span class="ps-ev">${esc(r.event)}</span><b class="ps-t">${esc(r.time)}</b><span class="ps-tg">${tg.map(([k,t])=>`<i class="pt pt-${k}">${esc(t)}</i>`).join('')}</span></a></li>`).join('')}</ul>
@@ -141,9 +141,9 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
       else if(k==='news'){newsDone();renderHome()}
       else if(k==='bk')$('home-bk-later').click(),renderHome();
       else if(k==='meet'){MEETQ=mq;$('home-meet-x').click()}}}}
-// a swim's plain tags: new best and a cut it made (VIEW-14, VIEW-34)
+// a swim's plain tags: a PR and a cut it made (VIEW-14, VIEW-34)
 function swimTags(r,rows){const prior=bestOf(good(rows,r.event).filter(o=>o.id!==r.id&&o.d.t<r.d.lo)),t=target(r.event),out=[];
-  if(!prior)out.push(['first','First swim']);else if(r.s<prior.s-.004)out.push(['pb',`New best −${(Math.round((prior.s-r.s)*100)/100).toFixed(2)}`]);
+  if(!prior)out.push(['first','First swim']);else if(r.s<prior.s-.004)out.push(['pb',`PR −${(Math.round((prior.s-r.s)*100)/100).toFixed(2)}`]);
   if(t&&r.s<=t.s+.004&&(!prior||prior.s>t.s+.004))out.push(['made',`Made ${t.label==='Your own time'?'the goal':t.label}`]);
   return out}
 // What's new in parent view is a News item, never the big page (VIEW-13); it goes after 7 days like the card (REL-09)
@@ -157,7 +157,7 @@ function parResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>se
   $('res').classList.add('plain');$('res-hero').hidden=$('res-meter').hidden=true;
   $('res-k').textContent=meets.length===1?`${meets[0]} · ${added[0].date}`:'';
   $('res-h').textContent=`${added.length} swim${added.length>1?'s':''} added`;
-  $('res-drop').textContent=[pbs?`${pbs} new best${pbs>1?'s':''}`:'',cuts?`${cuts} cut${cuts>1?'s':''} made`:''].filter(Boolean).join(' · ');
+  $('res-drop').textContent=[pbs?`${pbs} PR${pbs>1?'s':''}`:'',cuts?`${cuts} cut${cuts>1?'s':''} made`:''].filter(Boolean).join(' · ');
   $('res-list').innerHTML=out.map(({r,tags})=>`<li class="rs${tags.length?' hit':''}"><span class="rs-ev">${esc(r.event)}</span><b class="rs-t">${esc(r.time)}</b>${tags.length?`<span class="rs-tags">${tags.map(([k,t])=>`<i class="pt pt-${k}">${esc(t)}</i>`).join('')}</span>`:''}</li>`).join('');
   const u=unsent();$('res-sync').hidden=!u;if(u)$('res-sync-t').textContent=unsentTxt(u)+' Send them so the devices match.';
   RESGOATS=[];$('res-goat').hidden=true;$('res-goals').textContent='Set next goals';

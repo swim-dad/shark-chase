@@ -28,7 +28,7 @@ function renderStrengths(rows,st,box=$('home-str')){const cut=T-365*DAY,p=P();
         return`<a class="srow" href="${evHash(r.ev)}"><span class="sn">${esc(r.ev)}<small>${r.se&&r.s<=secs(r.se)?'Sectionals ✓ · ':''}next: ${tgt[0]} ${esc(tgt[1])}</small></span><span class="sv ${g<=0?'good':''}">${g<=0?'made it':gapTxt(g)+' to go'}</span></a>`}).join('')}</div>`)}}
   // 5. recent bests
   const recent=rows.filter(r=>r.s!=null&&r.d&&!r.relay&&r.d.t>=T-90*DAY).filter(r=>{const prior=bestOf(good(rows,r.event).filter(o=>o.d.t<r.d.t));return prior&&r.s<prior.s});
-  if(recent.length)parts.push(`<div class="panel"><h3 class="sh">${recent.length} new best${recent.length>1?'s':''} in the last 90 days</h3><div class="lvls">${recent.sort((a,b)=>b.d.t-a.d.t).map(r=>`<span class="lv">${esc(r.event)} <b>${esc(r.time)}</b></span>`).join('')}</div></div>`);
+  if(recent.length)parts.push(`<div class="panel"><h3 class="sh">${recent.length} PR${recent.length>1?'s':''} in the last 90 days</h3><div class="lvls">${recent.sort((a,b)=>b.d.t-a.d.t).map(r=>`<span class="lv">${esc(r.event)} <b>${esc(r.time)}</b></span>`).join('')}</div></div>`);
   box.innerHTML=parts.join('')||'<p class="hint">Add a few more races to see strengths.</p>'}
 
 function backupNotice(){const n=S.rows.length,days=S.lastBackup?Math.floor((Date.now()-Date.parse(S.lastBackup))/DAY):null,snz=S.backupSnooze&&Date.parse(S.backupSnooze)>Date.now();
