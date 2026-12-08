@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 77 · 2026-12-08 · silent
+- SHARK CHASE title keeps its drop shadow on phones and in setup (LOOK-23).
+
 ## 76 · 2026-12-08 · normal
 - App: On a computer, the menu is now one bar across the top, so every page gets the full width.
 - App: Settings is the ⚙ at the top right, like on your phone.
