@@ -66,7 +66,7 @@ body[data-view=parent] #v-event #e-chart{display:block!important}
 .ok{color:light-dark(#16703d,#7fd8a4);font-weight:700}
 .ph-foot{margin:8px 0 0;font-size:13px;color:var(--mute)}
 /* VIEW-36: two columns on a computer */
-@media(min-width:1024px){body[data-view=parent] .views:has(#par-home:not([hidden])){max-width:1080px}
+@media(min-width:1024px){
   .ph-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
   .ph-tab{font-size:15px}}
 /* VIEW-05/23: the switch at the top of More */
@@ -94,7 +94,7 @@ body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data
 .tc-tab td small,.tc-tab th small{font-weight:400}
 .tc-tab td:nth-child(3){white-space:normal}
 .tc-tab td.nogc{color:var(--mute)}
-@media(min-width:1024px){body[data-view=parent] .views:has(#v-team.cmp:not([hidden])){max-width:1080px}
+@media(min-width:1024px){
   #v-team.cmp .tm-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
   #v-team.cmp .tm-cmp{margin-top:6px}}
 #tm-tab{overflow-x:auto;margin:0 -4px}

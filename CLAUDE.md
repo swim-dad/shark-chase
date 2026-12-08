@@ -208,7 +208,7 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
   times move with age group); goal with own time → `secs(goal.target)`; no goal → profile default (custom set
   or state/sect cut where one exists, else the USA level, else USA B).
 - `statusOf(ev, best)` → `goat | beast | shark` using `pctFor(ev)` (goal's beastPct, else profile, else 3).
-- PR stages (the app says PR for a new best, LOOK-19; the code says pb) (`resHero`, `nerves`, `toBeast` in main.js; p = `pctFor(ev)`): a PR still more than p% behind →
+- PR stages (the app says PR for any best, new or current, LOOK-24; the code says pb/best) (`resHero`, `nerves`, `toBeast` in main.js; p = `pctFor(ev)`): a PR still more than p% behind →
   **powering up** (beast locked in inside a charge ring, "Your Grizzly is powering up!", meter "<event> · powering up to beast mode"; stage key `'power'`, CHASE-12); crosses into p% → **beast mode
   unlocked**; already in beast mode → **the hunt**: within p → shark glances back, p/3 → sweating, p/6 → panicking with the
   beast's shadow behind it (GULP!). Beating the shark → the GOAT screen (no hero). Results pick the strongest stage
@@ -234,6 +234,10 @@ format 2 (one swimmer, or a v2 whole-phone backup with `others`) and old race li
   + Add times pushed right by `order`/`margin-left:auto`. The header's DOM order is the computer's left-to-right order (logo, tabs,
   view icons, Sync, chip, ⚙), so keyboard order matches; `--abh` is the header's height on every width. The fin logo (`.ab-logo`,
   LOOK-23) is a data URI that build.py makes from `icons/icon.svg` (`logo_disc()`); change the icon and that function may need updating.
+- **Computer page width (DESK-05).** At 1024px+ `.views` is 1180px with 40px padding (1100px of content) for every tab; don't give
+  one view its own max-width (820px on Meets/Swimmers is what made them look narrower). Forms cap at 720px inside, against the same
+  left edge. Meets' two columns (MEETS-10) switch on with `:has(#mt-lh:not([hidden]))`; Settings uses CSS columns (MORE-07). Results:
+  `#r-list.one` = one event picked (plain list + Date/Time sort, `RSORT`, MEETS-12), otherwise meet cards on a computer (MEETS-11).
 - **Tabs (NAV-07):** the swimmer's details (`#m-facts`, `#m-edit`, team name) and the Shark times table (`#m-std`) live on
   Swimmers (`#tm-me` in `#v-team`), not Settings; `renderTeam()` calls `renderMore()` to fill them. The name chip (`#ab-team`)
   is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. It shows with one swimmer too (TEAM-20): there is no

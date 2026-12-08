@@ -24,7 +24,7 @@ with sync_playwright() as p:
     check('alert slides get star dots',pg.locator('#hero-dots i.st').count()==2 and pg.locator('#hero-dots i').first.get_attribute('class')=='st on')
     pg.screenshot(path=OUT+'/hero_goat_alert.png')
     bx=pg.locator('#hero-pre').bounding_box();pg.mouse.click(bx['x']+10,bx['y']+8);pg.wait_for_timeout(100)
-    check('second slide: a PR in the last 7 days (LOOK-19)',pg.text_content('#hero-stk')=='You PR’d!' and pg.text_content('#hero-big').endswith(' faster') and pg.text_content('#hero-act')=='See your swim ›',pg.inner_text('#home-hero'))
+    check('second slide: a PR in the last 7 days (LOOK-24)',pg.text_content('#hero-stk')=='You PR’d!' and pg.text_content('#hero-big').endswith(' faster') and pg.text_content('#hero-act')=='See your swim ›',pg.inner_text('#home-hero'))
     pbev=pg.text_content('#hero-pre').split(' · ')[0]
     pg.screenshot(path=OUT+'/hero_pb_alert.png')
     pg.click('#hero-act');pg.wait_for_timeout(500)

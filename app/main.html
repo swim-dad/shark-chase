@@ -187,7 +187,7 @@
     <div class="panel edit-only" id="g-season" hidden>
       <h3 class="sh" id="g-season-h" tabindex="-1">Set your season goals</h3>
       <p class="bridge sw-only">Your goal is the shark. Catch it and you're the GOAT.</p>
-      <p class="hint">Each event starts with the closest cut faster than your best. Change any of them, untick the ones to skip, then save them all at once.</p>
+      <p class="hint">Each event starts with the closest cut faster than your PR. Change any of them, untick the ones to skip, then save them all at once.</p>
       <div class="field"><span class="legend">Goal date</span><div class="chips" id="g-dates"></div><input id="g-by" type="date" aria-label="Goal date"></div>
       <div id="g-rows"></div>
       <div class="bkbtns"><button class="btn pri" type="button" id="g-save">Save all</button><button class="btn" type="button" id="g-cancel">Cancel</button></div>
@@ -199,6 +199,7 @@
     <h2 id="h-meets" class="vh">Meets</h2>
     <div class="seg2 mr-seg" role="tablist" aria-label="Meets"><a href="#meets" role="tab" aria-selected="true">Coming up</a><a href="#races" role="tab" aria-selected="false">Results</a></div>
     <!-- MEETS-03: intro, Add meet (opens in place), goal card, then the list -->
+    <div class="mt-side">   <!-- MEETS-10: the right column on a computer -->
     <p class="mt-intro" id="mt-intro"></p>
     <button class="btn mt-addbtn full-only" type="button" id="mt-open" aria-expanded="false" aria-controls="mt-form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add meet</button>
     <div class="mt-form full-only" id="mt-form" hidden>
@@ -223,6 +224,7 @@
     <div class="mt-sheet" id="mt-sheet">
       <div class="mt-pg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div><h3>Goal card</h3><p id="mt-sheet-t"></p><button class="btn mt-print" type="button" id="mt-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Print goal card</button></div>
+    </div>
     </div>
     <h3 class="sh mt-lh" id="mt-lh">Upcoming meets</h3>
     <div id="mt-list"></div>

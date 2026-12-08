@@ -110,7 +110,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const tag=sn=>`<i class="pk pk-${goalKind(sn.key)}">${esc(srcName(sn.label))}</i>`;
   const grow=o=>{const q=goalProgress(o.g,o.b),by=o.g.by?`<span>by ${esc(byName(o.g))}</span>`:'';
     return`<li><a class="ph-g" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pg-top"><b class="pg-ev">${esc(o.ev)}</b>${tag(o.sn)}<b class="pg-gap">${gapS(o.x.gap)} to go</b></span>
-      <span class="gbar"><i style="width:${Math.round(q.prog*100)}%"></i></span><span class="pg-bot"><span>Best <b>${esc(fmt(o.b.s))}</b> · goal <b>${esc(o.sn.t)}</b></span>${by}</span></a></li>`};
+      <span class="gbar"><i style="width:${Math.round(q.prog*100)}%"></i></span><span class="pg-bot"><span>PR <b>${esc(fmt(o.b.s))}</b> · goal <b>${esc(o.sn.t)}</b></span>${by}</span></a></li>`};
   const mrow=o=>`<li><a class="ph-g ph-gmade" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pg-top"><b class="pg-ev">${esc(o.ev)}</b>${tag(o.sn)}<span class="pg-best">${esc(fmt(o.b.s))}</span><b class="ok">✓ Made</b></span></a></li>`;
   const nrow=o=>`<li><a class="ph-g ph-gnot" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pg-top"><b class="pg-ev">${esc(o.ev)}</b><span class="pg-best">No goal time for ${esc(agNow())} · tap to change it</span></span></a></li>`;
   const kinds=KINDS.filter(([k])=>gl.some(o=>goalKind(o.sn.key)===k));

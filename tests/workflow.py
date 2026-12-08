@@ -39,7 +39,7 @@ with sync_playwright() as p:
     check('event chip picks the event',pg.input_value('#a-ev')=='50 Free')
     pg.fill('#a-time','2655');pg.click('#a-add');pg.wait_for_timeout(300)
     check('plain digits read as 26.55',pg.locator('#a-recent').get_by_text('26.55').count()==1,pg.text_content('#a-recent'))
-    check('PR toast (LOOK-19)',pg.text_content('#t-msg').startswith('You PR’d in the 50 Free'),pg.text_content('#t-msg'))
+    check('PR toast (LOOK-24)',pg.text_content('#t-msg').startswith('You PR’d in the 50 Free'),pg.text_content('#t-msg'))
     pg.select_option('#a-ev','100 Free');pg.fill('#a-time','10235');pg.click('#a-add');pg.wait_for_timeout(300)
     check('10235 read as 1:02.35',pg.locator('#a-recent').get_by_text('1:02.35').count()==1)
     pg.click('#a-done');pg.wait_for_timeout(500)
