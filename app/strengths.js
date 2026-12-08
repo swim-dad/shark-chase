@@ -22,8 +22,8 @@ const pipsFor=pct=>pct==null?0:pct<=0?5:pct<=2?4:pct<=5?3:pct<=10?2:1;
 // "50 Free" + "100 Free" → "50 and 100 Free"; mixed strokes → "50 Free and 100 Back"
 function evList(evs){const and=xs=>xs.length>1?xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1]:xs[0];
   const tails=new Set(evs.map(e=>e.replace(/^\S+ /,'')));return tails.size===1&&evs.every(e=>/^\d+ /.test(e))?and(evs.map(e=>e.split(' ')[0]))+' '+[...tails][0]:and(evs)}
-// meets in a row (newest first) where at least one swim was a new best
-function streak(rows){const sw=rows.filter(r=>r.s!=null&&r.d&&!r.relay),meets=[...new Set(sw.map(r=>r.d.t+'|'+r.meet))].sort((a,b)=>parseFloat(b)-parseFloat(a));let n=0;
+// meets in a row (newest first, last 90 days only) where at least one swim was a new best
+function streak(rows){const sw=rows.filter(r=>r.s!=null&&r.d&&!r.relay&&r.d.t>=T-90*DAY),meets=[...new Set(sw.map(r=>r.d.t+'|'+r.meet))].sort((a,b)=>parseFloat(b)-parseFloat(a));let n=0;
   for(const m of meets){const t=parseFloat(m),hit=sw.some(r=>r.d.t+'|'+r.meet===m&&(()=>{const prior=bestOf(good(rows,r.event).filter(o=>o.d.t<t));return prior&&r.s<prior.s})());if(!hit)break;n++}return n}
 function scout(rows,st,withT,by,imp,cut){const p=P(),goats=withT.filter(o=>o.x.k==='goat').sort((a,b)=>a.x.pct-b.x.pct);
   const swims=rows.filter(r=>r.s!=null&&!r.relay).length,yrBests=newBests(rows,cut),champ=yrBests.filter(r=>/champ/i.test(r.type||'')).length,hot=streak(rows),recent=newBests(rows,T-90*DAY).length;
@@ -56,14 +56,14 @@ function scout(rows,st,withT,by,imp,cut){const p=P(),goats=withT.filter(o=>o.x.k
   const lines=[];const hunt=withT.filter(o=>o.x.k!=='goat').sort((a,b)=>a.x.pct-b.x.pct)[0];
   if(goats.length)lines.push(['Superpower',evList(goats.slice(0,3).map(o=>o.ev)),goats.length>3?`And ${numW(goats.length-3)} more GOAT${goats.length>4?'s':''}.`:goats.length>1?'Ahead of the shark in every one.':`Beat the shark by ${gapTxt(goats[0].x.gap)}.`,goats.length===1?goats[0].ev:null]);
   else if(top)lines.push(['Superpower',top.name,`${Math.max(0,top.avg).toFixed(1)}% off the shark on average. Your best stroke.`,null]);
-  const sec=top&&by.length>1&&withT.filter(o=>STROKE(o.ev)!==top.k).sort((a,b)=>a.x.pct-b.x.pct)[0];
+  const listed=new Set(goats.slice(0,3).map(o=>o.ev)),sec=top&&by.length>1&&withT.filter(o=>STROKE(o.ev)!==top.k&&!listed.has(o.ev)).sort((a,b)=>a.x.pct-b.x.pct)[0];
   if(sec)lines.push(['Secret weapon',sec.ev,sec.x.k==='goat'?`Ahead of the shark by ${gapTxt(sec.x.gap)}.`:`Only ${sec.x.pct.toFixed(1)}% off the shark.`,sec.ev]);
   if(imp[0])lines.push(['Biggest climb',`${imp[0].ev} · ${gapTxt(imp[0].drop)} faster`,`${fmt(imp[0].from)} → ${fmt(imp[0].to)} this year`,imp[0].ev]);
   const low=by.length>1&&by[by.length-1];if(low&&low.avg>0)lines.push(['Next frontier',low.name,`${Math.round(low.avg)}% off the shark. The most time to drop.`,null]);
   if(hunt){const x=hunt.x,b=BNAME(hunt.ev),nv=nerves(hunt.ev,x);
     lines.push(['Shark to hunt',`${hunt.ev} · ${gapTxt(x.gap)} to go`,x.k==='beast'?`Already in ${b} mode.${nv===3?' You\'re on its tail.':nv===2?' It\'s sweating.':''}`:`${gapTxt(toBeast(hunt.ev,x))} more for ${b} mode.`,hunt.ev])}
   // the beast this profile swims like (STR-05): speed → Grizzly (free) or Honey; distance → Orca, or Turtle for 400s and up
-  const lead=(engine?ds:sp).slice().sort((a,b)=>a.x.pct-b.x.pct)[0];
+  const lead=(allr?withT:engine?ds:sp).slice().sort((a,b)=>a.x.pct-b.x.pct)[0];
   const fit=engine||(allr&&lead&&!SPRINT(lead.ev))?(lead&&/^(400|500|800|1000|1500|1650) /.test(lead.ev)?'turtle':'orca'):top&&top.k!=='Free'?'badger':'bear';
   return{k,title:PROF[0],tag:PROF[1],head:`${esc(p.name)} is ${an} <em>${what}</em>${tail}.`,stats,lines,fit,top,low,imp:imp[0],goats:goats.length,engine}}
 function scoutHtml(c){const a=AV[c.fit];

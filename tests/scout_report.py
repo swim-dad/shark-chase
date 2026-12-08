@@ -11,7 +11,8 @@ def check(label,ok,got=''):
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME)
     for w,h,tag in [(390,844,'phone'),(1280,900,'desk')]:
-        ctx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=1);pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+        ctx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=1);pg=ctx.new_page();pg.clock.set_fixed_time('2026-12-08T12:00:00');   # the fixture's swims end Nov 2026; the words below depend on 'the last 12 months'
+        errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.goto(URL);pg.evaluate(SAM.replace('ROWS','[]'))
         pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.set_input_files('#m-import',FIX);pg.wait_for_timeout(300)
         pg.goto(URL+'#home');pg.reload();pg.wait_for_timeout(400);pg.evaluate("typeof newsDone==='function'&&newsDone()")
