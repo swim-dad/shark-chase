@@ -23,14 +23,17 @@ function stamp(before){const now=Date.now();S.tomb=S.tomb||{};
 // Anything from before this was kept counts as arriving when it started (_start).
 const AKEY='sharkchase.arr';
 let ARR=(()=>{let a=null;try{a=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}return a&&a._start?a:{_start:Date.now()}})();
-function saveArr(){if(PREVIEW)return;try{localStorage.setItem(AKEY,JSON.stringify(ARR))}catch(e){}}
+function saveArr(){if(PREVIEW)return;const acks=Object.values(DEV.peers).map(p=>p.ack).filter(Boolean),lo=acks.length?Math.min(...acks):Date.now()-DAY;
+  Object.keys(ARR).forEach(k=>{if(k!=='_start'&&ARR[k]<lo)delete ARR[k]});   // a code's cut-off is always a later confirmation, so these can't matter
+  try{localStorage.setItem(AKEY,JSON.stringify(ARR))}catch(e){}}
 saveArr();
 const chAt=(id,t)=>Math.max(+t||0,ARR[id]||ARR._start);
 function arrDoc(d){const now=Date.now();['rows','goals','schedule'].forEach(c=>(d[c]||[]).forEach(x=>{ARR[x.id]=now}));Object.keys(d.tomb||{}).forEach(id=>{ARR[id]=now});if(d.sid)ARR['prof:'+d.sid]=now;saveArr()}
 // what a code for the ticked devices can leave out: per swimmer, the oldest confirmation among them (0 = send everything)
 function codeBase(sids){const ids=[...document.querySelectorAll('#s-phones input:checked')].map(i=>i.value);if(!ids.length)return null;
   const sw={};let m=Infinity;
-  sids.forEach(sid=>{let b=Infinity;ids.forEach(id=>{const p=DEV.peers[id];if(!p||!p.ack||(p.sids&&p.sids.length&&!p.sids.includes(sid)))b=0;else b=Math.min(b,p.ack)});sw[sid]=b;m=Math.min(m,b)});
+  // the file a device confirmed must have had the swimmer (DEV.sends, written by payload()), or that swimmer goes in whole
+  sids.forEach(sid=>{let b=Infinity;ids.forEach(id=>{const p=DEV.peers[id],had=p&&p.ack&&(DEV.sends||{})[p.ack];if(!had||!had.includes(sid))b=0;else b=Math.min(b,p.ack)});sw[sid]=b;m=Math.min(m,b)});
   return m>0&&m<Infinity?{sw,m}:null}
 
 // ----- send / receive -----
@@ -72,7 +75,7 @@ $('s-send').addEventListener('click',async()=>{$('e-sync').textContent='';const 
   download(name,text,'application/json');done();toast('Saved the changes file. Send it to the other device by AirDrop, Messages or email.')});
 $('s-copy').addEventListener('click',async()=>{$('e-sync').textContent='';const ids=sendSids();if(!ids.length)return;if(!DEV.name&&!takeName()&&needName('copy'))return;const code=await toCode(payload({sids:ids,since:codeBase(ids)}));   // SYNC-29
   markSent();renderAll();try{await navigator.clipboard.writeText(code);$('s-codeout').hidden=true;toast('Copied. Paste it in a message to the other device.')}
-  catch(e){$('s-codeout').hidden=false;$('s-codeout').value=code;$('s-codeout').focus();$('s-codeout').select();toast('Copy the highlighted text and send it to the other device.')}});
+  catch(e){if(location.hash!=='#sync')location.hash='sync';$('s-codeout').hidden=false;$('s-codeout').value=code;$('s-codeout').focus();$('s-codeout').select();toast('Copy the highlighted text and send it to the other device.')}});
 // ----- get changes: pick one or several files, then check them all at once (SYNC-09) -----
 $('s-file').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';$('e-sync').textContent='';const bad=[];
   for(const f of fs){try{PENDING_FILES.push({f:normFile(JSON.parse(await f.text()),f.name)})}catch(x){bad.push(x&&x.message==='newer'?NEWER_MSG:`${f.name} isn't a Shark Chase changes file or backup.`)}}

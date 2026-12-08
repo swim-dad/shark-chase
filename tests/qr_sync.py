@@ -77,6 +77,11 @@ with sync_playwright() as p:
     check('everything, read back from every part',full['n']>1 and len(fd['swimmers'][0]['rows'])==len(rows(A)) and not fd.get('base'),(full['n'],len(fd['swimmers'][0]['rows'])))
     A.click('#qr-done');A.wait_for_timeout(300)
     check('Done counts Sam as sent',A.evaluate("JSON.parse(localStorage.getItem('sharkchase.device')).peers")[list(A.evaluate("JSON.parse(localStorage.getItem('sharkchase.device')).peers").keys())[0]].get('sentAt',0)>0)
+    # a confirmation for a file that didn't have this swimmer (or one we have no record of) means sending everything
+    A.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));Object.keys(d.sends||{}).forEach(k=>d.sends[k]=['someone-else']);localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
+    A.goto(URL+'#sync');A.reload();A.wait_for_timeout(500);A.check('#s-phones input');A.click('#s-qr');A.wait_for_timeout(400)
+    check("confirmed file didn't have Sam: the code has everything",A.text_content('#qr-what').startswith('Everything'),A.text_content('#qr-what'))
+    A.click('#qr-done');A.wait_for_timeout(200)
     # B: Settings → Get changes → Paste text reads the clipboard (SYNC-31)
     B.goto(URL+'#more');B.wait_for_timeout(300);B.click('#m-sget');B.wait_for_timeout(200)
     check('Get opens the chooser: scan, file, paste',B.is_visible('#sx-scan') and B.is_visible('#sx-fl') and B.is_visible('#sx-paste') and B.is_hidden('#sx-qr'))

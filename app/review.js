@@ -20,6 +20,7 @@ function payload(opt={}){const docs=allDocs(),ids=(opt.sids||(opt.backup?[S.sid,
   const mb=B?B.m:0,meets=newer((S.schedule||[]).filter(m=>opt.backup||!m.who||m.who.some(x=>ids.includes(x))),mb).map(m=>m.who&&!opt.backup?{...m,who:m.who.filter(x=>ids.includes(x))}:m);
   const f={kind:opt.backup?'backup':'sharkchase',v:FORMAT,ver:VER,from:{id:DEV.id,name:DEV.name||'the other device'},sent:Date.now(),got:gotMap(),swimmers:sw,schedule:meets,mtomb:newerT(S.tomb||{},mb),mpdel:newerT(S.pdel||{},mb)};
   if(B&&B.m)f.base=B.m;
+  if(!opt.backup){const L=DEV.sends=DEV.sends||{};L[f.sent]=ids;Object.keys(L).sort((a,b)=>b-a).slice(30).forEach(k=>delete L[k]);saveDev()}   // SYNC-29: which swimmers each file had
   if(opt.backup){f.team=teamGet();const g=goatsRaw();if(g)f.goats=g}
   return f}
 
@@ -82,8 +83,10 @@ const KIND={rows:['swim','swims'],goals:['goal','goals'],schedule:['meet','meets
 
 // ----- the plan -----
 function buildPlan(files){
-  const byDev=new Map(),loose=[];files.forEach(f=>{if(!f.dev){loose.push(f);return}const o=byDev.get(f.dev);if(!o||f.sent>=o.sent)byDev.set(f.dev,f)});   // newest file per phone
-  files=[...loose,...byDev.values()].sort((a,b)=>a.sent-b.sent);
+  // newest file per phone; if that's a code with only the newest changes (SYNC-29), that phone's newest full file too
+  const byDev=new Map(),full=new Map(),loose=[];files.forEach(f=>{if(!f.dev){loose.push(f);return}const o=byDev.get(f.dev);if(!o||f.sent>=o.sent)byDev.set(f.dev,f);
+    if(!f.base){const q=full.get(f.dev);if(!q||f.sent>=q.sent)full.set(f.dev,f)}});
+  files=[...loose,...byDev.values(),...[...full].filter(([d,f])=>byDev.get(d)!==f&&byDev.get(d).base).map(([,f])=>f)].sort((a,b)=>a.sent-b.sent);
   files.forEach((f,i)=>{f.i=i;f.label=f.dev===DEV.id?'this device (backup)':f.who||(files.length>1?`file ${i+1}`:'the file');f.tag=f.dev===DEV.id?'Backup':f.who?shortName(f.who):files.length>1?`File ${i+1}`:'The file'});
   const P={files,calls:[],clean:[],skipped:[],away:[],renames:[],notes:[],scopes:{},bad:0,dup:0,newer:0},docs=allDocs(),sidMap={};
   files.forEach(f=>{if(isNewer(f.ver))P.newer=f.ver;
@@ -98,9 +101,9 @@ function buildPlan(files){
     const srcs=files.map(f=>({f,tomb:f.mtomb,pdel:f.mpdel,items:f.schedule.map(m=>{if(!m.who)return m;const w=m.who.map(x=>sidMap[x]||(docs[x]?x:null)).filter(Boolean);return w.length?{...m,who:w}:null}).filter(Boolean)}));
     planColl(P,tm,'schedule',S.schedule||[],S.tomb||{},srcs);if(tm.ops.length)P.scopes.team=tm}
   P.calls.forEach((c,i)=>{c.i=i;c.def=defPick(c);c.pick=c.def});
-  P.gap=files.filter(gapOf);   // SYNC-29: a code with only the newest changes, from a device this one missed earlier changes from
+  P.gap=files.filter(f=>gapOf(f,files));   // SYNC-29: a code with only the newest changes, from a device this one missed earlier changes from
   return P}
-const gapOf=f=>!!f.base&&!!f.dev&&f.dev!==DEV.id&&(peerOf(f.dev).got||0)<f.base;
+const gapOf=(f,batch)=>!!f.base&&!!f.dev&&f.dev!==DEV.id&&(peerOf(f.dev).got||0)<f.base&&!(batch||[]).some(g=>g.dev===f.dev&&!g.base&&g.sent>=f.base);
 // which swimmer on this phone a file's swimmer is (SYNC-07/08, TEAM-12, TEAM-14)
 function matchSw(fs,f,P){const r=roster(),p=fs.profile;if(!p)return S.sid;   // an old race list: into the open swimmer
   let hit=fs.sid&&r.find(x=>x.sid===fs.sid);
@@ -216,7 +219,7 @@ function applyPlan(P){const now=Date.now(),me=DEV.name||'Another device',touched
   // what each phone has, for "who's behind" (SYNC-15)
   // SYNC-29: a code with a gap keeps got back, so the next code from that device fills it in
   P.files.forEach(f=>{if(!f.dev||f.dev===DEV.id)return;const p=DEV.peers[f.dev]||{};
-    DEV.peers[f.dev]={...p,name:f.who||p.name||'Another device',got:gapOf(f)?p.got||0:Math.max(p.got||0,f.sent||now),mergedAt:now,ver:f.ver||0,ack:Math.max(p.ack||0,f.got&&f.got[DEV.id]?+f.got[DEV.id]:0),
+    DEV.peers[f.dev]={...p,name:f.who||p.name||'Another device',got:gapOf(f,P.files)?p.got||0:Math.max(p.got||0,f.sent||now),mergedAt:now,ver:f.ver||0,ack:Math.max(p.ack||0,f.got&&f.got[DEV.id]?+f.got[DEV.id]:0),
       sids:f.swimmers.map(s=>s.sid).filter(Boolean)}});
   saveDev();saveArr();persist();
   return cnt}

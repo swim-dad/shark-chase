@@ -7,7 +7,7 @@ self.addEventListener('fetch',e=>{const r=e.request;
   // SYNC-32: a file or text shared to the installed app (Android's share sheet): keep it for the page, then open the page
   if(r.method==='POST'&&new URL(r.url).pathname.endsWith('/share-in')){e.respondWith((async()=>{try{const f=await r.formData(),items=[];
       for(const x of f.getAll('file'))if(x&&typeof x.text==='function')items.push({name:x.name||'',text:await x.text()});
-      const t=[f.get('text'),f.get('title')].filter(x=>typeof x==='string'&&x).join(' ');if(t)items.push({name:'',text:t});
+      ['text','title'].forEach(k=>{const t=f.get(k);if(typeof t==='string'&&t)items.push({name:'',text:t})});
       await (await caches.open('sc-share')).put('./share-in.json',new Response(JSON.stringify(items)))}catch(x){}
     return Response.redirect(new URL('./#share-in',self.registration.scope).href,303)})());return}
   if(r.method!=='GET'||new URL(r.url).pathname.endsWith('/sw.js'))return;

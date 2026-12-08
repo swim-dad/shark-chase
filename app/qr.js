@@ -42,7 +42,8 @@ async function qrShow(full){$('e-sync').textContent='';const ids=sendSids();if(!
   clearInterval(QRT);let i=0;const show=()=>{qrDraw(frames[i]);$('qr-n').textContent=n>1?`Part ${i+1} of ${n} · keep it steady`:'';i=(i+1)%n};show();
   if(n>1)QRT=setInterval(show,QR_MS);
   const d=$('qr');if(!d.open)d.showModal();$('qr-h').focus();
-  try{if(navigator.wakeLock&&!QRLOCK)QRLOCK=await navigator.wakeLock.request('screen')}catch(e){}}   // keep the screen on while it's scanned
+  try{if(navigator.wakeLock&&!QRLOCK){const l=await navigator.wakeLock.request('screen');   // keep the screen on while it's scanned
+    if(!d.open||QRLOCK){l.release().catch(()=>{});return}QRLOCK=l;l.addEventListener('release',()=>{if(QRLOCK===l)QRLOCK=null})}}catch(e){}}
 function qrDraw(text){const q=libQR()(0,'M');q.addData(text,'Byte');q.make();
   const n=q.getModuleCount(),cell=Math.max(4,Math.ceil(640/(n+8))),cv=$('qr-c'),c=cv.getContext('2d');cv.width=cv.height=(n+8)*cell;
   c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#000';
@@ -89,8 +90,10 @@ $('s-scan').addEventListener('click',qsOpen);
 // ----- SYNC-32: Android's share sheet can send a file or text to the installed app; sw.js keeps it for the page -----
 async function shareIn(){if(!S||!window.caches)return;let items;
   try{const c=await caches.open('sc-share'),r=await c.match('./share-in.json');if(!r)return;items=await r.json();await c.delete('./share-in.json')}catch(e){return}
-  const got=[],bad=[];for(const it of Array.isArray(items)?items:[]){const t=String(it&&it.text||'');
-    try{got.push(/SHARKCHASE[01]:/.test(t)?normFile(await fromCode(t),'Shared text'):normFile(JSON.parse(t),it.name||'Shared file'))}catch(x){bad.push(x&&x.message==='newer'?NEWER_MSG:'That isn’t a Shark Chase changes file or code.')}}
+  const got=[],bad=[];for(const it of Array.isArray(items)?items:[]){const t=String(it&&it.text||'').trim(),code=/SHARKCHASE[01]:/.test(t);
+    if(!code&&!it.name&&!/^[[{]/.test(t))continue;   // a title or message that came along with the file
+    try{got.push(code?normFile(await fromCode(t),'Shared text'):normFile(JSON.parse(t),it.name||'Shared file'))}catch(x){bad.push(x&&x.message==='newer'?NEWER_MSG:'That isn’t a Shark Chase changes file or code.')}}
+  if(got.length)bad.length=0;
   if(got.length||bad.length)location.hash='sync';   // the result shows there
   if(got.length){PENDING_FILES.push(...got.map(f=>({f})));runCheck(PENDING_FILES.map(x=>x.f))}
   if(bad.length)$('e-sync').textContent=[...new Set(bad)].join(' ')}
