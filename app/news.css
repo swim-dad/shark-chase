@@ -44,5 +44,5 @@
   background:#ffd166;color:#06090f;border:2px solid #06090f;border-radius:999px;padding:6px 6px 6px 18px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap}
 .updbar[hidden]{display:none}
 .updbar button{background:#06090f;color:#fff;border:0;border-radius:999px;font:700 16px Barlow,sans-serif;min-height:40px;padding:0 16px;cursor:pointer}
-@media(min-width:1024px){.updbar{left:calc(50% + 124px);bottom:24px}}
+@media(min-width:1024px){.updbar{bottom:24px}}
 body.typing .updbar{display:none}

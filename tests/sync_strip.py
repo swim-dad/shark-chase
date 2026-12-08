@@ -37,7 +37,7 @@ with sync_playwright() as p:
     pg.goto(URL+'#more');pg.wait_for_timeout(400);ph=pg.inner_text('#m-sph')
     check('Settings card lists the devices',"Mom's phone" in ph and "Dad's phone" in ph and 'has your changes' in ph,ph)
     pg.screenshot(path=OUT+'/sync_strip_settings.png')
-    # computer: Sync stays in the sidebar, the strip is a rounded bar
+    # computer: Sync stays in the top bar, the strip is a rounded bar
     pg.set_viewport_size({'width':1280,'height':860});pg.goto(URL+'#home');pg.wait_for_timeout(500)
-    check('computer: Sync in the sidebar',pg.is_visible('#ab-sync'))
+    check('computer: Sync in the top bar',pg.is_visible('#ab-sync'))
     print(errs);print(bad)

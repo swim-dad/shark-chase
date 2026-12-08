@@ -1,5 +1,5 @@
-"""New tabs (NAV-07, NAV-06, TEAM-17, TEAM-20): Home · Goals · Add times · Meets · Swimmers on every phone, one swimmer or
-three; Results sits inside Meets (Coming up | Results); ⚙ opens Settings (a sidebar link on a computer); the name chip
+"""New tabs (NAV-07, NAV-08, TEAM-17, TEAM-20): Home · Goals · Add times · Meets · Swimmers on every phone, one swimmer or
+three; Results sits inside Meets (Coming up | Results); ⚙ opens Settings (on a computer too, DESK-04); the name chip
 opens a short switch menu; Swimmers holds the list, Compare (grown-up view), the open swimmer's details and the Shark
 times table. Made-up swimmers only (the sample team and Sam)."""
 import os,sys,json,time;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
@@ -35,7 +35,7 @@ with sync_playwright() as p:
         pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if w==390 else 1);pg.on('pageerror',lambda e:errs.append(str(e)));sample(pg)
         tabs=pg.evaluate(TABS)
         if w==390:check('three swimmers: the same tabs',tabs==['Home','Goals','Add times','Meets','Swimmers'],tabs)
-        else:check('computer: sidebar adds Settings',tabs==['Add times','Home','Goals','Meets','Swimmers','Settings'] or tabs==['Home','Goals','Add times','Meets','Swimmers','Settings'],tabs)
+        else:check('computer: the same tabs, Settings is the gear (DESK-04)',tabs==['Home','Goals','Add times','Meets','Swimmers'],tabs)
         # Goals tab
         pg.click('.tabbar a[href="#goals"]');pg.wait_for_timeout(400)
         check(f'{w}: Goals tab opens Your goals',pg.evaluate("location.hash")=='#goals' and pg.evaluate(CUR)=='#goals' and pg.is_visible('#v-goals'))
@@ -48,12 +48,10 @@ with sync_playwright() as p:
         pg.click('#v-races .mr-seg a[href="#meets"]');pg.wait_for_timeout(300)
         check(f'{w}: back to Coming up',pg.evaluate("location.hash")=='#meets')
         # Settings
-        if w==390:pg.click('#ab-set')
-        else:check('computer: ⚙ hidden, Settings link instead',pg.is_hidden('#ab-set'));pg.click('.tabbar a[href="#more"]')
+        pg.click('#ab-set')
         pg.wait_for_timeout(400)
         check(f'{w}: Settings: view, sync, backup, about; no swimmer panel',pg.evaluate("location.hash")=='#more' and pg.inner_text('#h-more')=='Settings' and pg.is_visible('#m-view') and pg.is_visible('#m-export') and pg.is_visible('#m-about') and pg.locator('#v-more #m-facts').count()==0)
-        if w==390:check('⚙ lit on Settings, no tab lit',pg.get_attribute('#ab-set','aria-current') is not None and pg.evaluate(CUR) is None)
-        else:check('computer: Settings link lit',pg.evaluate(CUR)=='#more')
+        check(f'{w}: ⚙ lit on Settings, no tab lit',pg.get_attribute('#ab-set','aria-current') is not None and pg.evaluate(CUR) is None)
         # chip menu
         pg.goto(URL+'#home');pg.wait_for_timeout(400);pg.evaluate("document.getElementById('toast').hidden=true")
         pg.click('#ab-team');pg.wait_for_timeout(300)
@@ -74,7 +72,7 @@ with sync_playwright() as p:
         pg.goto(URL+'#home');pg.wait_for_timeout(400);pg.screenshot(path=OUT+f'/nav_home_{w}.png')
         pg.close()
     # NAV-07: "Add times" stays on one line inside its tab, even on a 320px phone; the screen's heading matches;
-    # the sidebar's Settings gear draws its spokes (they were hidden by a leftover fill rule, so it showed as a dot)
+    # the top bar's Settings gear draws its spokes (they were hidden by a leftover fill rule, so it showed as a dot)
     FIT="""()=>{const a=[...document.querySelectorAll('.tabbar a[href="#add"]')].find(x=>x.offsetParent);const r=document.createRange();r.selectNodeContents(a.lastChild);
       const b=a.getBoundingClientRect(),t=r.getBoundingClientRect();return {lines:r.getClientRects().length,fits:t.left>=b.left-.5&&t.right<=b.right+.5}}"""
     for w,h in ((320,640),(390,844),(1280,860)):
@@ -83,7 +81,7 @@ with sync_playwright() as p:
         check(f'{w}: "Add times" fits on one line',f['lines']==1 and f['fits'],f)
         check(f'{w}: Add screen titled "Add times"',pg.inner_text('#h-add')=='Add times')
         if w==1280:
-            st=pg.evaluate("""getComputedStyle(document.querySelector('.tabbar a[href="#more"] svg path')).stroke""")
+            st=pg.evaluate("""getComputedStyle(document.querySelector('#ab-set svg path')).stroke""")
             check('computer: Settings gear spokes are drawn',st not in ('none',''),st)
             pg.screenshot(path=OUT+'/nav_add_times_1280.png')
         elif w==390:pg.screenshot(path=OUT+'/nav_add_times_390.png')
