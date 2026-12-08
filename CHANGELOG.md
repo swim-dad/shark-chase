@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 71 · 2026-12-08 · silent
+- Dev tools: ESLint 10 with @eslint/js 10 (replaces Dependabot #59/#61), three no-useless-assignment fixes; Dependabot PRs grouped per kind (SEC-07).
+
 ## 70 · 2026-12-07 · normal
 - App: How it works is new: three quick pages on goals, chasing the shark (watch a swimmer turn into Honey), and picking your beast.
 - App: Want to see it again? Settings → How it works.
