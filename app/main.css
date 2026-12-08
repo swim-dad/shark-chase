@@ -262,18 +262,16 @@ details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding
   #r-list:not(.one):has(.meet){display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start;margin-top:12px}
   #r-list:not(.one) .meet{margin:0;background:var(--card);border-radius:14px;padding:12px 16px 4px}
   #r-list:not(.one) .meet-h{padding:2px 0 8px}
-  #r-list:not(.one) .race:last-of-type{border-bottom:0}
+  #r-list:not(.one) .race:not(:has(~ .race)){border-bottom:0}
   #r-list:not(.one) .race:hover{background:var(--bg)}
   /* MEETS-10: the meet list on the left; intro, Add meet and the goal card in a column on the right */
   /* no meets yet: one 720px column, like a form */
   #v-meets:not(:has(#mt-lh:not([hidden])))>:not(.vh,.mr-seg){max-width:720px}
   #v-meets:not([hidden]):has(#mt-lh:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:32px;align-content:start}
   #v-meets>.vh,#v-meets>.mr-seg{grid-column:1/-1}
-  #v-meets>.mt-intro,#v-meets>.mt-addbtn,#v-meets>.mt-form,#v-meets>.mt-sheet{grid-column:2}
-  #v-meets>.mt-lh{grid-column:1;grid-row:3;margin-top:0}
-  #v-meets>#mt-list{grid-column:1;grid-row:4/span 4}
-  #v-meets>#mt-tip,#v-meets>#mt-pastbox{grid-column:1}
-  #v-meets>.mt-intro{margin-top:0}
+  #v-meets:has(#mt-lh:not([hidden]))>:not(.vh,.mr-seg,.mt-side){grid-column:1}
+  #v-meets:has(#mt-lh:not([hidden]))>.mt-side{grid-column:2;grid-row:3/span 20}
+  #v-meets>.mt-lh{margin-top:0}
   #v-meets:has(#mt-lh:not([hidden])) .mt-form .row2{grid-template-columns:minmax(0,1fr)}
   /* MORE-07: Settings' cards in two columns */
   #v-more:not([hidden]){columns:2;column-gap:20px}
