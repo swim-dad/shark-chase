@@ -22,7 +22,7 @@ The PR check fails without an entry for the PR's number (REL-15). Put the entry 
 on top of anything that merged meanwhile and set the date to the merge day.
 
 ## 75 · 2026-12-08 · silent
-- Ledger: CJ confirmed the scouting report's profile and pip thresholds (STR-02, STR-03).
+- Ledger: CJ confirmed the scouting report's profile and pip thresholds and its "swims like" beast (STR-02, STR-03, STR-05).
 
 ## 74 · 2026-12-08 · normal
 - App: How it works has a new page: follow Maya's season, one meet at a time, and watch her turn into Honey. Meet the shark from the first page.
