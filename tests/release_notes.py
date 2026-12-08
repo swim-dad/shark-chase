@@ -45,7 +45,7 @@ with sync_playwright() as p:
     pg.locator('#m-news').scroll_into_view_if_needed();pg.wait_for_timeout(200);pg.screenshot(path=OUT+'/news_more.png')
     pg.click('#m-news');pg.wait_for_timeout(400)
     check('What\'s new list',pg.evaluate('location.hash')=='#news' and pg.locator('#news-list .nw-ver').count()==sum(e['level']!='silent' for e in REAL))
-    check('More tab stays selected on the list',pg.get_attribute('.tabbar a[data-v=more]','aria-current')=='page')
+    check('⚙ stays lit on the list (NAV-08)',pg.get_attribute('#ab-set','aria-current') is not None)
     pg.goto(URL+'#sync');pg.wait_for_timeout(400)
     check('Sync shows this phone\'s version',pg.text_content('#d-ver')==f'This phone: Version {TOP}.',pg.text_content('#d-ver'))
 
