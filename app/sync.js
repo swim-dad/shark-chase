@@ -73,7 +73,7 @@ $('m-import').addEventListener('change',async e=>{const f=e.target.files[0];e.ta
 function markSent(){const ids=[...document.querySelectorAll('#s-phones input:checked')].map(i=>i.value),now=Date.now();
   if(ids.length)ids.forEach(id=>{if(DEV.peers[id])DEV.peers[id].sentAt=now});else if(!Object.keys(DEV.peers).length)DEV.sentAt=now;else Object.values(DEV.peers).forEach(p=>p.sentAt=now);
   saveDev();syncDot()}
-// the orange dot while any device is behind: on ⚙ on a phone (SYNC-24), on the sidebar's Sync on a computer
+// the orange dot while any device is behind: on ⚙ on a phone (SYNC-24), on the top bar's Sync on a computer
 function syncDot(){const L=peerList().filter(x=>x.n&&live(x.p)),on=!!L.length&&DEV.access!=='view',u=unsent(),t=on?(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'';
   $('ab-dot').hidden=$('ab-setdot').hidden=!on;$('ab-sync').setAttribute('aria-label','Sync with another device'+(t?'. '+t:''));$('ab-set').setAttribute('aria-label','Settings'+(t?'. '+t:''));
   syncStrip();syncCard()}

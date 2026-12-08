@@ -9,7 +9,7 @@ const srcName=l=>l==='Your own time'?'Own time':l;            // VIEW-35: where 
 // VIEW-23: the swim-parent joke. A heat sheet with one line highlighted, and the highlighter. No ids (it repeats).
 const HEAT='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="17" height="23" rx="1.5" fill="#fff" stroke="#06090f" stroke-width="2"/><path d="M8 9h11M8 13h11M8 21h11" stroke="#9aa6b2" stroke-width="1.6"/><rect x="7" y="15.3" width="13" height="3.4" fill="#f7f13a"/><path d="M8 17h11" stroke="#06090f" stroke-width="1.6"/><g transform="rotate(35 24 18)"><rect x="21" y="8" width="6" height="16" rx="1" fill="#f7f13a" stroke="#06090f" stroke-width="2"/><path d="M21 24l1.5 4h3l1.5-4" fill="#d8d000" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="8" width="6" height="4" fill="#06090f"/></g></svg>';
 document.querySelectorAll('.heat-ic').forEach(i=>i.innerHTML=HEAT);
-// VIEW-37: the swimmer-view icon, a freestyle swimmer (cap, goggles, arm over the water). No ids (it repeats).
+// VIEW-41: the swimmer-view icon, a freestyle swimmer (cap, goggles, arm over the water). No ids (it repeats).
 const SWIMI='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22.5c2.4-2 4.6-2 7 0s4.6 2 7 0 4.6-2 7 0 4.6 2 7 0V30H2z" fill="#5fc4ff" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 17.5C15 9 22 4.5 28 8.5" fill="none" stroke="#06090f" stroke-width="6" stroke-linecap="round"/><path d="M13.5 17.5C15 9 22 4.5 28 8.5" fill="none" stroke="#f6c89c" stroke-width="2.6" stroke-linecap="round"/><circle cx="10.5" cy="18" r="5.6" fill="#f6c89c" stroke="#06090f" stroke-width="2"/><path d="M4.9 18a5.6 5.6 0 0 1 11.2 0z" fill="#ff6b3d" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/><rect x="9.6" y="17.6" width="5.6" height="3.2" rx="1.4" fill="#1b2a3a" stroke="#06090f" stroke-width="1.4"/><path d="M2 22.5c2.4-2 4.6-2 7 0s4.6 2 7 0 4.6-2 7 0 4.6 2 7 0" fill="none" stroke="#06090f" stroke-width="2"/></svg>';
 const SYNCI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // SYNC-26: the view menu's Sync item
 document.querySelectorAll('.sw-ic').forEach(i=>i.innerHTML=SWIMI);
@@ -19,20 +19,20 @@ function applyView(){const par=PAR();document.body.dataset.view=par?'parent':'sw
   $('mv-sw').setAttribute('aria-pressed',!par);$('mv-par').setAttribute('aria-pressed',par);
   document.querySelectorAll('input[name=dview]').forEach(r=>r.checked=r.value===(par?'parent':'swimmer'));
   $('d-view').textContent=`This device: ${par?'Grown-up':'Swimmer'} view. Views don't affect syncing.`;   // VIEW-07
-  $('ab-view').setAttribute('aria-label',`View: ${par?'grown-up':'swimmer'}. Change view`);   // VIEW-37
+  $('ab-view').setAttribute('aria-label',`View: ${par?'grown-up':'swimmer'}. Change view`);   // VIEW-41
   document.querySelectorAll('.ab-vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(par?'parent':'swimmer'))));devLine();
   $('sb-view').textContent=par?'Try swimmer view':'Try grown-up view';                                   // VIEW-19
   if(par){clearInterval(HTIMER);stopPool()}}
 function setView(v,quiet){v=v==='parent'?'parent':'swimmer';if(v===(DEV.view||'swimmer')){applyView();return}
   DEV.view=v;if(v==='parent'&&!DEV.parIntro)DEV.parIntro=1;saveDev();applyView();renderAll();   // 1: show the one-time line (VIEW-06)
   if(!quiet)toast(v==='parent'?`Grown-up view is on. Switch back ${switchWhere()}.`:'Swimmer view is on.')}
-const switchWhere=()=>matchMedia('(min-width:1024px)').matches?'at the top of the sidebar':'with the heat sheet at the top';
+const switchWhere=()=>matchMedia('(min-width:1024px)').matches?'with the swimmer icon at the top':'with the heat sheet at the top';
 $('mv-sw').addEventListener('click',()=>setView('swimmer'));
 $('mv-par').addEventListener('click',()=>setView('parent'));
 document.addEventListener('change',e=>{if(e.target.name==='dview')setView(e.target.value)});
 $('sb-view').addEventListener('click',()=>{setView(PAR()?'swimmer':'parent');location.hash='home'});
-// VIEW-37: the view button in the app bar shows the view this device is in; its menu switches and names the device.
-// On a computer the sidebar has the two views written out instead, and the device's name under them.
+// VIEW-41: the view button in the app bar shows the view this device is in; its menu switches and names the device.
+// On a computer the top bar has the two views as icons instead (DESK-04), and the chip menu names the device.
 function vMenu(open){const m=$('ab-vmenu'),b=$('ab-view');if(open==null)open=m.hidden;
   if(open){const par=PAR(),it=(v,ic,t)=>{const on=(v==='parent')===par;return`<button type="button" role="menuitemradio" aria-checked="${on}" data-v="${v}"><i class="${v==='parent'?'heat-ic':'sw-ic'}">${ic}</i><span>${t}</span>${on?'<b aria-hidden="true">✓</b>':''}</button>`};
     m.innerHTML=it('swimmer',SWIMI,'Swimmer view')+it('parent',HEAT,'Grown-up view')+`<a role="menuitem" href="#sync" class="ab-vsync">${SYNCI}<span>Sync</span><i class="ab-dot"${$('ab-setdot').hidden?' hidden':''}></i><b aria-hidden="true">›</b></a><a role="menuitem" href="#sync" class="ab-vdev"><small>This device</small><span>${DEV.name?esc(DEV.name):'Name this device'} ›</span></a>`;
@@ -47,9 +47,8 @@ document.addEventListener('keydown',e=>{const m=$('ab-vmenu');if(m.hidden)return
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const it=[...m.querySelectorAll('[role^=menuitem]')],i=it.indexOf(document.activeElement);it[i<0?(e.key==='ArrowDown'?0:it.length-1):(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
 window.addEventListener('hashchange',()=>vMenu(false));
 document.querySelectorAll('.ab-vseg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
-// SYNC-22: the device's name in the sidebar, and at the top of Sync with its view and access level
-function devLine(){$('ab-dev').innerHTML=DEV.name?`This device: <b>${esc(DEV.name)}</b>`:'Name this device ›';
-  $('s-me-n').textContent=DEV.name?`This device: ${DEV.name}`:'This device has no name yet';$('s-me-e').textContent=DEV.name?'Edit':'Name it';
+// SYNC-22: the device's name at the top of Sync with its view and access level (on a computer the chip menu names it too, DESK-04)
+function devLine(){$('s-me-n').textContent=DEV.name?`This device: ${DEV.name}`:'This device has no name yet';$('s-me-e').textContent=DEV.name?'Edit':'Name it';
   $('s-me-d').textContent=`${DEV.view==='parent'?'Grown-up':'Swimmer'} view · ${ACC[DEV.access]||'Everything'}`}
 $('s-me').addEventListener('click',()=>{$('m-device').scrollIntoView({block:'center'});$('d-name').focus({preventScroll:true})});
 // setup and "Joining from another phone?" ask who uses the phone (VIEW-04); nothing is pre-selected

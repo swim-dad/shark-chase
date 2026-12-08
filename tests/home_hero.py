@@ -136,7 +136,7 @@ with sync_playwright() as p:
     D=b.new_page(viewport={'width':1280,'height':900});D.on('pageerror',lambda e:errs.append(str(e)))
     sample(D);D.evaluate("document.querySelectorAll('.ngoat').forEach(x=>x.hidden=true)")
     h=D.locator('#home-hero').bounding_box();c=[D.locator('#catch-row .ct').nth(i).bounding_box() for i in range(3)]
-    check('computer: hero beside the sidebar',h['x']>=248 and h['height']>=200,h)
+    check('computer: hero under the top bar',h['y']>=64 and h['height']>=200,h)
     check('computer: three cards side by side',c[0]['y']==c[1]['y']==c[2]['y'] and c[0]['x']<c[1]['x']<c[2]['x'],c)
     D.screenshot(path=OUT+'/hero_desktop.png')
     print(errs);b.close()

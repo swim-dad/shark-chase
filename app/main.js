@@ -179,7 +179,7 @@ function snapBests(rows=D()){const m={};evsWith(rows).forEach(ev=>{const b=bestO
 // ----- what a new best means, by how far the shark is: powering up (more than the beast % behind), beast mode unlocked,
 // the hunt (already in beast mode: the shark gets nervous in 3 steps, at the beast %, a third of it and a sixth of it), GOAT -----
 const ART=__TRAINART__;   // data: URIs (built from app/avatars/gen_train.py output), so copies never share SVG ids
-{const ab=document.querySelector('.appbar'),abh=()=>document.documentElement.style.setProperty('--abh',(innerWidth>=1024?0:ab.offsetHeight)+'px');new ResizeObserver(abh).observe(ab);addEventListener('resize',abh)}
+{const ab=document.querySelector('.appbar'),abh=()=>document.documentElement.style.setProperty('--abh',ab.offsetHeight+'px');new ResizeObserver(abh).observe(ab);addEventListener('resize',abh)}
 document.querySelectorAll('.su-faces img[data-face]').forEach(i=>{i.src=ART[i.dataset.face+'_face']||ART[i.dataset.face]});
 const BNAME=ev=>AV[beastFor(ev)].name;
 function nerves(ev,x){if(!x||x.k!=='beast')return 0;const p=pctFor(ev);return x.pct<=p/6?3:x.pct<=p/3?2:1}
@@ -402,10 +402,8 @@ function favNote(lanesOrCards){const fv=favOn()&&favs().length;$('fav-note').hid
   if(!$('fav-note').hidden)$('fav-note').innerHTML=`Showing your ${favs().length} favorite${favs().length>1?'s':''}. <button type="button" class="linkbtn" id="fav-showall">Show all events</button>`}
 $('fav-note').addEventListener('click',e=>{if(e.target.id==='fav-showall')setFavOnly(false)});
 
-// ----- computer layout (1024px and wider): the app bar becomes a sidebar with the tabs, next meet and sample bar -----
+// ----- computer layout (1024px and wider): one top bar with the tabs (DESK-04) -----
 const WIDE=matchMedia('(min-width:1024px)');
-function sideNext(){const m=upcomingMeets()[0],el=$('side-next');el.hidden=!m;if(!m)return;const d=Math.round((m.t-T)/DAY);
-  el.innerHTML=`<p class="sn-k">Next meet</p><p class="sn-m">${esc(m.meet)}</p><p class="sn-d">${esc(shortDate(m.t))}${m.start?' · '+esc(m.start):''} · ${d<=0?'today':d===1?'tomorrow':`in ${d} days`}</p>`}
 WIDE.addEventListener('change',()=>{if(S&&!$('main').hidden)renderAll()});
 
 // ----- add one -----
@@ -512,7 +510,7 @@ function renderStd(){const p=P(),ag=$('m-ag').value,lv=$('m-lv').value,sc=p.stat
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 const fileTag=()=>`${P().name.replace(/[^A-Za-z0-9]+/g,'-')}-${isoToday()}`;
 // ----- routing -----
-function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hidden=!P().bguess||DEV.access!=='full';meetsList();sideNext();teamUI();
+function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hidden=!P().bguess||DEV.access!=='full';meetsList();teamUI();
   ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
 function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}if(v!=='event'&&v!=='home')stopPool();
   if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}

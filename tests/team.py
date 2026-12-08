@@ -45,7 +45,7 @@ with sync_playwright() as p:
         pg.screenshot(path=OUT+f'/team_one_header_{w}.png',clip={'x':0,'y':0,'width':w,'height':120})
     pg.set_viewport_size({'width':1280,'height':800});pg.wait_for_timeout(200)
     cb,sb=[pg.locator(x).bounding_box() for x in ('#ab-team','#ab-sync')]
-    check('computer, one swimmer: chip in the sidebar, Sync icon only, level with it (TEAM-20, SYNC-27)',pg.is_visible('#ab-team') and pg.is_hidden('#ab-sync span') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and cb['x']+cb['width']<sb['x'],(cb,sb))
+    check('computer, one swimmer: chip in the top bar, Sync icon only, level with it, just before it (TEAM-20, SYNC-28, DESK-04)',pg.is_visible('#ab-team') and pg.is_hidden('#ab-sync span') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and sb['x']+sb['width']<cb['x'],(cb,sb))
     pg.set_viewport_size({'width':390,'height':844})
     # NAV-07 / TEAM-17: the Swimmers tab is there with one swimmer too
     check('Swimmers tab with one swimmer',pg.is_visible('.tabbar a[href="#team"]'))
@@ -189,24 +189,23 @@ with sync_playwright() as p:
     check('restore brings back both swimmers',v['sid']==ALEX and SAM in o and len(o[SAM]['rows'])>=len(seed['rows']),(v.get('sid'),list(o)))
     check('…and the team name',pg.evaluate(TEAM).get('name')=='Lane 4 Sharks')
 
-    # computer: chip at the top of the sidebar
+    # computer: chip in the top bar (DESK-04)
     pc=ctx.new_page();pc.set_viewport_size({'width':1280,'height':800});pc.on('pageerror',lambda e:errs.append(str(e)))
     pc.goto(URL+'#team');pc.wait_for_timeout(900)
     bx=pc.locator('#ab-team').bounding_box();sb=pc.locator('#ab-sync').bounding_box()
-    check('computer: Sync stays in the sidebar (SYNC-24), icon only (SYNC-27)',pc.is_visible('#ab-sync svg') and pc.is_hidden('#ab-sync span'))
+    check('computer: Sync stays in the top bar (SYNC-24), icon only (SYNC-28)',pc.is_visible('#ab-sync svg') and pc.is_hidden('#ab-sync span'))
     cb,sb=[pc.locator(x).bounding_box() for x in ('#ab-team','#ab-sync')]
-    check('computer: Sync level with the chip and clear of it (TEAM-20, SYNC-27)',pc.is_visible('#ab-team') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and cb['x']+cb['width']<sb['x'],(cb,sb))
-    check('computer: chip in the sidebar, clear of Sync',bx and bx['x']<248 and bx['x']+bx['width']<=sb['x']+1 or (bx and bx['y']>=sb['y']+sb['height']-1),(bx,sb))
+    check('computer: Sync level with the chip, just before it (TEAM-20, SYNC-28, DESK-04)',pc.is_visible('#ab-team') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and sb['x']+sb['width']<cb['x'],(cb,sb))
     pc.screenshot(path=OUT+'/team_view_1280.png')
 
-    # grown-up view with 2+ swimmers: nothing in the bar overlaps: the view button on a phone, the written-out switch on a computer (VIEW-37)
+    # grown-up view with 2+ swimmers: nothing in the bar overlaps: the view button on a phone, the view icons on a computer (VIEW-41, DESK-04)
     def nolap(pgx):
-        r=pgx.evaluate("""()=>['.ab-name','ab-view','ab-vs-sw','ab-vs-par','ab-dev','ab-team','ab-sync','ab-set','.tabbar a[href="#add"]'].map(i=>{const e=i[0]=='.'?document.querySelector(i):document.getElementById(i),r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]})""")
+        r=pgx.evaluate("""()=>['.ab-name','ab-view','ab-vs-sw','ab-vs-par','ab-team','ab-sync','ab-set','.tabbar a[href="#add"]','.tabbar a[href="#team"]'].map(i=>{const e=i[0]=='.'?document.querySelector(i):document.getElementById(i),r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]})""")
         return all(a[2]<=b[0]+1 or b[2]<=a[0]+1 or a[3]<=b[1]+1 or b[3]<=a[1]+1 for i,a in enumerate(r) for b in r[i+1:] if a[2]>a[0] and b[2]>b[0]),r
     for pgx,w in ((pg,390),(pc,1280)):
         pgx.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device')||'{}');d.view='parent';d.parIntro=2;localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
         pgx.goto(URL+'#home');pgx.reload();pgx.wait_for_timeout(800)
-        check(f'{w}: the view shows as the heat sheet',pgx.is_visible('#ab-view .heat-ic svg') if w<1024 else pgx.get_attribute('#ab-vs-par','aria-pressed')=='true' and pgx.is_visible('#ab-dev'))
+        check(f'{w}: the view shows as the heat sheet',pgx.is_visible('#ab-view .heat-ic svg') if w<1024 else pgx.get_attribute('#ab-vs-par','aria-pressed')=='true' and pgx.is_visible('#ab-vs-par svg'))
         ok,r=nolap(pgx);check(f'{w}: title, view, chip, Sync, Settings and Add clear of each other',ok,r)
         pgx.screenshot(path=OUT+f'/team_parent_{w}.png')
     # SYNC-23: the swimmers in the file follow the devices ticked; SYNC-22: each device lists its swimmers
