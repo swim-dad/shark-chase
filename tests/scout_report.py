@@ -21,7 +21,7 @@ with sync_playwright() as p:
         check(f'{tag}: report on top of Strengths',sc.count()==1 and pg.evaluate("document.querySelector('#home-str').firstElementChild.classList.contains('scout')"))
         check(f'{tag}: Apex with two GOATs (STR-02)',pg.locator('.sc-kind').text_content()=='Scouting report · Apex',pg.locator('.sc-kind').text_content())
         hd=pg.locator('.sc-h').text_content()
-        check(f'{tag}: headline',hd=='Sam is an apex freestyle sprinter on a big climb.',hd)
+        check(f'{tag}: headline',hd=="You're an apex freestyle sprinter on a big climb.",hd)
         check(f'{tag}: tagline',pg.locator('.sc-tag').text_content()=='Two sharks beaten. Top of the food chain now.')
         labels=[t.strip() for t in pg.locator('.sc-stat > span:first-child').all_text_contents()]
         check(f'{tag}: five stat bars (STR-03)',labels==['Sprint speed','Endurance','Momentum','Range','Hot streak'],labels)
@@ -53,7 +53,7 @@ with sync_playwright() as p:
             pg.evaluate("typeof newsDone==='function'&&newsDone()");pg.click('#h-vstr');pg.wait_for_timeout(300)
             if pg.locator('.sc-kind').count():
                 check('rookie: profile',pg.locator('.sc-kind').text_content()=='Scouting report · The Rookie',pg.locator('.sc-kind').text_content())
-                check('rookie: headline',pg.locator('.sc-h').text_content()=='Sam is a rookie just getting started.',pg.locator('.sc-h').text_content())
+                check('rookie: headline',pg.locator('.sc-h').text_content()=="You're a rookie just getting started.",pg.locator('.sc-h').text_content())
             else:check('rookie: report shows',False,pg.inner_text('#home-str'))
         check(f'{tag}: no page errors',not errs,errs)
         ctx.close()

@@ -25,7 +25,7 @@ function evList(evs){const and=xs=>xs.length>1?xs.slice(0,-1).join(', ')+' and '
 // meets in a row (newest first, last 90 days only) where at least one swim was a new best
 function streak(rows){const sw=rows.filter(r=>r.s!=null&&r.d&&!r.relay&&r.d.t>=T-90*DAY),meets=[...new Set(sw.map(r=>r.d.t+'|'+r.meet))].sort((a,b)=>parseFloat(b)-parseFloat(a));let n=0;
   for(const m of meets){const t=parseFloat(m),hit=sw.some(r=>r.d.t+'|'+r.meet===m&&(()=>{const prior=bestOf(good(rows,r.event).filter(o=>o.d.t<t));return prior&&r.s<prior.s})());if(!hit)break;n++}return n}
-function scout(rows,st,withT,by,imp,cut){const p=P(),goats=withT.filter(o=>o.x.k==='goat').sort((a,b)=>a.x.pct-b.x.pct);
+function scout(rows,st,withT,by,imp,cut){const goats=withT.filter(o=>o.x.k==='goat').sort((a,b)=>a.x.pct-b.x.pct);
   const swims=rows.filter(r=>r.s!=null&&!r.relay).length,yrBests=newBests(rows,cut),champ=yrBests.filter(r=>/champ/i.test(r.type||'')).length,hot=streak(rows),recent=newBests(rows,T-90*DAY).length;
   const sp=withT.filter(o=>SPRINT(o.ev)),ds=withT.filter(o=>!SPRINT(o.ev)),spA=best2(sp),dsA=best2(ds);
   const engine=dsA!=null&&(spA==null||dsA<spA),top=by[0],sw=top?STRW[top.k]:'';
@@ -41,7 +41,7 @@ function scout(rows,st,withT,by,imp,cut){const p=P(),goats=withT.filter(o=>o.x.k
     allr:['The All-Rounder','Every stroke, every distance. IM is the playground.'],
     engine:['The Engine','Gets stronger every lap. The longer the race, the better.'],
     rocket:['The Rocket','Short races, big speed.']}[k];
-  // the headline: "<name> is a freestyle sprinter on a big climb." (STR-02)
+  // the headline, to the swimmer: "You're a freestyle sprinter on a big climb." (STR-02, LOOK-06)
   const noun=allr?'all-rounder':spec?`${sw} specialist`:`${sw?sw+' ':''}${engine?'distance swimmer':'sprinter'}`;
   const what=k==='rookie'?'rookie':(goats.length>=2?'apex ':'')+noun,an=/^[aeiou]|^IM/i.test(what)?'an':'a';
   const tail=k==='rookie'?' just getting started':climb?' on a <em>big climb</em>':hot>=2?' on a <em>hot streak</em>':k==='bigmeet'?' who <em>saves the best for big meets</em>':'';
@@ -65,7 +65,7 @@ function scout(rows,st,withT,by,imp,cut){const p=P(),goats=withT.filter(o=>o.x.k
   // the beast this profile swims like (STR-05): speed → Grizzly (free) or Honey; distance → Orca, or Turtle for 400s and up
   const lead=(allr?withT:engine?ds:sp).slice().sort((a,b)=>a.x.pct-b.x.pct)[0];
   const fit=engine||(allr&&lead&&!SPRINT(lead.ev))?(lead&&/^(400|500|800|1000|1500|1650) /.test(lead.ev)?'turtle':'orca'):top&&top.k!=='Free'?'badger':'bear';
-  return{k,title:PROF[0],tag:PROF[1],head:`${esc(p.name)} is ${an} <em>${what}</em>${tail}.`,stats,lines,fit,top,low,imp:imp[0],goats:goats.length,engine}}
+  return{k,title:PROF[0],tag:PROF[1],head:`You're ${an} <em>${what}</em>${tail}.`,stats,lines,fit,top,low,imp:imp[0],goats:goats.length,engine}}
 function scoutHtml(c){const a=AV[c.fit];
   return`<section class="scout" aria-label="Scouting report"><p class="sc-kind">Scouting report · ${esc(c.title)}</p><h3 class="sc-h">${c.head}</h3><p class="sc-tag">${esc(c.tag)}</p>
     <div class="sc-stats">${c.stats.map(([l,n,note])=>`<div class="sc-stat"><span>${l}</span><span class="pips" role="img" aria-label="${n} of 5">${[1,2,3,4,5].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span><small>${esc(note)}</small></div>`).join('')}</div>
