@@ -15,6 +15,7 @@ html.ios-app,html.ios-app body,html.ios-app #main{min-height:100vh;min-height:10
 .ab-in{max-width:760px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .ab-name{font:700 italic 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}.ab-name span{color:#ffd166}
 .ab-logo{display:none}   /* the fin logo shows on a computer only (LOOK-19) */
+@media(max-width:1023px){.ab-menu a.ab-mdev{display:none}}   /* DESK-04: the chip menu names the device on a computer only */
 .ab-sync{position:relative;display:inline-flex;align-items:center;gap:5px;align-self:center;margin-left:auto;padding:5px 12px 5px 9px;min-height:32px;box-sizing:border-box;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .ab-sync svg{width:18px;height:18px}.ab-sync:hover{background:rgba(255,255,255,.22)}.ab-sync[aria-current]{background:#ffd166;color:#06090f}
 .ab-sync:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -160,8 +161,6 @@ body.typing #main{padding-bottom:24px}
 .glg{transform-box:fill-box;animation:gkick .45s ease-in-out infinite alternate}.glg.hb{transform-origin:100% 0;--a:18deg}.glg.fb{transform-origin:0 0;--a:-18deg}.glg.h2,.glg.f2{animation-delay:-.2s}
 @keyframes gkick{from{transform:rotate(0)}to{transform:rotate(var(--a))}}
 @media (prefers-reduced-motion:reduce){.gleap,.gshd,.glg,.gc-stamp{animation:none}}
-/* ---------- computer layout: 1024px and wider. Phones and tablets keep the layout above. ---------- */
-
 /* goals line, notices, quick picks on Add */
 .goalsline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 14px;color:var(--ink);text-decoration:none;font-size:15px}
 .goalsline b{font-weight:700;color:var(--deep)}.goalsline span{margin-left:auto;font-size:20px;line-height:1;color:var(--mute)}
