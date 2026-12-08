@@ -1,4 +1,4 @@
-"""Results (MEETS-11, MEETS-12, LOOK-23) and the computer's page widths (DESK-05, MEETS-10, MORE-07).
+"""Results (MEETS-11, MEETS-12, LOOK-24) and the computer's page widths (DESK-05, MEETS-10, MORE-07).
 All events: a card per meet, three across on a computer, newest first. One event picked: a plain list (date, meet, time)
 with Date and Time sort buttons on every device; Time sorts fastest first, tap again for slowest; Date newest first, tap
 again for oldest; DQ/NS rows stay at the bottom of a time sort. The fastest swim is tagged PR, never Best.
@@ -37,7 +37,7 @@ with sync_playwright() as p:
     check('newest meet first, left to right',c0['y']==c1['y'] and c1['x']>c0['x'] and ts(d0)>=ts(d1),(d0,d1))
     check('no sort buttons with all events',pg.locator('#r-list .rs-b').count()==0)
     tags=pg.locator('#r-list .race .tag').all_text_contents()
-    check('the fastest swim is tagged PR, never Best (LOOK-23)',tags and all(t=='PR' for t in tags),tags)
+    check('the fastest swim is tagged PR, never Best (LOOK-24)',tags and all(t=='PR' for t in tags),tags)
     pg.screenshot(path=OUT+'/results_cards.png')
     # MEETS-12: one event
     pg.select_option('#r-ev','200 IM');pg.wait_for_timeout(300)

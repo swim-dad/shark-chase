@@ -49,7 +49,7 @@ src=src.replace('__AVPAGE__',rd('avatars','avpage.html')+rd('avatars','onb.html'
 src=src.replace('__AVJS__',(rd('avatars','avatars.js')+rd('avatars','onb.js')+rd('sharks','custom.js'))
   .replace("'__BEARART__'",js_str(bear)).replace("'__ORCAART__'",js_str(orca)).replace("'__SHARKART__'",js_str(shark)).replace("'__GOATART__'",js_str(goat)).replace("'__BADGERART__'",js_str(badger)).replace("'__TURTLEART__'",js_str(turtle)))
 src=src.replace('</style>',rd('avatars','avatars.css')+rd('avatars','onb.css')+rd('sharks','custom.css')+'</style>',1)
-# the computer top bar's logo (LOOK-22): the app icon's fin and water in a circle instead of the rounded square
+# the computer top bar's logo (LOOK-23): the app icon's fin and water in a circle instead of the rounded square
 def logo_disc(svg):
   for a,b in (('<clipPath id="up">','<clipPath id="disc"><circle cx="512" cy="512" r="512"/></clipPath><clipPath id="up">'),
               ('<rect width="1024" height="1024" rx="224" fill="url(#sky)"/>','<g clip-path="url(#disc)"><rect width="1024" height="1024" fill="url(#sky)"/>'),

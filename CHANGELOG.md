@@ -25,7 +25,10 @@ on top of anything that merged meanwhile and set the date to the merge day.
 - App: Pick one event in Results and sort your swims by date or by time, fastest or slowest first.
 - App: Your best time now says PR everywhere.
 - App: On a computer, every page uses the same width, and Results shows each meet as a card.
-- Computer page widths all 1100px (DESK-05); Meets list left with Add meet and the goal card right (MEETS-10); Settings in two columns (MORE-07); Results meet cards (MEETS-11) and the one-event list with Date/Time sort (MEETS-12); PR for every best (LOOK-23 replaces LOOK-19).
+- Computer page widths all 1100px (DESK-05); Meets list left with Add meet and the goal card right (MEETS-10); Settings in two columns (MORE-07); Results meet cards (MEETS-11) and the one-event list with Date/Time sort (MEETS-12); PR for every best (LOOK-24 replaces LOOK-19).
+
+## 77 · 2026-12-08 · silent
+- SHARK CHASE title keeps its drop shadow on phones and in setup (LOOK-23).
 
 ## 75 · 2026-12-08 · silent
 - Ledger: CJ confirmed the scouting report's profile and pip thresholds and its "swims like" beast (STR-02, STR-03, STR-05).
