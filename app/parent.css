@@ -2,7 +2,7 @@
 .par-only{display:none}
 body[data-view=parent] .sw-only{display:none!important}
 body[data-view=parent] .par-only{display:block}
-/* VIEW-37: the view button (the icon of the view this device is in) and its menu; on a computer, the two views written out */
+/* VIEW-41: the view button (the icon of the view this device is in) and its menu; on a computer, the two views as icons (DESK-04) */
 .ab-view{display:inline-grid;place-items:center;align-self:center;flex:none;width:32px;height:32px;box-sizing:border-box;margin-left:auto;padding:0;border-radius:50%;background:#ffd166;border:2px solid #06090f;cursor:pointer}
 .ab-view i{line-height:0}.ab-view i svg{width:23px;height:23px;display:block}
 .ab-view:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -10,20 +10,18 @@ body[data-view=parent] .par-only{display:block}
 body[data-view=parent] .ab-vsw,body:not([data-view=parent]) .ab-vpar{display:none}
 .ab-vmenu i{line-height:0}.ab-vmenu i svg{width:26px;height:26px}
 .ab-vmenu a.ab-vsync{position:relative}.ab-vsync svg{width:22px;height:22px;flex:none}.ab-vsync .ab-dot{position:static;margin-left:-4px;border-color:#fff}
-.ab-vmenu a.ab-vdev{margin-top:0;flex-direction:column;align-items:flex-start;gap:0}.ab-vdev small{font-weight:400;font-size:13px;color:var(--mute)}
-.ab-vseg,.ab-dev{display:none}
+.ab-vmenu a.ab-vdev,.ab-menu a.ab-mdev{margin-top:0;flex-direction:column;align-items:flex-start;gap:0}.ab-vdev small{font-weight:400;font-size:13px;color:var(--mute)}
+.ab-vseg{display:none}
 .ab-in{align-items:center}
 @media(max-width:420px){.ab-in{gap:6px}.ab-team{margin-left:2px}.ab-name{font-size:23px;white-space:nowrap;flex:none}}
 @media(min-width:1024px){.ab-view,.ab-vmenu{display:none!important}
-  .ab-vseg{display:flex;position:absolute;left:0;right:0;top:106px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
-  .ab-vseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px;border:0;border-radius:999px;background:none;color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
+  /* DESK-04: in the top bar the two views are icons (the words stay for screen readers and show as a tooltip) */
+  .ab-vseg{display:flex;flex:none;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+  .ab-vseg button{display:grid;place-items:center;width:38px;height:34px;padding:0;border:0;border-radius:999px;background:none;color:#fff;font-size:0;cursor:pointer}
   .ab-vseg button:hover{background:rgba(255,255,255,.12)}
-  .ab-vseg button[aria-pressed=true]{background:#ffd166;color:#06090f;font-weight:700;box-shadow:inset 0 0 0 2px #06090f}
+  .ab-vseg button[aria-pressed=true]{background:#ffd166;color:#06090f;box-shadow:inset 0 0 0 2px #06090f}
   .ab-vseg button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .ab-vseg i svg{width:22px;height:22px;display:block}.ab-vseg i{line-height:0}
-  .ab-dev{display:block;position:absolute;left:0;right:0;top:150px;font-size:13px;color:#d8e8f5;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ab-dev b{color:#fff}.ab-dev:hover{text-decoration:underline}
-  .tabbar{top:198px}.side-next{top:520px}}
+  .ab-vseg i svg{width:22px;height:22px;display:block}.ab-vseg i{line-height:0}}
 .heat-ic{flex:none;display:inline-block;font-style:normal;line-height:0;vertical-align:middle}
 .heat-ic svg{width:22px;height:22px}
 /* parent Home replaces everything else on Home (VIEW-32) */

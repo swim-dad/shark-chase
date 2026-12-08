@@ -60,7 +60,7 @@ function renameSid(from,to){if(!from||!to||from===to)return;const t=teamGet();
   (S.schedule||[]).forEach(m=>{if(m.who)m.who=m.who.map(x=>x===from?to:x)});persist()}
 // which swimmer an incoming file is for: matchSw() in review.js (SYNC-07/08)
 
-// ----- header chip and switch menu (TEAM-20) (Sync is in the sidebar on a computer, SYNC-24) -----
+// ----- header chip and switch menu (TEAM-20) (Sync is in the top bar on a computer, SYNC-24) -----
 // TEAM-20: the chip shows for one swimmer too, so the name is in the same place on every device
 function teamUI(){const m=multi();document.body.classList.toggle('multi',m);$('ab-team').hidden=false;
   const me=roster().find(x=>x.open);$('ab-team').innerHTML=`${tav(P().name,me?me.col:TCOL[0])}<span>${esc(P().name)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -168,13 +168,14 @@ $('tm-tab').addEventListener('click',e=>{const tr=e.target.closest('tr[data-sid]
 function abMenu(open){const m=$('ab-menu'),b=$('ab-team');if(open==null)open=m.hidden;
   // TEAM-20: the open swimmer's row carries the age group; one swimmer gets "Swimmer details ›", a family "All swimmers ›"; "+ Add a swimmer" on Full access
   if(open){const r=roster(),one=r.length<2;m.innerHTML=r.map(x=>`<button type="button" role="menuitem" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span>${esc(x.p.name)}${x.open?`<small class="ab-mag">${x.p.bguess?'':esc(agNow())+' '}${esc(x.p.sex||'')}</small>`:''}</span>${x.open&&!one?'<b aria-hidden="true">✓</b>':''}</button>`).join('')
-      +`<a role="menuitem" href="#team">${one?'Swimmer details':'All swimmers'} ›</a>`+(DEV.access==='full'?'<a role="menuitem" class="ab-madd tm-addlink" href="#team">+ Add a swimmer</a>':'');
-    m.style.top=(b.offsetTop+b.offsetHeight+6)+'px';vMenu(false)}   // one menu at a time (VIEW-37)
+      +`<a role="menuitem" href="#team">${one?'Swimmer details':'All swimmers'} ›</a>`+(DEV.access==='full'?'<a role="menuitem" class="ab-madd tm-addlink" href="#team">+ Add a swimmer</a>':'')
+      +`<a role="menuitem" href="#sync" class="ab-vdev ab-mdev"><small>This device</small><span>${DEV.name?esc(DEV.name):'Name this device'} ›</span></a>`;   // DESK-04: shown on a computer only (CSS); the phone has it in the view menu
+    m.style.top=(b.offsetTop+b.offsetHeight+6)+'px';vMenu(false)}   // one menu at a time (VIEW-41)
   m.hidden=!open;b.setAttribute('aria-expanded',String(open));
   if(open){const box=m.offsetParent||document.body,max=box.clientWidth-m.offsetWidth-8;m.style.left=Math.max(4,Math.min(b.offsetLeft,max))+'px'}}
 $('ab-team').addEventListener('click',e=>{e.stopPropagation();abMenu();if(!$('ab-menu').hidden&&e.detail===0)$('ab-menu').querySelector('[role=menuitem]').focus()});   // keyboard opens land on the first name
-$('ab-menu').addEventListener('click',e=>{const x=e.target.closest('[data-sid]');abMenu(false);if(x&&!x.hasAttribute('aria-current'))switchTo(x.dataset.sid)});   // "+ Add a swimmer" is a .tm-addlink: opens Swimmers' form
+$('ab-menu').addEventListener('click',e=>{const x=e.target.closest('[data-sid]');abMenu(false);if(e.target.closest('.ab-mdev')){e.preventDefault();goDev()}if(x&&!x.hasAttribute('aria-current'))switchTo(x.dataset.sid)});   // "+ Add a swimmer" is a .tm-addlink: opens Swimmers' form
 document.addEventListener('click',e=>{if(!$('ab-menu').hidden&&!e.target.closest('#ab-menu,#ab-team'))abMenu(false)});
 document.addEventListener('keydown',e=>{const m=$('ab-menu');if(m.hidden)return;if(e.key==='Escape'){abMenu(false);$('ab-team').focus();return}
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const it=[...m.querySelectorAll('[role=menuitem]')],i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const it=[...m.querySelectorAll('[role=menuitem]')].filter(x=>x.offsetParent),i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
 window.addEventListener('hashchange',()=>abMenu(false));

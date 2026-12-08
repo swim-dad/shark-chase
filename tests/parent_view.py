@@ -38,7 +38,7 @@ with sync_playwright() as p:
     check('sample bar switches to parent view',pg.evaluate("document.body.dataset.view")=='parent' and pg.inner_text('#sb-view')=='Try swimmer view')
     check('parent Home replaces the hero, catches and lanes',pg.is_visible('#par-home') and not pg.is_visible('#home-hero') and not pg.is_visible('#home-catch') and not pg.is_visible('#home-pool'))
     # the sample has teammates (SAMPLE-06), so the title is smaller (VIEW-40)
-    check('view button shows the heat sheet (VIEW-37)',pg.is_visible('#ab-view .heat-ic svg') and not pg.is_visible('#ab-view .sw-ic svg') and 'grown-up' in pg.get_attribute('#ab-view','aria-label'))
+    check('view button shows the heat sheet (VIEW-41)',pg.is_visible('#ab-view .heat-ic svg') and not pg.is_visible('#ab-view .sw-ic svg') and 'grown-up' in pg.get_attribute('#ab-view','aria-label'))
     check('one-time line on the first switch (VIEW-06)',pg.is_visible('.ph-intro') and "You've earned this" in pg.inner_text('.ph-intro'))
     ph=pg.inner_text('#par-home')
     TXT="id=>{const e=document.getElementById(id);return e?e.textContent:''}"
@@ -123,7 +123,7 @@ with sync_playwright() as p:
     check("its × closes it",not pg.is_visible('.ph-wn'))
     # the switch in More and on Sync (VIEW-05, VIEW-07)
     pg.click('#ab-view');pg.wait_for_timeout(200)
-    check('view menu: both views and this device (VIEW-37)',pg.is_visible('#ab-vmenu') and pg.get_attribute('#ab-vmenu [data-v=parent]','aria-checked')=='true'
+    check('view menu: both views and this device (VIEW-41)',pg.is_visible('#ab-vmenu') and pg.get_attribute('#ab-vmenu [data-v=parent]','aria-checked')=='true'
           and 'This device' in pg.inner_text('#ab-vmenu'),pg.inner_text('#ab-vmenu'))
     pg.screenshot(path=OUT+'/parent_view_menu.png',clip={'x':0,'y':0,'width':390,'height':260})
     pg.keyboard.press('Escape');pg.wait_for_timeout(100)
@@ -139,7 +139,7 @@ with sync_playwright() as p:
     pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.click('#mv-par');pg.wait_for_timeout(300)
     check('the More switch works',pg.evaluate(DEVJ).get('view')=='parent')
     pg.click('#ab-view');pg.wait_for_timeout(200);pg.click('#ab-vmenu [data-v=swimmer]');pg.wait_for_timeout(300)
-    check('the header menu switches views (VIEW-37)',pg.evaluate(DEVJ).get('view')=='swimmer' and pg.is_hidden('#ab-vmenu'))
+    check('the header menu switches views (VIEW-41)',pg.evaluate(DEVJ).get('view')=='swimmer' and pg.is_hidden('#ab-vmenu'))
     pg.click('#ab-view');pg.wait_for_timeout(200);pg.click('#ab-vmenu [data-v=parent]');pg.wait_for_timeout(300)
     check('…and back',pg.evaluate(DEVJ).get('view')=='parent')
     pg.goto(URL+'#home');pg.wait_for_timeout(400)

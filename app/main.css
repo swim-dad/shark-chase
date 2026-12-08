@@ -14,6 +14,8 @@ html.ios-app,html.ios-app body,html.ios-app #main{min-height:100vh;min-height:10
 @media(max-width:1023px){html.ios-app .appbar{padding-top:calc(env(safe-area-inset-top) + 30px)}}
 .ab-in{max-width:760px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .ab-name{font:700 italic 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}.ab-name span{color:#ffd166}
+.ab-logo{display:none}   /* the fin logo shows on a computer only (LOOK-22) */
+@media(max-width:1023px){.ab-menu a.ab-mdev{display:none}}   /* DESK-04: the chip menu names the device on a computer only */
 .ab-sync{position:relative;display:inline-flex;align-items:center;gap:5px;align-self:center;margin-left:auto;padding:5px 12px 5px 9px;min-height:32px;box-sizing:border-box;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .ab-sync svg{width:18px;height:18px}.ab-sync:hover{background:rgba(255,255,255,.22)}.ab-sync[aria-current]{background:#ffd166;color:#06090f}
 .ab-sync:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -159,8 +161,6 @@ body.typing #main{padding-bottom:24px}
 .glg{transform-box:fill-box;animation:gkick .45s ease-in-out infinite alternate}.glg.hb{transform-origin:100% 0;--a:18deg}.glg.fb{transform-origin:0 0;--a:-18deg}.glg.h2,.glg.f2{animation-delay:-.2s}
 @keyframes gkick{from{transform:rotate(0)}to{transform:rotate(var(--a))}}
 @media (prefers-reduced-motion:reduce){.gleap,.gshd,.glg,.gc-stamp{animation:none}}
-/* ---------- computer layout: 1024px and wider. Phones and tablets keep the layout above. ---------- */
-.side-next{display:none}
 /* goals line, notices, quick picks on Add */
 .goalsline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border-radius:10px;padding:10px 14px;margin:0 0 14px;color:var(--ink);text-decoration:none;font-size:15px}
 .goalsline b{font-weight:700;color:var(--deep)}.goalsline span{margin-left:auto;font-size:20px;line-height:1;color:var(--mute)}
@@ -228,27 +228,26 @@ dialog.res::backdrop{background:rgba(3,15,30,.6)}
 details.moreopt{margin:0 0 16px;border-top:1px solid var(--line);padding-top:10px}
 details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding:6px 0 10px}
 @media(min-width:1024px){
-  #main{padding:0 0 0 248px}
-  #main{padding-top:0}html{scroll-padding-top:0}
-  .appbar{position:fixed;left:0;right:auto;top:0;bottom:0;width:248px;box-sizing:border-box;padding:24px 22px;box-shadow:none;z-index:6}
-  .ab-in{display:block;max-width:none}
-  .ab-name{display:block;font-size:30px}
-  .ab-sync{position:absolute;right:0;top:42px}   /* level with the swimmer chip (TEAM-20) */
-  .tabbar{left:16px;right:auto;top:118px;bottom:auto;width:216px;transform:none;flex-direction:column;gap:4px;background:none;border:0;border-radius:0;padding:0;z-index:7}
-  .tabbar a{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;min-height:44px;border-radius:10px;font-size:16px;color:#d6e4f2}
-  .tabbar a:hover{background:rgba(255,255,255,.08)}
-  .tabbar a[aria-current=page]{color:#fff;background:rgba(255,255,255,.14);font-weight:700}
-  .tabbar a[href="#add"]{order:-1;justify-content:center;margin-bottom:14px;background:#ffd166;color:#06090f;border-radius:999px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  /* DESK-04: one blue top bar: fin logo + title, the tabs, then + Add times, the view switch, Sync, the swimmer chip and ⚙ */
+  #main{padding-bottom:0}
+  .appbar{display:flex;height:64px;box-sizing:border-box;padding:0 20px 0 24px;z-index:6}
+  .ab-in{flex:1;max-width:none;margin:0;align-items:center;gap:8px}
+  .ab-name{display:flex;align-items:center;gap:10px;flex:none;margin-right:10px;text-shadow:0 2px 4px rgba(0,0,0,.3)}   /* LOOK-22 */
+  .ab-logo{display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.45)}
+  .tabbar{position:static;flex:1 1 auto;min-width:0;align-self:stretch;transform:none;width:auto;gap:2px;background:none;border:0;border-radius:0;padding:0}
+  .tabbar a{flex:none;flex-direction:row;align-items:center;gap:8px;padding:0 12px;min-height:0;font-size:15px;color:#d6e4f2;white-space:nowrap}
+  .tabbar a svg{display:none;width:19px;height:19px}
+  .tabbar a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .tabbar a[aria-current=page]{color:#fff;font-weight:700;box-shadow:inset 0 -3px 0 #ffd166}
+  .tabbar a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+  .tabbar a[href="#add"]{order:9;margin-left:auto;align-self:center;height:40px;padding:0 16px;gap:6px;border-radius:999px;background:#ffd166;color:#06090f;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.2)}
   .tabbar a[href="#add"]:hover{background:#ffe08a}
-  .tabbar a[href="#add"] svg{background:none;color:inherit;padding:0;width:22px;height:22px;margin:0}
-  .tabbar a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-  .side-next{display:block;position:absolute;left:16px;right:16px;top:440px;background:rgba(255,255,255,.10);border-radius:12px;padding:12px 14px}
-  .side-next[hidden]{display:none}
-  .sn-k{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffd166}
-  .sn-m{margin:4px 0 0;font-weight:700;font-size:16px}.sn-d{margin:2px 0 0;font-size:14px;color:#d6e4f2}
-  .samplebar{position:fixed;left:16px;bottom:16px;width:216px;box-sizing:border-box;z-index:7;border-radius:12px;padding:12px 14px;font-size:14px}
-  .samplebar p{flex:1 1 100%}
-  .samplebar button{font-size:14px;padding:0 12px}
+  .tabbar a[href="#add"] svg{display:block;background:none;color:inherit;padding:0;width:16px;height:16px;margin:0;stroke-width:3}
+  .tabbar a[href="#add"]:focus-visible{outline-offset:2px}
+  .ab-sync{margin-left:0;width:40px;height:40px;justify-content:center;padding:0}
+  .samplebar{padding:8px 24px;font-size:14px}
+  .samplebar p{flex:1 1 auto}
+  .samplebar button{font-size:14px;min-height:34px;padding:0 12px}
   .views{max-width:1180px;padding:32px 40px 48px}
   #v-add,#v-races,#v-meets,#v-more{max-width:820px}
   .cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -258,7 +257,7 @@ details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding
   #v-event .seg2{display:none}
   #e-chart{margin-top:14px}
   .ev-side>.panel:first-child{margin-top:0}
-  .toast{left:calc(50% + 124px);bottom:24px}
+  .toast{bottom:24px}
   .gcel{padding:0 calc(50% - 250px)}
   .gc-x{right:calc(50% - 250px + 12px)}
   /* two or more new GOATs: full screen, art on the left, every card side by side on the right */
@@ -274,7 +273,7 @@ details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding
   .gcel.multi .gc-dots{display:none}
   .gcel.multi .gc-act{flex-direction:row;align-items:center}
 }
-@media(min-width:1024px) and (max-height:700px){.side-next{display:none!important}}
+@media(min-width:1200px){.ab-in{gap:10px}.tabbar a{padding:0 16px}.tabbar a svg{display:block}}
 /* ----- Home hero (rotating message with the beast, shark or GOAT), minimized bar, after-meet panel ----- */
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero{position:relative;margin:-18px calc(-1*max(5vw,16px)) 16px;height:220px;overflow:hidden;background:var(--hbg,#0a4f8f);border-bottom:3px solid #06090f;color:#fff}
@@ -382,7 +381,7 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .ab-team svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ab-team:hover{background:rgba(255,255,255,.22)}.ab-team[aria-current]{background:#ffd166;color:#06090f}
 .ab-team:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.ab-sync{padding:5px 8px}.ab-sync span{display:none}   /* SYNC-27: icon only next to the swimmer chip (computer sidebar) */
+.ab-sync{padding:5px 8px}.ab-sync span{display:none}   /* SYNC-28: icon only, next to the swimmer chip (computer top bar) */
 @media(max-width:1023px){.ab-sync{display:none}}   /* SYNC-24: on phones and tablets Sync lives in Settings, Home's strip and the view menu */
 .ab-set .ab-dot{top:-1px;right:-1px}
 /* SYNC-24: Home's sync strip, full width under the app bar (a rounded bar on a computer) */
@@ -412,7 +411,7 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .wchk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:600}.wchk input{width:20px;height:20px;margin:0}
 .a-who{max-width:320px}
 @media(min-width:1024px){
-  .ab-team{display:flex;width:max-content;max-width:150px;margin:10px 0 0}
+  .ab-team{display:flex;width:max-content;max-width:150px;height:40px;margin:0;padding-right:12px}
   .ab-team[hidden]{display:none}
   #v-team{max-width:820px}
 }
@@ -445,8 +444,8 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .mr-seg a{display:grid;place-items:center;font-weight:600;min-height:44px;border-radius:8px;color:var(--mute);text-decoration:none}
 .mr-seg a[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .tm-me{margin-top:18px}
-@media(min-width:1024px){.ab-set{display:none}
+@media(min-width:1024px){.ab-set{width:40px;height:40px}.ab-set svg{width:21px;height:21px}
   .sstrip{width:100%;margin:0 0 18px;border:2px solid #ff6b3d;border-radius:14px;padding:8px 16px}
   .tm-me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}.tm-me>.panel{margin:0}}
 .appbar:has(.ab-menu:not([hidden])){z-index:9}
-.tabbar a.tb-set{display:none}@media(min-width:1024px){.tabbar a.tb-set{display:flex}}
+

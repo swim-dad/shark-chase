@@ -49,7 +49,15 @@ src=src.replace('__AVPAGE__',rd('avatars','avpage.html')+rd('avatars','onb.html'
 src=src.replace('__AVJS__',(rd('avatars','avatars.js')+rd('avatars','onb.js')+rd('sharks','custom.js'))
   .replace("'__BEARART__'",js_str(bear)).replace("'__ORCAART__'",js_str(orca)).replace("'__SHARKART__'",js_str(shark)).replace("'__GOATART__'",js_str(goat)).replace("'__BADGERART__'",js_str(badger)).replace("'__TURTLEART__'",js_str(turtle)))
 src=src.replace('</style>',rd('avatars','avatars.css')+rd('avatars','onb.css')+rd('sharks','custom.css')+'</style>',1)
-src=src.replace('__MAIN_CSS__',rd('main.css')+rd('chase.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')).replace('__MAIN_HTML__',rd('main.html').replace('__GOATCEL__',rd('avatars','goat_cel.svg')))
+# the computer top bar's logo (LOOK-22): the app icon's fin and water in a circle instead of the rounded square
+def logo_disc(svg):
+  for a,b in (('<clipPath id="up">','<clipPath id="disc"><circle cx="512" cy="512" r="512"/></clipPath><clipPath id="up">'),
+              ('<rect width="1024" height="1024" rx="224" fill="url(#sky)"/>','<g clip-path="url(#disc)"><rect width="1024" height="1024" fill="url(#sky)"/>'),
+              ('<g transform="translate(0.0 0.0) scale(1.0)">','<g transform="translate(512 560) scale(.9) translate(-512 -560)">')):
+    assert a in svg,'icons/icon.svg changed: update logo_disc() in build.py';svg=svg.replace(a,b,1)
+  i=svg.rindex('</svg>');return svg[:i]+'</g>'+svg[i:]
+LOGO=duri(logo_disc(open(os.path.join(R,'icons','icon.svg'),encoding='utf-8').read()))
+src=src.replace('__MAIN_CSS__',rd('main.css')+rd('chase.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')).replace('__MAIN_HTML__',rd('main.html').replace('__GOATCEL__',rd('avatars','goat_cel.svg')).replace('__LOGO__',LOGO))
 src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('chase_assets.js')+rd('main.js').replace('__TRAINART__',TRAINART)+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js'))
 page=src.replace('__LAUNCH_BG__',rd('launch','fincomic.svg.html')).replace('__LAUNCH_STAGE__','')
 page=page.replace('</style>',rd('launch','fin2.css')+rd('launch','fin2_keys.css')+rd('launch','blue.css')+'.launch.blue.comic::after{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.28))}</style>',1)
