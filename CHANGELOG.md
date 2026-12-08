@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 76 · 2026-12-08 · normal
+- App: On a computer, the menu is now one bar across the top, so every page gets the full width.
+- App: Settings is the ⚙ at the top right, like on your phone.
+- Computer layout: one blue top bar (DESK-04) with the fin logo (LOOK-19), the tabs, + Add times, view icons, Sync, the swimmer chip and ⚙; the sidebar and its next-meet card are gone.
+
 ## 72 · 2026-12-08 · normal
 - App: Strengths has a scouting report now: what kind of swimmer you are, five stat bars, your superpower and the next shark to hunt.
 - App: All your numbers are still there: tap All the numbers.
