@@ -113,7 +113,7 @@ function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,s
   const par=PAR(),nm=P().name;$('e-gh').textContent=par?`${poss(nm)} ${ev} goal`:`Your ${ev} goal`;$('e-bridge').hidden=par;
   $('e-bridge').textContent=`Your goal is the ${ev} shark. Catch it and you're the GOAT.`;  // GOAL-08
   // the card above the ladder: default (GOAL-12), picked (date, progress, back to the default), caught (GOAL-13)
-  let m='';
+  let m;
   if(par)m=parGoalCard(ev,sn,x,b,can);
   else if(!sn)m=`<p class="gm-copy">There's no cut for the ${esc(ev)} in this age group yet.${can?' Pick your own time as your shark.':''}</p>${can?`<button type="button" class="btn pri gm-pick" data-pick="time">Pick your shark</button>`:''}`;
   else if(caught){const n=nextShark(ev,b.s);m=`<div class="gm-caught"><p><b>You caught the ${esc(ev)} shark</b> · You're the GOAT</p></div>${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(n?n.key:'time')}">Pick your next shark ›</button>`:''}${n?`<p class="gm-small">Next up: ${esc(n.label)} ${esc(n.t)} · ${gapTxt(b.s-n.s)} to go</p>`:''}`}

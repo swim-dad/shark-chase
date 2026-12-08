@@ -82,7 +82,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   if(nq)parNewsShown(nq);
   const intro=DEV.parIntro===1?`<p class="ph-intro"><i class="heat-ic">${HEAT}</i><span><b>This is grown-up view: the same app without the chase. Switch back ${switchWhere()}.</b> Hours in the stands, waiting for the events you highlighted on a heat sheet you printed from a water-stained photo your kid took of the coach's copy. You've earned this.</span><button type="button" class="ph-x" data-x="intro" aria-label="Close">×</button></p>`:'';
   // ---- Coming up (VIEW-32, VIEW-39): the next meet, the birthday, then the to-dos ----
-  const m=upcomingMeets()[0];let meet='';
+  const m=upcomingMeets()[0];let meet;
   if(m){const d=Math.round((m.t-T)/DAY),wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()];
     meet=`<a class="ph-meet" href="#meets"><span class="ph-when">${esc(`${wd} ${shortDate(m.t)} · ${d<=0?'today':d===1?'tomorrow':`in ${d} days`}`)}</span><b>${esc(m.meet)}</b><span>${[m.type,m.start,m.home===true?'home':m.home===false?'away':''].filter(Boolean).map(esc).join(' · ')}</span></a>`}
   else meet=`<a class="ph-meet ph-nomeet" href="#meets"><b>No meet on the schedule</b><span>${full?'Add one in Meets ›':'Meets ›'}</span></a>`;
@@ -93,7 +93,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const todo=`<h4 class="ph-tdh">${tdh}</h4>${td.length?`<ul class="ph-todo" id="ph-td">${td.map(t=>`<li><span class="ph-box" aria-hidden="true"></span><span class="ph-tx">${t.html}</span>${t.x?`<button type="button" class="ph-x${t.x==='×'?'':' ph-xt'}" data-x="${t.k}">${esc(t.x)}</button>`:''}<button type="button" class="ph-go" data-go="${t.k}">${t.act}</button></li>`).join('')}</ul>`:''}`;
   const up=`<section class="ph-part ph-up" id="ph-up" aria-labelledby="ph-up-h"><h3 class="ph-sh" id="ph-up-h">Coming up</h3>${meet}${bday}${todo}</section>`;
   // ---- Last meet (VIEW-34): every swim with its tags, a summary, then cuts made (VIEW-12) ----
-  const ind=rows.filter(r=>!r.relay&&r.s!=null&&r.d),lt=ind.reduce((a,r)=>r.d.t>a.d.t?r:a,ind[0]),lt0=lt;let last='';   // a cut made at another meet names it (VIEW-34)
+  const ind=rows.filter(r=>!r.relay&&r.s!=null&&r.d),lt=ind.reduce((a,r)=>r.d.t>a.d.t?r:a,ind[0]),lt0=lt;let last;   // a cut made at another meet names it (VIEW-34)
   const pg=DEV.parGoat||{},made=live.filter(o=>o.x.k==='goat'&&goatsSeen()[o.ev]!==o.x.t.s&&pg[o.ev]!==o.x.t.s);   // VIEW-12: never marks them celebrated
   const cuts=made.length?`<div class="ph-made" id="ph-made"><p><b>New ${made.length>1?'cuts':'cut'} made ✓</b><span>${made.map(o=>esc(`${o.ev} ${srcName(o.x.t.label)}${o.b.meet&&(!lt0||o.b.meet!==lt0.meet)?` at ${o.b.meet}`:''}`)).join(' · ')}</span></p><button type="button" class="ph-x" data-x="made" aria-label="Close">×</button></div>`:'';
   if(lt){const list=ind.filter(r=>r.meet===lt.meet&&r.d.t>lt.d.t-4*DAY&&r.d.t<=lt.d.t).sort((a,b)=>(ORDER.indexOf(a.event)+1||99)-(ORDER.indexOf(b.event)+1||99)).map(r=>[r,swimTags(r,rows)]);

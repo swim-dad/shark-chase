@@ -126,7 +126,8 @@ app/main.js          state, routing (route() lights the tab: races → Meets, ne
                      Swimmers → Your beast (renderMyBeast(), setMyBeast(), CHASE-14)
                      ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
 app/event.js         event page, chase lanes (renderPool; a lane item's `beast` forces its beast, used by the walkthrough), "Your goal" panel: shark ladder, pick sheet (`#gs`), dream mapper, add cuts (`#acut`); meet list, goal card (printable, MEETS-08)
-app/strengths.js     Strengths view, backup reminder, install help
+app/strengths.js     Strengths view (scouting report on top: scout() picks the profile, stat bars and report lines, STR; scoutPar() for
+                     grown-up view; the number panels fold under "All the numbers"), backup reminder, install help
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot (on ⚙ on a phone), Home's sync strip
                      (`syncStrip()`), Settings' Sync card (`syncCard()`), per-phone access levels, goal-date repair
 app/team.js          several swimmers (TEAM): switchTo(), roster(), Team screen and grown-up comparisons, add/remove a swimmer
