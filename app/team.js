@@ -51,8 +51,8 @@ function removeSwimmer(sid){const r=roster();if(r.length<2)return;const who=r.fi
   if(sid===S.sid){const next=r.find(x=>x.sid!==sid);switchTo(next.sid,'team')}
   const o=othersGet();delete o[sid];othersSave(o);
   const t=teamGet();t.order=(t.order||[]).filter(x=>x!==sid);t.removed={...(t.removed||{}),[sid]:Date.now()};teamSave(t);
-  if((S.schedule||[]).some(m=>m.who&&m.who.includes(sid)))commit(()=>{S.schedule.forEach(m=>{if(m.who&&m.who.includes(sid))m.who=m.who.filter(x=>x!==sid)})},`Removed ${who.p.name} from this phone.`,false);
-  else{renderAll();toast(`Removed ${who.p.name} from this phone.`)}}
+  if((S.schedule||[]).some(m=>m.who&&m.who.includes(sid)))commit(()=>{S.schedule.forEach(m=>{if(m.who&&m.who.includes(sid))m.who=m.who.filter(x=>x!==sid)})},`Removed ${who.p.name} from this device.`,false);
+  else{renderAll();toast(`Removed ${who.p.name} from this device.`)}}
 // a swimmer's id changes when two older phones gave the same kid different ids: both keep the smaller one (TEAM-14)
 function renameSid(from,to){if(!from||!to||from===to)return;const t=teamGet();
   if(S.sid===from){S.sid=to;persist()}else{const o=othersGet();if(o[from]){o[to]={...o[from],sid:to};delete o[from];othersSave(o)}}
@@ -60,11 +60,11 @@ function renameSid(from,to){if(!from||!to||from===to)return;const t=teamGet();
   (S.schedule||[]).forEach(m=>{if(m.who)m.who=m.who.map(x=>x===from?to:x)});persist()}
 // which swimmer an incoming file is for: matchSw() in review.js (SYNC-07/08)
 
-// ----- header chip and switch menu (TEAM-18) and icon-only Sync (TEAM-06, SYNC-16) -----
-function teamUI(){const m=multi();document.body.classList.toggle('multi',m);$('ab-team').hidden=!m;$('m-who').hidden=m;
-  if(m){const me=roster().find(x=>x.open);$('ab-team').innerHTML=`${tav(P().name,me?me.col:TCOL[0])}<span>${esc(P().name)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
-    $('ab-team').setAttribute('aria-label',`${P().name}. Switch swimmer`)}
-  if(!m)abMenu(false);
+// ----- header chip and switch menu (TEAM-20) (Sync is in the sidebar on a computer, SYNC-24) -----
+// TEAM-20: the chip shows for one swimmer too, so the name is in the same place on every device
+function teamUI(){const m=multi();document.body.classList.toggle('multi',m);$('ab-team').hidden=false;
+  const me=roster().find(x=>x.open);$('ab-team').innerHTML=`${tav(P().name,me?me.col:TCOL[0])}<span>${esc(P().name)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+  $('ab-team').setAttribute('aria-label',m?`${P().name}. Switch swimmer`:`${P().name}. Swimmer menu`);
   $('m-teambox').hidden=!m;if(m&&document.activeElement!==$('m-team'))$('m-team').value=teamGet().name||'';
   // ADD-06: on Add, pick who the times are for
   $('a-whobox').hidden=!m;if(m)$('a-who').innerHTML=roster().map(x=>`<option value="${esc(x.sid)}"${x.open?' selected':''}>${esc(x.p.name)}</option>`).join('');
@@ -83,7 +83,7 @@ function renderTeam(){const r=roster(),t=teamGet(),full=DEV.access==='full';
   $('tm-sub').textContent=r.length>1?`${r.length} swimmers · tap one to switch`:W('Add a brother, sister or teammate. Each swimmer has their own races, goals and sharks; you switch between them with a tap.','Add a brother, sister or teammate. Each swimmer has their own races and goals; you switch between them with a tap.');
   $('tm-note').hidden=r.length<6;
   $('tm-list').innerHTML=r.map(x=>{const a=ageAt(x.p.birth,T);return`<div class="tm-row${x.open?' open':''}"><button type="button" class="tm-b" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span class="tm-m"><b>${esc(x.p.name)}</b><span>${x.p.bguess?'Add birth month for USA cuts':`${a} · ${agFor(a)} ${esc(x.p.sex)}`} · ${x.rows} swim${x.rows===1?'':'s'}</span></span><span class="tm-go">${x.open?'Open now':'›'}</span></button>${TMDEL&&full&&r.length>1?`<button type="button" class="tm-x" data-sid="${esc(x.sid)}">Remove</button>`:''}</div>`}).join('');
-  $('tm-open').hidden=TMOPEN||!full;$('tm-form').hidden=!TMOPEN||!full;$('tm-del').hidden=!full||r.length<2;$('tm-del').textContent=TMDEL?'Done removing':'Remove a swimmer from this phone…';
+  $('tm-open').hidden=TMOPEN||!full;$('tm-form').hidden=!TMOPEN||!full;$('tm-del').hidden=!full||r.length<2;$('tm-del').textContent=TMDEL?'Done removing':'Remove a swimmer from this device…';
   $('tm-delhint').hidden=!TMDEL;renderTeamCmp()}
 function tmForm(open,tab){TMOPEN=open;['e-tm','e-tmfile'].forEach(id=>$(id).textContent='');renderTeam();if(!open){$('tm-open').focus();return}
   tmTab(tab||'new');$('tm-fh').focus()}
@@ -112,8 +112,8 @@ $('tm-file').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
   try{const F=normFile(JSON.parse(await f.text()),f.name),sw=F.swimmers.filter(x=>x.profile&&x.profile.name&&/^\d{4}-\d{2}$/.test(x.profile.birth||''));if(!sw.length)throw new Error();
     const r=roster(),isHere=x=>r.find(y=>(x.sid&&y.sid===x.sid)||(y.p.birth===x.profile.birth&&y.p.name.trim().toLowerCase()===x.profile.name.trim().toLowerCase()));
     const add=sw.filter(x=>!isHere(x));
-    if(!add.length){$('e-tmfile').textContent=`${andList(sw.map(x=>isHere(x).p.name))} ${sw.length>1?'are':'is'} already on this phone. To load their changes, open Sync.`;return}
-    if(F.dev&&F.dev!==DEV.id){const p=DEV.peers[F.dev]||{};DEV.peers[F.dev]={...p,name:F.who||'Another phone',got:Math.max(p.got||0,F.sent||Date.now()),mergedAt:Date.now(),ver:F.ver||0,ack:F.got&&F.got[DEV.id]?+F.got[DEV.id]:(p.ack||0),sids:sw.map(x=>x.sid).filter(Boolean)};saveDev()}
+    if(!add.length){$('e-tmfile').textContent=`${andList(sw.map(x=>isHere(x).p.name))} ${sw.length>1?'are':'is'} already on this device. To load their changes, open Sync.`;return}
+    if(F.dev&&F.dev!==DEV.id){const p=DEV.peers[F.dev]||{};DEV.peers[F.dev]={...p,name:F.who||'Another device',got:Math.max(p.got||0,F.sent||Date.now()),mergedAt:Date.now(),ver:F.ver||0,ack:F.got&&F.got[DEV.id]?+F.got[DEV.id]:(p.ack||0),sids:sw.map(x=>x.sid).filter(Boolean)};saveDev()}
     // SYNC-08: the only way a file brings new swimmers onto a phone that already has one; each comes with their meets
     add.forEach(x=>{const doc={v:1,sid:x.sid||newSid(),profile:x.profile,rows:x.rows,goals:x.goals,dismissed:x.dismissed,tomb:x.tomb,pdel:x.pdel,lastBackup:null,dirty:0};
       if(!addSwimmer(doc,F.schedule.filter(m=>!m.who||m.who.includes(x.sid))))throw new Error()});
@@ -123,7 +123,7 @@ $('a-who').addEventListener('change',()=>{const sid=$('a-who').value;if(switchTo
 $('m-team').addEventListener('change',()=>{const t=teamGet();t.name=$('m-team').value.trim().slice(0,40);teamSave(t);toast(t.name?`Team name saved: ${t.name}.`:'Team name cleared.')});
 
 // ----- grown-up Team: plain stats across the team (TEAM-07, TEAM-08) -----
-// Every number is worked out the same way as that swimmer's own grown-up Home (VIEW-10): S is pointed at each swimmer
+// Every number is worked out the same way as that swimmer's own grown-up Home (VIEW-35): S is pointed at each swimmer
 // in turn (read only, nothing saved) so target(), statusOf() and sharkNow() see their profile and goals.
 let TMEV='',TMSORT='close';
 function teamStats(){const keep=S,o=othersGet(),out=[];
@@ -164,14 +164,16 @@ $('tm-cmp').querySelector('.tm-sort').addEventListener('click',e=>{const b=e.tar
 // a row opens that swimmer: their event page for one event, else their Home
 $('tm-tab').addEventListener('click',e=>{const tr=e.target.closest('tr[data-sid]');if(!tr)return;const sid=tr.dataset.sid,ev=TMEV;
   if(sid!==S.sid){switchTo(sid,'home');toast(`Now showing ${P().name}.`)}location.hash=ev?evHash(ev).slice(1):'home'});
-// NAV-05: the name chip switches swimmers from a short menu; the Swimmers tab is where you see and manage everyone
+// NAV-07: the name chip switches swimmers from a short menu; the Swimmers tab is where you see and manage everyone
 function abMenu(open){const m=$('ab-menu'),b=$('ab-team');if(open==null)open=m.hidden;
-  if(open){m.innerHTML=roster().map(x=>`<button type="button" role="menuitem" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span>${esc(x.p.name)}</span>${x.open?'<b aria-hidden="true">✓</b>':''}</button>`).join('')+'<a role="menuitem" href="#team">All swimmers ›</a>';
-    m.style.top=(b.offsetTop+b.offsetHeight+6)+'px'}
+  // TEAM-20: the open swimmer's row carries the age group; one swimmer gets "Swimmer details ›", a family "All swimmers ›"; "+ Add a swimmer" on Full access
+  if(open){const r=roster(),one=r.length<2;m.innerHTML=r.map(x=>`<button type="button" role="menuitem" data-sid="${esc(x.sid)}"${x.open?' aria-current="true"':''}>${tav(x.p.name,x.col)}<span>${esc(x.p.name)}${x.open?`<small class="ab-mag">${x.p.bguess?'':esc(agNow())+' '}${esc(x.p.sex||'')}</small>`:''}</span>${x.open&&!one?'<b aria-hidden="true">✓</b>':''}</button>`).join('')
+      +`<a role="menuitem" href="#team">${one?'Swimmer details':'All swimmers'} ›</a>`+(DEV.access==='full'?'<a role="menuitem" class="ab-madd tm-addlink" href="#team">+ Add a swimmer</a>':'');
+    m.style.top=(b.offsetTop+b.offsetHeight+6)+'px';vMenu(false)}   // one menu at a time (VIEW-37)
   m.hidden=!open;b.setAttribute('aria-expanded',String(open));
   if(open){const box=m.offsetParent||document.body,max=box.clientWidth-m.offsetWidth-8;m.style.left=Math.max(4,Math.min(b.offsetLeft,max))+'px'}}
 $('ab-team').addEventListener('click',e=>{e.stopPropagation();abMenu();if(!$('ab-menu').hidden&&e.detail===0)$('ab-menu').querySelector('[role=menuitem]').focus()});   // keyboard opens land on the first name
-$('ab-menu').addEventListener('click',e=>{const x=e.target.closest('[data-sid]');abMenu(false);if(x&&!x.hasAttribute('aria-current'))switchTo(x.dataset.sid)});
+$('ab-menu').addEventListener('click',e=>{const x=e.target.closest('[data-sid]');abMenu(false);if(x&&!x.hasAttribute('aria-current'))switchTo(x.dataset.sid)});   // "+ Add a swimmer" is a .tm-addlink: opens Swimmers' form
 document.addEventListener('click',e=>{if(!$('ab-menu').hidden&&!e.target.closest('#ab-menu,#ab-team'))abMenu(false)});
 document.addEventListener('keydown',e=>{const m=$('ab-menu');if(m.hidden)return;if(e.key==='Escape'){abMenu(false);$('ab-team').focus();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const it=[...m.querySelectorAll('[role=menuitem]')],i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});

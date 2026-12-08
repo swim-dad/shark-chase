@@ -4,7 +4,7 @@
 // duplicates, removals and swimmer details that move the cuts become calls in the review (SYNC-10). A call made here
 // becomes this phone's newest change with a pick record, so other phones take it without asking (SYNC-14).
 const UKEY='sharkchase.undo',CUTKEYS=['birth','sex','state','customCuts'];
-const shortName=n=>String(n||'Another phone').replace(/\s+phone$/i,'')||'Another phone';
+const shortName=n=>String(n||'Another device').replace(/(['’]s)\s+(device|ipad|tablet|computer|laptop)$/i,'$1').replace(/\s+phone$/i,'')||'Another device';
 const peerOf=d=>(d&&DEV.peers[d])||{};
 function gotMap(){const g={};Object.entries(DEV.peers).forEach(([id,p])=>{if(p.got)g[id]=p.got});return g}
 function allDocs(){const d={...othersGet()};if(S)d[S.sid]=S;return d}
@@ -14,7 +14,7 @@ function payload(opt={}){const docs=allDocs(),ids=(opt.sids||(opt.backup?[S.sid,
   const sw=ids.map(id=>{const d=docs[id],o={sid:id,profile:d.profile,rows:d.rows||[],goals:d.goals||[],dismissed:d.dismissed||[],tomb:d.tomb||{},pdel:d.pdel||{}};
     if(opt.backup&&id!==S.sid&&d.goatsSeen)o.goatsSeen=d.goatsSeen;return o});
   const meets=(S.schedule||[]).filter(m=>opt.backup||!m.who||m.who.some(x=>ids.includes(x))).map(m=>m.who&&!opt.backup?{...m,who:m.who.filter(x=>ids.includes(x))}:m);
-  const f={kind:opt.backup?'backup':'sharkchase',v:FORMAT,ver:VER,from:{id:DEV.id,name:DEV.name||'the other phone'},sent:Date.now(),got:gotMap(),swimmers:sw,schedule:meets,mtomb:S.tomb||{},mpdel:S.pdel||{}};
+  const f={kind:opt.backup?'backup':'sharkchase',v:FORMAT,ver:VER,from:{id:DEV.id,name:DEV.name||'the other device'},sent:Date.now(),got:gotMap(),swimmers:sw,schedule:meets,mtomb:S.tomb||{},mpdel:S.pdel||{}};
   if(opt.backup){f.team=teamGet();const g=goatsRaw();if(g)f.goats=g}
   return f}
 
@@ -64,14 +64,14 @@ function fieldTxt(coll,k,x){const v=x[k];
   if(k==='time'||k==='meet'||k==='event'||k==='date')return v||'—';
   if(k==='who'){if(!v)return'Everyone';const r=roster();return v.map(id=>(r.find(s=>s.sid===id)||{p:{name:'?'}}).p.name).join(', ')}
   if(k==='start')return v?`Starts ${v}`:'No start time';if(k==='where')return v||'No place';
-  if(k==='beast')return W(v==='orca'?'Orca':'Grizzly',`Beast: ${v}`);if(k==='beastPct')return`Within ${v}%`;if(k==='focus')return v?`Focus: ${v}`:'No focus';
+  if(k==='beast')return W(AV[v]?AV[v].name:String(v),`Beast: ${AV[v]?AV[v].name:v}`);if(k==='bown')return v?W('Own beast','Own beast for this event'):W('Your beast','The swimmer’s beast');if(k==='beastPct')return`Within ${v}%`;if(k==='focus')return v?`Focus: ${v}`:'No focus';
   return`${k}: ${typeof v==='object'?JSON.stringify(v):String(v??'—')}`}
 const choseTxt=(coll,k,x)=>k==='note'?(x.note?`the note “${x.note}”`:'no note'):fieldTxt(coll,k,x);
 function valTxt(coll,ks,x){const seen=new Set();return ks.map(k=>fieldTxt(coll,k,x)).filter(t=>!seen.has(t)&&seen.add(t)).join(' · ')}
 const stName=p=>p.state==='ny'?'NY high school':p.state==='custom'&&p.customCuts?p.customCuts.label:'No high school';
 function profTxt(p,ks){const MNL=['January','February','March','April','May','June','July','August','September','October','November','December'];
   return ks.map(k=>k==='name'?p.name:k==='birth'?`Born ${MNL[+(p.birth||'').slice(5,7)-1]||'?'} ${(p.birth||'').slice(0,4)}`:k==='sex'?p.sex:k==='state'||k==='customCuts'?stName(p)
-    :k==='target'?`Default goal ${SHARKNAME(p.target,p)}`:k==='sharks'?`${(p.sharks||[]).length} cut set${(p.sharks||[]).length===1?'':'s'}`:k==='favs'?`${(p.favs||[]).length} favorites`:k==='beastPct'?`Within ${p.beastPct}%`:k)
+    :k==='target'?`Default goal ${SHARKNAME(p.target,p)}`:k==='sharks'?`${(p.sharks||[]).length} cut set${(p.sharks||[]).length===1?'':'s'}`:k==='favs'?`${(p.favs||[]).length} favorites`:k==='beastPct'?`Within ${p.beastPct}%`:k==='beast'?(AV[p.beast]?`Beast: ${AV[p.beast].name}`:'No beast picked'):k)
     .filter((t,i,a)=>a.indexOf(t)===i).join(' · ')}
 const KIND={rows:['swim','swims'],goals:['goal','goals'],schedule:['meet','meets']};
 
@@ -79,7 +79,7 @@ const KIND={rows:['swim','swims'],goals:['goal','goals'],schedule:['meet','meets
 function buildPlan(files){
   const byDev=new Map(),loose=[];files.forEach(f=>{if(!f.dev){loose.push(f);return}const o=byDev.get(f.dev);if(!o||f.sent>=o.sent)byDev.set(f.dev,f)});   // newest file per phone
   files=[...loose,...byDev.values()].sort((a,b)=>a.sent-b.sent);
-  files.forEach((f,i)=>{f.i=i;f.label=f.dev===DEV.id?'this phone (backup)':f.who||(files.length>1?`file ${i+1}`:'the file');f.tag=f.dev===DEV.id?'Backup':f.who?shortName(f.who):files.length>1?`File ${i+1}`:'The file'});
+  files.forEach((f,i)=>{f.i=i;f.label=f.dev===DEV.id?'this device (backup)':f.who||(files.length>1?`file ${i+1}`:'the file');f.tag=f.dev===DEV.id?'Backup':f.who?shortName(f.who):files.length>1?`File ${i+1}`:'The file'});
   const P={files,calls:[],clean:[],skipped:[],away:[],renames:[],notes:[],scopes:{},bad:0,dup:0,newer:0},docs=allDocs(),sidMap={};
   files.forEach(f=>{if(isNewer(f.ver))P.newer=f.ver;
     f.swimmers.forEach(fs=>{const sid=matchSw(fs,f,P);if(!sid)return;if(fs.sid)sidMap[fs.sid]=sid;
@@ -97,7 +97,7 @@ function buildPlan(files){
 // which swimmer on this phone a file's swimmer is (SYNC-07/08, TEAM-12, TEAM-14)
 function matchSw(fs,f,P){const r=roster(),p=fs.profile;if(!p)return S.sid;   // an old race list: into the open swimmer
   let hit=fs.sid&&r.find(x=>x.sid===fs.sid);
-  if(!hit&&fs.sid&&(teamGet().removed||{})[fs.sid]){P.skipped.push(`Skipped ${p.name} (removed from this phone). To add ${p.name} back, open Swimmers, tap Add a swimmer, then From a file.`);return''}
+  if(!hit&&fs.sid&&(teamGet().removed||{})[fs.sid]){P.skipped.push(`Skipped ${p.name} (removed from this device). To add ${p.name} back, open Swimmers, tap Add a swimmer, then From a file.`);return''}
   const same=x=>x.p.birth===p.birth&&String(x.p.name||'').trim().toLowerCase()===String(p.name).trim().toLowerCase();
   if(!hit){const m=r.filter(same);if(m.length===1)hit=m[0];else if(r.length===1&&f.swimmers.length===1&&(!fs.sid||r[0].p.birth===p.birth))hit=r[0]}
   if(!hit){P.away.push(p.name);return''}
@@ -131,7 +131,7 @@ function pickNote(P,coll,l,srcs,id){srcs.some(s=>s.items.some(x=>{const pk=x.pic
 function confCall(P,sc,coll,id,vs,K){const ks=[...K],tuples=new Map(),base=mergeVs(vs);
   vs.forEach(v=>{const key=JSON.stringify(ks.map(k=>v.x[k]??null));let t=tuples.get(key);if(!t){t={x:v.x,phones:[],t:0};tuples.set(key,t)}t.phones.push(v.src);t.t=Math.max(t.t,...ks.map(k=>fstamp(v.x,k)))});
   const n=tuples.size;   // different versions, not phones that passed one along
-  addCall(P,{sid:sc.sid,kind:'conf',coll,keys:ks,what:itemName(coll,base),why:`Changed on ${n} phones`,
+  addCall(P,{sid:sc.sid,kind:'conf',coll,keys:ks,what:itemName(coll,base),why:`Changed on ${n} devices`,
     versions:[...tuples.values()].map(t=>{const o={...base,fu:{...base.fu}};ks.forEach(k=>{if(t.x[k]===undefined)delete o[k];else o[k]=t.x[k]});
       return{label:valTxt(coll,ks,t.x),phones:t.phones,t:t.t,vals:Object.fromEntries(ks.map(k=>[k,t.x[k]])),ops:[{coll,id,obj:o,keys:ks}]}})})}
 // SYNC-10: the same swimmer, event and day typed on two phones with a different time or meet
@@ -146,7 +146,7 @@ function planDupes(P,sc){const news=sc.ops.filter(o=>o.coll==='rows'&&o.isNew);i
   groups.forEach(g=>{if(g.length<2||!g.some(p=>p.op))return;
     g.forEach(p=>{if(p.op)sc.ops.splice(sc.ops.indexOf(p.op),1)});
     const keepAll=g.filter(p=>p.op).map(p=>({coll:'rows',id:p.x.id,obj:p.x}));
-    addCall(P,{sid:sc.sid,kind:'dupe',coll:'rows',what:`${g[0].x.event}, ${g[0].x.date}`,why:'Maybe the same swim, typed on two phones',
+    addCall(P,{sid:sc.sid,kind:'dupe',coll:'rows',what:`${g[0].x.event}, ${g[0].x.date}`,why:'Maybe the same swim, typed on two devices',
       versions:[...g.map(p=>({label:`${p.x.time} · ${p.x.meet||'—'}`,phones:p.local?['you',...sc.srcs.filter(s=>s.sw.rows.some(r=>r.id===p.x.id)).map(s=>s.f)]:p.op.phones,t:p.x.u||p.x.c||0,
         ops:[{coll:'rows',id:p.x.id,obj:p.x,all:1,of:g.filter(q=>q!==p).map(q=>q.x.id),was:{time:g.filter(q=>q!==p).map(q=>q.x.time)}},...g.filter(q=>q!==p).map(q=>({coll:'rows',id:q.x.id,del:1}))]})),
         {label:`Keep ${g.length===2?'both':`all ${g.length}`}`,phones:[],t:0,ops:keepAll}]})})}
@@ -155,7 +155,7 @@ function planGoals(P,sc){const news=sc.ops.filter(o=>o.coll==='goals'&&o.isNew);
   news.forEach(o=>{const g=o.obj,mine=(sc.doc.goals||[]).filter(x=>x.event===g.event&&x.id!==g.id);if(!mine.length)return;
     sc.ops.splice(sc.ops.indexOf(o),1);const all=[...mine.map(x=>({x,phones:['you']})),{x:g,phones:o.phones}];
     if(all.every(a=>a.x.shark===g.shark&&a.x.target===g.target&&a.x.by===g.by)){P.dup++;sc.ops.push({coll:'goals',id:g.id,del:Date.now(),pd:1});return}
-    addCall(P,{sid:sc.sid,kind:'goal',coll:'goals',what:`${g.event} goal`,why:'Set on two phones',
+    addCall(P,{sid:sc.sid,kind:'goal',coll:'goals',what:`${g.event} goal`,why:'Set on two devices',
       versions:all.map(a=>({label:goalTxt(a.x),phones:a.phones,t:a.x.u||a.x.c||0,ops:[{coll:'goals',id:a.x.id,obj:a.x,all:1},...all.filter(b=>b!==a).map(b=>({coll:'goals',id:b.x.id,del:1}))]}))})})}
 // swimmer details: whole profile, newest wins; changes that move the cuts, or changes on two phones, go to review
 function planProfile(P,sc){const lp=sc.doc.profile,vs=[{src:'you',x:lp}];sc.srcs.forEach(s=>{if(s.sw.profile)vs.push({src:s.f,x:s.sw.profile})});
@@ -165,8 +165,8 @@ function planProfile(P,sc){const lp=sc.doc.profile,vs=[{src:'you',x:lp}];sc.srcs
   const newest=vs.reduce((m,v)=>(v.x.u||0)>(m.x.u||0)?v:m,vs[0]);
   const cuts=newest.src!=='you'&&CUTKEYS.some(k=>!jeq(newest.x[k],lp[k]));
   if(!conc&&!cuts){if(newest.src!=='you'&&(newest.x.u||0)>(lp.u||0))sc.ops.push({prof:newest.x,phones:[newest.src]});return}
-  const D=[...distinct.values()],ks=['name','birth','sex','state','customCuts','target','sharks','favs','beastPct'].filter(k=>D.some(d=>!jeq(d.x[k],D[0].x[k])));
-  addCall(P,{sid:sc.sid,kind:'prof',coll:'profile',what:`${lp.name}'s details`,why:conc?'Changed on two phones':'These change which cuts apply',
+  const D=[...distinct.values()],ks=['name','birth','sex','state','customCuts','target','sharks','favs','beastPct','beast'].filter(k=>D.some(d=>!jeq(d.x[k],D[0].x[k])));
+  addCall(P,{sid:sc.sid,kind:'prof',coll:'profile',what:`${lp.name}'s details`,why:conc?'Changed on two devices':'These change which cuts apply',
     versions:D.map(d=>({label:profTxt(d.x,ks.length?ks:['name']),phones:d.phones,t:d.t,ops:[{prof:d.x}]}))})}
 
 // ----- applying a plan: every swimmer, the team's meets, peers; Undo first (SYNC-17) -----
@@ -178,7 +178,7 @@ function undoLoad(){let s;try{s=JSON.parse(localStorage.getItem(UKEY)||'null')}c
   put(KEY,s.v1);put(OKEY,s.others);put(TKEY,s.team);put(GKEY,s.goats);try{DEV.peers=JSON.parse(s.peers)||{};saveDev()}catch(x){}
   try{localStorage.removeItem(UKEY)}catch(x){}S=load();$('s-result').hidden=false;$('s-result').textContent='Undone. Everything is back the way it was before that load.';renderAll();toast('Undone')}
 function hasUndo(){try{return!!localStorage.getItem('sharkchase.undo')}catch(x){return false}}
-function applyPlan(P){const now=Date.now(),me=DEV.name||'Another phone',touched=Object.values(P.scopes).some(s=>s.ops.length)||P.calls.length;
+function applyPlan(P){const now=Date.now(),me=DEV.name||'Another device',touched=Object.values(P.scopes).some(s=>s.ops.length)||P.calls.length;
   if(touched)undoSnap();
   P.renames.forEach(([a,b])=>{renameSid(a,b);if(P.scopes[a]){P.scopes[b]={...P.scopes[a],sid:b};delete P.scopes[a];P.calls.forEach(c=>{if(c.sid===a)c.sid=b})}});
   const o=othersGet(),cnt={};let oth=false;
@@ -207,11 +207,10 @@ function applyPlan(P){const now=Date.now(),me=DEV.name||'Another phone',touched=
   if(oth)othersSave(o);
   // what each phone has, for "who's behind" (SYNC-15)
   P.files.forEach(f=>{if(!f.dev||f.dev===DEV.id)return;const p=DEV.peers[f.dev]||{};
-    DEV.peers[f.dev]={...p,name:f.who||p.name||'Another phone',got:Math.max(p.got||0,f.sent||now),mergedAt:now,ver:f.ver||0,ack:Math.max(p.ack||0,f.got&&f.got[DEV.id]?+f.got[DEV.id]:0),
+    DEV.peers[f.dev]={...p,name:f.who||p.name||'Another device',got:Math.max(p.got||0,f.sent||now),mergedAt:now,ver:f.ver||0,ack:Math.max(p.ack||0,f.got&&f.got[DEV.id]?+f.got[DEV.id]:0),
       sids:f.swimmers.map(s=>s.sid).filter(Boolean)}});
-  saveDev();persist();if($('m-who'))$('m-who').textContent=`${P_()}`;
+  saveDev();persist();
   return cnt}
-const P_=()=>`${P().name} · ${agNow()}`;
 function planSummary(P,cnt){const r=roster(),nm=sid=>sid==='team'?'Team meets':(r.find(x=>x.sid===sid)||{p:{name:'?'}}).p.name,many=r.length>1||Object.keys(cnt).length>1,out=[];
   Object.entries(cnt).forEach(([sid,c])=>{const bits=[];['rows','goals','schedule'].forEach(k=>{const [one,more]=KIND[k],n=(x,w)=>x?`${x} ${w}`:'';
       bits.push(n(c[k+'.add'],c[k+'.add']>1?`new ${more}`:`new ${one}`),n(c[k+'.upd'],`${one} update${c[k+'.upd']>1?'s':''}`),n(c[k+'.del'],`${one} removal${c[k+'.del']>1?'s':''}`))});
@@ -221,9 +220,9 @@ function planSummary(P,cnt){const r=roster(),nm=sid=>sid==='team'?'Team meets':(
   if(P.calls.length)s+=` You made ${P.calls.length} call${P.calls.length>1?'s':''}.`;
   if(P.dup)s+=` Skipped ${P.dup} already here.`;if(P.bad)s+=` Skipped ${P.bad} that couldn't be read.`;
   if(P.notes.length)s+=' '+P.notes.slice(0,3).join(' ')+(P.notes.length>3?` And ${P.notes.length-3} more.`:'');
-  P.away.forEach(n=>{s+=P.files.length===1&&P.files[0].swimmers.length===1?` This file is for ${n}, who isn't on this phone, so nothing was loaded. To add ${n}, open Swimmers, tap Add a swimmer, then From a file.`:` This file also has ${n}, who isn't on this phone. Skipped.`});   // SYNC-08
+  P.away.forEach(n=>{s+=P.files.length===1&&P.files[0].swimmers.length===1?` This file is for ${n}, who isn't on this device, so nothing was loaded. To add ${n}, open Swimmers, tap Add a swimmer, then From a file.`:` This file also has ${n}, who isn't on this device. Skipped.`});   // SYNC-08
   P.skipped.forEach(t=>s+=' '+t);
-  if(P.newer)s+=` ${P.files.find(f=>f.ver===P.newer)?.label||'The other phone'} has a newer Shark Chase (Version ${P.newer}). Open the app online to update.`;   // REL-18
+  if(P.newer)s+=` ${P.files.find(f=>f.ver===P.newer)?.label||'The other device'} has a newer Shark Chase (Version ${P.newer}). Open the app online to update.`;   // REL-18
   return s.trim()}
 
 // ----- loading: one or several files (SYNC-09), straight in when nothing needs a call -----
@@ -236,7 +235,7 @@ function finishLoad(){const P=PLAN;if(!P)return;
   if(sids.length===1&&sids[0]!==S.sid&&roster().some(x=>x.sid===sids[0]))switchTo(sids[0]);else renderAll();
   $('s-result').hidden=false;$('s-result').textContent=msg;
   $('s-sendback').hidden=!P.calls.length||!P.files.some(f=>f.dev&&f.dev!==DEV.id);
-  if(!$('s-sendback').hidden){const ph=P.files.filter(f=>f.dev&&f.dev!==DEV.id);$('s-sendback').textContent=`Send to ${andList(ph.map(f=>f.who.replace(/['’]s\s+phone$/i,'').replace(/\s+phone$/i,'')||f.tag))}`;$('s-sendback').dataset.peers=ph.map(f=>f.dev).join(',')}
+  if(!$('s-sendback').hidden){const ph=P.files.filter(f=>f.dev&&f.dev!==DEV.id);$('s-sendback').textContent=`Send to ${andList(ph.map(f=>f.who.replace(/['’]s\s+(phone|device|ipad|tablet|computer|laptop)$/i,'').replace(/\s+phone$/i,'')||f.tag))}`;$('s-sendback').dataset.peers=ph.map(f=>f.dev).join(',')}
   applyAccess();toast(msg.length>90?'Changes loaded. Details are on the Sync screen.':msg||'Nothing new.',hasUndo()&&Object.values(cnt).some(c=>Object.keys(c).length)?undoLoad:null)}
 // the old single-file entry point: a file object straight from a phone (tests and Team use it)
 function handleIncoming(obj){runCheck([normFile(obj)]);return PLAN}
@@ -256,7 +255,7 @@ function renderReview(){const P=PLAN,r=roster(),nm=sid=>sid==='team'?'Team meets
       `${op.isNew?'New':'Updated'} ${KIND[op.coll][0]}: ${op.coll==='rows'?`${op.obj.event} ${op.obj.time} · ${op.obj.meet||'—'}, ${op.obj.date}`:op.coll==='goals'?`${op.obj.event} ${goalTxt(op.obj)}`:itemName(op.coll,op.obj)}`;
     box.innerHTML=items.length?[...new Set(items.map(i=>i.sid))].map(sid=>`<section class="rv-g"><h4 class="rv-gh">${sid==='team'?'':tav(nm(sid),col(sid))}${esc(nm(sid))} · ${items.filter(i=>i.sid===sid).length}</h4><ul class="rv-clean">${items.filter(i=>i.sid===sid).map(i=>`<li>${esc(txt(i))}${i.op.phones&&i.op.phones.length?`<small>${esc(phoneTxt(i.op.phones))}</small>`:''}</li>`).join('')}</ul></section>`).join(''):'<p class="hint">Nothing else is coming in.</p>';return}
   const nDel=P.calls.filter(c=>c.kind==='del').length;
-  const bulk=nDel>=5?`<div class="rv-bulk notice"><span>${P.files.length>1?'These files delete':'This file deletes'} ${nDel} swims, goals or meets from this phone.</span><span><button type="button" class="btn" data-bulk="0">Delete them</button><button type="button" class="btn" data-bulk="1">Keep them</button></span></div>`:'';   // SYNC-18
+  const bulk=nDel>=5?`<div class="rv-bulk notice"><span>${P.files.length>1?'These files delete':'This file deletes'} ${nDel} swims, goals or meets from this device.</span><span><button type="button" class="btn" data-bulk="0">Delete them</button><button type="button" class="btn" data-bulk="1">Keep them</button></span></div>`:'';   // SYNC-18
   if(!wide){box.innerHTML=bulk+groups.map(sid=>{const cs=P.calls.filter(c=>c.sid===sid);
     return`<section class="rv-g"><h4 class="rv-gh">${sid==='team'?'':tav(nm(sid),col(sid))}${esc(nm(sid))} · ${cs.length} call${cs.length>1?'s':''}</h4>${cs.map(c=>`<fieldset class="rv-c"><legend><b>${esc(c.what)}</b><span>${esc(c.why)}</span></legend>
       ${c.versions.map((v,j)=>`<label class="rv-v"><input type="radio" name="rvc-${c.i}" value="${j}"${c.pick===j?' checked':''} data-c="${c.i}"><span><b>${esc(v.label)}</b>${v.phones.length?`<small>${esc(phoneTxt(v.phones))}</small>`:''}</span></label>`).join('')}</fieldset>`).join('')}</section>`}).join('');return}
@@ -282,7 +281,7 @@ function renderFiles(){const L=PENDING_FILES,box=$('s-flist');if(!box)return;
   box.hidden=!L.length;$('s-check').hidden=!L.length;$('s-check').textContent=`Check ${L.length} file${L.length===1?'':'s'}`;$('s-fpick').textContent=L.length?'+ Add another file':'Choose files'}
 $('s-flist').addEventListener('click',e=>{const b=e.target.closest('.s-fx');if(!b)return;PENDING_FILES.splice(+b.dataset.i,1);renderFiles()});
 $('s-check').addEventListener('click',()=>{$('e-sync').textContent='';if(PENDING_FILES.length)runCheck(PENDING_FILES.map(x=>x.f))});
-$('s-sendback').addEventListener('click',()=>{const ids=($('s-sendback').dataset.peers||'').split(',').filter(Boolean);document.querySelectorAll('#s-phones input').forEach(i=>i.checked=ids.includes(i.value));$('s-send').click()});
+$('s-sendback').addEventListener('click',()=>{const ids=($('s-sendback').dataset.peers||'').split(',').filter(Boolean);document.querySelectorAll('#s-phones input').forEach(i=>i.checked=ids.includes(i.value));swFromDevices(true);$('s-send').click()});
 $('s-undo').addEventListener('click',undoLoad);
 
 // ----- who's behind (SYNC-15) -----
@@ -291,8 +290,9 @@ function behindOf(p){if(!S)return{n:0,swims:0};const since=sinceFor(p),docs=allD
   ids.forEach(id=>{const d=docs[id];(d.rows||[]).forEach(r=>{if(r.dev===DEV.id&&(r.u||0)>since){n++;if((r.c||0)>since)swims++}});(d.goals||[]).forEach(g=>{if(g.dev===DEV.id&&(g.u||0)>since)n++})});
   (S.schedule||[]).forEach(m=>{if(m.dev===DEV.id&&(m.u||0)>since)n++});return{n,swims,since}}
 function peerList(){return Object.entries(DEV.peers).map(([id,p])=>({id,p,...behindOf(p)})).sort((a,b)=>(b.p.mergedAt||0)-(a.p.mergedAt||0))}
-const phName=n=>/^(another phone|the other phone)$/i.test(n||'')?'the other phone':n;
+const phName=n=>/^(another|the other) (phone|device)$/i.test(n||'')?'the other device':n;
+const devSw=p=>{if(!multi())return'';const r=roster(),n=(p.sids||[]).map(id=>(r.find(x=>x.sid===id)||{p:{}}).p.name).filter(Boolean);return n.length?esc(andList(n))+' · ':''};   // SYNC-22
 function renderPhones(){const L=peerList(),box=$('s-phones');$('s-phonebox').hidden=!L.length;if(!L.length)return;
   const keep=new Set([...box.querySelectorAll('input:checked')].map(i=>i.value)),fresh=!box.dataset.n||+box.dataset.n!==L.length;box.dataset.n=L.length;
-  box.innerHTML=L.map(x=>`<label class="wchk s-ph"><input type="checkbox" value="${esc(x.id)}"${(fresh?x.n>0:keep.has(x.id))?' checked':''}><span><b>${esc(x.p.name||'Another phone')}</b><small>${x.n?`${x.n} change${x.n>1?'s':''} ${x.since?`since ${esc(shortDate(x.since))}`:'not sent yet'}`:'has your changes'}</small></span></label>`).join('')}
-$('s-behind').addEventListener('click',e=>{e.preventDefault();const L=peerList();document.querySelectorAll('#s-phones input').forEach(i=>i.checked=(L.find(x=>x.id===i.value)||{}).n>0)});
+  box.innerHTML=L.map(x=>`<label class="wchk s-ph"><input type="checkbox" value="${esc(x.id)}"${(fresh?x.n>0:keep.has(x.id))?' checked':''}><span><b>${esc(x.p.name||'Another device')}</b><small>${devSw(x.p)}${x.n?`${x.n} change${x.n>1?'s':''} ${x.since?`since ${esc(shortDate(x.since))}`:'not sent yet'}`:'has your changes'}</small></span></label>`).join('')}
+$('s-behind').addEventListener('click',e=>{e.preventDefault();const L=peerList();document.querySelectorAll('#s-phones input').forEach(i=>i.checked=(L.find(x=>x.id===i.value)||{}).n>0);swFromDevices(true)});

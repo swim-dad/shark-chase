@@ -64,11 +64,11 @@ function tpRender(){tpCheck();const r=roster(),first=p=>p.name.split(' ')[0],ps=
   $('b-sum').textContent=`Found ${sw} swim${sw===1?'':'s'} for ${ps.length} swimmer${ps.length===1?'':'s'}`+(nw?` · ${nw} not on your team`:'')+(pick?` · ${pick} to check`:'');
   const st=p=>{const who=r.find(x=>x.sid===p.to);
     if(p.to==='new')return`New swimmer: adds ${esc(first(p))} to your team. Add their birth month afterwards for USA cuts.`;
-    if(p.to==='skip')return p.how==='pick'?(p.twin?`Another name here could also be ${esc(first(p))}. Pick who this is.`:`More than one swimmer on this phone could be ${esc(first(p))}. Pick who this is.`):p.how==='new'?'Not on your team, so not added.':'Not added.';
+    if(p.to==='skip')return p.how==='pick'?(p.twin?`Another name here could also be ${esc(first(p))}. Pick who this is.`:`More than one swimmer on this device could be ${esc(first(p))}. Pick who this is.`):p.how==='new'?'Not on your team, so not added.':'Not added.';
     return p.how==='first'?`Matched to ${esc(who.p.name)} by first name. Check it's them.`:p.how==='name'?`Matched to ${esc(who.p.name)}.`:`Adding to ${esc(who.p.name)}.`};
   const off=ps.filter(p=>p.how==='new'&&p.to==='skip').length;
   $('b-rows').innerHTML=`<div class="pg-h tp-h"><input data-tk="meet" value="${esc(TP.meet)}" aria-label="Meet for these swims" placeholder="Meet name" list="meets"><input data-tk="date" value="${esc(TP.date)}" aria-label="Date for these swims" placeholder="Jan 31, 2026"><span class="pg-n">${ps.length} swimmer${ps.length===1?'':'s'}</span></div>`+
-    `<p class="hint tp-hint">Names are matched to the swimmers on this phone. Check each one, then add.${off>1?` <button type="button" class="linkbtn" id="tp-allnew">Add all ${off} new names as swimmers</button>`:''}</p>`+
+    `<p class="hint tp-hint">Names are matched to the swimmers on this device. Check each one, then add.${off>1?` <button type="button" class="linkbtn" id="tp-allnew">Add all ${off} new names as swimmers</button>`:''}</p>`+
     ps.map((p,i)=>{const who=r.find(x=>x.sid===p.to),sk=p.to==='skip';
       return`<div class="tpp${sk?' skip':''}${p.how==='pick'&&sk||p.how==='first'?' ask':''}" data-p="${i}"><div class="tpp-h">${who?tav(who.p.name,who.col):`<i class="tav tav-new" aria-hidden="true">${sk?'–':'+'}</i>`}
         <span class="tpp-n"><b>${esc(p.name)}</b><span>${p.age?p.age+' · ':''}${p.rows.length} swim${p.rows.length===1?'':'s'}</span></span>

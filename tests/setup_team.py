@@ -49,7 +49,7 @@ with sync_playwright() as p:
         check('team order: setup order',[ (v1 if i==v1['sid'] else o[i])['profile']['name'] for i in t.get('order',[])]==['Sam','Alex','Max'],t)
         check('grown-up view on',pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.device')).view")=='parent')
         r=pg.inner_text('#ready')
-        check('ready screen names everyone','Sam, Alex and Max are on this phone' in r,r)
+        check('ready screen names everyone','Sam, Alex and Max are on this device' in r,r)
         check('ready screen: plain words',not any(x in r for x in ('shark','Shark','GOAT','beast')),r)
         pg.screenshot(path=f'{OUT}/setup_team_ready.png',full_page=True)
         pg.click('#r-add');pg.wait_for_timeout(700)

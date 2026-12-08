@@ -33,7 +33,7 @@ with sync_playwright() as p:
         check(f'{w}: About uses the same text as setup',pg.inner_html('#m-about .about-note')==pg.inner_html('#su-about .about-note'))
         check(f'{w}: About sits just before What\'s new',pg.evaluate("document.getElementById('m-about').nextElementSibling.id")=='m-news')
         ab.scroll_into_view_if_needed();pg.wait_for_timeout(150);ab.screenshot(path=f'{OUT}/disclaimer_about_{w}.png')
-        # MORE-05: the Shark times table is on Swimmers now (NAV-05)
+        # MORE-05: the Shark times table is on Swimmers now (NAV-07)
         pg.goto(URL+'#team');pg.wait_for_timeout(400)
         check(f'{w}: cut-sheet line under Shark times',pg.is_visible('#m-std-check') and 'official sheet' in pg.inner_text('#m-std-check'))
         # GOAL-19 / GOAL-20 on an event page

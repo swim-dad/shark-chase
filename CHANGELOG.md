@@ -21,6 +21,54 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 72 · 2026-12-08 · normal
+- App: Strengths has a scouting report now: what kind of swimmer you are, five stat bars, your superpower and the next shark to hunt.
+- App: All your numbers are still there: tap All the numbers.
+- Scouting report on top of Strengths (STR-01–06); grown-up view gets a plain At a glance panel.
+
+## 71 · 2026-12-08 · silent
+- Dev tools: ESLint 10 with @eslint/js 10 (replaces Dependabot #59/#61), three no-useless-assignment fixes; Dependabot PRs grouped per kind (SEC-07).
+
+## 70 · 2026-12-07 · normal
+- App: How it works is new: three quick pages on goals, chasing the shark (watch a swimmer turn into Honey), and picking your beast.
+- App: Want to see it again? Settings → How it works.
+- Walkthrough down from five pages to three (ONB-12–17); kid art from gen_kid.py (LOOK-18); renderPool takes a lane's beast.
+
+## 69 · 2026-12-07 · normal
+- App: Your name is now a button at the top, next to Shark Chase, even with one swimmer. Tap it to see your age group, your details, or to add a swimmer.
+- App: The meet sheet is now called the goal card. Print it from Meets.
+- Swimmer chip on every device (TEAM-20), menu with age group, Swimmer details / All swimmers and Add a swimmer; 23px title on narrow phones for everyone (VIEW-40); sidebar Sync icon only, level with the chip (SYNC-27); meet sheet → goal card (MEETS-08, MEETS-09).
+
+## 68 · 2026-12-07 · normal
+- App: Sync moved out of the top bar to make room. Find it first in Settings, or in the menu under the swimmer or heat-sheet button.
+- App: Home now tells you when another device is missing your swims (tap Send), or when nothing has come in from one for a week (tap Get).
+- Sync leaves the phone app bar (SYNC-24): Home strip, dot on ⚙, Settings Sync card (SYNC-25), view menu item (SYNC-26); unsent swims left the notices (HOME-28) and grown-up To do (VIEW-39). The sidebar's Settings link gets the gear too.
+
+## 67 · 2026-12-07 · normal
+- App: Pick your beast once: tap one in the intro, or in Swimmers → Your beast, and it's your beast in every event.
+- App: Want a different beast for one event? Pick it right in the goal sheet, under the goal date.
+- App: Grizzly is now The Powerhouse and Honey The Fighter, and each beast shows the kind of race it's best for.
+- profile.beast and goal.bown (CHASE-14), names and best-for lines (CHASE-15), walkthrough pick (ONB-11), beast row in the sheet (GOAL-21).
+
+## 66 · 2026-12-07 · silent
+- Settings button and the goal gear on Home's catch cards are now a toothed gear; the old circle-with-rays read as a sun.
+
+## 65 · 2026-12-07 · normal
+- App: Switch between swimmer and grown-up view from the button at the top (the swimmer or the heat sheet).
+- App: Give this device a name, like "Mom's phone" or "Family computer", so the others know who sent changes. Sync sends each device only the swimmers it has.
+- Header view button and menu (VIEW-37), device names in setup, Sync and the sidebar (SYNC-21–23), "device" instead of "phone" (LOOK-17).
+
+## 64 · 2026-12-07 · silent
+- The Add tab and its screen read "Add times" (NAV-07); the sidebar's Settings gear shows its spokes again.
+
+## 63 · 2026-12-07 · normal
+- App: Grown-up view has a new Home: Coming up, Last meet and This season's goals, each with a big heading.
+- App: Every goal shows what it is with a colored tag: a USA standard like BB, Sectionals, your own cuts or a time you picked.
+- Grown-up Home rebuilt (VIEW-32–36): to-dos open under the next meet, cuts made in Last meet, goals closest first with kind tags.
+
+## 62 · 2026-12-07 · silent
+- Beast mode is a soft glow plus drawn wisps instead of a slow filter, so beast pages and results open straight away (LOOK-16).
+
 ## 45 · 2026-12-07 · silent
 - Security build: fonts inside the app, no Google Fonts (TECH-11); page rule (CSP) with its test (SEC-08); actions and Playwright pinned, monthly Dependabot (SEC-07); word check for real names (SEC-12).
 
