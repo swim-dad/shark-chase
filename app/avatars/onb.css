@@ -104,15 +104,31 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
 .og-shark div{display:flex;flex-direction:column;gap:2px;padding:12px 14px}
 .og-shark b{font:700 italic 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
 .og-shark .og-k{font:700 13px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffd166}
-.og-shark span:last-child{margin-top:4px;font-size:14px;line-height:1.35;color:#c3d3e3}
-.og-h{margin:20px 0 10px;font:700 italic 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd166}
+.og-shark span:nth-of-type(2){margin-top:4px;font-size:14px;line-height:1.35;color:#c3d3e3}
+.og-h{display:flex;align-items:baseline;gap:10px;margin:20px 0 10px;font:700 italic 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd166}
+.og-h small{font:700 13px/1 Barlow,sans-serif;font-style:normal;letter-spacing:.06em;color:#8fb3d3}
+.og-h2{margin-top:22px;padding-top:18px;border-top:2px dashed rgba(255,255,255,.18)}
+.og-i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #06121f;object-fit:cover;object-position:50% 30%;background:#12b5a5}
+.og-chase li:last-child .og-i{background:#6741d9;object-position:55% 20%}
+.og-meet{align-self:flex-start;margin-top:8px;min-height:40px;padding:0 14px;border:2px solid #ffd166;border-radius:999px;background:none;color:#ffd166;font:700 15px Barlow,sans-serif;cursor:pointer}
+.og-meet:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .og-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .og-steps li{display:flex;gap:12px;align-items:flex-start}
 .og-n{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#ffd166;color:#0b2a45;border:2px solid #06121f;font:700 17px "Barlow Condensed",sans-serif}
 .og-steps span{font-size:16px;line-height:1.35;color:#e8f1f8}
 .og-steps span b{display:block;margin-bottom:2px;font:700 italic 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
 /* ---------- page 2: Chase the shark, you turn into Honey (ONB-14) ---------- */
-.tf-lede .onb-h{margin-bottom:10px}
+.tf-lede .onb-h{margin-bottom:6px}
+.tf-who{margin:0 0 14px;font:600 17px/1.4 Barlow,sans-serif;color:#e8f1f8}.tf-who b{color:#ffd166}
+.tf-sl{margin:14px 0 6px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8fb3d3}
+.tf-season{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:relative}
+.tf-season::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:3px;background:rgba(255,255,255,.18)}
+.tf-season li{position:relative}
+.tf-season button{width:100%;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;border:2px solid rgba(255,255,255,.28);border-radius:12px;background:#0b2440;color:#a9c6e2;cursor:pointer}
+.tf-season span{font:700 12px/1 Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase}.tf-season b{font:700 18px/1 "Barlow Condensed",sans-serif;color:#fff}
+.tf-season .done button{border-color:#ffd166;background:#2b2a1c;color:#e9d9a3}
+.tf-season .now button{border-color:#ffd166;background:#ffd166;color:#0b2a45;box-shadow:0 4px 0 #06090f}.tf-season .now b{color:#0b2a45}
+.tf-season button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tf{position:relative;height:clamp(230px,34svh,330px);border:4px solid #06090f;border-radius:18px;overflow:hidden;background:#0a2f5c;box-shadow:0 5px 0 rgba(3,25,50,.45)}
 .tf-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity .45s}
 .tf[data-s="0"] .tf-calm,.tf[data-s="1"] .tf-charge,.tf[data-s="2"] .tf-beast,.tf[data-s="3"] .tf-hunt,.tf[data-s="4"] .tf-goat{opacity:1}
@@ -125,11 +141,11 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
 .tf-tag{position:absolute;left:10px;top:10px;padding:4px 10px;border-radius:8px;background:#06090f;color:#ffd166;font:800 italic 16px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .tf-again{position:absolute;right:10px;top:10px;min-height:44px;padding:0 12px;border:3px solid #06090f;border-radius:12px;background:#fff;color:#06090f;font:700 15px Barlow,sans-serif;cursor:pointer}.tf-again[hidden]{display:none}
 .tf-stamp{position:absolute;left:12px;top:48px;margin:0;padding:4px 12px;background:#ffd166;color:#06090f;border:3px solid #06090f;border-radius:12px;box-shadow:4px 4px 0 #06090f;font:italic 800 26px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;transform:rotate(-7deg);animation:gpop 2.4s ease-out infinite}
-.tf-side .onb-pool{margin-top:12px}
+.tf-side .onb-pool{margin-top:12px}.tf-side{display:flex;flex-direction:column}
 .tf-txt{margin-top:10px}.tf-h{margin:0 0 4px;font:700 italic 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd166}.tf-p{margin:0;font:600 16px/1.38 Barlow,sans-serif;color:#e8f1f8}
 .tf-ctl{display:flex;align-items:center;gap:10px;margin-top:12px}
 .tf-b{min-width:44px;min-height:44px;border:2px solid #cfe3f3;border-radius:999px;background:none;color:#fff;font:700 18px Barlow,sans-serif;cursor:pointer}
-.tf-go{min-height:44px;padding:0 18px;border:2px solid #ffd166;border-radius:999px;background:none;color:#ffd166;font:700 16px Barlow,sans-serif;cursor:pointer}
+.tf-go{align-self:stretch;margin-top:12px;min-height:50px;padding:0 20px;border:3px solid #06090f;border-radius:999px;background:#ffd166;color:#0b2a45;box-shadow:0 4px 0 #06090f;font-size:18px!important;font:700 16px Barlow,sans-serif;cursor:pointer}
 .tf-n{font-size:13px;color:#a9c6e2}
 .tf-b:focus-visible,.tf-go:focus-visible,.tf-again:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* the change: about 3.4 s of shaking, GRRR, the half-way frame, RIIIP, a white flash, then Honey slams in with RAAAH (ONB-14) */
@@ -152,8 +168,9 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
   .onb-goals .onb-in{max-width:1180px;min-height:100%;box-sizing:border-box;padding:40px 60px 110px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
   .onb-goals .onb-h{font-size:clamp(56px,6vw,80px)}
   .og-h{margin-top:0;font-size:28px}.og-steps{gap:16px}.og-steps span{font-size:18px}.og-steps span b{font-size:24px}
-  .onb-chs .onb-in{max-width:1180px;min-height:100%;box-sizing:border-box;padding:40px 60px 110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:40px}
-  .tf-lede{grid-column:1/-1}.onb-chs .onb-h{font-size:clamp(56px,6vw,80px)}
-  .tf{height:min(62svh,560px)}.tf-side{align-self:center}.tf-side .onb-pool{margin-top:0}
+  .onb-chs .onb-in{max-width:1180px;min-height:100%;box-sizing:border-box;padding:40px 60px 110px;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);grid-template-rows:auto 1fr;column-gap:48px;align-content:center}
+  .tf-lede{grid-column:1;grid-row:1}.onb-chs .onb-h{font-size:clamp(56px,6vw,80px)}.tf-who{font-size:19px}
+  .tf{grid-column:2;grid-row:1/3;align-self:center;height:min(66svh,580px)}.tf-side{grid-column:1;grid-row:2}
+  .tf-go{align-self:flex-start}
   .tf-h{font-size:32px}.tf-p{font-size:18px}
 }

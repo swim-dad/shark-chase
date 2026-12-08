@@ -1,13 +1,23 @@
-// ----- Walkthrough (ONB-12): Set and track goals, Chase the shark (you turn into Honey, ONB-14), Pick your beast; a beast card opens its full page -----
+// ----- Walkthrough (ONB-12): Set and track goals (Meet the shark opens its page), Chase the shark (Maya turns into Honey, ONB-14), Pick your beast; a card opens its full page -----
+AV.shark={name:'The Shark',kind:'Your goal',tag:'The shark is your goal. It swims your goal time and never slows down.',
+  stats:[['Hunger',5],['Patience',5],['Mercy',0],['Unc',5]],
+  bestTitle:'Pick it for each event',best:['USA B to AAAA','Sectionals','States','Your own cuts','Your own time'],
+  powTitle:'How the chase works',pow:[['Set it','when you set a goal for an event, pick its shark: a time standard or your own time.'],['Chase it','each race shows how far behind the shark you are.'],['Beast mode','get close and you turn into your beast. You pick how close.'],['GOAT mode','beat it and you are the GOAT. Then pick a faster shark.']],
+  fact:'Great white sharks can swim in bursts of up to 25 mph.',art:'__SHARKART__'};
+AV.goat={name:'The GOAT',kind:'Ahead of the shark',tag:'You beat the shark. Now you are the greatest of all time.',
+  stats:[['Speed',5],['Aura',5],['Focus',5]],
+  bestTitle:'How to unlock',best:['Beat your shark','Any event','Any stroke'],
+  powTitle:'GOAT powers',pow:[['Out in front','your lane shows the GOAT ahead of the shark.'],['Level up','pick a faster shark and start a new chase.'],['Rare air','goats climb where nothing else can. So can your times.']],
+  fact:'Mountain goats climb cliffs so steep they look straight up, and their babies can stand within minutes of being born.',art:'__GOATART__'};
 const ONB_N=3;let ONB_DONE=null,ONB_I=0,ONB_PICK=null;   // ONB_PICK: the beast tapped on Pick your beast (CHASE-14)
 // each character hands off to the next one (faces filled in from ART when the walkthrough opens)
-const ONB_HAND={bear:['Love the tough 100s? Meet Honey.',['badger']],badger:['Longer races? Meet Orca.',['orca']],
+const ONB_HAND={shark:['Catch me and your beast becomes the <b>GOAT</b>.',['goat']],goat:['Then pick a faster shark. The chase starts again ↺',['shark']],bear:['Love the tough 100s? Meet Honey.',['badger']],badger:['Longer races? Meet Orca.',['orca']],
   orca:['Even longer? Meet Turtle.',['turtle']],turtle:['Back to speed? Meet Grizzly.',['bear']]};
-const ONB_TAG={bear:['beast','Beast mode','The powerhouse · within 3%'],orca:['beast','Beast mode','The distance hunter · within 3%'],badger:['beast','Beast mode','The fighter · within 3%'],turtle:['beast','Beast mode','The long hauler · within 3%']};
+const ONB_TAG={bear:['beast','Beast mode','The powerhouse · within 3%'],orca:['beast','Beast mode','The distance hunter · within 3%'],badger:['beast','Beast mode','The fighter · within 3%'],turtle:['beast','Beast mode','The long hauler · within 3%'],goat:['goat','GOAT','Caught it · ahead of the shark']};
 // the Next button names the next screen; the short half shows on phones
 // (ONB-16; once set up, the last one says Done: it goes back to the app, not to setup)
 const ONB_NEXT=[['Chase the shark','Chase'],['Pick your beast','Beasts'],['Set up your swimmer','Set up']];
-function onbSlide(k,i){const a=AV[k],n=ONB_N,beast=k in ONB_HAND,tg=ONB_TAG[k],[ht,hf]=ONB_HAND[k];
+function onbSlide(k,i){const a=AV[k],n=ONB_N,beast=k in ONB_HAND&&k!=='shark'&&k!=='goat',tg=ONB_TAG[k],[ht,hf]=ONB_HAND[k];
   return`<article class="onb-slide avslide" data-k="${k}" aria-roledescription="slide" aria-label="${i+1} of ${n}: ${a.name}">
   <div class="av-art">${a.art.replace(/id="/g,`id="o${k}`).replace(/url\(#/g,`url(#o${k}`)}</div><div class="av-body">
   <p class="av-kind">${tg?`<span class="av-badge ${tg[0]}">${tg[1]}</span>${tg[2]}`:a.kind}</p><h2 class="av-h" tabindex="-1">${a.name}</h2><p class="av-tag">${a.tag}</p>
@@ -23,8 +33,8 @@ const ONB_BEASTS=[['bear','#e8590c'],['badger','#f5a300'],['orca','#1971c2'],['t
 function onbBeastCards(){return ONB_BEASTS.map(([k,c])=>`<div class="bk-card bk-beast" data-k="${k}" style="--bk:${c}"><button type="button" class="bk-sel" aria-pressed="false">
   <span class="bk-art"><img data-art="${k}" alt=""></span><span class="bk-txt"><b class="bk-name">${AV[k].name}</b><span class="bk-kind">${AV[k].kind}</span>
   <span class="bk-tag">${AV[k].tag}</span><span class="bk-best">${bestLine(k)}</span><span class="bk-mine sw-only"></span></span></button><button type="button" class="bk-go">Meet it ›</button></div>`).join('')}
-function onbDet(k){const d=$('onb-det');if(!k){d.hidden=true;d.innerHTML='';const c=document.querySelector('.bk-card[data-k="'+onbDet.k+'"]');const f=c&&(c.matches('button')?c:c.querySelector('.bk-go'));f&&f.focus({preventScroll:true});return}
-  onbDet.k=k;d.innerHTML=`<button type="button" class="bk-back" id="bk-back">‹ All beasts</button>`+onbSlide(k,0).replace(/ aria-label="[^"]*"/,` aria-label="${AV[k].name}"`);
+function onbDet(k){const d=$('onb-det');if(!k){d.hidden=true;d.innerHTML='';const c=document.querySelector('.bk-card[data-k="'+onbDet.k+'"]')||document.querySelector('.og-meet');const f=c&&(c.matches('button')?c:c.querySelector('.bk-go'));f&&f.focus({preventScroll:true});return}
+  onbDet.k=k;d.innerHTML=`<button type="button" class="bk-back" id="bk-back">‹ ${k==='shark'||k==='goat'?'Back':'All beasts'}</button>`+onbSlide(k,0).replace(/ aria-label="[^"]*"/,` aria-label="${AV[k].name}"`);
   d.querySelectorAll('img[data-face]').forEach(i=>{i.src=ART[i.dataset.face+'_face']||ART[i.dataset.face]});
   onbSync();d.hidden=false;const sl=d.querySelector('.onb-slide');sl.scrollTop=0;d.querySelector('.av-h').focus({preventScroll:true})}
 // the pick shows on the cards, the line under them and the beast's own page
@@ -39,7 +49,7 @@ function onbPick(k){const set=typeof S!=='undefined'&&S;if(set&&(ONB_PICK===k||t
   ONB_PICK=ONB_PICK===k?null:k;if(set&&typeof setMyBeast==='function')setMyBeast(ONB_PICK);onbSync()}
 (function(){const tr=$('onb-track');$('onb-bk-grid').innerHTML=onbBeastCards();
     $('onb-det').addEventListener('click',e=>{const ch=e.target.closest('.onb-choose');if(ch){if(ONB_PICK!==ch.dataset.av)onbPick(ch.dataset.av);return}if(e.target.closest('#bk-back'))onbDet();else if(e.target.closest('.onb-hand'))onbDet(ONB_HAND[onbDet.k][1][0])});
-  tr.addEventListener('click',e=>{const g=e.target.closest('.bk-go'),sel=e.target.closest('.bk-sel'),c=e.target.closest('.bk-card[data-k]');if(!c)return;
+  tr.addEventListener('click',e=>{if(e.target.closest('.og-meet')){onbDet('shark');return}const g=e.target.closest('.bk-go'),sel=e.target.closest('.bk-sel'),c=e.target.closest('.bk-card[data-k]');if(!c)return;
     if(sel){if(typeof S!=='undefined'&&S&&typeof PAR==='function'&&PAR())onbDet(c.dataset.k);else onbPick(c.dataset.k)}else if(g||c.matches('button'))onbDet(c.dataset.k)});
   const n=tr.children.length;$('onb-dots').innerHTML=[...Array(n)].map((_,i)=>`<button type="button" aria-label="Page ${i+1}"></button>`).join('');
   const go=i=>{i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
@@ -56,37 +66,34 @@ function onbPick(k){const set=typeof S!=='undefined'&&S;if(set&&(ONB_PICK===k||t
   tr.addEventListener('click',e=>{if(e.target.closest('.onb-hand'))ONB_I>=n-1?onbClose():go(ONB_I+1)});
   document.addEventListener('keydown',e=>{if($('onb').hidden)return;if(!$('onb-det').hidden&&e.key!=='Escape')return;if(e.key==='ArrowRight')go(ONB_I+1);else if(e.key==='ArrowLeft')go(ONB_I-1);else if(e.key==='Escape'){if(!$('onb-det').hidden)onbDet();else onbClose()}});
   window.onbGo=go;window.onbUpd=upd})();
-// Chase the shark (ONB-14): one swimmer, five drops in the 50 Free against a 28.19 shark. The picture shows her change into Honey
-// (calm, charging, then the change: shake, half-way, flash, Honey), the shark sweating, then the GOAT celebration; under it the real
-// chase lane at that time, Honey in the water (renderPool's beast), with the goal riding on the shark like everywhere else
+// Chase the shark (ONB-14): Maya, a made-up 13-year-old, swims five meets in the 50 Free against a 28.19 shark. The picture shows her
+// change into Honey (calm, charging, then the change: shake, half-way, flash, Honey), the shark sweating, then the GOAT celebration;
+// under the words the real chase lane at that time, Honey in the water (renderPool's beast), with the goal riding on the shark.
+// Her season (a meet per step) drives it. It's her story, so swimmer and grown-up view read the same.
 const ONB_SH=28.19,ONB_TFS=[
-  [30.40,'You','This is you.','Your goal in the 50 Free is 28.19. That’s the shark. Your best is 30.40, so the shark is 2.21s ahead. Also, yes, the shark is pooping in the pool. Gross.'],
-  [29.30,'Powering up','Something’s happening.','Every new best charges you up. Your eyes start to glow. You’re 0.26s from beast mode.'],
-  [28.95,'Beast mode','Beast mode!','Within 3% of your goal, you turn into your beast. The last few tenths are the hardest to drop, and Honey never backs down. She fights for every hundredth.'],
-  [28.40,'The hunt','The shark is sweating.','Now every drop scares it. It looks back, starts to sweat, then panics. It knows you’re coming.'],
-  [28.10,'GOAT','You’re the GOAT.','28.10. You beat the shark. Then you pick a faster shark and the chase starts again.']],
-// grown-up view's words (VIEW-20): the same steps about "your swimmer"
-ONB_TFP=[['Swimmer','This is your swimmer.','Their goal in the 50 Free is 28.19. That’s the shark. Their best is 30.40, so the shark is 2.21s ahead. Also, yes, the shark is pooping in the pool. Gross.'],
-  ['Powering up','Something’s happening.','Every new best charges them up. Their eyes start to glow. They’re 0.26s from beast mode.'],
-  ['Beast mode','Beast mode!','Within 3% of their goal, they turn into their beast. The last few tenths are the hardest to drop, and Honey never backs down. She fights for every hundredth.'],
-  ['The hunt','The shark is sweating.','Now every drop scares it. It looks back, starts to sweat, then panics. It knows they’re coming.'],
-  ['GOAT','They’re the GOAT.','28.10. They beat the shark. Then they pick a faster shark and the chase starts again.']];
+  [30.40,'Sep','Maya','First meet: 30.40','The shark is 2.21s ahead. That’s normal: it’s supposed to be hard to catch. Also, yes, the shark is pooping in the pool. Gross.'],
+  [29.30,'Oct','Powering up','A new best: 29.30','Every new best charges her up. Her eyes start to glow. She’s 0.26s from beast mode.'],
+  [28.95,'Dec','Beast mode','Beast mode!','28.95 is within 3% of her goal, so Maya turns into her beast, Honey. The last few tenths are the hardest to drop, and Honey never backs down.'],
+  [28.40,'Jan','The hunt','The shark is sweating.','28.40. Now every drop scares it. It looks back, starts to sweat, then panics. It knows she’s coming.'],
+  [28.10,'Feb','GOAT','Maya’s the GOAT.','28.10. She beat the shark! Next she picks a faster shark and the chase starts again. Your chase works the same way.']];
 let ONB_TF=0;
 // run: play the change (only when stepping into beast mode, or Again); reduced motion shows Honey straight away
-function onbTf(i,run){i=Math.max(0,Math.min(ONB_TFS.length-1,i||0));ONB_TF=i;const par=typeof PAR==='function'&&PAR(),[t,...w]=ONB_TFS[i],[tag,h,p]=par?ONB_TFP[i]:w,f=$('onb-tf');if(!f)return;
+function onbTf(i,run){i=Math.max(0,Math.min(ONB_TFS.length-1,i||0));ONB_TF=i;const [t,,tag,h,p]=ONB_TFS[i],f=$('onb-tf'),last=ONB_TFS.length-1;if(!f)return;
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(run!=='keep'){f.classList.remove('run');f.dataset.s=i;if(run&&i===2&&!still){void f.offsetWidth;f.classList.add('run')}}
-  $('onb-tf-tag').textContent=tag;$('onb-tf-h').textContent=h;$('onb-tf-p').textContent=p;$('onb-tf-n').textContent=`${i+1} of ${ONB_TFS.length}`;
-  $('onb-tf-go').textContent=i===ONB_TFS.length-1?'See it again ↺':'Drop time ›';$('onb-tf-back').style.visibility=i?'visible':'hidden';$('onb-tf-again').hidden=i!==2||still;
+  $('onb-tf-tag').textContent=tag;$('onb-tf-h').textContent=h;$('onb-tf-p').textContent=p;
+  [...$('onb-season').children].forEach((li,j)=>{const b=li.firstChild;li.className=j<i?'done':j===i?'now':'';b.setAttribute('aria-current',j===i?'step':'false')});
+  $('onb-tf-go').innerHTML=i===last?'Watch it again ↺':`Maya’s next meet <span aria-hidden="true">›</span>`;$('onb-tf-again').hidden=i!==2||still;
   // the GOAT: the celebration page's own scene (GOAT-04), copied with its own ids so the hidden original can't steal its fills
-  const g=$('onb-tf-goat');if(i===4&&!g.firstChild){const src=document.querySelector('#gcel .gc-art svg');if(src)g.innerHTML=uniqIds(src.outerHTML,'otf')+'<p class="tf-stamp">'+(par?'GOAT!':'You’re the GOAT!')+'</p>'}
+  const g=$('onb-tf-goat');if(i===4&&!g.firstChild){const src=document.querySelector('#gcel .gc-art svg');if(src)g.innerHTML=uniqIds(src.outerHTML,'otf')+'<p class="tf-stamp">GOAT!</p>'}
   const box=$('onb-pool');if(!box||typeof renderPool!=='function')return;
   renderPool(box,[{e:'50 Free',p:{s:t},t:{s:ONB_SH},pct:3,beast:'badger'}]);
   const ln=box.querySelector('.plane');if(!ln)return;ln.tabIndex=-1;const rot=ln.querySelectorAll('.ppack>.rot')[1];if(!rot)return;
   const x=parseFloat((rot.style.transform.match(/translate\(([\d.]+)px/)||[])[1]||0);
   rot.insertAdjacentHTML('beforebegin',`<span class="sktag" style="left:${Math.round(x-80)}px">Goal ${fmt(ONB_SH)}</span>`)}
+$('onb-season').innerHTML=ONB_TFS.map(([t,m],j)=>`<li><button type="button" aria-label="Meet ${j+1}, ${m}: ${t.toFixed(2)}"><span>${m}</span><b>${t.toFixed(2)}</b></button></li>`).join('');
+$('onb-season').addEventListener('click',e=>{const b=e.target.closest('button');if(b)onbTf([...$('onb-season').children].indexOf(b.parentNode),true)});
 $('onb-tf-go').addEventListener('click',()=>onbTf(ONB_TF===ONB_TFS.length-1?0:ONB_TF+1,true));
-$('onb-tf-back').addEventListener('click',()=>onbTf(ONB_TF-1));
 $('onb-tf-again').addEventListener('click',()=>onbTf(2,true));
 function showOnb(done){ONB_DONE=done||null;if(typeof S!=='undefined'&&S)ONB_PICK=myBeast();onbSync();const o=$('onb'),tr=$('onb-track');o.hidden=false;document.body.style.overflow='hidden';
   if(typeof ART!=='undefined'){o.querySelectorAll('img[data-face]').forEach(i=>{if(!i.src)i.src=ART[i.dataset.face+'_face']||ART[i.dataset.face]});o.querySelectorAll('img[data-art]').forEach(i=>{if(!i.src)i.src=ART[i.dataset.art]})}
