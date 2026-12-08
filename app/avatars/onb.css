@@ -139,10 +139,9 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
 .tf-side .onb-pool{margin-top:12px}.tf-side{display:flex;flex-direction:column}
 .tf-txt{margin-top:10px}.tf-h{margin:0 0 4px;font:700 italic 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#ffd166}.tf-p{margin:0;font:600 16px/1.38 Barlow,sans-serif;color:#e8f1f8}
 .tf-ctl{display:flex;align-items:center;gap:10px;margin-top:12px}
-.tf-b{min-width:44px;min-height:44px;border:2px solid #cfe3f3;border-radius:999px;background:none;color:#fff;font:700 18px Barlow,sans-serif;cursor:pointer}
-.tf-go{align-self:stretch;margin-top:12px;min-height:50px;padding:0 20px;border:3px solid #06090f;border-radius:999px;background:#ffd166;color:#0b2a45;box-shadow:0 4px 0 #06090f;font-size:18px!important;font:700 16px Barlow,sans-serif;cursor:pointer}
-.tf-n{font-size:13px;color:#a9c6e2}
-.tf-b:focus-visible,.tf-go:focus-visible,.tf-again:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tf-go{align-self:stretch;margin-top:12px;min-height:50px;padding:0 20px;border:3px solid #06090f;border-radius:999px;background:#ffd166;color:#0b2a45;box-shadow:0 4px 0 #06090f;font:700 18px Barlow,sans-serif;cursor:pointer}
+.tf-lock{margin:10px 0 0;font:600 14px/1.3 Barlow,sans-serif;color:#a9c6e2}.tf-lock[hidden]{display:none}
+.tf-go:focus-visible,.tf-again:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* the change: about 3.4 s of shaking, GRRR, the half-way frame, RIIIP, a white flash, then Honey slams in with RAAAH (ONB-19) */
 .tf.run{animation:tf-shake 3.4s linear both}
 .tf.run .tf-charge{animation:tf-l1 3.4s both}.tf.run .tf-half{animation:tf-l2 3.4s both}.tf.run .tf-beast{animation:tf-l3 3.4s both}

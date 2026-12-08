@@ -25,7 +25,7 @@ with sync_playwright() as p:
     pg.click('#onb-next');pg.wait_for_timeout(900);labels.append(pg.inner_text('#onb-next'))
     # page 2: Meet Maya, her season one meet at a time; she turns into Honey (ONB-19)
     chk('page 2 title and intro',pg.text_content('.onb-chs .onb-h').strip()=='Meet Maya' and 'to see how Shark Chase works' in pg.text_content('.tf-who'),pg.text_content('.tf-who'))
-    chk('first time: Meet the beasts is disabled, not hidden (ONB-20)',pg.is_visible('#onb-next') and pg.is_disabled('#onb-next') and pg.is_disabled('#onb-dots button:nth-child(3)'))
+    chk('first time: Meet the beasts is disabled, not hidden, with a line saying why (ONB-20)',pg.is_visible('#onb-next') and pg.is_disabled('#onb-next') and pg.is_visible('#onb-lockh') and pg.is_disabled('#onb-dots button:nth-child(3)'))
     pg.evaluate("onbGo(2)");pg.wait_for_timeout(900)
     chk('the dots and swipes cannot skip past Maya',pg.text_content('.onb-chs .onb-h').strip()=='Meet Maya' and pg.evaluate("Math.round(document.getElementById('onb-track').scrollLeft/document.getElementById('onb-track').clientWidth)")==1)
     steps=[]
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     chk('five meets, one lane each',[x[0] for x in steps]==['0','1','2','3','4'] and all(x[3]==1 for x in steps),steps)
     chk('step tags',[x[1] for x in steps]==['Maya','Powering up','Beast mode','The hunt','GOAT'],[x[1] for x in steps])
     chk('the meet row marks where you are',all(x[2]=='step' for x in steps),steps)
-    chk('Meet the beasts unlocks after the fifth meet',[x[5] for x in steps]==[True,True,True,True,False],[x[5] for x in steps])
+    chk('Meet the beasts unlocks after the fifth meet',[x[5] for x in steps]==[True,True,True,True,False] and pg.is_hidden('#onb-lockh'),[x[5] for x in steps])
     chk('powering up says PR (LOOK-19)',steps[1][6]=='She PR’d: 29.30' and 'Every PR' in steps[1][7],steps[1][6:])
     chk('beast mode says lock in','locks in' in steps[2][7],steps[2][7])
     chk('lane turns GOAT on the last step, purple like the app',' goat' in steps[4][4] and ' goat' not in steps[3][4] and pg.evaluate("getComputedStyle(document.querySelector('#onb-pool .plane')).backgroundImage").startswith('linear-gradient'))

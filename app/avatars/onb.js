@@ -4,13 +4,8 @@ AV.shark={name:'The Shark',kind:'Your goal',tag:'The shark is your goal. It swim
   bestTitle:'Pick it for each event',best:['USA B to AAAA','Sectionals','States','Your own cuts','Your own time'],
   powTitle:'How the chase works',pow:[['Set it','when you set a goal for an event, pick its shark: a time standard or your own time.'],['Chase it','each race shows how far behind the shark you are.'],['Beast mode','get close and you lock in: you go into beast mode and turn into your beast. You pick how close.'],['GOAT mode','beat it and you are the GOAT. Then pick a faster shark.']],
   fact:'Great white sharks can swim in bursts of up to 25 mph.',art:'__SHARKART__'};
-AV.goat={name:'The GOAT',kind:'Ahead of the shark',tag:'You beat the shark. Now you are the greatest of all time.',
-  stats:[['Speed',5],['Aura',5],['Focus',5]],
-  bestTitle:'How to unlock',best:['Beat your shark','Any event','Any stroke'],
-  powTitle:'GOAT powers',pow:[['Out in front','your lane shows the GOAT ahead of the shark.'],['Level up','pick a faster shark and start a new chase.'],['Rare air','goats climb where nothing else can. So can your times.']],
-  fact:'Mountain goats climb cliffs so steep they look straight up, and their babies can stand within minutes of being born.',art:'__GOATART__'};
 const ONB_N=3;let ONB_DONE=null,ONB_I=0,ONB_PICK=null;   // ONB_PICK: the beast tapped on Pick your beast (CHASE-14)
-const ONB_TAG={bear:['beast','Beast mode','The powerhouse · within 3%'],orca:['beast','Beast mode','The distance hunter · within 3%'],badger:['beast','Beast mode','The fighter · within 3%'],turtle:['beast','Beast mode','The long hauler · within 3%'],goat:['goat','GOAT','Caught it · ahead of the shark']};
+const ONB_TAG={bear:['beast','Beast mode','The powerhouse · within 3%'],orca:['beast','Beast mode','The distance hunter · within 3%'],badger:['beast','Beast mode','The fighter · within 3%'],turtle:['beast','Beast mode','The long hauler · within 3%']};
 // the Next button names the next screen; the short half shows on phones
 // (ONB-20; once set up, the last one says Done: it goes back to the app, not to setup)
 // page 2's says Meet the beasts and, the first time (no swimmer set up yet), stays disabled until every one of Maya's meets has been seen (ONB_SEEN)
@@ -18,8 +13,9 @@ const ONB_NEXT=[['Chase the shark','Chase'],['Meet the beasts','Meet the beasts'
 const onbLocked=()=>ONB_SEEN.size<5&&!(typeof S!=='undefined'&&S);
 // Next on page 2 is disabled (not hidden) until all five meets are seen; swipes, dots and arrow keys stop at page 2 too
 function onbNextLock(i){const b=$('onb-next');if(!b)return;const lk=i===1&&onbLocked();b.disabled=lk;b.title=lk?'See all of Maya’s meets first':'';
+  const h=$('onb-lockh');if(h)h.hidden=!onbLocked();
   const d=$('onb-dots')&&$('onb-dots').children[2];if(d)d.disabled=onbLocked()}
-function onbSlide(k,i){const a=AV[k],n=ONB_N,beast=k in ONB_TAG&&k!=='goat',tg=ONB_TAG[k];
+function onbSlide(k,i){const a=AV[k],n=ONB_N,beast=k in ONB_TAG,tg=ONB_TAG[k];
   return`<article class="onb-slide avslide" data-k="${k}" aria-roledescription="slide" aria-label="${i+1} of ${n}: ${a.name}">
   <div class="av-art">${a.art.replace(/id="/g,`id="o${k}`).replace(/url\(#/g,`url(#o${k}`)}</div><div class="av-body">
   <p class="av-kind">${tg?`<span class="av-badge ${tg[0]}">${tg[1]}</span>${tg[2]}`:a.kind}</p><h2 class="av-h" tabindex="-1">${a.name}</h2><p class="av-tag">${a.tag}</p>
@@ -35,7 +31,7 @@ function onbBeastCards(){return ONB_BEASTS.map(([k,c])=>`<div class="bk-card bk-
   <span class="bk-art"><img data-art="${k}" alt=""></span><span class="bk-txt"><b class="bk-name">${AV[k].name}</b><span class="bk-kind">${AV[k].kind}</span>
   <span class="bk-tag">${AV[k].tag}</span><span class="bk-best">${bestLine(k)}</span><span class="bk-mine sw-only"></span></span></button><button type="button" class="bk-go">Meet it ›</button></div>`).join('')}
 function onbDet(k){const d=$('onb-det');if(!k){d.hidden=true;d.innerHTML='';const c=document.querySelector('.bk-card[data-k="'+onbDet.k+'"]')||document.querySelector('.og-meet');const f=c&&(c.matches('button')?c:c.querySelector('.bk-go'));f&&f.focus({preventScroll:true});return}
-  onbDet.k=k;d.innerHTML=`<button type="button" class="bk-back" id="bk-back">‹ ${k==='shark'||k==='goat'?'Back':'All beasts'}</button>`+onbSlide(k,0).replace(/ aria-label="[^"]*"/,` aria-label="${AV[k].name}"`);
+  onbDet.k=k;d.innerHTML=`<button type="button" class="bk-back" id="bk-back">‹ ${k==='shark'?'Back':'All beasts'}</button>`+onbSlide(k,0).replace(/ aria-label="[^"]*"/,` aria-label="${AV[k].name}"`);
   onbSync();d.hidden=false;const sl=d.querySelector('.onb-slide');sl.scrollTop=0;d.querySelector('.av-h').focus({preventScroll:true})}
 // the pick shows on the cards, the line under them and the beast's own page
 function onbSync(){const p=ONB_PICK,par=typeof PAR==='function'&&typeof S!=='undefined'&&S&&PAR();
