@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 72 · 2026-12-08 · normal
+- App: Strengths has a scouting report now: what kind of swimmer you are, five stat bars, your superpower and the next shark to hunt.
+- App: All your numbers are still there: tap All the numbers.
+- Scouting report on top of Strengths (STR-01–06); grown-up view gets a plain At a glance panel.
+
 ## 70 · 2026-12-07 · normal
 - App: How it works is new: three quick pages on goals, chasing the shark (watch a swimmer turn into Honey), and picking your beast.
 - App: Want to see it again? Settings → How it works.
