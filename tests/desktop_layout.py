@@ -17,7 +17,7 @@ with sync_playwright() as p:
     tabs=[box(pg,f'.tabbar a[href="#{h}"]') for h in ('home','goals','meets','team')]
     check('tabs in one row inside the bar',all(t_['y']>=0 and t_['y']+t_['height']<=64 for t_ in tabs) and all(tabs[i]['x']+tabs[i]['width']<=tabs[i+1]['x']+1 for i in range(3)),tabs)
     lg,nm_=box(pg,'.ab-logo'),box(pg,'.ab-name')
-    check('fin logo before the title (LOOK-22)',pg.is_visible('.ab-logo') and lg['x']<tabs[0]['x'] and lg['width']==34 and nm_['x']<=lg['x'] and lg['x']+lg['width']<nm_['x']+nm_['width'],(lg,nm_))
+    check('fin logo before the title (LOOK-23)',pg.is_visible('.ab-logo') and lg['x']<tabs[0]['x'] and lg['width']==34 and nm_['x']<=lg['x'] and lg['x']+lg['width']<nm_['x']+nm_['width'],(lg,nm_))
     right=[box(pg,s) for s in ('.tabbar a[href="#add"]','.ab-vseg','#ab-sync','#ab-team','#ab-set')]
     check('then + Add times, view, Sync, chip, Settings, left to right',all(right[i]['x']+right[i]['width']<=right[i+1]['x']+1 for i in range(4)) and tabs[3]['x']+tabs[3]['width']<right[0]['x'] and right[4]['x']+right[4]['width']<=1440,right)
     check('all centered in the bar',all(abs(r['y']+r['height']/2-32)<=2 for r in right),right)
@@ -47,6 +47,8 @@ with sync_playwright() as p:
     check('tablet: no logo, no view icons, no Sync button',pg.is_hidden('.ab-logo') and pg.is_hidden('.ab-vseg') and pg.is_hidden('#ab-sync'))
     pg.set_viewport_size({'width':390,'height':844});pg.wait_for_timeout(400)
     ab=box(pg,'.appbar');check('phone: app bar across the top',ab['y']==0 and ab['width']==390 and ab['height']<120,ab)
+    sh=pg.evaluate("getComputedStyle(document.querySelector('.ab-name')).textShadow")
+    check('phone: no logo, the title keeps its shadow (LOOK-23)',pg.is_hidden('.ab-logo') and sh not in ('none',''),sh)
     pg.set_viewport_size({'width':1280,'height':800});pg.goto(URL+'#home');pg.wait_for_timeout(800)
     pg.screenshot(path=OUT+'/desktop_home.png')
     pg.click('#hero-act');pg.wait_for_timeout(500);cel=box(pg,'.gc-art')
