@@ -13,8 +13,9 @@ html.ios-app,html.ios-app body,html.ios-app #main{min-height:100vh;min-height:10
    solid fixed bar, which made the top of the title fuzzy. There, the bar keeps its blue but the title sits lower, clear of it. */
 @media(max-width:1023px){html.ios-app .appbar{padding-top:calc(env(safe-area-inset-top) + 30px)}}
 .ab-in{max-width:760px;margin:0 auto;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.ab-name{font:700 italic 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}.ab-name span{color:#ffd166}
-.ab-logo{display:none}   /* the fin logo shows on a computer only (LOOK-22) */
+.ab-name{font:700 italic 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px 4px rgba(0,0,0,.3)}   /* LOOK-23 */
+.ab-name span{color:#ffd166}
+.ab-logo{display:none}   /* the fin logo shows on a computer only (LOOK-23) */
 @media(max-width:1023px){.ab-menu a.ab-mdev{display:none}}   /* DESK-04: the chip menu names the device on a computer only */
 .ab-sync{position:relative;display:inline-flex;align-items:center;gap:5px;align-self:center;margin-left:auto;padding:5px 12px 5px 9px;min-height:32px;box-sizing:border-box;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .ab-sync svg{width:18px;height:18px}.ab-sync:hover{background:rgba(255,255,255,.22)}.ab-sync[aria-current]{background:#ffd166;color:#06090f}
@@ -232,7 +233,7 @@ details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding
   #main{padding-bottom:0}
   .appbar{display:flex;height:64px;box-sizing:border-box;padding:0 20px 0 24px;z-index:6}
   .ab-in{flex:1;max-width:none;margin:0;align-items:center;gap:8px}
-  .ab-name{display:flex;align-items:center;gap:10px;flex:none;margin-right:10px;text-shadow:0 2px 4px rgba(0,0,0,.3)}   /* LOOK-22 */
+  .ab-name{display:flex;align-items:center;gap:10px;flex:none;margin-right:10px}
   .ab-logo{display:block;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.45)}
   .tabbar{position:static;flex:1 1 auto;min-width:0;align-self:stretch;transform:none;width:auto;gap:2px;background:none;border:0;border-radius:0;padding:0}
   .tabbar a{flex:none;flex-direction:row;align-items:center;gap:8px;padding:0 12px;min-height:0;font-size:15px;color:#d6e4f2;white-space:nowrap}

@@ -274,7 +274,7 @@ replaced IDs.
 
 | ID | Decision | Why | Where | Test | Status | Since |
 |---|---|---|---|---|---|---|
-| DESK-04 | At 1024px and wider the app bar is one blue bar across the top: the fin logo (LOOK-22) and SHARK CHASE, the tabs (Home, Goals, Meets, Swimmers; the current one underlined in yellow; icons from 1200px wide), then on the right + Add times (yellow pill), the view switch as two icons (VIEW-41), Sync (SYNC-28), the swimmer chip and ⚙ for Settings (NAV-08). The sample bar runs full width under it. On a computer the chip's menu ends with "This device · <name> ›" (opens Sync). The next meet is no longer in the header: Home's catch cards and Meets show it. Phones and tablets keep the bottom tabs. Resizing switches live. | CJ picked option A from the mockups (one top bar, two rows, light bar): five tabs don't need a whole column, the pages get the width back, and it's the phone's app bar and tabs laid out flat. | `@media(min-width:1024px)` in `main.css`, `.ab-vseg` in `parent.css`, `abMenu()` | `desktop_layout.py`, `nav_tabs.py`, `team.py` | live | 2026-12-08 · #76 |
+| DESK-04 | At 1024px and wider the app bar is one blue bar across the top: the fin logo (LOOK-23) and SHARK CHASE, the tabs (Home, Goals, Meets, Swimmers; the current one underlined in yellow; icons from 1200px wide), then on the right + Add times (yellow pill), the view switch as two icons (VIEW-41), Sync (SYNC-28), the swimmer chip and ⚙ for Settings (NAV-08). The sample bar runs full width under it. On a computer the chip's menu ends with "This device · <name> ›" (opens Sync). The next meet is no longer in the header: Home's catch cards and Meets show it. Phones and tablets keep the bottom tabs. Resizing switches live. | CJ picked option A from the mockups (one top bar, two rows, light bar): five tabs don't need a whole column, the pages get the width back, and it's the phone's app bar and tabs laid out flat. | `@media(min-width:1024px)` in `main.css`, `.ab-vseg` in `parent.css`, `abMenu()` | `desktop_layout.py`, `nav_tabs.py`, `team.py` | live | 2026-12-08 · #76 |
 | DESK-02 | It's the same elements moved by CSS, so routing and handlers don't change. | One app, not two. | `main.css` | `desktop_layout.py` | live | 2026-12-04 · #10 |
 | DESK-03 | Home cards go 3+ across. The event page has two columns and shows the lane and the times chart together; All swims sits in the left column under the chart (on a phone it stays last). | — | `.ev-main`, `.ev-side`, `WIDE` | `desktop_layout.py` | live | 2026-12-04 · #15 |
 
@@ -301,7 +301,7 @@ replaced IDs.
 | LOOK-21 | The walkthrough's swimmer is Maya, a made-up girl with medium-brown skin, in a purple cap with goggles up, a navy suit and a ponytail, drawn in the beasts' comic style, in three stages: calm (blue rays), powering up (gold rays, glowing eyes, sweat) and half-changed (black fur, silver mantle, Honey's ears and claws bursting out). The change ends on Honey's standing art. | CJ: her skin a little darker. | `avatars/gen_kid.py` → `kid_calm.svg`, `kid_charge.svg`, `kid_half.svg` | `walkthrough.py` | live | 2026-12-08 · #74 |
 | LOOK-19 | A new personal best is a **PR** in everything the app says: "You PR'd!" (results and Home hero stickers), "You PR'd in the 50 Free! 0.30s faster." (toast), "2 PRs!", "PR · 0.70s faster" tags, grown-up "PR −0.70" tags and "1 PR" summaries, "3 PRs in the last 90 days", Strengths' "PRs at three meets in a row", "2 PRs, 90 days" and "Every race is a PR waiting to happen.", "Latest swim was a PR!", "Circle it if you PR'd!" on the goal card. The code still says pb. | CJ: swimmers say PR ("you got a PR, you PR'd"). | all copy | `workflow.py`, `home_hero.py`, `parent_view.py` | live | 2026-12-08 · #74 |
 | LOOK-20 | Beast and shark pages put their fun fact in a box with a lightbulb and "Did you know?". They end with the Choose / Make it your beast button: no link or card to the next beast ("See Orca ›", "Longer races? Meet Orca."). | CJ: an icon for the facts about learning something; drop the pills. The lightbulb and the label were decided while building, please confirm. | `.av-fact`, `.av-fi` in `avatars.css`; `avpage.html`, `onbSlide()` | `goat_celebration.py`, `walkthrough.py` | live | 2026-12-08 · #74 |
-| LOOK-22 | On a computer the top bar's logo is the app icon's fin and water in a round badge with a thin white ring and a soft drop shadow, right before SHARK CHASE; the title gets a lighter shadow to match. Phones and tablets keep the title alone. | CJ picked treatment 5c from ten mocked ones (white ring + drop shadow, with a lighter shadow on the words). Decided while building, please confirm: computer only, since the phone's app bar has no room to spare. | `logo_disc()` in `build.py` (from `icons/icon.svg`), `.ab-logo` in `main.css` | `desktop_layout.py` | live | 2026-12-08 · #76 |
+| LOOK-23 | On a computer the top bar's logo is the app icon's fin and water in a round badge with a thin white ring and a soft drop shadow, right before SHARK CHASE. The SHARK CHASE title has a light drop shadow everywhere: the app bar on every device and the setup bar. Phones and tablets show the title without the logo. | CJ picked treatment 5c from ten mocked ones (white ring + drop shadow, lighter shadow on the words), confirmed the logo on computers only (the phone's app bar has no room), and asked for the title's shadow on phones too. | `logo_disc()` in `build.py` (from `icons/icon.svg`), `.ab-logo`, `.ab-name` in `main.css`, `.setbar h1` | `desktop_layout.py` | live | 2026-12-08 · #77 |
 
 ## REL · Versions and release notes
 
@@ -427,6 +427,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 ## Replaced
 
 | ID | Old decision | Replaced by | When |
+| LOOK-22 | On a computer the top bar's logo is the app icon's fin and water in a round badge with a thin white ring and a soft drop shadow, right before SHARK CHASE; the title gets a lighter shadow to match. Phones and tablets keep the title alone. | LOOK-23 | 2026-12-08 |
 | NAV-06 | Details of the new tabs: on a computer Settings is a sidebar link instead of the ⚙ (the sidebar has no room for a third icon next to the name chip); Meets and Results are both titled "Meets" with the switch underneath; on Swimmers, Compare comes before the open swimmer's details and Shark times. CJ confirmed 2026-12-07. | NAV-08 | 2026-12-08 |
 | SYNC-27 | On a computer the sidebar's Sync button is always icon only, level with the swimmer chip (TEAM-20) at the right of the sidebar. | SYNC-28 | 2026-12-08 |
 | DESK-01 | At 1024px and wider the app bar becomes a blue sidebar on the left: Add (yellow pill), Home, Results, Meets, More, the next meet, and the sample bar at its foot. Phones and tablets keep the bottom tabs. Resizing switches live. | DESK-04 | 2026-12-08 |
@@ -498,6 +499,12 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | LOOK-13 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as thin white wisps of light around the beast, focus lines and glowing locked-in eyes (Honey keeps her lightning). | LOOK-16 | 2026-12-07 |
 
 ## Log
+
+### 2026-12-08 · SHARK CHASE title shadow on phones too
+- PR: https://github.com/swim-dad/shark-chase/pull/77
+- CJ confirmed the fin logo on computers only and asked for the title's shadow on phones as well. Decided while building, please
+  confirm: the setup bar's title gets it too.
+- Replaced: LOOK-22 → LOOK-23
 
 ### 2026-12-08 · Computer layout: one top bar instead of the sidebar
 - PR: https://github.com/swim-dad/shark-chase/pull/76
