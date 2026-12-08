@@ -24,6 +24,11 @@ on top of anything that merged meanwhile and set the date to the merge day.
 ## 75 · 2026-12-08 · silent
 - Ledger: CJ confirmed the scouting report's profile and pip thresholds (STR-02, STR-03).
 
+## 74 · 2026-12-08 · normal
+- App: How it works has a new page: follow Maya's season, one meet at a time, and watch her turn into Honey. Meet the shark from the first page.
+- App: New bests are PRs now. You PR'd!
+- How it works: Meet the shark, Set it up / The shark chase, Meet Maya with her meet row, Meet the beasts locked the first time (ONB-18–22); PR wording everywhere (LOOK-19); fact lightbulb, no hand-off links (LOOK-20); Maya's skin (LOOK-21).
+
 ## 72 · 2026-12-08 · normal
 - App: Strengths has a scouting report now: what kind of swimmer you are, five stat bars, your superpower and the next shark to hunt.
 - App: All your numbers are still there: tap All the numbers.

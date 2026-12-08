@@ -59,7 +59,7 @@ with sync_playwright() as p:
             check('Sam matched by first name, asks to check',person(pg,'Sam Smith').locator('select').input_value()=='sA' and 'by first name' in person(pg,'Sam Smith').inner_text())
             check('Alex matched',person(pg,'Alex Jones').locator('select').input_value()=='sB')
             check('other teams start unticked',person(pg,'Jordan Lee').locator('select').input_value()=='skip' and 'Not on your team' in person(pg,'Jordan Lee').inner_text())
-            check('new best flagged against Sam',person(pg,'Sam Smith').locator('.tg-pb').count()==1)
+            check('PR flagged against Sam',person(pg,'Sam Smith').locator('.tg-pb').count()==1)
             check('summary counts',pg.inner_text('#b-sum').startswith('Found 5 swims for 5 swimmers') and '3 not on your team' in pg.inner_text('#b-sum'),pg.inner_text('#b-sum'))
             check('Add all new names offered',pg.locator('#tp-allnew').count()==1)
             person(pg,'Max Parker').locator('select').select_option('new');pg.wait_for_timeout(200)

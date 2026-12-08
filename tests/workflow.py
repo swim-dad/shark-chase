@@ -1,5 +1,5 @@
 """Faster upkeep for parents: typing times as plain digits, one-tap meet and event chips, a results screen after
-adding (new bests, sharks caught, beast mode, season drops), the paste review grouped by meet with new-best flags,
+adding (PRs, sharks caught, beast mode, season drops), the paste review grouped by meet with PR flags,
 "How did the meet go?" on Home, one Home notice at a time, the Goals list and season goals on one screen, the goal
 planner starting at the closest faster cut, the "not on the other phone yet" reminder, the header Sync button and joining from another phone."""
 import os,sys,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
@@ -39,12 +39,12 @@ with sync_playwright() as p:
     check('event chip picks the event',pg.input_value('#a-ev')=='50 Free')
     pg.fill('#a-time','2655');pg.click('#a-add');pg.wait_for_timeout(300)
     check('plain digits read as 26.55',pg.locator('#a-recent').get_by_text('26.55').count()==1,pg.text_content('#a-recent'))
-    check('new best toast',pg.text_content('#t-msg').startswith('New best in 50 Free'),pg.text_content('#t-msg'))
+    check('PR toast (LOOK-19)',pg.text_content('#t-msg').startswith('You PR’d in the 50 Free'),pg.text_content('#t-msg'))
     pg.select_option('#a-ev','100 Free');pg.fill('#a-time','10235');pg.click('#a-add');pg.wait_for_timeout(300)
     check('10235 read as 1:02.35',pg.locator('#a-recent').get_by_text('1:02.35').count()==1)
     pg.click('#a-done');pg.wait_for_timeout(500)
-    check('results screen',pg.is_visible('#res') and 'NEW BEST' in pg.text_content('#res-h').upper(),pg.text_content('#res-h'))
-    check('results: new best tag on the 50 Free',pg.locator('.rs',has_text='50 Free').locator('.tg-pb').count()==1)
+    check('results screen',pg.is_visible('#res') and 'PR' in pg.text_content('#res-h').upper(),pg.text_content('#res-h'))
+    check('results: PR tag on the 50 Free',pg.locator('.rs',has_text='50 Free').locator('.tg-pb').count()==1)
     check('results: season drops',pg.text_content('#res-drop').startswith('This season:'))
     pg.screenshot(path=OUT+'/workflow_results.png')
     pg.click('#res-ok');pg.wait_for_timeout(200)
@@ -55,7 +55,7 @@ with sync_playwright() as p:
     pg.fill('#b-text','Winter Open\nJan 3, 2026\n50 Breast 30.00\n200 Free 2:14.10\n100 Breast 1:40.00')
     pg.click('#b-read');pg.wait_for_timeout(300)
     check('paste grouped under one meet heading',pg.locator('.pgrp').count()==1 and pg.input_value('.pg-h input[data-gk=meet]')=='Winter Open')
-    check('paste flags new bests',pg.locator('#b-rows .tg-pb').count()==2,pg.locator('#b-rows .tg-pb').count())
+    check('paste flags PRs',pg.locator('#b-rows .tg-pb').count()==2,pg.locator('#b-rows .tg-pb').count())
     check('paste flags beating the shark',pg.locator('#b-rows .tg-goat').count()>=1)
     pg.fill('.pg-h input[data-gk=meet]','Winter Open Day 2');pg.press('.pg-h input[data-gk=meet]','Tab');pg.wait_for_timeout(200)
     pg.screenshot(path=OUT+'/workflow_paste.png',full_page=True)

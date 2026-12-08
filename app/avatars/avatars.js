@@ -25,14 +25,13 @@ function setAvatar(k){$('f-avatar').value=k;document.querySelectorAll('#gs .avca
 // opened from the pick sheet (a modal dialog, GOAL-10): the page moves into that dialog so it shows on top, and back after
 let AVHOME=null,AVCTX=null,AVFROM=null;
 // ctx: {cur:()=>the beast picked now, pick:k=>…, fe:' for the 100 Free' or ''}; the sheet's "Meet Honey ›" and Swimmers' (CHASE-14)
-function showAv(k,ctx){const a=AV[k],o=BEASTS[(BEASTS.indexOf(k)+1)%BEASTS.length];AVOPEN=k;if(ctx){AVCTX=ctx;AVFROM=document.activeElement}{const pg=$('avpage'),d=document.querySelector('dialog[open]');AVHOME=AVHOME||pg.parentNode;if(d&&pg.parentNode!==d)d.append(pg)}
+function showAv(k,ctx){const a=AV[k];AVOPEN=k;if(ctx){AVCTX=ctx;AVFROM=document.activeElement}{const pg=$('avpage'),d=document.querySelector('dialog[open]');AVHOME=AVHOME||pg.parentNode;if(d&&pg.parentNode!==d)d.append(pg)}
   $('av-art').innerHTML=a.art;$('av-kind').textContent=a.kind;$('av-h').textContent=a.name;$('av-tag').textContent=a.tag;
   $('av-stats').innerHTML=a.stats.map(([n,v])=>`<div class="av-stat"><span>${n}</span><span class="av-pips" role="img" aria-label="${n}: ${v} out of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</span></div>`).join('');
   $('av-best').innerHTML=`<span class="av-type">${a.type}</span>`+a.best.map(e=>`<span>${e}</span>`).join('');
   $('av-pow').innerHTML=a.pow.map(([b,t])=>`<li><b>${b}:</b> ${t}</li>`).join('');
   $('av-fact').textContent=a.fact;
   const c=AVCTX||{cur:()=>$('f-avatar').value,fe:''},chosen=c.cur()===k;$('av-choose').hidden=!!c.ro;$('av-choose').textContent=chosen?`✓ ${a.name} is your beast${c.fe}`:`Choose ${a.name}${c.fe}`;$('av-choose').setAttribute('aria-pressed',chosen);
-  $('av-other').textContent=`See ${AV[o].name} (${AV[o].kind.replace('The ','')}) ›`;
   const pg=$('avpage');pg.hidden=false;pg.scrollTop=0;document.body.style.overflow='hidden';$('av-h').focus({preventScroll:true})}
 function closeAv(){$('avpage').hidden=true;if(AVHOME&&$('avpage').parentNode!==AVHOME)AVHOME.append($('avpage'));document.body.style.overflow='';const f=AVFROM;AVFROM=null;f&&f.isConnected&&f.focus({preventScroll:true})}
 // the goal sheet: a tap picks the beast for this event (CHASE-14); "Meet Honey ›" opens its page
@@ -40,7 +39,6 @@ document.querySelectorAll('.avcard').forEach(c=>c.addEventListener('click',()=>{
 $('av-meet').addEventListener('click',()=>showAv($('f-avatar').value,{cur:()=>$('f-avatar').value,pick:k=>{setAvatar(k);beastHint()},fe:typeof EV!=='undefined'&&EV?` for the ${EV}`:''}));
 $('av-back').addEventListener('click',closeAv);
 $('av-choose').addEventListener('click',()=>{AVCTX&&AVCTX.pick(AVOPEN);showAv(AVOPEN);setTimeout(closeAv,450)});
-$('av-other').addEventListener('click',()=>showAv(BEASTS[(BEASTS.indexOf(AVOPEN)+1)%BEASTS.length]));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('avpage').hidden)closeAv()});
 
 // The swimmer picks one beast (profile.beast, CHASE-14) and can pick another per event with its goal. No beast picked:
