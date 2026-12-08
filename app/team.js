@@ -60,7 +60,7 @@ function renameSid(from,to){if(!from||!to||from===to)return;const t=teamGet();
   (S.schedule||[]).forEach(m=>{if(m.who)m.who=m.who.map(x=>x===from?to:x)});persist()}
 // which swimmer an incoming file is for: matchSw() in review.js (SYNC-07/08)
 
-// ----- header chip and switch menu (TEAM-20) (Sync is in the sidebar on a computer, SYNC-24) -----
+// ----- header chip and switch menu (TEAM-20) (Sync is in the top bar on a computer, SYNC-24) -----
 // TEAM-20: the chip shows for one swimmer too, so the name is in the same place on every device
 function teamUI(){const m=multi();document.body.classList.toggle('multi',m);$('ab-team').hidden=false;
   const me=roster().find(x=>x.open);$('ab-team').innerHTML=`${tav(P().name,me?me.col:TCOL[0])}<span>${esc(P().name)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;

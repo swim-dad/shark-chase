@@ -24,7 +24,7 @@ duri=lambda svg:'data:image/svg+xml,'+quote(re.sub(r'>\s+<','><',svg.strip()),sa
 TRAINART=json.dumps(dict({k:duri(rd('avatars',f+'.svg')) for k,f in (('bear','bear_swim'),('orca','orca_fx'),('badger','badger_b'),('turtle','turtle_fx'),('shark','shark'),('goat','goat'),('bear_power','bear_power'),('orca_power','orca_power'),
   ('nerv1','shark_nerv1'),('nerv2','shark_nerv2'),('nerv3_bear','shark_nerv3_bear'),('nerv3_orca','shark_nerv3_orca'),
   ('badger_power','badger_power'),('turtle_power','turtle_power'),('nerv3_badger','shark_nerv3_badger'),('nerv3_turtle','shark_nerv3_turtle'),
-  ('kid_calm','kid_calm'),('kid_charge','kid_charge'),('kid_half','kid_half'),('badger_stand','badger'))},   # kid_* and badger_stand: the walkthrough's change (ONB-14)
+  ('kid_calm','kid_calm'),('kid_charge','kid_charge'),('kid_half','kid_half'),('badger_stand','badger'))},   # kid_* and badger_stand: the walkthrough's change (ONB-19)
   # round face crops: the Orca's head sits top right of a tall drawing, so crop its viewBox to the head
   orca_face=duri(rd('avatars','orca.svg').replace('viewBox="0 0 400 560"','viewBox="180 125 220 220"',1)),
   badger_face=duri(rd('avatars','badger.svg').replace('viewBox="0 0 400 560"','viewBox="110 96 180 180"',1)),
@@ -49,7 +49,7 @@ src=src.replace('__AVPAGE__',rd('avatars','avpage.html')+rd('avatars','onb.html'
 src=src.replace('__AVJS__',(rd('avatars','avatars.js')+rd('avatars','onb.js')+rd('sharks','custom.js'))
   .replace("'__BEARART__'",js_str(bear)).replace("'__ORCAART__'",js_str(orca)).replace("'__SHARKART__'",js_str(shark)).replace("'__GOATART__'",js_str(goat)).replace("'__BADGERART__'",js_str(badger)).replace("'__TURTLEART__'",js_str(turtle)))
 src=src.replace('</style>',rd('avatars','avatars.css')+rd('avatars','onb.css')+rd('sharks','custom.css')+'</style>',1)
-# the computer top bar's logo (LOOK-19): the app icon's fin and water in a circle instead of the rounded square
+# the computer top bar's logo (LOOK-22): the app icon's fin and water in a circle instead of the rounded square
 def logo_disc(svg):
   for a,b in (('<clipPath id="up">','<clipPath id="disc"><circle cx="512" cy="512" r="512"/></clipPath><clipPath id="up">'),
               ('<rect width="1024" height="1024" rx="224" fill="url(#sky)"/>','<g clip-path="url(#disc)"><rect width="1024" height="1024" fill="url(#sky)"/>'),

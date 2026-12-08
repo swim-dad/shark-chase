@@ -56,7 +56,7 @@ function tpCheck(){const date=normDate(TP.date),have=new Set(roster().map(x=>x.s
     q.dup=!q.bad&&(!!findDupe({event:q.event,time:q.time,date,id:''},rows)||p.rows.some(z=>z!==q&&z.event===q.event&&z.time===q.time&&p.rows.indexOf(z)<p.rows.indexOf(q)));if(q.on==null||q.bad)q.on=!q.bad&&!q.dup;q.fl='';
     const s=secs(q.time);if(q.on&&s!=null&&(!fast[q.event]||s<fast[q.event].s))fast[q.event]={q,s}});
   Object.entries(fast).forEach(([ev,{q,s}])=>{const b=bestOf(good(rows,ev)),t=have?target(ev):null,out=[];
-    if(b&&s<b.s-.004)out.push(`<i class="tg tg-pb">New best · ${gapTxt(b.s-s)} faster</i>`);else if(!b)out.push('<i class="tg tg-first">First swim in this event</i>');
+    if(b&&s<b.s-.004)out.push(`<i class="tg tg-pb">PR · ${gapTxt(b.s-s)} faster</i>`);else if(!b)out.push('<i class="tg tg-first">First swim in this event</i>');
     if(t&&s<=t.s&&(!b||b.s>t.s))out.push('<i class="tg tg-goat">'+W('Beats the shark!','Makes the goal')+'</i>');q.fl=out.join('')})}))}
 function tpCount(){let n=0;const who=new Set();TP.people.forEach(p=>{if(p.to==='skip')return;p.rows.forEach(q=>{if(q.on&&!q.bad){n++;who.add(p)}})});return{n,who:who.size}}
 function tpRender(){tpCheck();const r=roster(),first=p=>p.name.split(' ')[0],ps=TP.people;

@@ -1,4 +1,4 @@
-"""New-best stages on the results screen and Home: a new best while still short of beast mode (powering up, CHASE-12: the beast
+"""PR stages on the results screen and Home: a PR while still short of beast mode (powering up, CHASE-12: the beast
 locked in inside a charge ring, a meter shows how far to beast mode), crossing into beast mode, and the hunt (already in beast mode, the shark glances
 back, sweats, then panics with the beast's shadow behind it). A caught shark still gets the GOAT screen, not a hero."""
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *

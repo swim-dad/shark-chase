@@ -24,7 +24,11 @@ on top of anything that merged meanwhile and set the date to the merge day.
 ## 76 · 2026-12-08 · normal
 - App: On a computer, the menu is now one bar across the top, so every page gets the full width.
 - App: Settings is the ⚙ at the top right, like on your phone.
-- Computer layout: one blue top bar (DESK-04) with the fin logo (LOOK-19), the tabs, + Add times, view icons, Sync, the swimmer chip and ⚙; the sidebar and its next-meet card are gone.
+- Computer layout: one blue top bar (DESK-04) with the fin logo (LOOK-22), the tabs, + Add times, view icons, Sync, the swimmer chip and ⚙; the sidebar and its next-meet card are gone.
+## 74 · 2026-12-08 · normal
+- App: How it works has a new page: follow Maya's season, one meet at a time, and watch her turn into Honey. Meet the shark from the first page.
+- App: New bests are PRs now. You PR'd!
+- How it works: Meet the shark, Set it up / The shark chase, Meet Maya with her meet row, Meet the beasts locked the first time (ONB-18–22); PR wording everywhere (LOOK-19); fact lightbulb, no hand-off links (LOOK-20); Maya's skin (LOOK-21).
 
 ## 72 · 2026-12-08 · normal
 - App: Strengths has a scouting report now: what kind of swimmer you are, five stat bars, your superpower and the next shark to hunt.
