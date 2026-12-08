@@ -118,9 +118,9 @@ $('cards').innerHTML='';
     else gap='No shark time for this event in this age group yet.';
     const lv=levelOf(ev,b.s);
     c.innerHTML=`<div class="c-top"><h3 class="c-ev">${isFav(ev)?'<span class="c-star" aria-label="Favorite">★</span> ':''}${esc(ev)}</h3>${badge}</div>
-      <p class="c-best">${fmt(b.s)}<small>Best · ${esc(b.date)} · ${esc(b.meet)}</small></p>
+      <p class="c-best">${fmt(b.s)}<small>PR · ${esc(b.date)} · ${esc(b.meet)}</small></p>
       ${x.k!=='none'?`<div class="lane" role="img" aria-label="${x.k==='goat'?'Ahead of the shark':'Shark ahead by '+gapTxt(x.gap)}"><span class="fin" style="left:${x.k==='goat'?72:90}%">${FIN}</span><span class="me" style="left:${Math.max(8,pos)}%"></span></div>`:''}
-      <p class="c-gap">${gap}</p>${x.t?`<p class="c-std">Shark: ${fmt(x.t.s)} (${esc(x.t.label)})${lv?` · Your best is a USA ${lv} time`:''}</p>`:''}
+      <p class="c-gap">${gap}</p>${x.t?`<p class="c-std">Shark: ${fmt(x.t.s)} (${esc(x.t.label)})${lv?` · Your PR is a USA ${lv} time`:''}</p>`:''}
       <p class="c-last">${last}</p>${(()=>{const gl=goalFor(ev);if(!gl)return'';const q=goalProgress(gl,b);return`<div class="c-goal"><span>${q.hit?`Caught the ${esc(ev)} shark · GOAT`:`Goal ${esc(gl.target)}${gl.by?` by ${esc(byName(gl))}`:''}`}</span><div class="gbar"><i style="width:${Math.round(q.prog*100)}%"></i></div></div>`})()}${l.d.t<cutoff?`<p class="c-old">Last swum ${esc(l.date)}</p>`:''}`;
     (l.d.t<cutoff?olderBox.querySelector('.cards'):$('cards')).append(c)});
   if(olderBox)$('cards').after(olderBox);document.querySelectorAll('#v-home .older').forEach(d=>d!==olderBox&&d.remove());
@@ -218,7 +218,7 @@ function showResults(ids,before){if(!ids.length)return;if(PAR())return parResult
         else if(x.k==='beast'&&(!was||was.k==='shark')){tags.push(['beast',`${BNAME(ev)} mode unlocked`]);beasts++;heroes.push({...h,k:'unlocked',rank:3e3-x.pct})}
         else if(pb&&x.k==='beast'){const l=nerves(ev,x);tags.push(['hunt',l===3?'On its tail':l===2?'Shark is sweating':'Shark glanced back']);heroes.push({...h,k:'hunt',l,rank:2e3+l*100-x.pct})}
         else if(pb&&x.k==='shark'){tags.push(['power',`${BNAME(ev)} powering up`]);heroes.push({...h,k:'power',rank:1e3-x.pct})}}
-      else if(r.s!=null&&b&&!r.relay&&r.s-b.s<.005&&r.id!==b.id)tags.push(['tie','Tied your best']);
+      else if(r.s!=null&&b&&!r.relay&&r.s-b.s<.005&&r.id!==b.id)tags.push(['tie','Tied your PR']);
       out.push({r,tags})})});
   out.sort((a,b)=>b.tags.length-a.tags.length||(ORDER.indexOf(a.r.event)+1||99)-(ORDER.indexOf(b.r.event)+1||99));
   const meets=[...new Set(added.map(r=>r.meet))];
@@ -273,7 +273,7 @@ function renderGoals(){$('h-goals').textContent=W('Your goals',`${poss(P().name)
   $('g-list').innerHTML=gs.length?gs.map(g=>{const b=bestOf(good(rows,g.event)),q=goalProgress(g,b),t=target(g.event);
     return`<a class="goalrow${q.hit?' hit':''}" href="${evHash(g.event)}"><span class="gl-top"><b class="gl-ev">${esc(g.event)}</b><b class="gl-t">${esc(fmt(t?.s||secs(g.target)))}</b></span>
       <span class="gl-m">${esc(t?t.label:'Your own time')}${g.by?` · by ${esc(byName(g))}`:' · no date'}</span><span class="gbar"><i style="width:${Math.round(q.prog*100)}%"></i></span>
-      <span class="gl-s">${q.hit?W(`<b class="up">GOAT</b> · caught the ${esc(g.event)} shark`,'<b class="up">✓ Made it</b>'):`<b>${gapTxt(q.now-q.st)}</b> left to cut${q.days==null?'':` · ${q.days<0?'date passed':q.days===0?'today':`${q.days} day${q.days===1?'':'s'} left`}`}`}${b?` · best ${esc(fmt(b.s))}`:''}</span></a>`}).join(''):
+      <span class="gl-s">${q.hit?W(`<b class="up">GOAT</b> · caught the ${esc(g.event)} shark`,'<b class="up">✓ Made it</b>'):`<b>${gapTxt(q.now-q.st)}</b> left to cut${q.days==null?'':` · ${q.days<0?'date passed':q.days===0?'today':`${q.days} day${q.days===1?'':'s'} left`}`}`}${b?` · PR ${esc(fmt(b.s))}`:''}</span></a>`}).join(''):
     `<div class="empty"><p><b>No goals yet.</b> ${W('Every event chases its default shark until you pick one.','Every event uses its default cut until you pick a goal.')} Set them all at once below, or one at a time on any event.</p></div>`;
   $('g-open').hidden=!$('g-season').hidden||!evsWith(rows).length;$('g-open').textContent=gs.length?'Set season goals for more events':W('Set your season goals','Set season goals')}
 function champMeet(){const up=upcomingMeets().filter(m=>m.t>T+13*DAY&&m.t<T+200*DAY);return up.filter(m=>/champ|sectional|state|final|conference|league meet/i.test(m.meet)).pop()||up.filter(m=>m.t<T+120*DAY).pop()||null}
@@ -284,7 +284,7 @@ function openSeason(){location.hash='goals';$('g-season').hidden=false;$('g-seas
   $('g-by').value=opts[0][1];$('g-dates').innerHTML=opts.map(([l,v],i)=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${i===0}">${esc(l)}</button>`).join('');
   const rows=D();$('g-rows').innerHTML=evsWith(rows).filter(ev=>latestOf(good(rows,ev)).d.t>=T-365*DAY).map(ev=>{const b=bestOf(good(rows,ev)),g=goalFor(ev),fast=sharkOpts(ev).filter(o=>o.s<b.s-.004).sort((a,c)=>c.s-a.s),n=fast[0];
     const has=g&&!goalProgress(g,b).hit;
-    return`<div class="sgr${n?'':' none'}" data-ev="${esc(ev)}"><label class="sg-l"><input type="checkbox"${n&&!has?' checked':''}${n?'':' disabled'}><span><b>${esc(ev)}</b><small>Best ${esc(fmt(b.s))}${has?` · goal now ${esc(g.target)}`:''}</small></span></label>
+    return`<div class="sgr${n?'':' none'}" data-ev="${esc(ev)}"><label class="sg-l"><input type="checkbox"${n&&!has?' checked':''}${n?'':' disabled'}><span><b>${esc(ev)}</b><small>PR ${esc(fmt(b.s))}${has?` · goal now ${esc(g.target)}`:''}</small></span></label>
       ${n?`<select aria-label="${W('Shark','Goal')} for ${esc(ev)}">${fast.map(o=>`<option value="${esc(o.key)}">${esc(o.label)} ${esc(o.t)} · cut ${gapTxt(b.s-o.s)}</option>`).join('')}</select>`:`<p class="hint">You've beaten every cut we have. Pick your own time on the event page.</p>`}</div>`}).join('');
   renderGoals();setTimeout(()=>{$('g-season').scrollIntoView({block:'start'});$('g-season-h').focus({preventScroll:true})},30)}
 $('g-open').addEventListener('click',openSeason);
@@ -467,6 +467,7 @@ function renderPrev(){classify();const n=PREV.filter(p=>p.on).length,dups=PREV.f
       <p class="pv-st">${p.probs.length?'Fix the '+p.probs.map(x=>x==='meet'||x==='date'?x+' (above)':x).join(', ')+' to add this one.':p.dup?'Already here, so it\'s skipped. Tick it to add anyway.':fl||'New'}</p></div>`}).join('')+'</div>'}).join('');
   $('b-add').textContent=n?`Add ${n} swim${n>1?'s':''}`:'Nothing selected';$('b-add').disabled=!n;$('b-prev').hidden=false}
 // ----- races list -----
+let RSORT={k:'date',d:-1};   // MEETS-12: one event's sort, newest first until changed (this visit only)
 function renderRaces(){const rows=D(),f=$('r-ev').value,q=$('r-q').value.trim().toLowerCase();
   const evs=[...new Set(rows.map(r=>r.event))].sort((a,b)=>(ORDER.indexOf(a)+1||99+RELAYS.indexOf(a))-(ORDER.indexOf(b)+1||99+RELAYS.indexOf(b)));
   $('r-ev').innerHTML=`<option value="">All events</option>`+evs.map(e=>`<option${e===f?' selected':''}>${esc(e)}</option>`).join('');
@@ -478,8 +479,16 @@ function renderRaces(){const rows=D(),f=$('r-ev').value,q=$('r-q').value.trim().
   $('r-count').textContent=rows.length?`${list.length} of ${rows.length} races. Tap one to change or delete it.`:'';
   const groups=new Map();list.forEach(r=>{const k=(r.d?r.d.t:0)+'|'+r.meet;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});
   const ks=[...groups.keys()].sort((a,b)=>+b.split('|')[0]-+a.split('|')[0]);
+  const raceBtn=(r,lab,sub)=>`<button type="button" class="race${why.has(r.id)?' flag':''}" data-id="${r.id}">${lab}<span class="ev">${sub}${r.note?`<span class="nt">${esc(r.note)}</span>`:''}${CHKONLY&&why.has(r.id)?`<span class="why">${esc(why.get(r.id))}</span>`:''}</span>${bestIds.has(r.id)?'<span class="tag">PR</span>':''}<span class="tm">${esc(r.time)}</span></button>${CHKONLY&&why.has(r.id)?`<button type="button" class="okbtn full-only" data-ok="${r.id}">Looks fine, stop flagging it</button>`:''}`;
+  $('r-list').classList.toggle('one',!!f);
+  if(f&&list.length){   // MEETS-12: one event is a plain list (date, meet, time) with Date and Time sort buttons
+    const ok=r=>isFinite(r.s)&&r.s>0,dt=r=>r.d?r.d.t:0,{k:sk,d:sd}=RSORT;
+    const srt=[...list].sort((a,b)=>sk==='time'?(ok(b)-ok(a))||(ok(a)?(a.s-b.s)*sd:0)||dt(b)-dt(a):(dt(a)-dt(b))*sd);
+    const hb=(k,lab,dir)=>`<button type="button" class="rs-b${sk===k?' on':''}" data-rs="${k}" aria-pressed="${sk===k}">${lab}<span class="rs-d">${sk===k?dir:''}</span></button>`;
+    $('r-list').innerHTML=`<div class="rs-h" role="group" aria-label="Sort">${hb('date','Date',sd<0?'Newest first':'Oldest first')}<span class="rs-m"></span>${hb('time','Time',sd<0?'Slowest first':'Fastest first')}</div>`+
+      srt.map(r=>raceBtn(r,`<span class="rs-dt">${esc(r.date)}</span>`,esc(r.meet||'No meet name'))).join('');return}
   $('r-list').innerHTML=!rows.length?'<div class="empty"><p>No races yet.</p><a class="btn pri full-only" href="#add">Add race times</a></div>':!list.length?'<p class="hint">No races match.</p>':ks.map(k=>{const g=groups.get(k).sort((a,b)=>(ORDER.indexOf(a.event)+1||99)-(ORDER.indexOf(b.event)+1||99));
-    return`<div class="meet"><div class="meet-h"><b>${esc(g[0].meet||'No meet name')}</b><span>${esc(g[0].date)}</span></div>`+g.map(r=>`<button type="button" class="race${why.has(r.id)?' flag':''}" data-id="${r.id}"><span class="ev">${esc(r.event)}${r.note?`<span class="nt">${esc(r.note)}</span>`:''}${CHKONLY&&why.has(r.id)?`<span class="why">${esc(why.get(r.id))}</span>`:''}</span>${bestIds.has(r.id)?'<span class="tag">Best</span>':''}<span class="tm">${esc(r.time)}</span></button>${CHKONLY&&why.has(r.id)?`<button type="button" class="okbtn full-only" data-ok="${r.id}">Looks fine, stop flagging it</button>`:''}`).join('')+'</div>'}).join('')}
+    return`<div class="meet"><div class="meet-h"><b>${esc(g[0].meet||'No meet name')}</b><span>${esc(g[0].date)}</span></div>`+g.map(r=>raceBtn(r,'',esc(r.event))).join('')+'</div>'}).join('')}
 function openEdit(id){const r=S.rows.find(x=>x.id===id);if(!r)return;EDIT=id;
   $('ed-date').value=txtToIso(r.date);$('ed-ev').innerHTML=(isEvent(r.event)?'':`<option selected>${esc(r.event)}</option>`)+evOptions(r.event);
   $('ed-time').value=r.time;$('ed-meet').value=r.meet;$('ed-note').value=r.note||'';$('e-ed').textContent='';edAccess();$('ed').showModal();$('ed-h').focus()}
@@ -540,7 +549,7 @@ $('b-add').addEventListener('click',()=>{if(TP){tpSave();return}const add=PREV.f
   const before=snapBests();commit(()=>{S.rows.push(...add);RECENT.unshift(...add.map(r=>r.id))},`Added ${add.length} swim${add.length>1?'s':''}.`,true);
   PREV=[];$('b-prev').hidden=true;$('b-text').value='';location.hash='races';showResults(add.map(r=>r.id),before)});
 $('r-ev').addEventListener('change',renderRaces);$('r-q').addEventListener('input',renderRaces);
-$('r-list').addEventListener('click',e=>{const ok=e.target.closest('[data-ok]');if(ok){const id=ok.dataset.ok;commit(()=>{S.dismissed=[...(S.dismissed||[]),id]},'Marked as fine.',true);return}const b=e.target.closest('.race');if(b)openEdit(b.dataset.id)});
+$('r-list').addEventListener('click',e=>{const rs=e.target.closest('[data-rs]');if(rs){const k=rs.dataset.rs;RSORT=RSORT.k===k?{k,d:-RSORT.d}:{k,d:k==='date'?-1:1};renderRaces();$('r-list').querySelector(`[data-rs=${k}]`).focus();return}const ok=e.target.closest('[data-ok]');if(ok){const id=ok.dataset.ok;commit(()=>{S.dismissed=[...(S.dismissed||[]),id]},'Marked as fine.',true);return}const b=e.target.closest('.race');if(b)openEdit(b.dataset.id)});
 $('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash=evHash(c.dataset.ev)});
 $('v-home').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=evHash(c.dataset.ev)}});
 $('v-home').addEventListener('click',e=>{const c=e.target.closest('.older .card');if(c)location.hash=evHash(c.dataset.ev)});

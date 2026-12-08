@@ -41,7 +41,7 @@ with sync_playwright() as p:
     chk('step tags',[x[1] for x in steps]==['Maya','Powering up','Beast mode','The hunt','GOAT'],[x[1] for x in steps])
     chk('the meet row marks where you are',all(x[2]=='step' for x in steps),steps)
     chk('Meet the beasts unlocks after the fifth meet',[x[5] for x in steps]==[True,True,True,True,False] and pg.is_hidden('#onb-lockh'),[x[5] for x in steps])
-    chk('powering up says PR (LOOK-19)',steps[1][6]=='She PR’d: 29.30' and 'Every PR' in steps[1][7],steps[1][6:])
+    chk('powering up says PR (LOOK-23)',steps[1][6]=='She PR’d: 29.30' and 'Every PR' in steps[1][7],steps[1][6:])
     chk('beast mode says lock in','locks in' in steps[2][7],steps[2][7])
     chk('lane turns GOAT on the last step, purple like the app',' goat' in steps[4][4] and ' goat' not in steps[3][4] and pg.evaluate("getComputedStyle(document.querySelector('#onb-pool .plane')).backgroundImage").startswith('linear-gradient'))
     chk('GOAT step shows the GOAT celebration scene',pg.locator('#onb-tf-goat svg').count()==1 and pg.is_visible('#onb-tf-goat'))

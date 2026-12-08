@@ -51,7 +51,11 @@ with sync_playwright() as p:
         pg.evaluate('buildSheet()');check(tag+': printed title says goal card',"'s goal card" in pg.text_content('#print-sheet h1'),pg.text_content('#print-sheet h1'))
         check(tag+': list heading and meet shown',pg.is_visible('#mt-lh') and pg.locator('#mt-list .mt').count()==1)
         ys=pg.evaluate("['mt-intro','mt-open','mt-sheet','mt-lh','mt-list'].map(i=>document.getElementById(i).getBoundingClientRect().top)")
-        check(tag+': heading sits under the sheet, above the list',ys==sorted(ys),ys)
+        if tag=='phone':check(tag+': heading sits under the sheet, above the list',ys==sorted(ys),ys)
+        else:   # MEETS-10: list on the left, intro, Add meet and goal card in a column on the right
+            bx={i:pg.locator('#'+i).bounding_box() for i in ('mt-intro','mt-open','mt-sheet','mt-lh','mt-list')}
+            check(tag+': list on the left, Add meet and goal card on the right (MEETS-10)',ys[:3]==sorted(ys[:3]) and ys[3]<ys[4] and abs(ys[3]-ys[0])<4
+                  and bx['mt-list']['x']+bx['mt-list']['width']<bx['mt-sheet']['x'] and abs(bx['mt-open']['x']-bx['mt-sheet']['x'])<1 and abs(bx['mt-sheet']['width']-360)<1,bx)
         pg.screenshot(path=OUT+f'/meets_list_{tag}.png')
         # calendar import from the tab closes the form
         pg.click('#mt-open');pg.click('#mt-t2');pg.set_input_files('#mt-ics',ICS);pg.wait_for_timeout(400)

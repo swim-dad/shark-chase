@@ -153,7 +153,7 @@ function renderTeamCmp(){const box=$('tm-cmp'),r=roster(),show=PAR()&&r.length>1
       <p class="ph-foot">Closest goal is each swimmer's own goal with the least to go, in %. Pick an event to compare times.</p>`}
   else{const L=st.filter(s=>s.ev[TMEV]),out=st.length-L.length,v=s=>s.ev[TMEV];
     L.sort(TMSORT==='fast'?(a,b)=>v(a).b.s-v(b).b.s:(a,b)=>(v(a).x.k==='none'?1e9:v(a).x.pct)-(v(b).x.k==='none'?1e9:v(b).x.pct));
-    html=`<table class="ph-tab tc-tab"><thead><tr><th scope="col">Swimmer</th><th scope="col">Best</th><th scope="col">Goal</th><th scope="col">To go</th><th scope="col">By</th></tr></thead><tbody>${L.map(s=>{const e=v(s),made=e.x.k==='goat';
+    html=`<table class="ph-tab tc-tab"><thead><tr><th scope="col">Swimmer</th><th scope="col">PR</th><th scope="col">Goal</th><th scope="col">To go</th><th scope="col">By</th></tr></thead><tbody>${L.map(s=>{const e=v(s),made=e.x.k==='goat';
       return`<tr data-sid="${esc(s.sid)}" class="${e.g?'':'nog'}${made?' made':''}">${who(s)}<td class="n">${esc(fmt(e.b.s))}<small>last ${esc(shortDate(e.l.d.t))}</small></td>
       <td class="n">${e.sn?`${esc(e.sn.t)}<small>${esc(srcName(e.sn.label))}${e.g?'':' · no goal yet'}</small>`:'—'}</td>
       <td class="n">${e.x.k==='none'?'—':made?'<span class="ok">✓ made</span>':`<span class="gap">${togo(e.x.gap,e.x.pct)}</span>`}</td><td>${e.g&&e.g.by?esc(shortDate(Date.parse(e.g.by))):'—'}</td></tr>`}).join('')}</tbody></table>

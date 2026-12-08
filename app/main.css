@@ -83,6 +83,13 @@ textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:
 .race .ev{flex:1}.race .tm{font-weight:700;font-variant-numeric:tabular-nums}
 .race .tag{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:5px;background:var(--goldbg);color:var(--gold)}
 .race .nt{display:block;font-size:13px;color:var(--mute)}
+/* MEETS-12: one event picked: Date and Time sort buttons, then date · meet · time rows */
+.rs-h{display:flex;align-items:center;gap:8px;margin-top:12px;padding:0 2px 8px;border-bottom:1.5px solid var(--line)}
+.rs-b{display:inline-flex;align-items:baseline;gap:6px;min-height:36px;padding:8px 12px;border:0;border-radius:999px;background:var(--card);color:var(--ink);font:700 14px/1.2 Barlow,sans-serif;cursor:pointer;white-space:nowrap}
+.rs-b.on{background:var(--deep);color:#fff}.rs-d{font-weight:500;font-size:13px}.rs-d:empty{display:none}
+.rs-b:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rs-m{flex:1}
+.race .rs-dt{flex:none;width:96px;font-size:14px;color:var(--mute)}
 .race.flash{animation:rowflash 1.6s}@keyframes rowflash{0%,40%{background:var(--goldbg)}100%{background:transparent}}
 /* more */
 .panel{background:var(--card);border-radius:14px;padding:16px;margin:14px 0}
@@ -249,7 +256,29 @@ details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding
   .samplebar p{flex:1 1 auto}
   .samplebar button{font-size:14px;min-height:34px;padding:0 12px}
   .views{max-width:1180px;padding:32px 40px 48px}
-  #v-add,#v-races,#v-meets,#v-more{max-width:820px}
+  /* DESK-05: every page is the same 1100px; only forms and one-event lists stay 720px, against the same left edge */
+  #v-add>:not(.vh),#v-races .filt,#r-list.one{max-width:720px}
+  /* MEETS-11: all events = a card per meet, three across, newest first left to right */
+  #r-list:not(.one):has(.meet){display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start;margin-top:12px}
+  #r-list:not(.one) .meet{margin:0;background:var(--card);border-radius:14px;padding:12px 16px 4px}
+  #r-list:not(.one) .meet-h{padding:2px 0 8px}
+  #r-list:not(.one) .race:last-of-type{border-bottom:0}
+  #r-list:not(.one) .race:hover{background:var(--bg)}
+  /* MEETS-10: the meet list on the left; intro, Add meet and the goal card in a column on the right */
+  /* no meets yet: one 720px column, like a form */
+  #v-meets:not(:has(#mt-lh:not([hidden])))>:not(.vh,.mr-seg){max-width:720px}
+  #v-meets:not([hidden]):has(#mt-lh:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:32px;align-content:start}
+  #v-meets>.vh,#v-meets>.mr-seg{grid-column:1/-1}
+  #v-meets>.mt-intro,#v-meets>.mt-addbtn,#v-meets>.mt-form,#v-meets>.mt-sheet{grid-column:2}
+  #v-meets>.mt-lh{grid-column:1;grid-row:3;margin-top:0}
+  #v-meets>#mt-list{grid-column:1;grid-row:4/span 4}
+  #v-meets>#mt-tip,#v-meets>#mt-pastbox{grid-column:1}
+  #v-meets>.mt-intro{margin-top:0}
+  #v-meets:has(#mt-lh:not([hidden])) .mt-form .row2{grid-template-columns:minmax(0,1fr)}
+  /* MORE-07: Settings' cards in two columns */
+  #v-more:not([hidden]){columns:2;column-gap:20px}
+  #v-more>.vh,#v-more>p.fine{column-span:all}
+  #v-more>.panel{break-inside:avoid;margin:0 0 20px}
   .cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
   .plane{grid-template-columns:250px minmax(0,1fr);min-height:76px}
   #v-event:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:0 28px;align-items:start;grid-template-rows:auto 1fr}
@@ -413,7 +442,6 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 @media(min-width:1024px){
   .ab-team{display:flex;width:max-content;max-width:150px;height:40px;margin:0;padding-right:12px}
   .ab-team[hidden]{display:none}
-  #v-team{max-width:820px}
 }
 /* paste team results (ADD-07) */
 .tp-hint{margin:6px 0 10px}

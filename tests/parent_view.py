@@ -66,7 +66,7 @@ with sync_playwright() as p:
     mi=[i for i,g in enumerate(gs) if g[3]]
     check('made goals last, with ✓ Made',mi and mi==list(range(len(gs)-len(mi),len(gs))) and '✓ Made' in pg.inner_text('.ph-gmade'),gs)
     r0=pg.inner_text('#ph-goals .ph-g >> nth=0')
-    check('a goal row: best, goal, date, to go',re.search(r'Best 1:00\.80 · goal 1:00\.29',r0) and 'by Jan' in r0 and '0.51 to go' in r0,r0)
+    check('a goal row: PR, goal, date, to go',re.search(r'PR 1:00\.80 · goal 1:00\.29',r0) and 'by Jan' in r0 and '0.51 to go' in r0,r0)
     nog=pg.inner_text('#ph-nog summary')
     check('events with no goal: one row, closed, says what they are measured against',re.search(r'\d events? with no goal yet',nog) and 'Measured against USA B' in nog and not pg.evaluate("document.getElementById('ph-nog').open"),nog)
     pg.click('#ph-nog summary');pg.wait_for_timeout(200)

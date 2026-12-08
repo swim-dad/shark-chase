@@ -42,7 +42,7 @@ function renderEvent(){const ev=EV,rows=D(),a=good(rows,ev),b=bestOf(a);
   if(!b){$('e-best').textContent='No times yet in this event.';$('e-status').textContent='';$('e-pool').innerHTML='';$('e-list').innerHTML='<p class="hint">Add a race in this event and it will show up here.</p>';$('e-goalbox').hidden=true;return}
   $('e-goalbox').hidden=false;
   const x=statusOf(ev,b),lv=levelOf(ev,b.s);
-  $('e-best').innerHTML=`<b>${fmt(b.s)}</b><span>Best · ${esc(b.date)} · ${esc(b.meet)}${lv?` · USA ${lv} time`:''}</span>`;
+  $('e-best').innerHTML=`<b>${fmt(b.s)}</b><span>PR · ${esc(b.date)} · ${esc(b.meet)}${lv?` · USA ${lv} time`:''}</span>`;
   // LOOK-09: the shark carries its event's name
   const sh=x.t?`the ${ev} shark (${x.t.label} ${fmt(x.t.s)})`:'',gl=x.t?`the goal (${x.t.label} ${fmt(x.t.s)})`:'';
   $('e-status').textContent=PAR()?(x.k==='goat'?`Made ${gl}, by ${gapTxt(x.gap)}.`:x.k==='none'?'No cut for this event in this age group.':`${gapTxt(x.gap)} to go to ${gl}. That's ${x.pct.toFixed(1)}%.`):x.k==='goat'?`You're ahead of ${sh} by ${gapTxt(x.gap)}. GOAT.`:x.k==='beast'?`Beast mode: ${gapTxt(x.gap)} to catch ${sh}.`:x.k==='shark'?`${gapTxt(x.gap)} behind ${sh}. That's ${x.pct.toFixed(1)}%.`:'No shark time for this event in this age group.';
@@ -53,7 +53,7 @@ function renderEvent(){const ev=EV,rows=D(),a=good(rows,ev),b=bestOf(a);
   if(wide&&showChase)drawChart();else if(!showChase){stopPool();drawChart()}
   renderGoal(a,b);
   const list=a.concat(rows.filter(r=>r.event===ev&&r.s==null)).sort((p,q)=>(q.d?q.d.t:0)-(p.d?p.d.t:0));
-  $('e-list').innerHTML=list.map(r=>`<button type="button" class="race" data-id="${r.id}"><span class="ev">${esc(r.meet)}<span class="nt">${esc(r.date)}${r.note?' · '+esc(r.note):''}</span></span>${r===b?'<span class="tag">Best</span>':''}<span class="tm">${esc(r.time)}</span></button>`).join('')}
+  $('e-list').innerHTML=list.map(r=>`<button type="button" class="race" data-id="${r.id}"><span class="ev">${esc(r.meet)}<span class="nt">${esc(r.date)}${r.note?' · '+esc(r.note):''}</span></span>${r===b?'<span class="tag">PR</span>':''}<span class="tm">${esc(r.time)}</span></button>`).join('')}
 
 function drawChart(){const svg=$('e-svg'),tip=$('e-tip'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const ev=EV,pts=good(D(),ev).sort((a,b)=>a.d.t-b.d.t),best=bestOf(pts),t=target(ev),narrow=W<520,M={l:narrow?50:60,r:narrow?16:110,t:20,b:34};
@@ -76,10 +76,10 @@ function drawChart(){const svg=$('e-svg'),tip=$('e-tip'),W=svg.clientWidth,H=svg
     if(best)g+=`<line x1="${X(best.d.t)}" y1="${Y(best.s)}" x2="${x}" y2="${y}" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="2 4"/>`});
   pts.forEach((p,k)=>{const x=X(p.d.t),y=Y(p.s);g+=`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="14" fill="transparent" data-k="${k}" style="cursor:pointer"/>`});
   if(best){const x=X(best.d.t),y=Y(best.s),r=x<W-M.r-90;
-    g+=`<path transform="translate(${x-11} ${y-11}) scale(1.22)" d="M9 1l2.4 5 5.4.6-4 3.7 1.1 5.3L9 13l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="var(--gold)" stroke="var(--card)" stroke-width="1" pointer-events="none"/><text x="${r?x+15:x-15}" y="${y+5}" text-anchor="${r?'start':'end'}" font-size="14" font-weight="700" fill="var(--gold)" pointer-events="none">Best ${esc(best.time)}</text>`}
+    g+=`<path transform="translate(${x-11} ${y-11}) scale(1.22)" d="M9 1l2.4 5 5.4.6-4 3.7 1.1 5.3L9 13l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="var(--gold)" stroke="var(--card)" stroke-width="1" pointer-events="none"/><text x="${r?x+15:x-15}" y="${y+5}" text-anchor="${r?'start':'end'}" font-size="14" font-weight="700" fill="var(--gold)" pointer-events="none">PR ${esc(best.time)}</text>`}
   svg.innerHTML=g;
   svg.querySelectorAll('[data-k]').forEach(c=>{const p=pts[+c.dataset.k];const show=()=>{
-    tip.innerHTML=`<b>${esc(p.time)}</b><br>${esc(p.meet)}<br>${esc(p.date)}${p===best?'<br><b>★ Best time</b>':''}`;
+    tip.innerHTML=`<b>${esc(p.time)}</b><br>${esc(p.meet)}<br>${esc(p.date)}${p===best?'<br><b>★ PR</b>':''}`;
     const bx=+c.getAttribute('cx'),by=+c.getAttribute('cy');tip.style.opacity=1;const tw=tip.offsetWidth,th=tip.offsetHeight;
     tip.style.left=Math.max(4,Math.min(W-tw-4,bx-tw/2))+'px';tip.style.top=(by-th-14<0?by+16:by-th-14)+'px'};
     c.addEventListener('mouseenter',show);c.addEventListener('click',show);c.addEventListener('mouseleave',()=>tip.style.opacity=0)});
@@ -144,7 +144,7 @@ function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,s
   if(can)L+=`<button type="button" class="rung add" id="e-ladd" aria-expanded="${LADD}"><span class="dot" aria-hidden="true">+</span><span class="rl">${par?'Add a goal':'Add a shark'}</span></button>`
     +(LADD?`<div class="rung-add"><button type="button" class="btn" data-pick="time">My own time</button><button type="button" class="btn" id="e-acut">Cuts from a club or state</button></div>`:'');
   if(g&&g.dream){const ds=secs(g.dream),dn=ds&&b.s<=ds;L+=tag('button',`rung dream${dn?' done':''}`,`<span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}Dream<small> · ${dn?'caught':esc(dreamWhen(a,ds))}</small></span><b class="rt">${esc(g.dream)}</b>`,'data-dream="1"')}
-  L+=showF.map(rung).join('')+`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">${par?'Best':`You · best${caught?' · GOAT':''}`}</span><b class="rt">${esc(fmt(b.s))}</b></div>`
+  L+=showF.map(rung).join('')+`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">${par?'PR':`You · PR${caught?' · GOAT':''}`}</span><b class="rt">${esc(fmt(b.s))}</b></div>`
     +showB.map(rung).join('');
   if(fold)L+=`<button type="button" class="rung fold" data-all="1">✓ ${fold} ${par?'made':'caught'} · show</button>`;
   else if(more)L+=`<button type="button" class="linkbtn rung-all" data-all="1">Show all cuts</button>`;
@@ -165,7 +165,7 @@ function sheet(){const ev=EV,a=good(D(),ev),b=bestOf(a),pk=pickOf(ev),o=GSHARK==
   const n=normTime($('e-gtime').value);if(GSHARK==='time')GSEL=n.ok&&n.t?secs(n.t):null;
   const yr=PAR()?`${poss(P().name)} ${ev} goal`:`your ${ev} goal`;$('gs-h').textContent=o?`Make ${o.label} (${o.t}) ${yr}?`:`Make ${GSEL?fmt(GSEL):W('your own time','an own time')} ${yr}?`;
   const s=o?o.s:GSEL,cur=sharkNow(ev),same=cur&&cur.picked&&cur.key===GSHARK&&(GSHARK!=='time'||Math.abs(cur.s-(s||0))<.006);
-  $('gs-sub').textContent=`Best now: ${fmt(b.s)}.`+(s?s<b.s-.004?` That's ${gapTxt(b.s-s)} to cut.`:' You\'ve already beaten that time.':'')
+  $('gs-sub').textContent=`PR now: ${fmt(b.s)}.`+(s?s<b.s-.004?` That's ${gapTxt(b.s-s)} to cut.`:' You\'ve already beaten that time.':'')
     +(cur&&!same?` This replaces your ${cur.picked?'':'default '}${cur.label==='Your own time'?'own time':cur.label} (${cur.t}).`:'');
   $('e-own').hidden=GSHARK!=='time';
   const opts=[['No date',''],['4 weeks',isoOf(T+28*DAY)],['8 weeks',isoOf(T+56*DAY)],['12 weeks',isoOf(T+84*DAY)]];
@@ -217,9 +217,9 @@ const MT_LINE='Your meets set goal dates and fill your goal card.';
 function renderMeets(){const all=meetsSorted(),past=$('mt-past').checked,list=all.filter(m=>past||m.t>=T),any=all.length>0,races=evsWith(D()).length>0;
   $('mt-intro').textContent=any?MT_LINE:MT_INTRO;
   $('mt-sheet').classList.toggle('wait',!(any&&races));
-  $('mt-sheet-t').textContent=!any?'Add a meet and your goal card will be ready here: every event, your best time, the shark to beat, and space to write times at each meet. Print it for the pool deck.'
-    :!races?'Add some races and your goal card will be ready here: every event, your best time, the shark to beat, and space to write times at each meet.'
-    :'Every event, your best time, the shark to beat, and space to write times at each meet.';
+  $('mt-sheet-t').textContent=!any?'Add a meet and your goal card will be ready here: every event, your PR, the shark to beat, and space to write times at each meet. Print it for the pool deck.'
+    :!races?'Add some races and your goal card will be ready here: every event, your PR, the shark to beat, and space to write times at each meet.'
+    :'Every event, your PR, the shark to beat, and space to write times at each meet.';
   $('mt-lh').hidden=$('mt-pastbox').hidden=!any;$('mt-lh').textContent=past?'All meets':'Upcoming meets';
   $('mt-list').innerHTML=list.length?list.map(m=>{const d=Math.round((m.t-T)/DAY);return`<div class="mt${m.t<T?' past':''}"><div class="mt-d"><b>${MN[new Date(m.t).getUTCMonth()]}</b>${new Date(m.t).getUTCDate()}</div>${DEV.access==='full'?`<button type="button" class="mt-b mt-e" data-id="${esc(m.id)}" aria-label="Edit ${esc(m.meet)}">`:'<div class="mt-b">'}<b>${esc(m.meet)}</b><span>${esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()])}${m.start?' · '+esc(m.start):''}${m.where?' · '+esc(m.where):''}${esc(whoLine(m))}${d>=0?` · ${d===0?'today':d===1?'tomorrow':'in '+d+' days'}`:''}</span>${DEV.access==='full'?'</button>':'</div>'}<button type="button" class="mt-x full-only" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.meet)}">✕</button></div>`}).join('')
     :any?'<p class="hint mt-none">No upcoming meets. Turn on Show past meets to see earlier ones.</p>':'';
@@ -234,7 +234,7 @@ function icsParse(text){const lines=text.replace(/\r?\n[ \t]/g,'').split(/\r?\n/
     return{id:'ics-'+String(ev.UID||(m[0]+ev.SUMMARY)).slice(-50).replace(/[^A-Za-z0-9_.:@+~-]/g,'_'),date:`${MN[+m[2]-1]} ${+m[3]}, ${m[1]}`,start:m[4]&&!(hh===0&&mm==='00')?`${hh%12||12}:${mm} ${hh<12?'AM':'PM'}`:'',meet:(ev.SUMMARY||'Meet').slice(0,80),where:(ev.LOCATION||'').slice(0,80)}}).filter(Boolean)}
 function buildSheet(){const p=P(),rows=D(),evs=evsWith(rows),meets=upcomingMeets().slice(0,6),ag=agNow();
   const cols=meets.length?meets:[{meet:'',t:null},{meet:'',t:null},{meet:'',t:null},{meet:'',t:null}];
-  const head=`<tr><th>Event</th><th>Best</th><th>Date</th>${cols.map(m=>`<th>${m.t?`${esc(m.meet)}<br><small>${shortDate(m.t)}</small>`:'Meet:<br><small>&nbsp;</small>'}</th>`).join('')}<th>Shark</th></tr>`;
+  const head=`<tr><th>Event</th><th>PR</th><th>Date</th>${cols.map(m=>`<th>${m.t?`${esc(m.meet)}<br><small>${shortDate(m.t)}</small>`:'Meet:<br><small>&nbsp;</small>'}</th>`).join('')}<th>Shark</th></tr>`;
   const body=evs.map(ev=>{const b=bestOf(good(rows,ev)),t=target(ev);return`<tr><td><b>${esc(ev)}</b></td><td>${fmt(b.s)}</td><td>${esc(shortDate(b.d.t))} '${String(new Date(b.d.t).getUTCFullYear()).slice(2)}</td>${cols.map(()=>'<td class="w"></td>').join('')}<td>${t?fmt(t.s):'—'}</td></tr>`}).join('')+[1,2].map(()=>`<tr><td class="w"></td><td></td><td></td>${cols.map(()=>'<td class="w"></td>').join('')}<td></td></tr>`).join('');
   $('print-sheet').innerHTML=`<h1>${esc(p.name)}'s goal card</h1><p>${esc(ag)} ${esc(p.sex)} · Shark = each event's goal (${esc(SHARKFALL(p))} without one) · Printed ${MN[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}</p><table>${head}${body}</table><p class="ps">Write your time in the box after each race. Circle it if you PR’d!</p>`}
 
@@ -245,7 +245,7 @@ function checks(){const rows=D(),out=[],dis=new Set(S.dismissed||[]);
     if(!isEvent(r.event))out.push({r,why:'Unknown event name.'});
     if(r.s==null&&!/^(DQ|NS|DNF|SCR)$/.test(r.time))out.push({r,why:'The time isn\'t readable.'});
     if(r.s!=null&&r.d&&!r.relay){const dup=rows.find(o=>o!==r&&o.event===r.event&&o.time===r.time&&o.d&&o.d.lo<=r.d.hi&&r.d.lo<=o.d.hi&&rows.indexOf(o)<rows.indexOf(r));if(dup)out.push({r,why:`Same event, time and date as another race (${dup.meet}). Possible duplicate.`});
-      const prev=bestOf(good(rows,r.event).filter(o=>o.d.t<r.d.t));if(prev&&(prev.s-r.s)/prev.s>.1&&r.d.t-prev.d.t<400*DAY)out.push({r,why:`More than 10% faster than the best before it (${fmt(prev.s)}). Double-check the time.`});
+      const prev=bestOf(good(rows,r.event).filter(o=>o.d.t<r.d.t));if(prev&&(prev.s-r.s)/prev.s>.1&&r.d.t-prev.d.t<400*DAY)out.push({r,why:`More than 10% faster than the PR before it (${fmt(prev.s)}). Double-check the time.`});
       const aaaa=usaCut(P().sex,agFor(ageAt(P().birth,r.d.t)),r.event,'AAAA');if(aaaa&&r.s<secs(aaaa)*.97)out.push({r,why:'Faster than a USA AAAA time. Could be a typo.'})}
     if(/confirm|typo|changed to/i.test(r.note||''))out.push({r,why:'Has a note to confirm.'})});
   return out}
