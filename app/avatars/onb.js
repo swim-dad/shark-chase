@@ -1,4 +1,4 @@
-// ----- Walkthrough (ONB-12): Set and track goals (Meet the shark opens its page), Chase the shark (Maya turns into Honey, ONB-14), Pick your beast; a card opens its full page -----
+// ----- Walkthrough (ONB-12): Set and track goals (Meet the shark opens its page), Chase the shark (Maya turns into Honey, ONB-19), Pick your beast; a card opens its full page -----
 AV.shark={name:'The Shark',kind:'Your goal',tag:'The shark is your goal. It swims your goal time and never slows down.',
   stats:[['Hunger',5],['Patience',5],['Mercy',0],['Unc',5]],
   bestTitle:'Pick it for each event',best:['USA B to AAAA','Sectionals','States','Your own cuts','Your own time'],
@@ -12,10 +12,10 @@ AV.goat={name:'The GOAT',kind:'Ahead of the shark',tag:'You beat the shark. Now 
 const ONB_N=3;let ONB_DONE=null,ONB_I=0,ONB_PICK=null;   // ONB_PICK: the beast tapped on Pick your beast (CHASE-14)
 const ONB_TAG={bear:['beast','Beast mode','The powerhouse · within 3%'],orca:['beast','Beast mode','The distance hunter · within 3%'],badger:['beast','Beast mode','The fighter · within 3%'],turtle:['beast','Beast mode','The long hauler · within 3%'],goat:['goat','GOAT','Caught it · ahead of the shark']};
 // the Next button names the next screen; the short half shows on phones
-// (ONB-16; once set up, the last one says Done: it goes back to the app, not to setup)
-// page 2's says Meet the beasts and stays disabled until every one of Maya's meets has been seen (ONB_SEEN)
+// (ONB-20; once set up, the last one says Done: it goes back to the app, not to setup)
+// page 2's says Meet the beasts and, the first time (no swimmer set up yet), stays disabled until every one of Maya's meets has been seen (ONB_SEEN)
 const ONB_NEXT=[['Chase the shark','Chase'],['Meet the beasts','Meet the beasts'],['Set up your swimmer','Set up']];let ONB_SEEN=new Set();
-const onbLocked=()=>ONB_SEEN.size<5;
+const onbLocked=()=>ONB_SEEN.size<5&&!(typeof S!=='undefined'&&S);
 // Next on page 2 is disabled (not hidden) until all five meets are seen; swipes, dots and arrow keys stop at page 2 too
 function onbNextLock(i){const b=$('onb-next');if(!b)return;const lk=i===1&&onbLocked();b.disabled=lk;b.title=lk?'See all of Maya’s meets first':'';
   const d=$('onb-dots')&&$('onb-dots').children[2];if(d)d.disabled=onbLocked()}
@@ -41,7 +41,7 @@ function onbDet(k){const d=$('onb-det');if(!k){d.hidden=true;d.innerHTML='';cons
 function onbSync(){const p=ONB_PICK,par=typeof PAR==='function'&&typeof S!=='undefined'&&S&&PAR();
   document.querySelectorAll('.onb-choose').forEach(b=>{const k=b.dataset.av,on=p===k;b.textContent=on?`✓ ${AV[k].name} is your beast`:`Make ${AV[k].name} your beast`;b.setAttribute('aria-pressed',on)});
   document.querySelectorAll('#onb-bk-grid .bk-beast').forEach(c=>{const on=p===c.dataset.k;c.classList.toggle('on',on);c.querySelector('.bk-sel').setAttribute('aria-pressed',on);c.querySelector('.bk-mine').textContent=on?'✓ Your beast':'Tap to pick'});
-  {const l=$('onb-bk-lead');l.dataset.sw=l.dataset.sw||l.innerHTML;l.innerHTML=par?'Every swimmer picks a beast to <b>unleash</b>. It’s their beast in every event, and they can change it for any event in Goals.':l.dataset.sw}
+  {const l=$('onb-bk-lead');l.dataset.sw=l.dataset.sw||l.innerHTML;l.innerHTML=par?'Every swimmer picks a beast to <b>unleash</b> to get started. They can choose a different beast for each event when they set their goals.':l.dataset.sw}
   $('onb-bk-line').innerHTML=par?(p?`${esc(P().name)}’s beast is ${AV[p].name} in every event without its own. <b>Tap one to meet it.</b>`:'Each swimmer picks a beast. <b>Tap one to meet it.</b>'):p?`<b>${AV[p].name} is your beast in every event.</b> Want a different one for an event? Pick it when you set that goal.`:'<b>Tap a beast to make it yours.</b>'}
 // tap again to unpick (first run only); once set up (Replay the intro) a pick is saved to the open swimmer straight away,
 // never on a view-only phone, and tapping your own beast changes nothing
@@ -65,13 +65,13 @@ function onbPick(k){const set=typeof S!=='undefined'&&S;if(set&&(ONB_PICK===k||t
   $('onb-skip').addEventListener('click',onbClose);$('onb-back').addEventListener('click',()=>go(ONB_I-1));
   document.addEventListener('keydown',e=>{if($('onb').hidden)return;if(!$('onb-det').hidden&&e.key!=='Escape')return;if(e.key==='ArrowRight')go(ONB_I+1);else if(e.key==='ArrowLeft')go(ONB_I-1);else if(e.key==='Escape'){if(!$('onb-det').hidden)onbDet();else onbClose()}});
   window.onbGo=go;window.onbUpd=upd})();
-// Chase the shark (ONB-14): Maya, a made-up 13-year-old, swims five meets in the 50 Free against a 28.19 shark. The picture shows her
+// Chase the shark (ONB-19): Maya, a made-up 13-year-old, swims five meets in the 50 Free against a 28.19 shark. The picture shows her
 // change into Honey (calm, charging, then the change: shake, half-way, flash, Honey), the shark sweating, then the GOAT celebration;
 // under the words the real chase lane at that time, Honey in the water (renderPool's beast), with the goal riding on the shark.
 // Her season (a meet per step) drives it. It's her story, so swimmer and grown-up view read the same.
 const ONB_SH=28.19,ONB_TFS=[
   [30.40,'Sep','Maya','First meet: 30.40','The shark is 2.21s ahead. That’s normal: it’s supposed to be hard to catch. Also, yes, the shark is pooping in the pool. Gross.'],
-  [29.30,'Oct','Powering up','She PR-ed: 29.30','Every PR charges her up. Her eyes start to glow. She’s 0.26s from locking in.'],
+  [29.30,'Oct','Powering up','She PR’d: 29.30','Every PR charges her up. Her eyes start to glow. She’s 0.26s from locking in.'],
   [28.95,'Dec','Beast mode','Beast mode!','28.95 is within 3% of her goal. Maya locks in and goes into beast mode: she turns into her beast, Honey. The last few tenths are the hardest to drop, and Honey never backs down.'],
   [28.40,'Jan','The hunt','The shark is sweating.','28.40. Now every drop scares it. It looks back, starts to sweat, then panics. It knows she’s coming.'],
   [28.10,'Feb','GOAT','Maya’s the GOAT.','28.10. She beat the shark! Next she picks a faster shark and the chase starts again. Your chase works the same way.']];

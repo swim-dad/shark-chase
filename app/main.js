@@ -190,7 +190,7 @@ function resHero(h){const box=$('res-hero'),m=$('res-meter');box.hidden=m.hidden
   const{k,ev,r,was,x}=h,N=BNAME(ev),bk=beastFor(ev),p=pctFor(ev),wx=was&&was.x&&was.x.k!=='none'?was.x:null;
   box.className='res-hero rh-'+k+' rh-'+bk+(k==='hunt'&&h.l===3?' rh-hunt3':'');$('res-art').src=k==='power'?ART[bk+'_power']:k==='unlocked'?ART[bk]:h.l===3?ART['nerv3_'+bk]:ART['nerv'+h.l];
   $('res-art').alt=k==='power'?`Your ${N} powering up toward beast mode`:k==='unlocked'?`Your ${N} in beast mode`:h.l===3?`The shark panicking, your ${N}'s shadow behind it`:'The shark looking nervous';
-  $('res-stk').textContent=k==='power'?'You PR-ed!':`${N} mode`;
+  $('res-stk').textContent=k==='power'?'You PR’d!':`${N} mode`;
   let L,fill,mark,a,b,msg;
   if(k==='power'){L=Math.max(wx?wx.pct:0,x.pct+p,p*2);fill=1-x.pct/L;mark=1-p/L;a=wx?`Was ${wx.pct.toFixed(1)}% behind`:'';b=`Now ${x.pct.toFixed(1)}% · beast at ${p}%`;msg=`${gapTxt(toBeast(ev,x))} more and your ${N} goes beast mode.`}
   else{L=Math.max(wx?wx.gap:0,x.gap*2,.01);fill=1-x.gap/L;mark=1;a=wx?`Was ${gapTxt(wx.gap)} behind`:'';b=`Now ${gapTxt(x.gap)} · the shark`;
@@ -224,7 +224,7 @@ function showResults(ids,before){if(!ids.length)return;if(PAR())return parResult
   const meets=[...new Set(added.map(r=>r.meet))];
   $('res-k').textContent=meets.length===1?`${meets[0]} · ${added[0].date}`:`${added.length} swims added`;
   const hh=goats.length?resHero(null):resHero(heroes.sort((a,b)=>b.rank-a.rank)[0]);
-  $('res-h').textContent=hh&&!goats.length?hh:goats.length?(goats.length>1?`${goats.length} sharks caught!`:`You caught the ${goats[0].ev} shark!`):pbs?(pbs>1?`${pbs} PRs!`:'You PR-ed!'):beasts?'Beast mode!':added.length>1?'Swims added':'Swim added';
+  $('res-h').textContent=hh&&!goats.length?hh:goats.length?(goats.length>1?`${goats.length} sharks caught!`:`You caught the ${goats[0].ev} shark!`):pbs?(pbs>1?`${pbs} PRs!`:'You PR’d!'):beasts?'Beast mode!':added.length>1?'Swims added':'Swim added';
   $('res-drop').textContent=dropTxt(seasonDrops(rows))||(pbs?'':'Every race counts. The next one could be the drop.');
   $('res-list').innerHTML=out.map(({r,tags})=>`<li class="rs${tags.length?' hit':''}"><span class="rs-ev">${esc(r.event)}</span><b class="rs-t">${esc(r.time)}</b>${tags.length?`<span class="rs-tags">${tags.map(([k,t])=>`<i class="tg tg-${k}">${esc(t)}</i>`).join('')}</span>`:''}</li>`).join('');
   const u=unsent();$('res-sync').hidden=!u;if(u)$('res-sync-t').textContent=unsentTxt(u)+' Send them so the devices match.';
@@ -312,7 +312,7 @@ function heroAlerts(st,rows){const A=[];
   const ng=new Set(NEWGOATS.map(o=>o.ev)),pbs=[];
   st.forEach(o=>{const{ev,a,b,x}=o;if(ng.has(ev)||!b||b.d.t<T-7*DAY)return;const prev=bestOf(a.filter(r=>r.d.t<b.d.t));if(!prev||prev.s-b.s<.005)return;
     const l=nerves(ev,x),bk=beastFor(ev);
-    pbs.push({t:b.d.t,alert:'pb',id:b.id,art:x.k==='beast'?(l===3?'nerv3_'+bk:'nerv'+Math.max(1,l)):x.k==='goat'?'goat':bk+'_power',stk:'You PR-ed!',pre:`${ev} · ${fmt(b.s)}`,big:`${gapTxt(prev.s-b.s)} faster`,
+    pbs.push({t:b.d.t,alert:'pb',id:b.id,art:x.k==='beast'?(l===3?'nerv3_'+bk:'nerv'+Math.max(1,l)):x.k==='goat'?'goat':bk+'_power',stk:'You PR’d!',pre:`${ev} · ${fmt(b.s)}`,big:`${gapTxt(prev.s-b.s)} faster`,
       post:x.k==='goat'?'Still the GOAT.':x.k==='beast'?`${gapTxt(x.gap)} from the ${ev} shark.${l>1?' It\'s sweating.':''}`:x.k==='shark'?`${gapTxt(toBeast(ev,x))} more for ${BNAME(ev)} mode.`:'',
       btn:'See your swim ›',act:()=>{location.hash=evHash(ev)}})});
   return A.concat(pbs.sort((a,b)=>b.t-a.t))}
@@ -425,7 +425,7 @@ function addOne(force){const date=$('a-date').value,ev=$('a-ev').value,tm=raceTi
   $('a-dupe').hidden=true;
   const s=secs(row.time),pb=bestOf(good(D(),ev)),isPb=s!=null&&pb&&s<pb.s-.004&&!RELAYS.includes(ev);
   if(!BATCH)BATCH={before:snapBests(),ids:[]};BATCH.ids.push(row.id);
-  commit(()=>{S.rows.push(row);RECENT.unshift(row.id)},isPb?`You PR-ed in the ${ev}! ${gapTxt(pb.s-s)} faster.`:`Added ${ev} ${row.time}.`,true);
+  commit(()=>{S.rows.push(row);RECENT.unshift(row.id)},isPb?`You PR’d in the ${ev}! ${gapTxt(pb.s-s)} faster.`:`Added ${ev} ${row.time}.`,true);
   if(isPb)burst();
   $('a-time').value='';$('a-note').value='';$('a-time').focus()}
 function renderRecent(){const rs=RECENT.map(id=>S.rows.find(r=>r.id===id)).filter(Boolean).slice(0,8);

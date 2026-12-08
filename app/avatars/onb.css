@@ -92,7 +92,7 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
 }
 .bk-art img[data-art=turtle]{object-position:70% 30%}
 
-/* ---------- page 1: Set and track goals (ONB-13) ---------- */
+/* ---------- page 1: Set and track goals (ONB-18) ---------- */
 .onb-goals .onb-h{white-space:normal}
 .og-shark{display:flex;min-height:128px;margin:2px 0 0;border:3px solid #06090f;border-radius:14px;overflow:hidden;background:#18233a;box-shadow:0 5px 0 rgba(3,25,50,.45)}
 .og-shark img{flex:none;width:118px;object-fit:cover;object-position:50% 40%;background:#12b5a5;border-right:3px solid #06090f}
@@ -112,7 +112,7 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
 .og-n{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#ffd166;color:#0b2a45;border:2px solid #06121f;font:700 17px "Barlow Condensed",sans-serif}
 .og-steps span{font-size:16px;line-height:1.35;color:#e8f1f8}
 .og-steps span b{display:block;margin-bottom:2px;font:700 italic 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
-/* ---------- page 2: Chase the shark, you turn into Honey (ONB-14) ---------- */
+/* ---------- page 2: Meet Maya, her season turns her into Honey (ONB-19) ---------- */
 .tf-lede .onb-h{margin-bottom:6px}
 .tf-who{margin:0 0 14px;font:600 17px/1.4 Barlow,sans-serif;color:#e8f1f8}.tf-who b{color:#ffd166}
 .tf-sl{margin:14px 0 6px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8fb3d3}
@@ -143,7 +143,7 @@ button.bk-card:hover{border-color:#ffd166}button.bk-card:focus-visible{outline:3
 .tf-go{align-self:stretch;margin-top:12px;min-height:50px;padding:0 20px;border:3px solid #06090f;border-radius:999px;background:#ffd166;color:#0b2a45;box-shadow:0 4px 0 #06090f;font-size:18px!important;font:700 16px Barlow,sans-serif;cursor:pointer}
 .tf-n{font-size:13px;color:#a9c6e2}
 .tf-b:focus-visible,.tf-go:focus-visible,.tf-again:focus-visible{outline:3px solid #fff;outline-offset:2px}
-/* the change: about 3.4 s of shaking, GRRR, the half-way frame, RIIIP, a white flash, then Honey slams in with RAAAH (ONB-14) */
+/* the change: about 3.4 s of shaking, GRRR, the half-way frame, RIIIP, a white flash, then Honey slams in with RAAAH (ONB-19) */
 .tf.run{animation:tf-shake 3.4s linear both}
 .tf.run .tf-charge{animation:tf-l1 3.4s both}.tf.run .tf-half{animation:tf-l2 3.4s both}.tf.run .tf-beast{animation:tf-l3 3.4s both}
 .tf.run .tf-flash{animation:tf-fl 3.4s both}.tf.run .tf-rays{animation:tf-ry 3.4s both}.tf.run .tf-tag{animation:tf-tg 3.4s both}

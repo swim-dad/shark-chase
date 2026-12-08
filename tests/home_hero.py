@@ -18,13 +18,13 @@ with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     ctx=b.new_context(viewport={'width':390,'height':844},permissions=['clipboard-read','clipboard-write']);pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     sample(pg)
-    # alerts: new GOATs and new bests are the first hero slides, not a separate banner
+    # alerts: new GOATs and PRs are the first hero slides, not a separate banner
     check('no separate GOAT banner',pg.locator('#home-goat').count()==0)
     check('first slide: the new GOATs',pg.text_content('#hero-stk')=='2 new GOATs!' and pg.text_content('#hero-act')=='See the GOATs ›' and 'alert' in pg.get_attribute('#home-hero','class'))
     check('alert slides get star dots',pg.locator('#hero-dots i.st').count()==2 and pg.locator('#hero-dots i').first.get_attribute('class')=='st on')
     pg.screenshot(path=OUT+'/hero_goat_alert.png')
     bx=pg.locator('#hero-pre').bounding_box();pg.mouse.click(bx['x']+10,bx['y']+8);pg.wait_for_timeout(100)
-    check('second slide: new best in the last 7 days',pg.text_content('#hero-stk')=='New best!' and pg.text_content('#hero-big').endswith(' faster') and pg.text_content('#hero-act')=='See your swim ›',pg.inner_text('#home-hero'))
+    check('second slide: a PR in the last 7 days (LOOK-19)',pg.text_content('#hero-stk')=='You PR’d!' and pg.text_content('#hero-big').endswith(' faster') and pg.text_content('#hero-act')=='See your swim ›',pg.inner_text('#home-hero'))
     pbev=pg.text_content('#hero-pre').split(' · ')[0]
     pg.screenshot(path=OUT+'/hero_pb_alert.png')
     pg.click('#hero-act');pg.wait_for_timeout(500)
@@ -39,9 +39,9 @@ with sync_playwright() as p:
     pg.click('#hero-act');pg.wait_for_timeout(500)
     check('See the GOATs opens the celebration',pg.is_visible('#gcel'))
     pg.click('#gc-x');pg.wait_for_timeout(300)
-    check('GOAT slide gone once opened',pg.text_content('#hero-stk')=='New best!' and pg.locator('#hero-dots i.st').count()==1,pg.inner_text('#home-hero'))
+    check('GOAT slide gone once opened',pg.text_content('#hero-stk')=='You PR’d!' and pg.locator('#hero-dots i.st').count()==1,pg.inner_text('#home-hero'))
     pg.click('#hero-min');pg.wait_for_timeout(200)
-    check('new best already seen: bar back to normal',('alert' not in pg.get_attribute('#hero-bar','class')) and pg.is_hidden('#hero-bsee'))
+    check('PR already seen: bar back to normal',('alert' not in pg.get_attribute('#hero-bar','class')) and pg.is_hidden('#hero-bsee'))
     pg.click('#hero-bar');pg.wait_for_timeout(200)
     pg.evaluate("localStorage.removeItem('sharkchase.goats')");pg.reload();pg.wait_for_timeout(900)
     # hero
@@ -57,7 +57,7 @@ with sync_playwright() as p:
     print('messages:',seen)
     j=' | '.join(seen)
     check('tap cycles through several messages',len(seen)>=4,seen)
-    check('messages: GOAT alert, new best, season drop, keep it up','GOAT' in j and 'This season:' in j and 'NEW BEST!' in j and 'Keep it up' in j and 'Last meet you cut' not in j,seen)
+    check('messages: GOAT alert, PR, season drop, keep it up','GOAT' in j and 'This season:' in j and 'YOU PR’D!' in j.upper() and 'Keep it up' in j and 'Last meet you cut' not in j,seen)
     # HOME-22: the hero names the events where the shark is sweating
     sw=[t for t in seen if t.startswith('The shark is sweating in your ')]
     check('names the sweating event',len(sw)==1 and 'Free' in sw[0] and 'Beast mode in' not in j,seen)

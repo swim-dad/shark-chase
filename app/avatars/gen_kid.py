@@ -1,4 +1,4 @@
-"""The swimmer who turns into Honey, for the walkthrough's Chase the shark screen (ONB-14).
+"""Maya, the swimmer who turns into Honey on the walkthrough's Meet Maya page (ONB-19).
 A girl in a purple cap on block 5 (Honey's cap and block), in three stages: calm (blue), charging (gold, glowing eyes, aura)
 and half-way (black fur, silver mantle, Honey's ears through the cap, claws, lightning). The last stage is badger.svg.
 Run: python3 app/avatars/gen_kid.py  -> app/avatars/kid_calm.svg, kid_charge.svg, kid_half.svg"""
