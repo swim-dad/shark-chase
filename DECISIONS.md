@@ -23,6 +23,7 @@ replaced IDs.
 | SETUP | Setup | first-run setup form |
 | NAV | Navigation | tabs, header, phone status bar |
 | HOME | Home | Home screen, notices, event cards |
+| STR | Strengths | the Strengths view on Home: the scouting report and the numbers under it |
 | ADD | Adding times | Add tab, paste, results screen |
 | GOAL | Goals | goal planner, Goals view, season goals |
 | GOAT | GOAT | GOAT art, banner, celebration page |
@@ -149,6 +150,17 @@ replaced IDs.
 | HOME-25 | After 5 races, a phone using the app in a browser tab (not installed) gets a Home card: "Add Shark Chase to your Home Screen so your swims stay safe." It opens the install help; "Later" hides it for 30 days. | Safari can erase a site's data after 7 days without a visit; installed apps are safer (SEC-09, MORE-02). | `main.js`, `strengths.js` | — | to build | 2026-12-06 |
 | HOME-26 | Shark cards with a new best this season get a "Powering up" badge and "Xs more for <beast> mode"; beast cards add "It's sweating." or "You're on its tail." | Matches CHASE-12 and CHASE-08. | `renderHome()`, `seasonPBs()` | `beast_training.py` | live | 2026-12-07 · #52 |
 | HOME-27 | The hero's "This season" and "Keep it up" slides show the swimmer's own beast: the beast of most of their events (CHASE-14), ties in the order Grizzly, Honey, Orca, Turtle; not always Grizzly. | It's their beast. Decided while building, please confirm the tie rule. | `topBeast()` in `main.js` | `home_hero.py` | live | 2026-12-07 · #52 |
+
+## STR · Strengths
+
+| ID | Decision | Why | Where | Test | Status | Since |
+|---|---|---|---|---|---|---|
+| STR-01 | Strengths opens on a scouting report card (dark, like the beast page). Today's panels (closest, strokes, most improved, USA levels, Sectionals, recent bests) fold under "All the numbers", closed at first and kept open across redraws while the app is open. | CJ picked mockup C with A's stat bars: a profile reads better than a stack of numbers; the numbers stay one tap away. | `scoutHtml()`, `renderStrengths()` in `strengths.js` | `scout_report.py` | live | 2026-12-08 · #PRN |
+| STR-02 | The report names one profile from the last 12 months of swims and goals, the first that fits in this order: The Rookie (under 10 swims), Apex (2+ GOATs), The Climber (a drop of 5%+ in an event), Hot Streak (new bests at the last 2+ meets in a row), Big-Meet Swimmer (3+ of the year's bests at championship meets, at least half of them), The Specialist (best stroke 8+ points closer than the next), The All-Rounder (4+ strokes within 5%), The Engine (200s and up closer than 50s/100s, two closest of each), else The Rocket. Each has a tagline (Apex: "Two sharks beaten. Top of the food chain now."). The headline uses the swimmer's name: "Sam is an apex freestyle sprinter on a big climb." | CJ picked Apex over Shark Hunter ("the hunt" already means beast mode closing in). Third person reads as a scout's report, as in the mockup CJ picked (an exception to LOOK-06). Thresholds decided while building. | `scout()` in `strengths.js` | `scout_report.py` | live | 2026-12-08 · #PRN |
+| STR-03 | Five stat bars, 0–5 pips like the beast page: Sprint speed and Endurance (two closest 50s/100s or 200s+: ahead 5, within 2% 4, 5% 3, 10% 2, else 1), Momentum (biggest drop: 10%+ 5, 5% 4, 2% 3, any 2), Range (strokes within 5% of their shark), Hot streak (new bests in 90 days: 8+ 5, 5 4, 3 3, 2 2, 1 1). Each has a short note ("2 GOATs", "30.94s faster"). | From mockup A, as CJ asked. Pip thresholds decided while building. | `scout()`, `pipsFor()` | `scout_report.py` | live | 2026-12-08 · #PRN |
+| STR-04 | Report lines, each only when there's data: Superpower (GOAT events, else the best stroke), Secret weapon (closest event in another stroke), Biggest climb, Next frontier (the stroke farthest from its shark), Shark to hunt (closest shark not beaten, with its beast-mode line). Lines about one event open that event. | Mockup C. | `scout()` | `scout_report.py` | live | 2026-12-08 · #PRN |
+| STR-05 | The card ends with the beast the profile swims like: sprinters Grizzly (freestyle) or Honey (other strokes), distance Orca, or Turtle when their closest event is 400 or longer. It describes; it never changes the swimmer's beast (CHASE-14). | Ties the profile to the beasts' own taglines. Decided while building. | `scout()`, `scoutHtml()` | `scout_report.py` | live | 2026-12-08 · #PRN |
+| STR-06 | Grown-up view shows no report card: an "At a glance" panel (Strongest, Most improved, Room to grow) in plain words, then the numbers, not folded. | VIEW-20: no shark, beast or GOAT words; the grown-up Strengths is already behind a fold (VIEW-32). | `scoutPar()` | `scout_report.py` | live | 2026-12-08 · #PRN |
 
 ## ADD · Adding times
 

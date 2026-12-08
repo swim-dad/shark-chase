@@ -67,6 +67,23 @@
 .sbar .track{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}.sbar i{display:block;height:100%;background:var(--blue);opacity:.55;border-radius:6px}.sbar i.top{background:var(--gold);opacity:1}
 .sbar .sv{text-align:right;font-size:14px}
 .lvls{display:flex;flex-wrap:wrap;gap:8px}.lv{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}.lv b{color:var(--gold)}
+/* scouting report on top of Strengths (STR-01): a dark card like the beast page, stat bars like its stats */
+.scout{margin:12px 0;padding:18px;border-radius:18px;background:radial-gradient(120% 70% at 90% 0%,#1d4f8a,#0a1a33 70%);color:#fff}
+.sc-kind{margin:0;font:700 13px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fc8e8}
+.sc-h{margin:6px 0 4px;font:700 30px/1.05 "Barlow Condensed",sans-serif}.sc-h em{color:#ffd166}
+.sc-tag{margin:0 0 12px;font-size:17px;font-weight:600;color:#d8e8f5}
+.sc-stats{display:grid;gap:7px;margin:0 0 10px}
+.sc-stat{display:grid;grid-template-columns:100px minmax(0,220px) 88px;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.sc-stat small{font-weight:400;font-size:12.5px;color:#b9cfe2;text-align:right;justify-self:end;line-height:1.2}
+.scout .pips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.scout .pips i{height:11px;border-radius:3px;background:rgba(255,255,255,.15);transform:skewX(-14deg)}.scout .pips i.on{background:#ffd166}
+.sc-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;min-height:44px}
+a.sc-row:hover .sc-v b{text-decoration:underline}
+.sc-k{font:700 14px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#ffd166;padding-top:2px}
+.sc-v b{display:block;font-size:17px}.sc-v span{font-size:14px;color:#b9cfe2}
+.sc-foot{display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:14px;color:#b9cfe2}.sc-foot img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#1d4f8a}
+.str-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--blue);border:1.5px solid var(--line);border-radius:12px}
+.str-more>summary::after{content:" ›";margin-left:4px}.str-more[open]>summary::after{content:" ⌄"}
+.sc-par p{margin:6px 0}
 /* ---------- backup reminder ---------- */
 .notice.bk{border-left-color:var(--gold)}.notice.bk p{margin:0 0 10px}
 .bkbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:420px){.bkbtns{grid-template-columns:1fr}}.bkbtns .btn{min-height:44px;font-size:15px}
