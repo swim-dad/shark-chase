@@ -108,13 +108,13 @@ $('cards').innerHTML='';
   [...recent.filter(show),...older.filter(show)].forEach(o=>{const{ev,a,b,l,x}=o,c=document.createElement('article');c.className='card st-'+x.k;c.tabIndex=0;c.dataset.ev=ev;c.setAttribute('role','link');c.setAttribute('aria-label',`${ev}: open details`);
     const prev=bestOf(a.filter(r=>r!==l&&r.d.t<=l.d.t));
     let last;if(a.length===1)last='First swim in this event. The next one shows if you\'re getting faster.';
-    else if(l===b&&prev)last=`<span class="up">Latest swim was a new best!</span> ${gapTxt(prev.s-b.s)} faster than before.`;
+    else if(l===b&&prev)last=`<span class="up">Latest swim was a PR!</span> ${gapTxt(prev.s-b.s)} faster than before.`;
     else{const d=l.s-b.s;last=`Latest: <b>${fmt(l.s)}</b> on ${shortDate(l.d.t)}. ${d<.005?'Tied your best.':`<span class="down">${gapTxt(d)} off your best.</span>`}`}
     let pos,gap,badge='';
     if(x.k==='goat'){pos=90;gap=`You beat the shark by <span class="num">${gapTxt(x.gap)}</span>.`;badge='<span class="c-badge st-goat">GOAT</span>'}
     else if(x.k==='beast'){pos=88-Math.min(x.pct,10)*6.8;const l=nerves(ev,x);gap=`Beast mode: just <span class="num">${gapTxt(x.gap)}</span> to catch the shark.${l>1?` <span class="nerv">${l===3?'You\'re on its tail.':'It\'s sweating.'}</span>`:''}`;badge='<span class="c-badge st-beast">Beast mode</span>'}
     else if(x.k==='shark'){pos=88-Math.min(x.pct,10)*6.8;const n=seasonPBs(a);gap=`The shark is <span class="num">${gapTxt(x.gap)}</span> ahead.${n?` <span class="ctrain">${gapTxt(toBeast(ev,x))} more for ${BNAME(ev)} mode.</span>`:''}`;
-      if(n)badge=`<span class="c-badge st-power" title="${n} new best${n>1?'s':''} this season">Powering up</span>`}
+      if(n)badge=`<span class="c-badge st-power" title="${n} PR${n>1?'s':''} this season">Powering up</span>`}
     else gap='No shark time for this event in this age group yet.';
     const lv=levelOf(ev,b.s);
     c.innerHTML=`<div class="c-top"><h3 class="c-ev">${isFav(ev)?'<span class="c-star" aria-label="Favorite">★</span> ':''}${esc(ev)}</h3>${badge}</div>
@@ -190,7 +190,7 @@ function resHero(h){const box=$('res-hero'),m=$('res-meter');box.hidden=m.hidden
   const{k,ev,r,was,x}=h,N=BNAME(ev),bk=beastFor(ev),p=pctFor(ev),wx=was&&was.x&&was.x.k!=='none'?was.x:null;
   box.className='res-hero rh-'+k+' rh-'+bk+(k==='hunt'&&h.l===3?' rh-hunt3':'');$('res-art').src=k==='power'?ART[bk+'_power']:k==='unlocked'?ART[bk]:h.l===3?ART['nerv3_'+bk]:ART['nerv'+h.l];
   $('res-art').alt=k==='power'?`Your ${N} powering up toward beast mode`:k==='unlocked'?`Your ${N} in beast mode`:h.l===3?`The shark panicking, your ${N}'s shadow behind it`:'The shark looking nervous';
-  $('res-stk').textContent=k==='power'?'New best!':`${N} mode`;
+  $('res-stk').textContent=k==='power'?'You PR’d!':`${N} mode`;
   let L,fill,mark,a,b,msg;
   if(k==='power'){L=Math.max(wx?wx.pct:0,x.pct+p,p*2);fill=1-x.pct/L;mark=1-p/L;a=wx?`Was ${wx.pct.toFixed(1)}% behind`:'';b=`Now ${x.pct.toFixed(1)}% · beast at ${p}%`;msg=`${gapTxt(toBeast(ev,x))} more and your ${N} goes beast mode.`}
   else{L=Math.max(wx?wx.gap:0,x.gap*2,.01);fill=1-x.gap/L;mark=1;a=wx?`Was ${gapTxt(wx.gap)} behind`:'';b=`Now ${gapTxt(x.gap)} · the shark`;
@@ -213,7 +213,7 @@ function showResults(ids,before){if(!ids.length)return;if(PAR())return parResult
     list.forEach(r=>{const tags=[];
       if(r===fast&&b&&r.id===b.id){
         const pb=was&&was.b&&r.s<was.b.s-.004,h={ev,r,was,x};
-        if(pb){tags.push(['pb',`New best · ${gapTxt(was.b.s-r.s)} faster`]);pbs++}else if(!was)tags.push(['first','First swim in this event']);
+        if(pb){tags.push(['pb',`PR · ${gapTxt(was.b.s-r.s)} faster`]);pbs++}else if(!was)tags.push(['first','First swim in this event']);
         if(x.k==='goat'&&(!was||was.k!=='goat')){tags.push(['goat','Caught the shark!']);goats.push({ev,b,x})}
         else if(x.k==='beast'&&(!was||was.k==='shark')){tags.push(['beast',`${BNAME(ev)} mode unlocked`]);beasts++;heroes.push({...h,k:'unlocked',rank:3e3-x.pct})}
         else if(pb&&x.k==='beast'){const l=nerves(ev,x);tags.push(['hunt',l===3?'On its tail':l===2?'Shark is sweating':'Shark glanced back']);heroes.push({...h,k:'hunt',l,rank:2e3+l*100-x.pct})}
@@ -224,7 +224,7 @@ function showResults(ids,before){if(!ids.length)return;if(PAR())return parResult
   const meets=[...new Set(added.map(r=>r.meet))];
   $('res-k').textContent=meets.length===1?`${meets[0]} · ${added[0].date}`:`${added.length} swims added`;
   const hh=goats.length?resHero(null):resHero(heroes.sort((a,b)=>b.rank-a.rank)[0]);
-  $('res-h').textContent=hh&&!goats.length?hh:goats.length?(goats.length>1?`${goats.length} sharks caught!`:`You caught the ${goats[0].ev} shark!`):pbs?`${pbs} new best${pbs>1?'s':''}!`:beasts?'Beast mode!':added.length>1?'Swims added':'Swim added';
+  $('res-h').textContent=hh&&!goats.length?hh:goats.length?(goats.length>1?`${goats.length} sharks caught!`:`You caught the ${goats[0].ev} shark!`):pbs?(pbs>1?`${pbs} PRs!`:'You PR’d!'):beasts?'Beast mode!':added.length>1?'Swims added':'Swim added';
   $('res-drop').textContent=dropTxt(seasonDrops(rows))||(pbs?'':'Every race counts. The next one could be the drop.');
   $('res-list').innerHTML=out.map(({r,tags})=>`<li class="rs${tags.length?' hit':''}"><span class="rs-ev">${esc(r.event)}</span><b class="rs-t">${esc(r.time)}</b>${tags.length?`<span class="rs-tags">${tags.map(([k,t])=>`<i class="tg tg-${k}">${esc(t)}</i>`).join('')}</span>`:''}</li>`).join('');
   const u=unsent();$('res-sync').hidden=!u;if(u)$('res-sync-t').textContent=unsentTxt(u)+' Send them so the devices match.';
@@ -312,7 +312,7 @@ function heroAlerts(st,rows){const A=[];
   const ng=new Set(NEWGOATS.map(o=>o.ev)),pbs=[];
   st.forEach(o=>{const{ev,a,b,x}=o;if(ng.has(ev)||!b||b.d.t<T-7*DAY)return;const prev=bestOf(a.filter(r=>r.d.t<b.d.t));if(!prev||prev.s-b.s<.005)return;
     const l=nerves(ev,x),bk=beastFor(ev);
-    pbs.push({t:b.d.t,alert:'pb',id:b.id,art:x.k==='beast'?(l===3?'nerv3_'+bk:'nerv'+Math.max(1,l)):x.k==='goat'?'goat':bk+'_power',stk:'New best!',pre:`${ev} · ${fmt(b.s)}`,big:`${gapTxt(prev.s-b.s)} faster`,
+    pbs.push({t:b.d.t,alert:'pb',id:b.id,art:x.k==='beast'?(l===3?'nerv3_'+bk:'nerv'+Math.max(1,l)):x.k==='goat'?'goat':bk+'_power',stk:'You PR’d!',pre:`${ev} · ${fmt(b.s)}`,big:`${gapTxt(prev.s-b.s)} faster`,
       post:x.k==='goat'?'Still the GOAT.':x.k==='beast'?`${gapTxt(x.gap)} from the ${ev} shark.${l>1?' It\'s sweating.':''}`:x.k==='shark'?`${gapTxt(toBeast(ev,x))} more for ${BNAME(ev)} mode.`:'',
       btn:'See your swim ›',act:()=>{location.hash=evHash(ev)}})});
   return A.concat(pbs.sort((a,b)=>b.t-a.t))}
@@ -425,7 +425,7 @@ function addOne(force){const date=$('a-date').value,ev=$('a-ev').value,tm=raceTi
   $('a-dupe').hidden=true;
   const s=secs(row.time),pb=bestOf(good(D(),ev)),isPb=s!=null&&pb&&s<pb.s-.004&&!RELAYS.includes(ev);
   if(!BATCH)BATCH={before:snapBests(),ids:[]};BATCH.ids.push(row.id);
-  commit(()=>{S.rows.push(row);RECENT.unshift(row.id)},isPb?`New best in ${ev}! ${gapTxt(pb.s-s)} faster.`:`Added ${ev} ${row.time}.`,true);
+  commit(()=>{S.rows.push(row);RECENT.unshift(row.id)},isPb?`You PR’d in the ${ev}! ${gapTxt(pb.s-s)} faster.`:`Added ${ev} ${row.time}.`,true);
   if(isPb)burst();
   $('a-time').value='';$('a-note').value='';$('a-time').focus()}
 function renderRecent(){const rs=RECENT.map(id=>S.rows.find(r=>r.id===id)).filter(Boolean).slice(0,8);
@@ -457,7 +457,7 @@ function renderPrev(){classify();const n=PREV.filter(p=>p.on).length,dups=PREV.f
   // what each new swim would do: new best, catches the shark (only the fastest ticked swim per event counts)
   const rows=D(),fast={};PREV.forEach(p=>{const s=secs(p.row.time);if(p.on&&s!=null&&!isRelay(p.row.event)&&(!fast[p.row.event]||s<fast[p.row.event].s))fast[p.row.event]={p,s}});
   const flags=p=>{const f=fast[p.row.event];if(!f||f.p!==p)return'';const b=bestOf(good(rows,p.row.event)),t=target(p.row.event),out=[];
-    if(b&&f.s<b.s-.004)out.push(`<i class="tg tg-pb">New best · ${gapTxt(b.s-f.s)} faster</i>`);else if(!b)out.push('<i class="tg tg-first">First swim in this event</i>');
+    if(b&&f.s<b.s-.004)out.push(`<i class="tg tg-pb">PR · ${gapTxt(b.s-f.s)} faster</i>`);else if(!b)out.push('<i class="tg tg-first">First swim in this event</i>');
     if(t&&f.s<=t.s&&(!b||b.s>t.s))out.push('<i class="tg tg-goat">'+W('Beats the shark!','Makes the goal')+'</i>');return out.join('')};
   const groups=[];PREV.forEach((p,i)=>{let g=groups.find(x=>x.k===p.g);if(!g)groups.push(g={k:p.g,items:[]});g.items.push([p,i])});
   $('b-rows').innerHTML=groups.map(g=>{const r0=g.items[0][0].row;

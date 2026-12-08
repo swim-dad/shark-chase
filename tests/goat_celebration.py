@@ -11,11 +11,11 @@ with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700)
-    # walkthrough: the last chase step shows the GOAT celebration scene (ONB-14)
+    # walkthrough: Maya's last meet shows the GOAT celebration scene (ONB-19)
     pg.click('#onb-next');pg.wait_for_timeout(600)
     for _ in range(4):pg.click('#onb-tf-go');pg.wait_for_timeout(300)
     pg.wait_for_timeout(500);g=pg.locator('#onb-tf-goat')
-    check('walkthrough GOAT step has the celebration art',g.is_visible() and g.locator('svg').count()==1 and pg.inner_text('.tf-stamp').upper().startswith('YOU'),g.locator('svg').count())
+    check('walkthrough GOAT step has the celebration art',g.is_visible() and g.locator('svg').count()==1 and pg.inner_text('.tf-stamp').upper().startswith('GOAT'),g.locator('svg').count())
     check('its ids are unique (otf prefix)',pg.evaluate("[...document.querySelectorAll('#onb-tf-goat [id]')].every(e=>e.id.startsWith('otf'))"))
     pg.screenshot(path=OUT+'/goat_walkthrough.png')
     pg.click('#onb-skip');pg.wait_for_timeout(300)
@@ -64,7 +64,7 @@ with sync_playwright() as p:
 
     # the bear and orca pages still offer their buttons
     pg.evaluate("showAv('bear')");pg.wait_for_timeout(200)
-    check('bear page keeps Choose and the other beast',pg.is_visible('#av-choose') and pg.is_visible('#av-other'))
+    check('bear page keeps Choose, no See the next beast link (LOOK-20)',pg.is_visible('#av-choose') and pg.locator('#av-other').count()==0 and pg.locator('#avpage .av-fact .av-fi').count()==1)
     pg.click('#av-back')
 
     # put Nitro back for the lane checks

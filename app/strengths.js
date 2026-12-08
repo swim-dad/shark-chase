@@ -32,10 +32,10 @@ function scout(rows,st,withT,by,imp,cut){const goats=withT.filter(o=>o.x.k==='go
   const close=by.filter(b=>b.avg<=5).length,spec=by.length>1&&by[1].avg-top.avg>=8,allr=close>=4,climb=imp[0]&&imp[0].pct>=5;
   // the profile: the first that fits, in this order (STR-02)
   const k=swims<10?'rookie':goats.length>=2?'apex':climb?'climber':hot>=2?'hot':champ>=3&&champ*2>=yrBests.length?'bigmeet':spec?'spec':allr?'allr':engine?'engine':'rocket';
-  const PROF={rookie:['The Rookie','Every race is a best waiting to happen.'],
+  const PROF={rookie:['The Rookie','Every race is a PR waiting to happen.'],
     apex:['Apex',`${capW(numW(goats.length))} sharks beaten. Top of the food chain now.`],
     climber:['The Climber','Dropping time like nobody\'s business.'],
-    hot:['Hot Streak',`New bests at ${numW(hot)} meets in a row. Keep it rolling.`],
+    hot:['Hot Streak',`PRs at ${numW(hot)} meets in a row. Keep it rolling.`],
     bigmeet:['Big-Meet Swimmer','Saves the best for when it counts.'],
     spec:['The Specialist',`${top?top.name:''} is the weapon.`],
     allr:['The All-Rounder','Every stroke, every distance. IM is the playground.'],
@@ -51,7 +51,7 @@ function scout(rows,st,withT,by,imp,cut){const goats=withT.filter(o=>o.x.k==='go
     ['Endurance',pipsFor(dsA),dsG?`${dsG} GOAT${dsG>1?'s':''}`:dsA==null?'no 200s yet':`${dsA.toFixed(1)}% off`],
     ['Momentum',mom,imp[0]?`${gapTxt(imp[0].drop)} faster`:'—'],
     ['Range',Math.min(5,close),`${close} stroke${close===1?'':'s'} close`],
-    ['Hot streak',recent>=8?5:recent>=5?4:recent>=3?3:recent>=2?2:recent>=1?1:0,`${recent} best${recent===1?'':'s'}, 90 days`]];
+    ['Hot streak',recent>=8?5:recent>=5?4:recent>=3?3:recent>=2?2:recent>=1?1:0,`${recent} PR${recent===1?'':'s'}, 90 days`]];
   // the report lines (STR-04)
   const lines=[];const hunt=withT.filter(o=>o.x.k!=='goat').sort((a,b)=>a.x.pct-b.x.pct)[0];
   if(goats.length)lines.push(['Superpower',evList(goats.slice(0,3).map(o=>o.ev)),goats.length>3?`And ${numW(goats.length-3)} more GOAT${goats.length>4?'s':''}.`:goats.length>1?'Ahead of the shark in every one.':`Beat the shark by ${gapTxt(goats[0].x.gap)}.`,goats.length===1?goats[0].ev:null]);
@@ -101,7 +101,7 @@ function renderStrengths(rows,st,box=$('home-str')){const cut=T-365*DAY,p=P();
         return`<a class="srow" href="${evHash(r.ev)}"><span class="sn">${esc(r.ev)}<small>${r.se&&r.s<=secs(r.se)?'Sectionals ✓ · ':''}next: ${tgt[0]} ${esc(tgt[1])}</small></span><span class="sv ${g<=0?'good':''}">${g<=0?'made it':gapTxt(g)+' to go'}</span></a>`}).join('')}</div>`)}}
   // 5. recent bests
   const recent=newBests(rows,T-90*DAY);
-  if(recent.length)parts.push(`<div class="panel"><h3 class="sh">${recent.length} new best${recent.length>1?'s':''} in the last 90 days</h3><div class="lvls">${recent.sort((a,b)=>b.d.t-a.d.t).map(r=>`<span class="lv">${esc(r.event)} <b>${esc(r.time)}</b></span>`).join('')}</div></div>`);
+  if(recent.length)parts.push(`<div class="panel"><h3 class="sh">${recent.length} PR${recent.length>1?'s':''} in the last 90 days</h3><div class="lvls">${recent.sort((a,b)=>b.d.t-a.d.t).map(r=>`<span class="lv">${esc(r.event)} <b>${esc(r.time)}</b></span>`).join('')}</div></div>`);
   if(!parts.length){box.innerHTML='<p class="hint">Add a few more races to see strengths.</p>';return}
   if(!withT.length){box.innerHTML=parts.join('');return}
   const c=scout(rows,st,withT,by,imp,cut);
