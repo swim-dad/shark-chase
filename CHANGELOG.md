@@ -26,6 +26,9 @@ on top of anything that merged meanwhile and set the date to the merge day.
 - App: All your numbers are still there: tap All the numbers.
 - Scouting report on top of Strengths (STR-01–06); grown-up view gets a plain At a glance panel.
 
+## 71 · 2026-12-08 · silent
+- Dev tools: ESLint 10 with @eslint/js 10 (replaces Dependabot #59/#61), three no-useless-assignment fixes; Dependabot PRs grouped per kind (SEC-07).
+
 ## 70 · 2026-12-07 · normal
 - App: How it works is new: three quick pages on goals, chasing the shark (watch a swimmer turn into Honey), and picking your beast.
 - App: Want to see it again? Settings → How it works.
