@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 82 · 2026-12-09 · silent
+- Backlog: GOAL-L03 (meet-by-meet plan to a goal), VIEW-L02 (a pared-down app).
+
 ## 81 · 2026-12-09 · silent
 - Backlog: CJ's first list of ideas (SYNC-L04, GOAL-L02, ADD-L02, LOOK-L01, HOME-L01).
 
