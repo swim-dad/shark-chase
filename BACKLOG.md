@@ -67,12 +67,15 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 
 | ID | Idea | Status | Why / bring back when | Since |
 |---|---|---|---|---|
-| HOME-L01 | Show events in the standard event order | idea | From CJ's list. Meaning to confirm: meet order vs stroke order (card). Touches Q-02. | 2026-12-08 |
+| HOME-L01 | Show events in the standard event order | shaped | From CJ's list. Researched (card): only high school has one fixed meet order; club meets vary; the app already uses USA Swimming's stroke order. Touches Q-02. | 2026-12-08 |
 
 #### HOME-L01 · Events in standard event order
-- Today most lists use stroke order (`ORDER` in main.js: 50 to 1650 Free, then Back, Breast, Fly, IM): Home cards, Goals, Results' event list, Add's event chips. The catches (HOME-23) and the hero (HOME-22) sort by how close each shark is.
-- Possible meaning: the order events swim at a high school meet (200 Medley Relay, 200 Free, 200 IM, 50 Free, 100 Fly, 100 Free, 500 Free, 200 Free Relay, 100 Back, 100 Breast, 400 Free Relay), with the other events after.
-- Related: Q-02 in DECISIONS.md asks whether Home cards should stay in stroke order or sort by closeness to the shark. Settle both together.
+- **High school:** one fixed order at every meet (NFHS): 200 Medley Relay, 200 Free, 200 IM, 50 Free, diving, 100 Fly, 100 Free, 500 Free, 200 Free Relay, 100 Back, 100 Breast, 400 Free Relay. It covers only 8 individual events: no 50 Back/Breast/Fly, 100 IM, 200 Back/Breast/Fly, 400 IM, 1000 or 1650.
+- **Club (USA Swimming) meets:** no standard. Each host sets the order in its meet announcement, often split over sessions and days, alternating girls and boys, with distance events on their own. Summer and rec leagues have their own orders too.
+- **The common reference order** is stroke then distance: 50 to 1650 Free, Back, Breast, Fly, then IM. USA Swimming's motivational standards sheets and US Masters' qualifying times list events that way, and it's what the app already uses everywhere (`ORDER` in main.js). The catches (HOME-23) and the hero (HOME-22) sort by how close each shark is instead.
+- **Options when picked up:** a. keep stroke order (it's the standard); b. a setting for high school meet order (the 8 high school events in meet order, the rest after in stroke order), default on for swimmers with a high school state; c. a meet's own results in the order they were swum, using the event numbers in pasted results (`tpParse()` already reads "Event 3 Boys 100 Yard Freestyle"; the number isn't saved today). b and c can go together.
+- Leaning: b for lists across the app if CJ's family thinks in meet order, plus c for one meet's results. Settle Q-02 (Home cards stroke order vs closest first) in the same session.
+- Sources: high school order from NFHS-based state rules (e.g. Idaho HSAA rules, IHSA state schedule); club orders from meet announcements (e.g. LSC meet books, team event-order pages); USA Swimming 2024–2028 motivational standards (SCY sheet).
 
 ## ADD · Adding times
 
@@ -89,7 +92,7 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 | ID | Idea | Status | Why / bring back when | Since |
 |---|---|---|---|---|
 | GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
-| GOAL-L02 | "Add time at goal" | idea | From CJ's list. Meaning to confirm: an Add a time button on the goal (event page) so a swim goes in where you're looking at the goal, or recording the time and date when a goal is caught. | 2026-12-08 |
+| GOAL-L02 | Add a time from the goal | idea | From CJ's list ("Add time at goal"). An Add a time button on the goal (event page's goal panel, maybe the catch cards) so a swim goes in where you're looking at the goal, with the event already filled in. | 2026-12-08 |
 
 ## SYNC · Sync
 
