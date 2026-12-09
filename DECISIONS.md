@@ -504,7 +504,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 ## Log
 
 ### 2026-12-08 · Product backlog
-- PR: (link once opened)
+- PR: https://github.com/swim-dad/shark-chase/pull/80
 - The Later table moved to its own file, BACKLOG.md: sections by ledger area, IDs `<AREA>-Lnn`, statuses idea / shaped /
   parked / ruled out, a card per idea that was already worked through, Built and Renumbered tables. `tests/ledger.py`
   checks it.
