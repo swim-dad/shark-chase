@@ -81,11 +81,15 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 
 | ID | Idea | Status | Why / bring back when | Since |
 |---|---|---|---|---|
-| ADD-L02 | Mark a time as unofficial (time trial, practice, hand-timed) | idea | From CJ's list. Today a time only has a free-text note. | 2026-12-08 |
+| ADD-L02 | Unofficial times that official results replace later | shaped | From CJ's list. Type a time at the meet as unofficial (from the scoreboard); pasting the official results from SwimCloud later resolves it. Card has the design so far. | 2026-12-08 |
 
-#### ADD-L02 · Unofficial times
-- Rows already have a `note`; this would be a flag next to it ("Unofficial") that shows on the swim in Results and the event page.
-- To settle when picked up: does an unofficial time count as a PR, for beast mode and GOAT, and for cuts made in grown-up view? Can pasted results be marked, or only one race? Does the flag sync like any other field (it would)?
+#### ADD-L02 · Unofficial times, resolved by official results
+- **CJ's intent:** at the meet you type what the scoreboard says and mark it unofficial. Later you paste the official results from SwimCloud (ADD-03, ADD-07) and they resolve the unofficial time: it becomes official, with the official time if it differs.
+- **Why it's needed today:** a paste only skips a swim that's "already here" when event, day *and time* match exactly (`findDupe()` in main.js). A scoreboard 58.4 and an official 58.43 for the same event and day become two swims (the review's likely duplicates, SYNC-10, only cover two different phones).
+- **Resolving on paste:** a pasted swim matches an unofficial one with the same swimmer, event and meet day (any time). The paste review shows it as "Replaces your unofficial 58.4 → 58.43" (or "Confirms your unofficial 58.43"), ticked by default; the swim keeps its id, note and anything else, so it syncs as an edit, not a new swim plus a removal. Two unofficial swims of one event on one day (prelims and finals) wait for a pick.
+- **Marking it:** an "Unofficial" toggle on One race (maybe on by default when the meet is today), a small "Unofficial" tag on the swim in Results and the event page, and a way to mark it official by hand when there are no results to paste.
+- **Leaning on what it counts for:** it counts straight away (the PR, beast mode and GOAT moments happen at the meet, when they matter), shows as unofficial, and the moment re-runs quietly if the official time changes things: a lost PR or GOAT just updates, no second celebration for the same swim.
+- **To settle when picked up:** does an unofficial time count toward cuts made in grown-up view; how long before Home nudges "3 unofficial times from Winter Classic: paste the results?"; the field name (e.g. `unof: 1`), which syncs per field like the rest (TECH-07).
 
 ## GOAL · Goals
 
