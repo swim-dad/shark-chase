@@ -7,7 +7,8 @@ that row in the same PR. How to build (commands, gotchas, file map, working rule
 
 IDs are permanent: never renumber or reuse one. A real change gets a new ID and the old row moves to
 Replaced. Status: `live` (built), `to build` (decided, not built), `partly`. Since: date and the PR that
-built it. Test: the browser test in `tests/` that covers the area (`—` if none yet).
+built it. Test: the browser test in `tests/` that covers the area (`—` if none yet). Ideas not decided yet live in
+[BACKLOG.md](BACKLOG.md).
 `tests/ledger.py` checks this file on every PR: no duplicate IDs, well-formed rows, and no citations of missing or
 replaced IDs.
 
@@ -43,7 +44,7 @@ replaced IDs.
 | ID | Decision | Why | Where | Test | Status | Since |
 |---|---|---|---|---|---|---|
 | TECH-01 | No server and no accounts. Each phone keeps its own data in localStorage. | Free, private, nothing to run or secure. | `sharkchase.v1` in main.js | `two_phone_sync.py` | live | 2026-12-03 · #1 |
-| TECH-02 | A web app installed from the browser to the Home Screen, hosted on GitHub Pages. An App Store version waits until later (LATER-06). | Free to host, updates instantly, no App Store review. | `.github/workflows/pages.yml` | — | live | 2026-12-03 · #1 |
+| TECH-02 | A web app installed from the browser to the Home Screen, hosted on GitHub Pages. An App Store version waits until later (TECH-L01). | Free to host, updates instantly, no App Store review. | `.github/workflows/pages.yml` | — | live | 2026-12-03 · #1 |
 | TECH-05 | Merging to `main` deploys to the live site; pull requests run the build and tests without deploying. | Every change is reviewed and tested before kids see it. | `.github/workflows/pages.yml` | — | live | 2026-12-03 · #1 |
 | TECH-06 | `index.html` and `sw.js` always ship together; `sw.js` carries the version hash, so phones fetch the new page the next time the app opens online. | Installed apps otherwise keep an old copy. | `build.py`, `sw.js` | — | live | 2026-12-03 · #1 |
 | TECH-07 | Phones sync by sending a file to each other, never through a server. Items merge field by field using update stamps. | Keeps TECH-01: no server, no accounts. | `sync.js` | `two_phone_sync.py` | live | 2026-12-03 · #1 |
@@ -77,10 +78,10 @@ replaced IDs.
 
 | ID | Decision | Why | Where | Test | Status | Since |
 |---|---|---|---|---|---|---|
-| CUTS-01 | Short course yards (SCY) only. Long course is listed as "coming later" (LATER-02). | Matches high school season. | `profile.course` | — | live | 2026-12-03 · #1 |
+| CUTS-01 | Short course yards (SCY) only. Long course is listed as "coming later" (CUTS-L01). | Matches high school season. | `profile.course` | — | live | 2026-12-03 · #1 |
 | CUTS-02 | USA Swimming motivational times for boys and girls, B to AAAA. | — | data tables in `index_src.html` | `shark_goal.py` | live | 2026-12-03 · #1 |
 | CUTS-03 | NYSPHSAA state cuts for boys and girls. | — | data tables in `index_src.html` | — | live | 2026-12-03 · #1 |
-| CUTS-04 | NY Sectionals (Division 1) cuts are boys only for now, from CJ's photo of the Section 2 sheet. Girls and other sections are LATER-03. | Only sheet available. | data tables in `index_src.html` | — | live | 2026-12-03 · #1 |
+| CUTS-04 | NY Sectionals (Division 1) cuts are boys only for now, from CJ's photo of the Section 2 sheet. Girls and other sections are CUTS-L02. | Only sheet available. | data tables in `index_src.html` | — | live | 2026-12-03 · #1 |
 | CUTS-05 | Families can add their own cuts: named sets pasted from anywhere (another state, a club). The paste reader takes lines like "100 Yard Butterfly 54.19", skips relays, joins an event and time split across two lines, and uses the first time when a line has two. | Works for any state without us typing every table. | `csParse()` in `sharks/custom.js` | `custom_cuts.py` | live | 2026-12-03 · #1 |
 
 ## LAUNCH · Launch
@@ -191,7 +192,7 @@ replaced IDs.
 | GOAL-13 | Catching the shark is only ever called GOAT: "You caught the 50 Fly shark · You're the GOAT" with "Pick your next shark ›". No "Goal hit!" and no "Clear this goal". The caught shark stays until a new one is picked. | One name for one moment. | `renderGoal()`, `.gm-caught` | `shark_goal.py` | live | 2026-12-06 · #33 |
 | GOAL-14 | When the goal date passes before the shark is caught, the shark stays and the card says "The date passed. Every race still counts. New date?" with a date picker; the countdown and "How hard?" hide until a new date is set. | A slipped plan gets a gentle nudge, not a silent change. | `renderGoal()`, `#e-newby` | `shark_goal.py` | live | 2026-12-06 · #33 |
 | GOAL-15 | For 30 days after a birthday moves the swimmer up an age group (decided while building), a picked USA shark's card adds "New age group: USA A is now 59.89" (GOAL-02 still applies). | So the faster shark doesn't look like a bug. | `renderGoal()`, `.gm-age` | — | live | 2026-12-06 · #33 |
-| GOAL-16 | A "+ Add a shark" rung at the top of the ladder offers "My own time" (type a time, with the Comfortable / Realistic / Stretch suggestions; it becomes a rung and your goal) and "Cuts from a club or state" (a name and a paste box with the same reader as setup, CUTS-05; the new set shows on every event's ladder). Editing a set stays in setup (LATER-04). | New club cuts show up mid-season, when you're looking at the event. | `#e-ladd`, `#acut`, `csParse()` | `shark_goal.py` | live | 2026-12-06 · #33 |
+| GOAL-16 | A "+ Add a shark" rung at the top of the ladder offers "My own time" (type a time, with the Comfortable / Realistic / Stretch suggestions; it becomes a rung and your goal) and "Cuts from a club or state" (a name and a paste box with the same reader as setup, CUTS-05; the new set shows on every event's ladder). Editing a set stays in setup (GOAL-L01). | New club cuts show up mid-season, when you're looking at the event. | `#e-ladd`, `#acut`, `csParse()` | `shark_goal.py` | live | 2026-12-06 · #33 |
 | GOAL-17 | One dream per event, saved and synced, shows as a dashed rung at the top of the ladder: "Dream · 49.50 · around Feb 2029". It is never the shark: the lane, beast mode and GOAT ignore it. "Dream bigger ›" sets or changes it with the dream mapper; making a step your goal goes through the GOAL-10 sheet, which says what it replaces. | A home for long-range dreams without a second target. | `goal.dream`, `dreamWhen()`, `#e-dbox`, `.rung.dream` | `shark_goal.py` | live | 2026-12-06 · #33 |
 | GOAL-18 | The Goals view is "Your goals": every goal with its shark, time left to cut and days left (or no date). "Set your season goals" puts every event on one screen with the closest faster cut, one goal date defaulting to a championship meet from the schedule plus a "No date" chip, and Save all. Caught goals show as GOAT, not "Goal hit!". | Set a season in one go; dates are optional (GOAL-11). | `renderGoals()`, `openSeason()` | `workflow.py` | live | 2026-12-06 · #33 |
 | GOAL-19 | Under the focus chips in the goal sheet (GOAL-10): "Ideas to try. Your coach knows your stroke best." | The chips are the app's only technique tips (some about breathing); the coach decides those. | `#e-focus-note` in `main.html` | `disclaimer.py` | live | 2026-12-05 · #31 |
@@ -239,7 +240,7 @@ replaced IDs.
 | SYNC-29 | A code (QR or copied text) carries only what changed since the devices it's for last confirmed having this device's changes (what their last file says they got); with no device ticked, a ticked device that never sent a file, or one that doesn't have a swimmer in it, the code carries everything. Files always carry everything. Each device notes when things arrived from other devices by its own clock (never synced), so something merged here after that confirmation is still sent. A device that missed earlier changes is told ("Some earlier changes from Mom's phone aren't in this code. On Mom's phone, show the code again and tap Show everything.") and keeps its record of what it got where it was, so the next code fills the gap. Setup's "Joining" refuses a partial code. Decided while building. | A meet's worth of changes fits in one QR code; files have no size limit, and a file may reach a device nobody ticked. | `payload({since})` in review.js, `codeBase()`, `ARR`/`chAt()` in sync.js (`sharkchase.arr`), `gapOf()` | `qr_sync.py` | live | 2026-12-08 · #79 |
 | SYNC-30 | Show a code: the changes as a QR code, scanned in Shark Chase on the other device (Scan a code opens the camera). A code too big for one QR takes turns as parts (500 characters each, a new part every 0.35 s, "Part 2 of 5 · keep it steady"); the scanner collects them in any order with a progress bar. Up to 30 parts; past that it says to share a file instead. "Show everything instead" sends it all. Done counts the ticked devices as sent (SYNC-20). The screen stays on while the code shows. Drawing and reading QR codes use two open-source libraries (qrcode-generator, MIT; jsQR, Apache-2.0), copied unchanged into the page and checked by hash; nothing loads from another site (TECH-11, SEC-08 unchanged). CJ asked for QR sync (2026-12-08); the sizes and wording were decided while building. | Most syncing happens in the same room; a scan skips Files, AirDrop and pasting. | `qr.js`, `app/vendor/`, `#qr`, `#qs` | `qr_sync.py` | live | 2026-12-08 · #79 |
 | SYNC-31 | Send changes and Get changes (Settings' Sync card), Home's sync strip, the results screen's "Send them" and "Send to …" after a review open a chooser. Send: Show a code (first, highlighted), Share a file (AirDrop, Messages or email), Copy as text; a device with no name names itself there. Get: Scan a code (first), Open a file (checked straight away), Paste text (reads what's copied; with nothing copied it opens the Sync screen's paste box). The Sync screen keeps every way (Show a code and Scan a code first), and its Load pasted changes reads what's copied when the box is empty. Decided while building. | One tap to the way that fits, and fewer steps on the device getting the changes. | `sxOpen()`, `#sx` in qr.js | `qr_sync.py`, `sync_strip.py`, `workflow.py` | live | 2026-12-08 · #79 |
-| SYNC-32 | On Android, the installed app is in the share sheet: a changes file or code shared to Shark Chase opens the app and loads it. iPhone doesn't let a web app receive files or AirDrop (Apple allows that only for App Store apps, LATER-06), so iPhones use a code or Open a file. Decided while building. | Quick Share and Messages attachments go straight in on Android. | `share_target` in `manifest.webmanifest`, `sw_src.js`, `shareIn()` | `qr_sync.py` | live | 2026-12-08 · #79 |
+| SYNC-32 | On Android, the installed app is in the share sheet: a changes file or code shared to Shark Chase opens the app and loads it. iPhone doesn't let a web app receive files or AirDrop (Apple allows that only for App Store apps, TECH-L01), so iPhones use a code or Open a file. Decided while building. | Quick Share and Messages attachments go straight in on Android. | `share_target` in `manifest.webmanifest`, `sw_src.js`, `shareIn()` | `qr_sync.py` | live | 2026-12-08 · #79 |
 
 ## SAMPLE · Sample swimmer
 
@@ -302,7 +303,7 @@ replaced IDs.
 | LOOK-09 | A shark carries its event's name wherever a line could be read on its own ("the 100 Free shark", "the 500 Free shark is sweating", "You caught the 50 Fly shark"): Home (hero, catch cards), toasts, results, the GOAT screens, the status line, the default copy and the sheet. On the event page the event is named once, in the title and bridge line; the rungs just say "USA A". Goals view and season goals rows are already per event. | Each shark belongs to one event; that's what makes it a goal. | `#e-status`, `renderCatch()`, `showCel()`, `heroAlerts()`, `showResults()` | `shark_goal.py`, `goat_celebration.py` | live | 2026-12-06 · #33 |
 | LOOK-10 | The disclaimer covers four things: not coaching, not medical advice, cut times copied by hand, and no connection to USA Swimming, NYSPHSAA or any team. Short lines say "built by a swim dad with the help of AI"; the full note (MORE-04) names Claude. It never names CJ. | Honest about who made it and how, while keeping the family private (TECH-09). | `ABOUT` in main.js | `disclaimer.py` | live | 2026-12-05 · #31 |
 | LOOK-11 | Disclaimer lines kids see next to tips use the app's voice ("Your coach knows your stroke best"); the full note is plain and written for parents. | One block of text can't speak to both. | `#e-focus-note`, `ABOUT` | `disclaimer.py` | live | 2026-12-05 · #31 |
-| LOOK-12 | No tap-through "I understand" screen, no terms or privacy policy page (those come with an App Store version, LATER-06), and nothing in the walkthrough. | Keeps the first run fun; with no accounts a click-through records nothing; setup already shows the line. | — | `disclaimer.py` | live | 2026-12-05 · #31 |
+| LOOK-12 | No tap-through "I understand" screen, no terms or privacy policy page (those come with an App Store version, TECH-L01), and nothing in the walkthrough. | Keeps the first run fun; with no accounts a click-through records nothing; setup already shows the line. | — | `disclaimer.py` | live | 2026-12-05 · #31 |
 | LOOK-14 | Grizzly's and Honey's fur runs from the torso into the legs as one piece, outlined only down the sides and inner thighs, so it never reads as shorts. | CJ: they looked like they wore shorts. | `gen.py`, `gen_more.py` | — | live | 2026-12-07 · #52 |
 | LOOK-15 | In the chase lanes Honey wears her silver back stripe as a crown, not a swim cap. Still lanes (reduced motion) keep the beast visible. | — | `HONEY` in `chase_assets.js`, `.still` in `chase.css` | `per_event_beast.py` | live | 2026-12-07 · #52 |
 | LOOK-16 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as a soft glow hugging the beast with three wispy lines of light floating off it (drawn lines, not a live filter; Grizzly and Honey keep a dark edge under each line; none in the water below an above-water beast), focus lines and glowing locked-in eyes (Honey keeps her lightning). | CJ picked option F (soft glow + drawn wisps): the live wisp filter took a phone up to a second to paint, so beast pages and results opened late; this paints in ~25-50 ms and keeps the look. Mockups: beast mode options sheet (A-F). | `gen_wisps.py`, `bear_swim.svg`, `badger_b.svg`, `orca_fx.svg`, `turtle_fx.svg`, `*_power.svg` | `per_event_beast.py` | live | 2026-12-07 · #62 |
@@ -320,7 +321,7 @@ replaced IDs.
 | REL-02 | The version is the PR number, shown as "Version 23 · Dec 5, 2026". | Known before merging, matches GitHub, never bumped by hand, easy for a kid to say. | `tools/changelog.py`, `VER`, `verTxt()` | `release_notes.py` | live | 2026-12-05 · #27 |
 | REL-03 | The version shows at the bottom of More with "What's new ›" (the full list of in-app notes), and small on the Sync screen. | Sync is where two phones' versions matter (REL-18). | `#m-news`, `#news` (`renderNews()`), `#d-ver` (`syncVer()`) | `release_notes.py` | live | 2026-12-05 · #27 |
 | REL-04 | One `CHANGELOG.md` at the repo root, newest first, one entry per PR. `build.py` reads it to build the in-app notes and the version. | One source, so the app and the repo can't drift apart. | `CHANGELOG.md`, `tools/changelog.py`, `build.py` (`__NOTES__`) | `release_notes.py` | live | 2026-12-05 · #27 |
-| REL-05 | The changelog starts fresh with the PR that built it (#27); earlier PRs are not backfilled (LATER-09). | — | `CHANGELOG.md` | — | live | 2026-12-05 · #27 |
+| REL-05 | The changelog starts fresh with the PR that built it (#27); earlier PRs are not backfilled (REL-L03). | — | `CHANGELOG.md` | — | live | 2026-12-05 · #27 |
 | REL-06 | Every merge gets an entry at one of three levels: silent (repo only, e.g. visual fixes), normal (Home card, REL-07) or big (full-screen page, REL-11). | About half of PRs are fixes nobody needs to read about; big ones deserve a moment. | `tools/changelog.py` (levels) | `release_notes.py` | live | 2026-12-05 · #27 |
 | REL-07 | The What's new card on Home: a small beast face, "New in Version N", 1–3 short lines, "See all ›" (opens the list in More) and × to close. | Readable without a tap; the beast face makes it part of the app, not a system message. | `#home-news`, `newsNotice()`, `ART.bear_face` | `release_notes.py` | live | 2026-12-05 · #27 |
 | REL-09 | The card stays until closed, or 7 days after this phone first showed it, whichever comes first. | Doesn't block the reminders under it for long. | `newsShown()`, `sharkchase.news` | `release_notes.py` | live | 2026-12-05 · #27 |
@@ -398,7 +399,7 @@ replaced IDs.
 | TEAM-01 | One phone can hold more than one swimmer: a family's swimmers or a coach's team. Still no server and no accounts (TECH-01); phones still sync by file (TECH-07). | Siblings and coaches asked for it; the rules that keep it free and private stay. | `app/team.js` | `team.py` | live | 2026-12-07 · #48 |
 | TEAM-02 | One swimmer at a time: each swimmer has their own profile, races, goals, favorites, own cut sets and default shark, and every screen shows the swimmer who is open. Only meets are shared (MEETS-07). | Every screen keeps working as it does today; kids want their own screen. | `switchTo()`, `sharkchase.others` | `team.py` | live | 2026-12-06 · #1 |
 | TEAM-17 | The Swimmers tab is on every phone. It lists the swimmers (tap one to switch), "+ Add a swimmer", Remove (2 or more), Compare in grown-up view (TEAM-07), then the open swimmer's details ("Edit Sam's details" opens setup for them, the team name) and the Shark times table. With one swimmer it shows that swimmer, their details and cuts, and invites adding a brother, sister or teammate. "+ Add a swimmer" also stays on the Sync screen. | One place for everyone on the phone, the same for one swimmer or many. | `renderTeam()`, `#v-team`, `#tm-me` | `nav_tabs.py`, `team.py` | live | 2026-12-07 · #51 |
-| TEAM-04 | Everyone on the phone is the team. The team can have an optional name, set in More; without one the screen is called "Team". Groups inside a team wait (LATER-10). | One list covers families and most coaches. | `#m-team`, `sharkchase.team` | `team.py` | live | 2026-12-06 · #1 |
+| TEAM-04 | Everyone on the phone is the team. The team can have an optional name, set in More; without one the screen is called "Team". Groups inside a team wait (TEAM-L01). | One list covers families and most coaches. | `#m-team`, `sharkchase.team` | `team.py` | live | 2026-12-06 · #1 |
 | TEAM-20 | The chip with the swimmer's initial circle and name ("Sam ▾") sits after the SHARK CHASE title (in the top bar on a computer, DESK-04) on every device, one swimmer or many; the plain "Sam · 13-14" line after ⚙ is gone. Tapping it opens a short menu: each swimmer (the open one first in the list order, with its age group and boys/girls under the name (just boys/girls while the birth month is only guessed, ADD-08); with 2 or more, ✓ on the open one, tap another to switch, staying on the same screen), then "Swimmer details ›" with one swimmer or "All swimmers ›" with more (the Swimmers tab), then "+ Add a swimmer" (opens Swimmers' Add a swimmer form; Full access devices only). | CJ: the name with one swimmer was off (plain text after ⚙, in a different spot from family phones). CJ picked option A from the mockups ("the chip, always"). Decided while building: the age group moved into the menu, "+ Add a swimmer" shows for families too. | `#ab-team`, `#ab-menu`, `abMenu()`, `teamUI()` | `team.py`, `sample_swimmer.py` | live | 2026-12-07 · #69 |
 | TEAM-07 | The Team screen in grown-up view uses plain words: no shark, beast or GOAT (like VIEW-20). A picker switches between All events (one row per swimmer: name, age, goals set, goals made, closest goal with event and time to go, last meet) and one event (one row per swimmer who swam it in the last year, with the events-table columns of VIEW-10: best, goal with where it comes from, time to go in seconds and %, goal date, last swum; "✓ made" when beaten). On a computer the swimmer list and the event table sit side by side. | The chase is for each kid's motivation; the team view is straight stats for grown-ups. | `renderTeamCmp()`, `teamStats()` | `team_compare.py` | live | 2026-12-06 · #44 |
 | TEAM-08 | Team lists are ordered by how close each swimmer is to their own goal (% to go), with a "Fastest" toggle that orders by best time. | Fair across ages and boys and girls (CHASE-01); plain times are there for setting relays. | `renderTeamCmp()` | `team_compare.py` | live | 2026-12-06 · #44 |
@@ -413,17 +414,8 @@ replaced IDs.
 
 ## Later
 
-| ID | Idea | Call | Why / what would bring it back | Since |
-|---|---|---|---|---|
-| LATER-02 | Long course meters (LCM) | deferred | Listed in the app as "coming later". | 2026-12-05 (recorded) |
-| LATER-03 | Sectionals cuts for girls and for other sections | deferred | Needs the sheets. | 2026-12-05 (recorded) |
-| LATER-04 | Editing a set of your own cuts from the goal planner | deferred | — | 2026-12-05 (recorded) |
-| LATER-05 | Appending new meet results as CJ sends them (paste from SwimCloud into Add → Paste) | deferred | — | 2026-12-05 (recorded) |
-| LATER-06 | App Store version | deferred | Needs a wrapper app, $99/yr, and risks Apple's guideline 4.2 (thin web wrappers); would build with Codemagic's cloud Macs since there's no Mac. | 2026-12-05 (recorded) |
-| LATER-07 | Push notifications or email about updates | ruled out | Needs a server (TECH-01). | 2026-12-05 |
-| LATER-08 | App Store release notes | deferred | Comes with the App Store version (LATER-06). | 2026-12-05 |
-| LATER-09 | Backfilling the changelog with earlier PRs | ruled out | CJ chose to start fresh (REL-05). | 2026-12-05 |
-| LATER-10 | Groups inside a team ("Varsity", "JV") that filter the Team view | deferred | A label on each swimmer; add when a coach asks (TEAM-04). | 2026-12-06 |
+Ideas for later, parked and ruled-out ideas live in [BACKLOG.md](BACKLOG.md) (`<AREA>-Lnn` IDs). The old
+LATER-02 to LATER-10 were renumbered there on 2026-12-08 (its Renumbered table).
 
 ## Open questions
 
@@ -510,6 +502,19 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | LOOK-13 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as thin white wisps of light around the beast, focus lines and glowing locked-in eyes (Honey keeps her lightning). | LOOK-16 | 2026-12-07 |
 
 ## Log
+
+### 2026-12-08 · Product backlog
+- PR: https://github.com/swim-dad/shark-chase/pull/80
+- The Later table moved to its own file, BACKLOG.md: sections by ledger area, IDs `<AREA>-Lnn`, statuses idea / shaped /
+  parked / ruled out, a card per idea that was already worked through, Built and Renumbered tables. `tests/ledger.py`
+  checks it.
+- Renumbered: LATER-02–10 → CUTS-L01, CUTS-L02, GOAL-L01, ADD-L01, TECH-L01, REL-L01, REL-L02, REL-L03, TEAM-L01; citations
+  here and in the log updated.
+- Built: ADD-L01 (was LATER-05) → ADD-03, ADD-07.
+- Backfilled from the log: TECH-L02, TECH-L03, SEC-L01, SEC-L02, SYNC-L01 (parked); SETUP-L01, SYNC-L02, SYNC-L03, VIEW-L01
+  (ruled out).
+- Process (CLAUDE.md): anything parked or ruled out goes on the backlog in the same PR, listed under a Backlog line in the
+  PR description; a pasted list of ideas gets its own silent PR. No decision rows: this is how the repo works, not the app.
 
 ### 2026-12-08 · Same-room sync: QR codes, a Send/Get chooser, Android share
 - PR: https://github.com/swim-dad/shark-chase/pull/79
@@ -722,14 +727,14 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 
 ### 2026-12-06 · Several swimmers: families and teams
 - PR: https://github.com/swim-dad/shark-chase/pull/36
-- Added: TEAM-01–14 (new area TEAM), SETUP-09, ADD-06, ADD-07, MEETS-07, SYNC-07–14, SAMPLE-06, MORE-06, LATER-10 (all to build)
+- Added: TEAM-01–14 (new area TEAM), SETUP-09, ADD-06, ADD-07, MEETS-07, SYNC-07–14, SAMPLE-06, MORE-06, TEAM-L01 (all to build)
 - Changed: LATER-01 → TEAM-01 (siblings is no longer on hold), SYNC-04 → SYNC-15 (who's behind, per phone), SYNC-06 → SYNC-16
   (icon-only Sync with 2+ swimmers)
 - Wording: "Parent view" is now "Grown-up view" in VIEW-01–24, the VIEW area name and SAMPLE-05 (IDs kept: nothing built yet).
   Grown-up covers parents and coaches. Planned for #34 before it merged; done here instead.
 - Ruled out: a separate Coach setup choice (grown-up covers it), sending by family name (coaches tick swimmers),
   a "plain stats" setting (grown-up view does it), ranking phones so one side's calls win
-- Parked: groups inside a team (LATER-10)
+- Parked: groups inside a team (TEAM-L01)
 - Decided while building, for CJ to confirm: TEAM-14 (per-swimmer memory, upgrading older phones), review switches to
   headings per swimmer past ~8 calls, "Team" as the heading without a team name
 - Build in stages: (1) storage, switcher, Team screen; (2) sync format 3 and the review; (3) paste team results (ADD-07).
@@ -757,7 +762,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 ### 2026-12-05 · Disclaimer: built by a swim dad with AI help, not coaching
 - PR: https://github.com/swim-dad/shark-chase/pull/31
 - Added: LOOK-10–12, SETUP-07, GOAL-19, GOAL-20, MORE-04, MORE-05
-- Parked: terms and privacy policy pages wait for the App Store version (LATER-06)
+- Parked: terms and privacy policy pages wait for the App Store version (TECH-L01)
 - Decided while building, for CJ to confirm: the "announce once in What's new" call lives in MORE-04 rather than its own REL row
 - Renumbered SETUP-06 → SETUP-07, GOAL-07/08 → GOAL-19/20, LOOK-08–10 → LOOK-10–12 after #30 merged (it took those IDs).
 
@@ -796,7 +801,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 - PR: https://github.com/swim-dad/shark-chase/pull/26
 - Added: REL-01–REL-19 (new area REL), HOME-11
 - Changed: HOME-01 → HOME-11 (What's new joins the notice order after the meet prompt)
-- Parked: LATER-07 (push/email, ruled out), LATER-08 (App Store notes, deferred), LATER-09 (backfill, ruled out)
+- Parked: REL-L01 (push/email, ruled out), REL-L02 (App Store notes, deferred), REL-L03 (backfill, ruled out)
 - Built in https://github.com/swim-dad/shark-chase/pull/27 (rows flipped to live there).
 
 ### 2026-12-05 · Backfill from the built app
@@ -806,7 +811,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 - Added: TECH-01–10, CHASE-01–09, CUTS-01–05, LAUNCH-01–04, ONB-01–06, SETUP-01–05, NAV-01–03,
   HOME-01–07, ADD-01–05, GOAL-01–06, GOAT-01–07, SYNC-01–04, SAMPLE-01–04, MEETS-01–02, MORE-01–02,
   DESK-01–03, LOOK-01–07
-- Parked: LATER-01–06
+- Parked: LATER-01 (later built as TEAM-01), CUTS-L01, CUTS-L02, GOAL-L01, ADD-L01, TECH-L01 (renumbered from LATER-02 to LATER-06)
 - Open: Q-01–08 (found in code, for CJ to confirm). CJ kept Q-01 and Q-03–08 as built → HOME-08, HOME-09,
   MORE-03, SYNC-05, HOME-10, CHASE-10, CHASE-11. Q-02 (Home card order) stays open for the Home session.
 - Added NAV-04 for the iOS 26 header fix that merged meanwhile (#21).

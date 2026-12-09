@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 80 · 2026-12-09 · silent
+- BACKLOG.md: ideas for later by ledger area (`<AREA>-Lnn`), LATER-02–10 renumbered, nine parked or ruled-out ideas backfilled from the log; `tests/ledger.py` checks it.
+
 ## 79 · 2026-12-09 · normal
 - App: In the same room? Tap Show a code and scan it on the other device. No files, no AirDrop.
 - App: Send changes and Get changes now ask how: a code, a file or text. A file you open loads straight away.
