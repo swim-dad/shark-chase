@@ -50,24 +50,53 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 #### TECH-L03 · One-tap move page
 - Security session, question 12: a. one-tap move page · b. backup and load. CJ picked b because only CJ and a couple of testers used the app.
 
-## SETUP · Setup
-
-| ID | Idea | Status | Why / bring back when | Since |
-|---|---|---|---|---|
-| SETUP-L01 | A separate Coach choice in setup | ruled out | Grown-up setup covers parents and coaches (SETUP-09). | 2026-12-06 |
-
-## GOAL · Goals
-
-| ID | Idea | Status | Why / bring back when | Since |
-|---|---|---|---|---|
-| GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
-
 ## CUTS · Time standards
 
 | ID | Idea | Status | Why / bring back when | Since |
 |---|---|---|---|---|
 | CUTS-L01 | Long course meters (LCM) | parked | Short course only for now (CUTS-01); the app lists LCM as "coming later". Bring back for summer long course season. | 2026-12-05 |
 | CUTS-L02 | Sectionals cuts for girls and for other sections | parked | Only the boys' Section 2 sheet was available (CUTS-04). Needs the sheets; families can paste their own cuts meanwhile (CUTS-05). | 2026-12-05 |
+
+## SETUP · Setup
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| SETUP-L01 | A separate Coach choice in setup | ruled out | Grown-up setup covers parents and coaches (SETUP-09). | 2026-12-06 |
+
+## HOME · Home
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| HOME-L01 | Show events in the standard event order | shaped | From CJ's list. Researched (card): only high school has one fixed meet order; club meets vary; the app already uses USA Swimming's stroke order. Touches Q-02. | 2026-12-08 |
+
+#### HOME-L01 · Events in standard event order
+- **High school:** one fixed order at every meet (NFHS): 200 Medley Relay, 200 Free, 200 IM, 50 Free, diving, 100 Fly, 100 Free, 500 Free, 200 Free Relay, 100 Back, 100 Breast, 400 Free Relay. It covers only 8 individual events: no 50 Back/Breast/Fly, 100 IM, 200 Back/Breast/Fly, 400 IM, 1000 or 1650.
+- **Club (USA Swimming) meets:** no standard. Each host sets the order in its meet announcement, often split over sessions and days, alternating girls and boys, with distance events on their own. Summer and rec leagues have their own orders too.
+- **The common reference order** is stroke then distance: 50 to 1650 Free, Back, Breast, Fly, then IM. USA Swimming's motivational standards sheets and US Masters' qualifying times list events that way, and it's what the app already uses everywhere (`ORDER` in main.js). The catches (HOME-23) and the hero (HOME-22) sort by how close each shark is instead.
+- **Options when picked up:** a. keep stroke order (it's the standard); b. a setting for high school meet order (the 8 high school events in meet order, the rest after in stroke order), default on for swimmers with a high school state; c. a meet's own results in the order they were swum, using the event numbers in pasted results (`tpParse()` already reads "Event 3 Boys 100 Yard Freestyle"; the number isn't saved today). b and c can go together.
+- Leaning: b for lists across the app if CJ's family thinks in meet order, plus c for one meet's results. Settle Q-02 (Home cards stroke order vs closest first) in the same session.
+- Sources: high school order from NFHS-based state rules (e.g. Idaho HSAA rules, IHSA state schedule); club orders from meet announcements (e.g. LSC meet books, team event-order pages); USA Swimming 2024–2028 motivational standards (SCY sheet).
+
+## ADD · Adding times
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| ADD-L02 | Unofficial times that official results replace later | shaped | From CJ's list. Type a time at the meet as unofficial (from the scoreboard); pasting the official results from SwimCloud later resolves it. Card has the design so far. | 2026-12-08 |
+
+#### ADD-L02 · Unofficial times, resolved by official results
+- **CJ's intent:** at the meet you type what the scoreboard says and mark it unofficial. Later you paste the official results from SwimCloud (ADD-03, ADD-07) and they resolve the unofficial time: it becomes official, with the official time if it differs.
+- **Why it's needed today:** a paste only skips a swim that's "already here" when event, day *and time* match exactly (`findDupe()` in main.js). A scoreboard 58.4 and an official 58.43 for the same event and day become two swims (the review's likely duplicates, SYNC-10, only cover two different phones).
+- **Resolving on paste:** a pasted swim matches an unofficial one with the same swimmer, event and meet day (any time). The paste review shows it as "Replaces your unofficial 58.4 → 58.43" (or "Confirms your unofficial 58.43"), ticked by default; the swim keeps its id, note and anything else, so it syncs as an edit, not a new swim plus a removal. Two unofficial swims of one event on one day (prelims and finals) wait for a pick.
+- **Marking it:** an "Unofficial" toggle on One race (maybe on by default when the meet is today), a small "Unofficial" tag on the swim in Results and the event page, and a way to mark it official by hand when there are no results to paste.
+- **Leaning on what it counts for:** it counts straight away (the PR, beast mode and GOAT moments happen at the meet, when they matter), shows as unofficial, and the moment re-runs quietly if the official time changes things: a lost PR or GOAT just updates, no second celebration for the same swim.
+- **To settle when picked up:** does an unofficial time count toward cuts made in grown-up view; how long before Home nudges "3 unofficial times from Winter Classic: paste the results?"; the field name (e.g. `unof: 1`), which syncs per field like the rest (TECH-07).
+
+## GOAL · Goals
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
+| GOAL-L02 | Add a time from the goal | idea | From CJ's list ("Add time at goal"). An Add a time button on the goal (event page's goal panel, maybe the catch cards) so a swim goes in where you're looking at the goal, with the event already filled in. | 2026-12-08 |
 
 ## SYNC · Sync
 
@@ -76,9 +105,24 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 | SYNC-L01 | A sync server so phones stay in step without sending anything | parked | Needs a server and accounts (TECH-01). CJ chose fewer taps, Android share and QR codes instead (SYNC-29–32). | 2026-12-08 |
 | SYNC-L02 | Send changes by family name | ruled out | Coaches tick the swimmers to send instead. | 2026-12-06 |
 | SYNC-L03 | Rank phones so one side's calls always win in the review | ruled out | Concurrent changes stay a call for whoever loads the file (SYNC-19). | 2026-12-06 |
+| SYNC-L04 | Fewer steps to sync | idea | From CJ's list. Same-room sync (SYNC-29–32) already cut steps; start from the card. | 2026-12-08 |
 
 #### SYNC-L01 · Sync server
 - CJ asked what would make sync seamless, "like actually enabling AirDrop". Options were fewer taps to get changes, Android's share sheet, QR codes in the same room, a sync server, or an App Store app (TECH-L01). CJ: do the first three, since most sharing is in the same room (#79).
+
+#### SYNC-L04 · Fewer steps to sync
+- Done in #79: one chooser for Send and Get (SYNC-31), a QR code with only what changed (SYNC-29, SYNC-30), Android share into the app (SYNC-32).
+- Still to look at: count the taps today for the common case (one phone adds a meet's times, the other gets them) and cut from there. A server (SYNC-L01) is the parked alternative; iPhone can't receive files into a web app (TECH-L01).
+
+## LOOK · Look and voice
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| LOOK-L01 | PR or PB, and add SB (season best) | idea | From CJ's list. Reopens LOOK-24 (PR everywhere) and adds season bests. | 2026-12-08 |
+
+#### LOOK-L01 · PR or PB, and SB
+- LOOK-24 settled on "PR" for every best, new or current. Switching to PB would replace LOOK-24 (every tag, toast and sticker).
+- SB is cheap: seasons start September 1 (ADD-05) and `seasonPBs()` already finds this season's bests for the Home "Powering up" badge (HOME-26). Places it could show: Results tags ("SB" when it's a season best but not a PR), the results screen, the grown-up Last meet.
 
 ## REL · Versions and release notes
 
