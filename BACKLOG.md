@@ -1,0 +1,131 @@
+# Shark Chase backlog
+
+Ideas for later: things we decided not to build now, ideas CJ sends in, and ideas we ruled out (kept so they
+aren't proposed again). Nothing here is decided. When an idea is picked up, it goes through `/think-tank` (or
+straight to building if it's small and clear), becomes rows in [DECISIONS.md](DECISIONS.md), and moves to **Built**
+here. Before suggesting a new idea, check this file: if it's here, start from its notes instead of redoing the work.
+
+## Rules
+
+- **IDs:** `<AREA>-Lnn`, using the ledger's area prefixes (see the Areas table in DECISIONS.md): `SYNC-L01` is
+  Sync's first later item. IDs are permanent: never renumber or reuse one. An idea that moves to another section
+  keeps its ID. A new area prefix is added to DECISIONS.md's Areas table first.
+- **Status:** `idea` (raw, not thought through), `shaped` (thought through: options weighed, a recommendation, ready
+  for think-tank or building), `parked` (decided not now; the row says why and what would bring it back),
+  `ruled out` (decided no; the row says why).
+- **Row:** one line, enough for CJ and Claude to recall the idea. **Card:** ideas that were already worked through
+  also get a short card under their section's table (options considered, what was recommended, blockers, related
+  IDs, what would bring it back), so the thinking isn't redone.
+- **New:** ideas not yet sorted into an area (a pasted list, say) go here first and move to their area when next
+  touched.
+- **Built:** a built idea moves to the Built table with the decision IDs it became. Nothing is deleted.
+- **Capture:** whenever something is parked or ruled out (in a think-tank session or in chat: "not now", "skip
+  that"), add it here in the same PR and list it under a **Backlog** line in the PR description. A list CJ pastes
+  gets its own small `Backlog: …` PR (a silent CHANGELOG entry).
+- `tests/ledger.py` checks this file with the ledger: no duplicate IDs, well-formed rows, sections match the
+  prefix, Built rows point at real decisions, and no citations of missing IDs.
+
+## New
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+
+## TECH · How it's built
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| TECH-L01 | App Store version | parked | Costs money and review risk; the web app does the job (TECH-02). Bring back if families ask for it in the App Store or iPhone sharing (SYNC-32) becomes a real pain. | 2026-12-05 |
+| TECH-L02 | Own domain for the app's address | parked | The free GitHub organization (TECH-12) already keeps CJ's name out of the address. | 2026-12-06 |
+| TECH-L03 | One-tap move page to carry data to a new address | parked | No real users yet, so backup-and-load was enough for the move (TECH-13). Bring back if the address ever moves again with real families on it. | 2026-12-06 |
+
+#### TECH-L01 · App Store version
+- Worked out: needs a wrapper app around the web app, the $99/yr Apple developer fee, and builds on Codemagic's cloud Macs (CJ has no Mac).
+- Risk: Apple's guideline 4.2 rejects thin web wrappers, so it would need some native features to pass.
+- Would unlock: receiving files and AirDrop on iPhone (SYNC-32), App Store release notes (REL-L02), terms and privacy pages (LOOK-12).
+
+#### TECH-L02 · Own domain
+- Security session, question 11: a. keep `csjudy.github.io` · b. free organization, keep `csjudy` · c. own domain · d. rename the account (ruled out). CJ picked b (TECH-12).
+- An own domain costs a yearly fee and each phone's data lives under the address, so switching later is another move (TECH-L03).
+
+#### TECH-L03 · One-tap move page
+- Security session, question 12: a. one-tap move page · b. backup and load. CJ picked b because only CJ and a couple of testers used the app.
+
+## SETUP · Setup
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| SETUP-L01 | A separate Coach choice in setup | ruled out | Grown-up setup covers parents and coaches (SETUP-09). | 2026-12-06 |
+
+## GOAL · Goals
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
+
+## CUTS · Time standards
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| CUTS-L01 | Long course meters (LCM) | parked | Short course only for now (CUTS-01); the app lists LCM as "coming later". Bring back for summer long course season. | 2026-12-05 |
+| CUTS-L02 | Sectionals cuts for girls and for other sections | parked | Only the boys' Section 2 sheet was available (CUTS-04). Needs the sheets; families can paste their own cuts meanwhile (CUTS-05). | 2026-12-05 |
+
+## SYNC · Sync
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| SYNC-L01 | A sync server so phones stay in step without sending anything | parked | Needs a server and accounts (TECH-01). CJ chose fewer taps, Android share and QR codes instead (SYNC-29–32). | 2026-12-08 |
+| SYNC-L02 | Send changes by family name | ruled out | Coaches tick the swimmers to send instead. | 2026-12-06 |
+| SYNC-L03 | Rank phones so one side's calls always win in the review | ruled out | Concurrent changes stay a call for whoever loads the file (SYNC-19). | 2026-12-06 |
+
+#### SYNC-L01 · Sync server
+- CJ asked what would make sync seamless, "like actually enabling AirDrop". Options were fewer taps to get changes, Android's share sheet, QR codes in the same room, a sync server, or an App Store app (TECH-L01). CJ: do the first three, since most sharing is in the same room (#79).
+
+## REL · Versions and release notes
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| REL-L01 | Push notifications or email about updates | ruled out | Needs a server (TECH-01). | 2026-12-05 |
+| REL-L02 | App Store release notes | parked | Comes with the App Store version (TECH-L01). | 2026-12-05 |
+| REL-L03 | Backfill the changelog with PRs from before #27 | ruled out | CJ chose to start fresh (REL-05). | 2026-12-05 |
+
+## SEC · Security
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| SEC-L01 | A PIN or lock on the app | parked | A lock adds a way to get locked out and protects little beyond the phone's own lock (SEC-04, SYNC-02). | 2026-12-06 |
+| SEC-L02 | Encrypt the data on the phone | parked | Same reasoning as SEC-L01: the phone's own lock does the job (SEC-04). | 2026-12-06 |
+
+## VIEW · Swimmer and grown-up view
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| VIEW-L01 | A "plain stats" setting | ruled out | Grown-up view does it (VIEW-20). | 2026-12-06 |
+
+## TEAM · Several swimmers
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| TEAM-L01 | Groups inside a team ("Varsity", "JV") that filter the Team view | parked | Everyone on the phone is one team (TEAM-04). A label on each swimmer; add when a coach asks. | 2026-12-06 |
+
+## Built
+
+| ID | Idea | Became | When |
+|---|---|---|---|
+| ADD-L01 | Append new meet results as CJ sends them (paste from SwimCloud into Add → Paste) | ADD-03, ADD-07 | 2026-12-08 (recorded) |
+
+## Renumbered
+
+Old `LATER-NN` IDs from DECISIONS.md, renumbered when this file was made (2026-12-08). Old PRs and notes may still
+cite them. LATER-01 (siblings) was built as TEAM-01 and stays in the ledger's Replaced table.
+
+| Old | New | When |
+|---|---|---|
+| LATER-02 | CUTS-L01 | 2026-12-08 |
+| LATER-03 | CUTS-L02 | 2026-12-08 |
+| LATER-04 | GOAL-L01 | 2026-12-08 |
+| LATER-05 | ADD-L01 | 2026-12-08 |
+| LATER-06 | TECH-L01 | 2026-12-08 |
+| LATER-07 | REL-L01 | 2026-12-08 |
+| LATER-08 | REL-L02 | 2026-12-08 |
+| LATER-09 | REL-L03 | 2026-12-08 |
+| LATER-10 | TEAM-L01 | 2026-12-08 |

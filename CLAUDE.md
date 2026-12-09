@@ -17,7 +17,7 @@ picked per event). Beat the shark and they're the **GOAT**.
 python3 build.py                      # app/ -> dist/ (one self-contained index.html + sw.js, manifest, icons)
 python3 tests/run_all.py              # all browser tests against dist/ (Playwright + Chromium)
 python3 tests/run_all.py shark_goal   # one test
-python3 tests/ledger.py               # DECISIONS.md check only (no browser): duplicate IDs, bad rows, stale citations
+python3 tests/ledger.py               # DECISIONS.md + BACKLOG.md check only (no browser): duplicate IDs, bad rows, stale citations
 python3 tests/lint.py                 # ESLint on dist/ (build first), reported at app/ file:line; part of the suite (TECH-14)
 PRIVATE_WORDS="$(cat list.txt)" python3 tools/word_check.py   # SEC-12: fails if a private word is in the repo (never prints it)
 python3 tools/private_words.py        # on CJ's computer: drafts that word list from private/ (never commit the output)
@@ -66,6 +66,13 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
   - Every PR description has a **Decisions** section, even if it says "none": rows added, changed (old → new) and
     replaced, by ID. Say the same in a line when you report the PR.
   - Bigger or fuzzier questions (a new feature, a rework) go through `/think-tank` first.
+- **Ideas for later live in [BACKLOG.md](BACKLOG.md)** (IDs like `SYNC-L01`, sections by ledger area; rules at the top of
+  the file). Check it before proposing a new idea: if it's there, start from its row and card instead of redoing the work.
+  Whenever something is parked or ruled out (in `/think-tank` or in chat: "not now", "skip that"), add it in the same PR with
+  enough to recall it, plus a card with the options weighed if it was thought through, and list it under a **Backlog** line
+  in the PR description. A list of ideas CJ pastes goes in `New` or its areas, deduped against what's there, in its own
+  `Backlog: …` PR (silent CHANGELOG entry). When an idea is built, move it to Built with the decision IDs it became.
+  Think-tank's "Later" rows go here, not in DECISIONS.md.
 - **Before merging, bring the branch up to date with `main`.** With several PRs open, main moves under you. Merge main
   into the branch, fix any conflicts, and rerun the full suite: two PRs can each pass alone and still break together.
   Ledger IDs collide when two PRs both took the "next free" ID from the same main: renumber the newer PR's rows (and any
@@ -122,6 +129,7 @@ app/main.html        main app markup: tabs Home · Goals · Add times · Meets �
                      Swimmers is `#team`), Settings (`#more`, from ⚙ `#ab-set`), Sync (`#sync`: no app-bar button on a phone, SYNC-24;
                      opened from Settings' Sync card, Home's strip or the view menu), event page (goal planner lives here)
 DECISIONS.md         decision ledger: what the app does and why (read before building)
+BACKLOG.md           ideas for later, parked and ruled out (`<AREA>-Lnn`), Built and Renumbered tables
 CHANGELOG.md         one entry per PR; the build turns it into the app's version and What's new (REL-04)
 app/main.js          state, routing (route() lights the tab: races → Meets, news → Settings), Home, Results, Settings, target()/sharkTime()/sharkOpts()/statusOf(), commit/undo,
                      Swimmers → Your beast (renderMyBeast(), setMyBeast(), CHASE-14)
@@ -319,4 +327,4 @@ device's clock (per device, never synced). A code (QR or text) carries only item
 ## Look, voice and product decisions
 
 All in [DECISIONS.md](DECISIONS.md): look and voice are the LOOK rows, everything decided about how the app works is
-in its area, and ideas not built yet are the LATER rows.
+in its area. Ideas not decided yet (parked, ruled out, or just ideas) are in [BACKLOG.md](BACKLOG.md).
