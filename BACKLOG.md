@@ -50,24 +50,46 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 #### TECH-L03 · One-tap move page
 - Security session, question 12: a. one-tap move page · b. backup and load. CJ picked b because only CJ and a couple of testers used the app.
 
-## SETUP · Setup
-
-| ID | Idea | Status | Why / bring back when | Since |
-|---|---|---|---|---|
-| SETUP-L01 | A separate Coach choice in setup | ruled out | Grown-up setup covers parents and coaches (SETUP-09). | 2026-12-06 |
-
-## GOAL · Goals
-
-| ID | Idea | Status | Why / bring back when | Since |
-|---|---|---|---|---|
-| GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
-
 ## CUTS · Time standards
 
 | ID | Idea | Status | Why / bring back when | Since |
 |---|---|---|---|---|
 | CUTS-L01 | Long course meters (LCM) | parked | Short course only for now (CUTS-01); the app lists LCM as "coming later". Bring back for summer long course season. | 2026-12-05 |
 | CUTS-L02 | Sectionals cuts for girls and for other sections | parked | Only the boys' Section 2 sheet was available (CUTS-04). Needs the sheets; families can paste their own cuts meanwhile (CUTS-05). | 2026-12-05 |
+
+## SETUP · Setup
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| SETUP-L01 | A separate Coach choice in setup | ruled out | Grown-up setup covers parents and coaches (SETUP-09). | 2026-12-06 |
+
+## HOME · Home
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| HOME-L01 | Show events in the standard event order | idea | From CJ's list. Meaning to confirm: meet order vs stroke order (card). Touches Q-02. | 2026-12-08 |
+
+#### HOME-L01 · Events in standard event order
+- Today most lists use stroke order (`ORDER` in main.js: 50 to 1650 Free, then Back, Breast, Fly, IM): Home cards, Goals, Results' event list, Add's event chips. The catches (HOME-23) and the hero (HOME-22) sort by how close each shark is.
+- Possible meaning: the order events swim at a high school meet (200 Medley Relay, 200 Free, 200 IM, 50 Free, 100 Fly, 100 Free, 500 Free, 200 Free Relay, 100 Back, 100 Breast, 400 Free Relay), with the other events after.
+- Related: Q-02 in DECISIONS.md asks whether Home cards should stay in stroke order or sort by closeness to the shark. Settle both together.
+
+## ADD · Adding times
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| ADD-L02 | Mark a time as unofficial (time trial, practice, hand-timed) | idea | From CJ's list. Today a time only has a free-text note. | 2026-12-08 |
+
+#### ADD-L02 · Unofficial times
+- Rows already have a `note`; this would be a flag next to it ("Unofficial") that shows on the swim in Results and the event page.
+- To settle when picked up: does an unofficial time count as a PR, for beast mode and GOAT, and for cuts made in grown-up view? Can pasted results be marked, or only one race? Does the flag sync like any other field (it would)?
+
+## GOAL · Goals
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
+| GOAL-L02 | "Add time at goal" | idea | From CJ's list. Meaning to confirm: an Add a time button on the goal (event page) so a swim goes in where you're looking at the goal, or recording the time and date when a goal is caught. | 2026-12-08 |
 
 ## SYNC · Sync
 
@@ -76,9 +98,24 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 | SYNC-L01 | A sync server so phones stay in step without sending anything | parked | Needs a server and accounts (TECH-01). CJ chose fewer taps, Android share and QR codes instead (SYNC-29–32). | 2026-12-08 |
 | SYNC-L02 | Send changes by family name | ruled out | Coaches tick the swimmers to send instead. | 2026-12-06 |
 | SYNC-L03 | Rank phones so one side's calls always win in the review | ruled out | Concurrent changes stay a call for whoever loads the file (SYNC-19). | 2026-12-06 |
+| SYNC-L04 | Fewer steps to sync | idea | From CJ's list. Same-room sync (SYNC-29–32) already cut steps; start from the card. | 2026-12-08 |
 
 #### SYNC-L01 · Sync server
 - CJ asked what would make sync seamless, "like actually enabling AirDrop". Options were fewer taps to get changes, Android's share sheet, QR codes in the same room, a sync server, or an App Store app (TECH-L01). CJ: do the first three, since most sharing is in the same room (#79).
+
+#### SYNC-L04 · Fewer steps to sync
+- Done in #79: one chooser for Send and Get (SYNC-31), a QR code with only what changed (SYNC-29, SYNC-30), Android share into the app (SYNC-32).
+- Still to look at: count the taps today for the common case (one phone adds a meet's times, the other gets them) and cut from there. A server (SYNC-L01) is the parked alternative; iPhone can't receive files into a web app (TECH-L01).
+
+## LOOK · Look and voice
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| LOOK-L01 | PR or PB, and add SB (season best) | idea | From CJ's list. Reopens LOOK-24 (PR everywhere) and adds season bests. | 2026-12-08 |
+
+#### LOOK-L01 · PR or PB, and SB
+- LOOK-24 settled on "PR" for every best, new or current. Switching to PB would replace LOOK-24 (every tag, toast and sticker).
+- SB is cheap: seasons start September 1 (ADD-05) and `seasonPBs()` already finds this season's bests for the Home "Powering up" badge (HOME-26). Places it could show: Results tags ("SB" when it's a season best but not a PR), the results screen, the grown-up Last meet.
 
 ## REL · Versions and release notes
 
