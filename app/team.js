@@ -116,7 +116,7 @@ $('tm-file').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
     if(F.dev&&F.dev!==DEV.id){const p=DEV.peers[F.dev]||{};DEV.peers[F.dev]={...p,name:F.who||'Another device',got:Math.max(p.got||0,F.sent||Date.now()),mergedAt:Date.now(),ver:F.ver||0,ack:F.got&&F.got[DEV.id]?+F.got[DEV.id]:(p.ack||0),sids:sw.map(x=>x.sid).filter(Boolean)};saveDev()}
     // SYNC-08: the only way a file brings new swimmers onto a phone that already has one; each comes with their meets
     add.forEach(x=>{const doc={v:1,sid:x.sid||newSid(),profile:x.profile,rows:x.rows,goals:x.goals,dismissed:x.dismissed,tomb:x.tomb,pdel:x.pdel,lastBackup:null,dirty:0};
-      if(!addSwimmer(doc,F.schedule.filter(m=>!m.who||m.who.includes(x.sid))))throw new Error()});
+      const ms=F.schedule.filter(m=>!m.who||m.who.includes(x.sid));if(!addSwimmer(doc,ms))throw new Error();arrDoc({...doc,schedule:ms})});   // SYNC-29
     TMOPEN=false;const n=add.reduce((k,x)=>k+x.rows.length,0);toast(`Added ${andList(add.map(x=>x.profile.name))} with ${n} swim${n===1?'':'s'}.`)}
   catch(x){$('e-tmfile').textContent=x&&x.message==='newer'?NEWER_MSG:'That file isn’t a Shark Chase backup or changes file.'}});
 $('a-who').addEventListener('change',()=>{const sid=$('a-who').value;if(switchTo(sid,'add'))toast(`Adding times for ${P().name}.`)});

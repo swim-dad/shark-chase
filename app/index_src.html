@@ -425,6 +425,7 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   DEV.view=who;const dn=$('f-dev').value.trim().slice(0,24);if(dn)DEV.name=dn;saveDev();applyView();afterSetup(s)});   // SYNC-21
 // a backup, or a sync file / text from the other phone: both carry the profile and everything else
 function restoreFrom(raw){const f=normFile(raw);   // REL-18: throws 'newer' for a file from a newer format
+    if(f.base)throw new Error('part');   // SYNC-29: a code with only the newest changes can't set up a device
     const sw=f.swimmers.filter(x=>x.profile&&x.profile.name&&/^\d{4}-\d{2}$/.test(x.profile.birth||''));if(!sw.length)throw new Error();
     if(f.dev&&typeof DEV!=='undefined'&&f.dev!==DEV.id){DEV.peers[f.dev]={name:f.who||'Another device',got:f.sent||Date.now(),mergedAt:Date.now(),ver:f.ver||0,ack:f.got&&f.got[DEV.id]?+f.got[DEV.id]:0,sids:sw.map(x=>x.sid).filter(Boolean)};saveDev()}
     // a backup or a file with several swimmers sets them all up (SYNC-08, MORE-06); the first one opens
@@ -439,7 +440,7 @@ $('f-restore').addEventListener('change',async e=>{const f=e.target.files[0];if(
   try{restoreFrom(JSON.parse(await f.text()))}
   catch(x){err($('join-box').open?'e-join':'e-restore',x&&x.message==='newer'?NEWER_MSG:'That file isn’t a Shark Chase backup or changes file.')}e.target.value=''});
 $('f-joingo').addEventListener('click',async()=>{err('e-join');const t=$('f-joincode').value;if(!t.trim()){err('e-join','Paste the text from the other device first.');return}
-  try{restoreFrom(await fromCode(t));$('f-joincode').value=''}catch(x){err('e-join',x&&x.message==='newer'?NEWER_MSG:'That text isn’t a Shark Chase code. Copy the whole thing, starting with SHARKCHASE.')}});
+  try{restoreFrom(await fromCode(t));$('f-joincode').value=''}catch(x){err('e-join',x&&x.message==='newer'?NEWER_MSG:x&&x.message==='part'?'That text has only the newest changes, not everything. On the other device, open Sync and tap Send my changes to share a file instead.':'That text isn’t a Shark Chase code. Copy the whole thing, starting with SHARKCHASE.')}});
 $('r-edit').addEventListener('click',()=>{const s=load();if(s)fill(s.profile);$('ready').hidden=true;$('setup').hidden=false;$('f-name').focus()});
 __MAIN_JS__
 const s=load();if(s){fill(s.profile);afterSetup(s)}

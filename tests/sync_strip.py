@@ -27,7 +27,10 @@ with sync_playwright() as p:
     # only Mom ends up behind → the strip names only her, and Send ticks only her
     pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.peers.f.ack=Date.now()+1e6;localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
     pg.reload();pg.wait_for_timeout(900)
-    with pg.expect_download() as d:pg.click('#home-sync')
+    pg.click('#home-sync');pg.wait_for_timeout(200)
+    check('the strip asks how to send (SYNC-31)',pg.is_visible('#sx-qr') and pg.is_visible('#sx-file') and "To Mom's phone." in pg.text_content('#sx-sub'),pg.text_content('#sx-sub'))
+    pg.screenshot(path=OUT+'/sync_strip_sheet.png')
+    with pg.expect_download() as d:pg.click('#sx-file')
     f=json.loads(open(d.value.path()).read())
     check('Send from the strip works before Sync was ever opened, with every swimmer',len(f.get('swimmers',[]))==3,[s['profile']['name'] for s in f.get('swimmers',[])])
     pg.wait_for_timeout(300);dv=pg.evaluate(DEVK);now=pg.evaluate('Date.now()')

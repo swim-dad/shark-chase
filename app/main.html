@@ -311,25 +311,28 @@
     <button type="button" class="panel s-me" id="s-me"><i class="sw-ic"></i><i class="heat-ic"></i><span><b id="s-me-n"></b><small id="s-me-d"></small></span><em id="s-me-e">Edit</em></button>
     <div class="panel" id="m-sync">
       <h3 class="sh">Sync with other devices</h3>
-      <p class="hint">After a meet, tap <b>Send my changes</b> and share the file by Messages or AirDrop (a group text works); open it on the other devices. Changes come in on their own. When the same thing changed on two devices, or a swim looks typed twice, you choose which to keep.</p>
+      <p class="hint">In the same room? Tap <b>Show a code</b> here and <b>Scan a code</b> on the other device. Apart? <b>Send my changes</b> shares a file by Messages or AirDrop (a group text works). Changes come in on their own. When the same thing changed on two devices, or a swim looks typed twice, you choose which to keep.</p>
       <p class="bkstat" id="d-peers"></p>
       <div class="field s-phonebox" id="s-phonebox" hidden><span class="legend" id="l-sph">Devices</span><div class="wchks s-phones" id="s-phones" role="group" aria-labelledby="l-sph"></div>
         <p class="hint">Ticked devices count as sent once you send. <a href="#sync" id="s-behind">Pick everyone who's behind</a></p></div>
       <div class="field" id="s-swbox" hidden><span class="legend" id="l-ssw">Swimmers in the file</span><div class="wchks" id="s-sw" role="group" aria-labelledby="l-ssw"></div><p class="hint" id="s-who"></p></div>
       <p class="hint full-only">Another swimmer in the family? <a class="tm-addlink" href="#team">+ Add a swimmer</a></p>
       <div class="field s-nmbox" id="s-nmbox" hidden><label for="s-nm">Name this device first</label><input id="s-nm" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer"><p class="hint">So the other devices know who the changes are from.</p></div>
-      <button class="btn pri" type="button" id="s-send">Send my changes</button>
+      <button class="btn pri" type="button" id="s-qr">Show a code</button>
+      <button class="btn" type="button" id="s-send" style="margin-top:10px">Send my changes</button>
       <button class="btn" type="button" id="s-copy" style="margin-top:10px">Copy my changes as text</button>
       <textarea id="s-codeout" rows="3" readonly hidden aria-label="Changes as text"></textarea>
       <h4 class="sh2" id="s-geth">Got changes from other devices?</h4>
-      <p class="hint">Got files from several devices? Choose them all, then check them together.</p>
+      <button class="btn pri" type="button" id="s-scan">Scan a code</button>
+      <p class="hint" style="margin-top:14px">Got files from several devices? Choose them all, then check them together.</p>
       <input id="s-file" class="vis-hide" type="file" accept=".json,application/json" multiple>
       <ul class="s-flist" id="s-flist" hidden></ul>
       <label class="btn" for="s-file" id="s-fpick">Choose files</label>
       <button class="btn pri" type="button" id="s-check" hidden>Check 1 file</button>
-      <p class="hint">On iPhone, save the files from Messages or AirDrop to Files first, then choose them here.</p>
+      <p class="hint">On iPhone, files from AirDrop are in Downloads, at the top of Recents. From Messages, save the file to Files first.</p>
       <div class="field" style="margin-top:16px"><label for="s-paste">Or paste the text</label><textarea id="s-paste" rows="3" placeholder="Starts with SHARKCHASE…" autocomplete="off"></textarea></div>
       <button class="btn" type="button" id="s-merge">Load pasted changes</button>
+      <p class="hint">Leave the box empty to load what you copied.</p>
       <p class="err" id="e-sync" role="alert"></p>
       <div class="notice" id="s-result" role="status" hidden></div>
       <button class="btn pri" type="button" id="s-sendback" hidden></button>
@@ -472,6 +475,44 @@ __GBEAST__
       <div id="rv-body"></div>
     </div>
     <div class="rv-foot"><button class="btn" type="button" id="rv-auto">Use the picks for everything</button><span class="rv-btns"><button class="btn" type="button" id="rv-cancel">Cancel</button><button class="btn pri" type="button" id="rv-save">Save</button></span></div>
+  </dialog>
+  <!-- how to send or get (SYNC-31), a QR code to scan and the scanner (SYNC-30) -->
+  <dialog id="sx" class="sx" aria-labelledby="sx-h">
+    <h3 id="sx-h" class="sh" tabindex="-1">Send your changes</h3>
+    <p class="hint" id="sx-sub"></p>
+    <div class="field s-nmbox" id="sx-nmbox" hidden><label for="sx-nm">Name this device first</label><input id="sx-nm" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer"><p class="hint">So the other device knows who the changes are from.</p></div>
+    <div class="sx-opts" id="sx-send">
+      <button type="button" class="sx-o pri" id="sx-qr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2zM16 16h2v2h-2z"/></svg><span><b>Show a code</b><small>Same room: the other device scans it.</small></span></button>
+      <button type="button" class="sx-o" id="sx-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none"/></svg><span><b>Share a file</b><small>AirDrop, Messages or email.</small></span></button>
+      <button type="button" class="sx-o" id="sx-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v12H9zM5 15V3h10" fill="none"/></svg><span><b>Copy as text</b><small>Paste it in a message.</small></span></button>
+    </div>
+    <div class="sx-opts" id="sx-get" hidden>
+      <button type="button" class="sx-o pri" id="sx-scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16" fill="none"/></svg><span><b>Scan a code</b><small>Same room: on the other device, tap Show a code.</small></span></button>
+      <label class="sx-o" for="sx-in" id="sx-fl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 11v6M9 14l3 3 3-3" fill="none"/></svg><span><b>Open a file</b><small>Sent by AirDrop or Messages.</small></span></label>
+      <input id="sx-in" class="vis-hide" type="file" accept=".json,application/json" multiple>
+      <button type="button" class="sx-o" id="sx-paste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-3M9 12h6M9 16h4" fill="none"/></svg><span><b>Paste text</b><small>Copied from a message.</small></span></button>
+    </div>
+    <p class="err" id="e-sx" role="alert"></p>
+    <button class="btn" type="button" id="sx-x">Cancel</button>
+    <a class="m-smore" id="sx-more" href="#sync">More sync options ›</a>
+  </dialog>
+  <dialog id="qr" class="sx" aria-labelledby="qr-h">
+    <h3 id="qr-h" class="sh" tabindex="-1">Scan this on the other device</h3>
+    <p class="hint">On the other device, open Shark Chase, tap Get changes, then Scan a code.</p>
+    <div class="qr-box"><canvas id="qr-c" role="img" aria-label="QR code with your changes"></canvas></div>
+    <p class="qr-n" id="qr-n" aria-live="polite"></p>
+    <p class="hint" id="qr-what"></p>
+    <button class="linkbtn" type="button" id="qr-all" hidden>Show everything instead</button>
+    <button class="btn pri" type="button" id="qr-done">Done</button>
+  </dialog>
+  <dialog id="qs" class="sx" aria-labelledby="qs-h">
+    <h3 id="qs-h" class="sh" tabindex="-1">Scan the code</h3>
+    <p class="hint">On the other device, tap Send changes, then Show a code.</p>
+    <div class="qs-cam"><video id="qs-v" playsinline muted autoplay></video><span class="qs-aim" aria-hidden="true"></span></div>
+    <div class="qs-bar" id="qs-bar" hidden><span id="qs-fill"></span></div>
+    <p class="qs-st" id="qs-st" aria-live="polite"></p>
+    <p class="err" id="e-qs" role="alert"></p>
+    <button class="btn" type="button" id="qs-x">Cancel</button>
   </dialog>
   <dialog id="mted" aria-labelledby="mted-h">
     <form id="mted-f" method="dialog" novalidate>

@@ -130,7 +130,8 @@ with sync_playwright() as p:
     quiet(6);check('6 days: no strip',pg.is_hidden('#home-sync'))
     quiet(9);check('9 days: Get strip',pg.is_visible('#home-sync') and "Nothing from Mom's phone in 9 days" in pg.text_content('#home-sync') and 'Get' in pg.text_content('#home-sync'),pg.text_content('#home-sync'))
     pg.click('#home-sync');pg.wait_for_timeout(400)
-    check('Get opens the Sync screen',pg.evaluate('location.hash')=='#sync')
+    check('Get asks how: scan, file or paste (SYNC-31)',pg.is_visible('#sx-scan') and pg.is_visible('#sx-paste'))
+    pg.click('#sx-x');pg.wait_for_timeout(200)
     quiet(61);check('61 days: taken as gone, no strip',pg.is_hidden('#home-sync'))
     quiet(1)
     # join from another phone: a changes file from the setup page

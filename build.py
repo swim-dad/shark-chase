@@ -41,6 +41,13 @@ for e in NOTE_LIST:   # an optional picture for a big update (REL-11), inlined l
         e['pic']=f"data:{mimetypes.guess_type(pp)[0]};base64,"+base64.b64encode(open(pp,'rb').read()).decode()
 NOTES=json.dumps(NOTE_LIST,ensure_ascii=False).replace('<','\\u003c')
 
+# the only outside code (SYNC-30, app/vendor/README.md): QR drawing and reading, copied unchanged. Each runs inside a
+# function on first use (nothing parses it until a code is shown or scanned) and is left out of the lint (not our code).
+def vendor(fn,f):
+  return (f"function {fn}(){{if(!{fn}.m){{const module={{exports:{{}}}},exports=module.exports;\n/* eslint-disable */\n"
+          +rd('vendor',f)+f"\n/* eslint-enable */\n{fn}.m=module.exports}}return {fn}.m}}\n")
+VENDOR=vendor('libQR','qrcode.js')+vendor('libJsQR','jsQR.js')
+
 # 3. assemble the page from its pieces
 src=rd('index_src.html')
 src=src.replace('__AVFIELD__','<button type="button" class="su-how" id="onb-open"><b>How does Shark Chase work?</b><span class="su-faces" aria-hidden="true"><img data-face="shark" alt="">›<img data-face="bear" alt="">›<img data-face="orca" alt="">›<img data-face="goat" alt=""></span><span>Set a goal, chase the shark, lock into beast mode, become the GOAT.</span><em>See how it works ›</em></button>')
@@ -58,7 +65,7 @@ def logo_disc(svg):
   i=svg.rindex('</svg>');return svg[:i]+'</g>'+svg[i:]
 LOGO=duri(logo_disc(open(os.path.join(R,'icons','icon.svg'),encoding='utf-8').read()))
 src=src.replace('__MAIN_CSS__',rd('main.css')+rd('chase.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')).replace('__MAIN_HTML__',rd('main.html').replace('__GOATCEL__',rd('avatars','goat_cel.svg')).replace('__LOGO__',LOGO))
-src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('chase_assets.js')+rd('main.js').replace('__TRAINART__',TRAINART)+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js'))
+src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('chase_assets.js')+rd('main.js').replace('__TRAINART__',TRAINART)+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js')+rd('qr.js')+VENDOR)
 page=src.replace('__LAUNCH_BG__',rd('launch','fincomic.svg.html')).replace('__LAUNCH_STAGE__','')
 page=page.replace('</style>',rd('launch','fin2.css')+rd('launch','fin2_keys.css')+rd('launch','blue.css')+'.launch.blue.comic::after{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.28))}</style>',1)
 page=page.replace('<section class="launch" id="launch"','<section class="launch fin blue comic" id="launch"',1)
@@ -87,5 +94,5 @@ h=hashlib.sha1(page.encode())
 for f in sorted(os.listdir(os.path.join(D,'icons'))):h.update(open(os.path.join(D,'icons',f),'rb').read())
 ver='sc-'+h.hexdigest()[:10]   # the service worker version: changes whenever the page or icons change
 with open(os.path.join(D,'sw.js'),'w',encoding='utf-8') as f:f.write(rd('sw_src.js').replace('__VERSION__',ver).replace('__APPVER__',str(NOTE_LIST[0]['v'])))
-for a,b in (('manifest.webmanifest','manifest.webmanifest'),('LICENSE','LICENSE'),('site_README.md','README.md'),(os.path.join('fonts','OFL.txt'),'FONTS-OFL.txt')):shutil.copy(os.path.join(A,a),os.path.join(D,b))
+for a,b in (('manifest.webmanifest','manifest.webmanifest'),('LICENSE','LICENSE'),('site_README.md','README.md'),(os.path.join('fonts','OFL.txt'),'FONTS-OFL.txt'),(os.path.join('vendor','LICENSE-jsQR.txt'),'LICENSE-jsQR.txt'),(os.path.join('vendor','LICENSE-qrcode-generator.txt'),'LICENSE-qrcode-generator.txt')):shutil.copy(os.path.join(A,a),os.path.join(D,b))
 print('built dist/',ver,f'{len(page)//1024} KB')

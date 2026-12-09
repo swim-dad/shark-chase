@@ -10,11 +10,17 @@ function gotMap(){const g={};Object.entries(DEV.peers).forEach(([id,p])=>{if(p.g
 function allDocs(){const d={...othersGet()};if(S)d[S.sid]=S;return d}
 
 // ----- writing a file (SYNC-07): the swimmers picked, their meets, and what this phone has received -----
+// SYNC-29: a code (QR or text) can carry only what changed since the devices it's for confirmed they had everything
+// (opt.since = {sw:{sid:time}, m:time}, from codeBase() in sync.js). Files always carry everything.
 function payload(opt={}){const docs=allDocs(),ids=(opt.sids||(opt.backup?[S.sid,...roster().map(x=>x.sid).filter(x=>x!==S.sid)]:[S.sid])).filter(id=>docs[id]);   // a backup lists the open swimmer first
-  const sw=ids.map(id=>{const d=docs[id],o={sid:id,profile:d.profile,rows:d.rows||[],goals:d.goals||[],dismissed:d.dismissed||[],tomb:d.tomb||{},pdel:d.pdel||{}};
+  const B=opt.backup?null:opt.since,newer=(a,b)=>b?a.filter(x=>chAt(x.id,x.u)>b):a,newerT=(t,b)=>b?Object.fromEntries(Object.entries(t).filter(([id,v])=>chAt(id,+v)>b)):t;
+  const sw=ids.map(id=>{const d=docs[id],b=B&&B.sw[id]||0,o={sid:id,profile:d.profile,rows:newer(d.rows||[],b),goals:newer(d.goals||[],b),dismissed:d.dismissed||[],tomb:newerT(d.tomb||{},b),pdel:newerT(d.pdel||{},b)};
+    if(b&&!(chAt('prof:'+id,(d.profile||{}).u)>b)){const p=d.profile||{};o.profile={name:p.name,birth:p.birth,sex:p.sex,u:0};o.pskip=1}   // details unchanged: just enough to find the swimmer
     if(opt.backup&&id!==S.sid&&d.goatsSeen)o.goatsSeen=d.goatsSeen;return o});
-  const meets=(S.schedule||[]).filter(m=>opt.backup||!m.who||m.who.some(x=>ids.includes(x))).map(m=>m.who&&!opt.backup?{...m,who:m.who.filter(x=>ids.includes(x))}:m);
-  const f={kind:opt.backup?'backup':'sharkchase',v:FORMAT,ver:VER,from:{id:DEV.id,name:DEV.name||'the other device'},sent:Date.now(),got:gotMap(),swimmers:sw,schedule:meets,mtomb:S.tomb||{},mpdel:S.pdel||{}};
+  const mb=B?B.m:0,meets=newer((S.schedule||[]).filter(m=>opt.backup||!m.who||m.who.some(x=>ids.includes(x))),mb).map(m=>m.who&&!opt.backup?{...m,who:m.who.filter(x=>ids.includes(x))}:m);
+  const f={kind:opt.backup?'backup':'sharkchase',v:FORMAT,ver:VER,from:{id:DEV.id,name:DEV.name||'the other device'},sent:Date.now(),got:gotMap(),swimmers:sw,schedule:meets,mtomb:newerT(S.tomb||{},mb),mpdel:newerT(S.pdel||{},mb)};
+  if(B&&B.m)f.base=B.m;
+  if(!opt.backup){const L=DEV.sends=DEV.sends||{};L[f.sent]=ids;Object.keys(L).sort((a,b)=>b-a).slice(30).forEach(k=>delete L[k]);saveDev()}   // SYNC-29: which swimmers each file had
   if(opt.backup){f.team=teamGet();const g=goatsRaw();if(g)f.goats=g}
   return f}
 
@@ -23,14 +29,14 @@ function normFile(o,name){if(Array.isArray(o))o={rows:o};
   if(!o||typeof o!=='object')throw new Error('bad');
   if(Number(o.v)>FORMAT)throw new Error('newer');   // REL-18
   const arr=a=>Array.isArray(a)?a.filter(x=>x&&typeof x==='object'):[],obj=a=>a&&typeof a==='object'&&!Array.isArray(a)?a:{};
-  const one=s=>({sid:typeof s.sid==='string'?s.sid:'',profile:s.profile&&s.profile.name?s.profile:null,rows:arr(s.rows),goals:arr(s.goals),dismissed:Array.isArray(s.dismissed)?s.dismissed:[],tomb:obj(s.tomb),pdel:obj(s.pdel),goatsSeen:typeof s.goatsSeen==='string'?s.goatsSeen:null});
+  const one=s=>({sid:typeof s.sid==='string'?s.sid:'',profile:s.profile&&s.profile.name?s.profile:null,rows:arr(s.rows),goals:arr(s.goals),dismissed:Array.isArray(s.dismissed)?s.dismissed:[],tomb:obj(s.tomb),pdel:obj(s.pdel),goatsSeen:typeof s.goatsSeen==='string'?s.goatsSeen:null,pskip:!!s.pskip});
   let sw;
   if(Array.isArray(o.swimmers))sw=o.swimmers.filter(s=>s&&typeof s==='object').map(one);
   else{if(!['rows','goals','schedule'].some(c=>Array.isArray(o[c])))throw new Error('bad');
     sw=[one(o)];if(o.others&&typeof o.others==='object')Object.entries(o.others).forEach(([id,d])=>{if(d&&typeof d==='object')sw.push(one({...d,sid:d.sid||id}))})}
   const from=obj(o.from);
   return{name:name||'',dev:typeof from.id==='string'?from.id:'',who:typeof from.name==='string'?from.name:'',sent:+o.sent||0,ver:o.ver||0,v:+o.v||1,got:o.got&&typeof o.got==='object'?o.got:null,
-    swimmers:sw,schedule:arr(o.schedule),mtomb:o.mtomb?obj(o.mtomb):(sw[0]||{}).tomb||{},mpdel:obj(o.mpdel),backup:o.kind==='backup'||!!o.others,team:obj(o.team),goats:typeof o.goats==='string'?o.goats:null}}
+    swimmers:sw,schedule:arr(o.schedule),mtomb:o.mtomb?obj(o.mtomb):(sw[0]||{}).tomb||{},mpdel:obj(o.mpdel),backup:o.kind==='backup'||!!o.others,team:obj(o.team),goats:typeof o.goats==='string'?o.goats:null,base:+o.base||0}}
 
 // ----- has source b already seen source a's change made at stamp t? ('you' = this phone, else a file) -----
 const ackOf=f=>f.dev===DEV.id?f.sent:f.got&&f.got[DEV.id]!=null?+f.got[DEV.id]:(peerOf(f.dev).mergedAt||0);
@@ -77,8 +83,10 @@ const KIND={rows:['swim','swims'],goals:['goal','goals'],schedule:['meet','meets
 
 // ----- the plan -----
 function buildPlan(files){
-  const byDev=new Map(),loose=[];files.forEach(f=>{if(!f.dev){loose.push(f);return}const o=byDev.get(f.dev);if(!o||f.sent>=o.sent)byDev.set(f.dev,f)});   // newest file per phone
-  files=[...loose,...byDev.values()].sort((a,b)=>a.sent-b.sent);
+  // newest file per phone; if that's a code with only the newest changes (SYNC-29), that phone's newest full file too
+  const byDev=new Map(),full=new Map(),loose=[];files.forEach(f=>{if(!f.dev){loose.push(f);return}const o=byDev.get(f.dev);if(!o||f.sent>=o.sent)byDev.set(f.dev,f);
+    if(!f.base){const q=full.get(f.dev);if(!q||f.sent>=q.sent)full.set(f.dev,f)}});
+  files=[...loose,...byDev.values(),...[...full].filter(([d,f])=>byDev.get(d)!==f&&byDev.get(d).base).map(([,f])=>f)].sort((a,b)=>a.sent-b.sent);
   files.forEach((f,i)=>{f.i=i;f.label=f.dev===DEV.id?'this device (backup)':f.who||(files.length>1?`file ${i+1}`:'the file');f.tag=f.dev===DEV.id?'Backup':f.who?shortName(f.who):files.length>1?`File ${i+1}`:'The file'});
   const P={files,calls:[],clean:[],skipped:[],away:[],renames:[],notes:[],scopes:{},bad:0,dup:0,newer:0},docs=allDocs(),sidMap={};
   files.forEach(f=>{if(isNewer(f.ver))P.newer=f.ver;
@@ -93,7 +101,9 @@ function buildPlan(files){
     const srcs=files.map(f=>({f,tomb:f.mtomb,pdel:f.mpdel,items:f.schedule.map(m=>{if(!m.who)return m;const w=m.who.map(x=>sidMap[x]||(docs[x]?x:null)).filter(Boolean);return w.length?{...m,who:w}:null}).filter(Boolean)}));
     planColl(P,tm,'schedule',S.schedule||[],S.tomb||{},srcs);if(tm.ops.length)P.scopes.team=tm}
   P.calls.forEach((c,i)=>{c.i=i;c.def=defPick(c);c.pick=c.def});
+  P.gap=files.filter(f=>gapOf(f,files));   // SYNC-29: a code with only the newest changes, from a device this one missed earlier changes from
   return P}
+const gapOf=(f,batch)=>!!f.base&&!!f.dev&&f.dev!==DEV.id&&(peerOf(f.dev).got||0)<f.base&&!(batch||[]).some(g=>g.dev===f.dev&&!g.base&&g.sent>=f.base);
 // which swimmer on this phone a file's swimmer is (SYNC-07/08, TEAM-12, TEAM-14)
 function matchSw(fs,f,P){const r=roster(),p=fs.profile;if(!p)return S.sid;   // an old race list: into the open swimmer
   let hit=fs.sid&&r.find(x=>x.sid===fs.sid);
@@ -158,7 +168,7 @@ function planGoals(P,sc){const news=sc.ops.filter(o=>o.coll==='goals'&&o.isNew);
     addCall(P,{sid:sc.sid,kind:'goal',coll:'goals',what:`${g.event} goal`,why:'Set on two devices',
       versions:all.map(a=>({label:goalTxt(a.x),phones:a.phones,t:a.x.u||a.x.c||0,ops:[{coll:'goals',id:a.x.id,obj:a.x,all:1},...all.filter(b=>b!==a).map(b=>({coll:'goals',id:b.x.id,del:1}))]}))})})}
 // swimmer details: whole profile, newest wins; changes that move the cuts, or changes on two phones, go to review
-function planProfile(P,sc){const lp=sc.doc.profile,vs=[{src:'you',x:lp}];sc.srcs.forEach(s=>{if(s.sw.profile)vs.push({src:s.f,x:s.sw.profile})});
+function planProfile(P,sc){const lp=sc.doc.profile,vs=[{src:'you',x:lp}];sc.srcs.forEach(s=>{if(s.sw.profile&&!s.sw.pskip)vs.push({src:s.f,x:s.sw.profile})});
   const distinct=new Map();vs.forEach(v=>{const k=JSON.stringify(body(v.x));const d=distinct.get(k)||{x:v.x,phones:[],t:0};d.phones.push(v.src);d.t=Math.max(d.t,v.x.u||0);distinct.set(k,d)});
   if(distinct.size<2)return;
   let conc=false;for(let a=0;a<vs.length;a++)for(let b=a+1;b<vs.length;b++){const A=vs[a],B=vs[b];if(jeq(body(A.x),body(B.x)))continue;if(!seenBy(A.src,A.x.u||0,B.src)&&!seenBy(B.src,B.x.u||0,A.src))conc=true}
@@ -180,13 +190,14 @@ function undoLoad(){let s;try{s=JSON.parse(localStorage.getItem(UKEY)||'null')}c
 function hasUndo(){try{return!!localStorage.getItem('sharkchase.undo')}catch(x){return false}}
 function applyPlan(P){const now=Date.now(),me=DEV.name||'Another device',touched=Object.values(P.scopes).some(s=>s.ops.length)||P.calls.length;
   if(touched)undoSnap();
-  P.renames.forEach(([a,b])=>{renameSid(a,b);if(P.scopes[a]){P.scopes[b]={...P.scopes[a],sid:b};delete P.scopes[a];P.calls.forEach(c=>{if(c.sid===a)c.sid=b})}});
+  P.renames.forEach(([a,b])=>{renameSid(a,b);ARR['prof:'+b]=now;if(P.scopes[a]){P.scopes[b]={...P.scopes[a],sid:b};delete P.scopes[a];P.calls.forEach(c=>{if(c.sid===a)c.sid=b})}});
   const o=othersGet(),cnt={};let oth=false;
   Object.values(P.scopes).forEach(sc=>{const team=sc.sid==='team',d=team||sc.sid===S.sid?S:o[sc.sid];if(!d)return;
     const C={rows:new Map((d.rows||[]).map(x=>[x.id,x])),goals:new Map((d.goals||[]).map(x=>[x.id,x])),schedule:new Map((S.schedule||[]).map(x=>[x.id,x]))};
     d.tomb=d.tomb||{};const pdel=team?(S.pdel=S.pdel||{}):(d.pdel=d.pdel||{}),tomb=team?(S.tomb=S.tomb||{}):d.tomb,c=cnt[sc.sid]=cnt[sc.sid]||{};
     const bump=(coll,how)=>{const k=coll+'.'+how;c[k]=(c[k]||0)+1};
-    const run=(op,call)=>{if(op.prof){d.profile=call?{...op.prof,u:now}:op.prof;bump('profile','upd');return}
+    const run=(op,call)=>{if(op.prof){d.profile=call?{...op.prof,u:now}:op.prof;ARR['prof:'+sc.sid]=now;bump('profile','upd');return}
+      ARR[op.id]=now;   // SYNC-29: when it got here, by this device's clock
       const m=C[op.coll],had=m.has(op.id);
       if(op.del){if(call||op.pd){tomb[op.id]=call?now:op.del;pdel[op.id]=call?now:op.del}if(had){m.delete(op.id);bump(op.coll,'del')}return}
       let x=op.obj;if(call){const was={};(op.keys||[]).forEach(k=>{was[k]=call.versions.filter(v=>v.vals&&!jeq(v.vals[k],x[k])).map(v=>v.vals[k])});Object.assign(was,op.was||{});
@@ -195,21 +206,22 @@ function applyPlan(P){const now=Date.now(),me=DEV.name||'Another device',touched
       m.set(op.id,x);bump(op.coll,had?'upd':'add')};
     sc.ops.forEach(op=>run(op));
     P.calls.filter(cl=>cl.sid===sc.sid).forEach(cl=>cl.versions[cl.pick].ops.forEach(op=>run(op,cl)));
-    sc.srcs.forEach(s=>{Object.entries(s.sw.tomb||{}).forEach(([id,t])=>{if(!(tomb[id]>=t)&&!C.rows.has(id)&&!C.goals.has(id))tomb[id]=t});
-      Object.entries(s.sw.pdel||{}).forEach(([id,t])=>{if(!(pdel[id]>=t)&&!C.rows.has(id)&&!C.goals.has(id))pdel[id]=t});
+    sc.srcs.forEach(s=>{Object.entries(s.sw.tomb||{}).forEach(([id,t])=>{if(!(tomb[id]>=t)&&!C.rows.has(id)&&!C.goals.has(id)){tomb[id]=t;ARR[id]=now}});
+      Object.entries(s.sw.pdel||{}).forEach(([id,t])=>{if(!(pdel[id]>=t)&&!C.rows.has(id)&&!C.goals.has(id)){pdel[id]=t;ARR[id]=now}});
       d.dismissed=[...new Set([...(d.dismissed||[]),...(s.sw.dismissed||[])])]});
     if(team){S.schedule=[...C.schedule.values()];return}
     d.rows=[...C.rows.values()];
     const byEv=new Map();[...C.goals.values()].forEach(g=>{const p=byEv.get(g.event);if(!p||(g.u||0)>(p.u||0))byEv.set(g.event,g)});   // one goal per event, still
     [...C.goals.values()].forEach(g=>{if(byEv.get(g.event)!==g)tomb[g.id]=now});d.goals=[...byEv.values()];
     if(d!==S){o[sc.sid]=d;oth=true}});
-  P.files.forEach(f=>Object.entries(f.mtomb||{}).forEach(([id,t])=>{S.tomb=S.tomb||{};if(!(S.tomb[id]>=t)&&![...(S.rows||[]),...(S.goals||[]),...(S.schedule||[])].some(x=>x.id===id))S.tomb[id]=t}));
+  P.files.forEach(f=>Object.entries(f.mtomb||{}).forEach(([id,t])=>{S.tomb=S.tomb||{};if(!(S.tomb[id]>=t)&&![...(S.rows||[]),...(S.goals||[]),...(S.schedule||[])].some(x=>x.id===id)){S.tomb[id]=t;ARR[id]=now}}));
   if(oth)othersSave(o);
   // what each phone has, for "who's behind" (SYNC-15)
+  // SYNC-29: a code with a gap keeps got back, so the next code from that device fills it in
   P.files.forEach(f=>{if(!f.dev||f.dev===DEV.id)return;const p=DEV.peers[f.dev]||{};
-    DEV.peers[f.dev]={...p,name:f.who||p.name||'Another device',got:Math.max(p.got||0,f.sent||now),mergedAt:now,ver:f.ver||0,ack:Math.max(p.ack||0,f.got&&f.got[DEV.id]?+f.got[DEV.id]:0),
+    DEV.peers[f.dev]={...p,name:f.who||p.name||'Another device',got:gapOf(f,P.files)?p.got||0:Math.max(p.got||0,f.sent||now),mergedAt:now,ver:f.ver||0,ack:Math.max(p.ack||0,f.got&&f.got[DEV.id]?+f.got[DEV.id]:0),
       sids:f.swimmers.map(s=>s.sid).filter(Boolean)}});
-  saveDev();persist();
+  saveDev();saveArr();persist();
   return cnt}
 function planSummary(P,cnt){const r=roster(),nm=sid=>sid==='team'?'Team meets':(r.find(x=>x.sid===sid)||{p:{name:'?'}}).p.name,many=r.length>1||Object.keys(cnt).length>1,out=[];
   Object.entries(cnt).forEach(([sid,c])=>{const bits=[];['rows','goals','schedule'].forEach(k=>{const [one,more]=KIND[k],n=(x,w)=>x?`${x} ${w}`:'';
@@ -222,6 +234,7 @@ function planSummary(P,cnt){const r=roster(),nm=sid=>sid==='team'?'Team meets':(
   if(P.notes.length)s+=' '+P.notes.slice(0,3).join(' ')+(P.notes.length>3?` And ${P.notes.length-3} more.`:'');
   P.away.forEach(n=>{s+=P.files.length===1&&P.files[0].swimmers.length===1?` This file is for ${n}, who isn't on this device, so nothing was loaded. To add ${n}, open Swimmers, tap Add a swimmer, then From a file.`:` This file also has ${n}, who isn't on this device. Skipped.`});   // SYNC-08
   P.skipped.forEach(t=>s+=' '+t);
+  P.gap.forEach(f=>{const w=f.who||'the other device';s+=` Some earlier changes from ${w} aren’t in this code. On ${w}, show the code again and tap Show everything.`});   // SYNC-29
   if(P.newer)s+=` ${P.files.find(f=>f.ver===P.newer)?.label||'The other device'} has a newer Shark Chase (Version ${P.newer}). Open the app online to update.`;   // REL-18
   return s.trim()}
 
@@ -281,7 +294,7 @@ function renderFiles(){const L=PENDING_FILES,box=$('s-flist');if(!box)return;
   box.hidden=!L.length;$('s-check').hidden=!L.length;$('s-check').textContent=`Check ${L.length} file${L.length===1?'':'s'}`;$('s-fpick').textContent=L.length?'+ Add another file':'Choose files'}
 $('s-flist').addEventListener('click',e=>{const b=e.target.closest('.s-fx');if(!b)return;PENDING_FILES.splice(+b.dataset.i,1);renderFiles()});
 $('s-check').addEventListener('click',()=>{$('e-sync').textContent='';if(PENDING_FILES.length)runCheck(PENDING_FILES.map(x=>x.f))});
-$('s-sendback').addEventListener('click',()=>{const ids=($('s-sendback').dataset.peers||'').split(',').filter(Boolean);document.querySelectorAll('#s-phones input').forEach(i=>i.checked=ids.includes(i.value));swFromDevices(true);$('s-send').click()});
+$('s-sendback').addEventListener('click',()=>{const ids=($('s-sendback').dataset.peers||'').split(',').filter(Boolean);document.querySelectorAll('#s-phones input').forEach(i=>i.checked=ids.includes(i.value));swFromDevices(true);sxOpen('send')});
 $('s-undo').addEventListener('click',undoLoad);
 
 // ----- who's behind (SYNC-15) -----
