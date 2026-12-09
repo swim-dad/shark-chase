@@ -97,6 +97,14 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 |---|---|---|---|---|
 | GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
 | GOAL-L02 | Add a time from the goal | idea | From CJ's list ("Add time at goal"). An Add a time button on the goal (event page's goal panel, maybe the catch cards) so a swim goes in where you're looking at the goal, with the event already filled in. | 2026-12-08 |
+| GOAL-L03 | Plan a goal meet by meet, visually | idea | From CJ: "going to Sectionals by Feb, what's realistic at each meet before then?" Steps per meet on the way to the shark. | 2026-12-09 |
+
+#### GOAL-L03 · Meet-by-meet plan to a goal
+- **CJ's idea:** help the swimmer see how to get to a cut by a date: with a goal of Sectionals by a date, what's a realistic time at each meet leading up to it.
+- **What's there today to build on:** the goal date can be one of the next meets (GOAL-10); "How hard?" shows the drop needed; the dream mapper maps a dream over seasons (GOAL-17); meets have dates and who's swimming (MEETS-07); the walkthrough already tells this story with Maya's five meets (ONB-19), which is close to what the plan would look like.
+- **Shape to explore:** a staircase from the current best to the shark, one step per meet before the goal date ("Winter Classic 58.9 · Holiday Invite 58.4 · Champs 57.8"), shown on the event page chart or the chase lane, re-spread after each meet from the new best.
+- **Rules to keep:** one shark per event (GOAL-07), so steps are markers like the dream, never second sharks; no beast mode or GOAT for a step. Grown-up view needs a plain version (VIEW).
+- **To settle when picked up:** even steps vs. bigger drops at rested or championship meets; what happens when a meet beats or misses its step; whether steps are saved (and synced) or worked out each time; whether it's per event or one plan across events for a season (GOAL-18).
 
 ## SYNC · Sync
 
@@ -144,6 +152,12 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 | ID | Idea | Status | Why / bring back when | Since |
 |---|---|---|---|---|
 | VIEW-L01 | A "plain stats" setting | ruled out | Grown-up view does it (VIEW-20). | 2026-12-06 |
+| VIEW-L02 | A much simpler app: a handful of game features, and maybe one view instead of two | idea | From CJ. Big rework: needs a think-tank session and mockups first. | 2026-12-09 |
+
+#### VIEW-L02 · A pared-down app
+- **CJ's idea:** make a much more pared-down version of the whole app, and ask whether both a swimmer and a grown-up view are needed. Maybe keep it very simple with a handful of features that gamify it: keep the intro and How it works, strip much of the rest of the swimmer view.
+- **What it would change:** two views per phone is a core decision (VIEW-01, VIEW-02: the game for kids, plain numbers for parents, same data); five tabs (NAV-07); the swimmer view's extras (Home hero, Strengths and scouting report, dream mapper, beast pages, What's new). A "plain stats" setting was ruled out before because grown-up view does that job (VIEW-L01).
+- **Questions for the session:** which handful of game features stay (chase lane, powering up and beast mode, GOAT celebration, the walkthrough)? Is the simple app one view for everyone, or a simple swimmer view plus grown-up view for setup, meets and sync? What do families actually use (ask the testers)? What gets removed vs. hidden behind "More"?
 
 ## TEAM · Several swimmers
 
