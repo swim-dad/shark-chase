@@ -21,6 +21,12 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 84 · 2026-12-10 · normal
+- App: Grown-up view is now Plain view: one list of goals with how close each one is, and three tabs: Goals, Add time and Meets.
+- App: Open an event and tap Chart to see every swim on a graph, with the beast mode zone marked.
+- App: Adding a time from an event's page fills in the event, and today's meet if there is one.
+- Plain view (VIEW-L02 build 1 of 4): new header with the pixel title, Sync button and gamepad; goals list with chips and meters; Settings › Event order; List | Chart on the event page. Swimmer view unchanged.
+
 ## 83 · 2026-12-10 · silent
 - Decisions: a pared-down app with a Plain / Arcade switch (VIEW-L02, option E), all to build; parked pieces in BACKLOG.md.
 
