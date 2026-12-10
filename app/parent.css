@@ -73,12 +73,6 @@ body[data-view=parent] #v-event #e-chart:not([hidden]){display:block!important} 
 .mv-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .mv-joke{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;line-height:1.35;color:var(--ink)}
 .mv-joke .heat-ic svg{width:34px;height:34px}
-/* VIEW-04: who uses this phone (setup and joining) */
-.field>label.who,.who{display:flex;font-weight:400;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:0 0 8px;cursor:pointer}
-.who input{margin:2px 0 0;flex:none;width:20px;height:20px;min-height:0;padding:0;accent-color:var(--blue,#0a4f8f)}
-.who span{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mute)}
-.who b{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--ink)}
-.who:has(input:checked){border-color:var(--blue,#0a4f8f);background:light-dark(#eef4fb,#13263b)}
 /* VIEW-48: plain results */
 .res.plain .res-burst{display:none}
 /* VIEW-16: the pick sheet keeps the beast % only */
@@ -99,7 +93,7 @@ body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data
   #v-team.cmp .tm-cmp{margin-top:6px}}
 #tm-tab{overflow-x:auto;margin:0 -4px}
 @media(max-width:420px){.tc-tab{font-size:13px}.tc-tab .tav{display:none}.tc-tab th,.tc-tab td{padding:8px 3px}}
-/* SETUP-09: grown-up setup, a card per swimmer */
+/* SETUP-12: setup with several swimmers, a card per swimmer */
 #setup.gu .su-swc{background:var(--card);border-radius:14px;padding:12px 14px 2px;margin:0 0 12px}
 .su-swh{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;margin:0 0 6px}
 .su-swh b{font-size:15px}

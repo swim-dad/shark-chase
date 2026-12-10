@@ -11,7 +11,7 @@ box=lambda pg,s:pg.locator(s).bounding_box()
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':1440,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300);pg.click('#f-sample');pg.wait_for_timeout(1200)
+    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500);pg.click('#f-sample');pg.wait_for_timeout(1200)
     ab,tb,sb=box(pg,'.appbar'),box(pg,'.tabbar'),box(pg,'#samplebar')
     check('top bar across the top',ab['x']==0 and ab['y']==0 and ab['width']==1440 and ab['height']==64,ab)
     tabs=[box(pg,f'.tabbar a[href="#{h}"]') for h in ('home','meets')]

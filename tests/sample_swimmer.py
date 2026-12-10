@@ -10,7 +10,7 @@ ST="JSON.parse(localStorage.getItem('sharkchase.v1')||'null')"
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
+    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
     check('setup shows the sample box',pg.is_visible('#sample-box'))
     pg.locator('#setup').screenshot(path=OUT+'/sample_setup.png')
 
@@ -72,9 +72,9 @@ with sync_playwright() as p:
     pg.screenshot(path=OUT+'/sample_erased.png')
 
     # set up a real swimmer: no bar, no sample box behind Edit setup
-    pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');pg.wait_for_timeout(400)
+    pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');htp_done(pg);pg.wait_for_timeout(400)
     s=pg.evaluate(ST);check('real swimmer saved without the sample flag',s and s['profile']['name']=='Sam' and not s.get('sample'),s and s.get('sample'))
-    pg.click('#r-add');pg.wait_for_timeout(300);check('no yellow bar for a real swimmer',pg.is_hidden('#samplebar'))
+    pg.goto(URL+'#add');pg.wait_for_timeout(300);check('no yellow bar for a real swimmer',pg.is_hidden('#samplebar'))
     pg.goto(URL+'#team');pg.wait_for_timeout(300);pg.click('#m-edit');pg.wait_for_timeout(300)
     check('no sample box when a swimmer exists',pg.is_hidden('#sample-box'))
     b.close()

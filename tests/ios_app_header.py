@@ -13,7 +13,7 @@ with sync_playwright() as p:
         ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2)
         if mode=='app':ctx.add_init_script("Object.defineProperty(navigator,'standalone',{get:()=>true})")
         pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
-        pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
+        pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
         res[mode,'setup']=top(pg,'.setbar h1');pg.screenshot(path=f'{OUT}/ios_{mode}_setup.png',clip={'x':0,'y':0,'width':390,'height':260})
         pg.click('#f-sample');pg.wait_for_timeout(3500)
         res[mode,'home']=top(pg,'.ab-name')

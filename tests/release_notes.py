@@ -36,7 +36,7 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
 
     # REL-16: a new phone starts caught up, so the sample swimmer shows no What's new
-    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
+    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
     pg.click('#f-sample');pg.wait_for_timeout(900)
     check('new phone: caught up, no notice',pg.locator(NT).count()==0 and news(pg)['seen']==TOP,news(pg))
     # REL-03: version at the bottom of More, the list, the Sync screen

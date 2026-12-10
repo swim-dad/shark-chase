@@ -140,6 +140,19 @@ details{margin:0 0 20px;border-top:1px solid var(--line);padding-top:14px}summar
 .backlight{animation:pulse 4s ease-in-out infinite alternate}@keyframes pulse{from{opacity:.75}to{opacity:1}}
 .bmy{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
 /* setup: solid header, form card + side column on computers */
+/* SETUP-11: Pick a view, two cards with a tiny preview of each look; Arcade starts picked */
+.vp-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vp{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card,#fff);margin:0}
+.vp input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.vp:has(input:checked){border-color:#e0b000;box-shadow:0 0 0 3px #fcd840}
+.vp:has(input:focus-visible){outline:3px solid var(--blue,#0a4f8f);outline-offset:3px}
+.vp-pic{height:68px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px}
+.vp-arc .vp-pic{background:#000}.vp-arc .vp-pic i{font:normal 9px/1 "Press Start 2P",monospace;color:#fcd840;text-shadow:2px 2px 0 #d82800}
+.vp-arc .vp-pic s{width:70%;height:12px;background:#0058f8;border-top:2px solid #fff;border-bottom:2px solid #fff}
+.vp-pl .vp-pic{background:#fff;border-bottom:1px solid var(--line)}.vp-pl .vp-pic i{font:normal 700 13px/1 Barlow,sans-serif;color:#000}
+.vp-pl .vp-pic s{width:62%;height:10px;background:repeating-linear-gradient(90deg,#fcd840 0 9%,transparent 9% 10%);box-shadow:inset 0 0 0 1px #e6e6e6}
+.vp-t{padding:10px 12px 12px;font-size:14px;line-height:1.35;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+.vp-t b{font-size:16px;color:var(--ink)}.vp:has(input:checked) .vp-t b::after{content:" ✓";color:#b08a00}
 .setbar{background:#0a4f8f;color:#fff;padding:calc(env(safe-area-inset-top) + 18px) max(5vw,18px) 16px}
 html.ios-app .setbar{padding-top:calc(env(safe-area-inset-top) + 36px)} /* clear of the iOS 26 top blur, see main.css */
 .setbar-in{max-width:1120px;margin:0 auto}
@@ -178,12 +191,15 @@ __MAIN_CSS__
 </head>
 <body>
 __AVPAGE__
-<section class="launch" id="launch" hidden aria-labelledby="l-h">
-__LAUNCH_BG__
-<div class="ltitle"><h1 id="l-h">Shark <span class="c2">Chase</span></h1><p>Track your swims, set goals, and chase down your next cut.</p></div>
-__LAUNCH_STAGE__
-<div class="lcta"><button class="pill" id="l-go" type="button">Get started<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<small>Free. No account. Everything stays on this device.</small></div>
+<section class="alaunch" id="launch" hidden aria-labelledby="l-h">
+<!-- LAUNCH-05: the arcade launch (first open); LAUNCH-06 reuses it as the title screen on later opens (.title) -->
+<p class="ll-1up"><span>1UP <b id="l-who">NEW PLAYER</b></span><span>GOATS ×<b id="l-goats">0</b></span></p>
+<h1 id="l-h"><span>SHARK</span> <span>CHASE</span></h1>
+<p class="ll-tag">SET YOUR GOAL. CATCH THE SHARK.</p>
+<div class="ll-lane" id="l-lane" aria-hidden="true"></div>
+<button class="ll-start" id="l-go" type="button">PRESS START</button>
+<p class="ll-foot">FREE · NO ACCOUNT · STAYS ON THIS PHONE</p>
+<p class="ll-links"><button type="button" id="l-join">Already use it on another phone?</button><span>Prefer it plain? Pick that next.</span></p>
 </section>
 <div id="app">
 <header class="setbar" aria-label="Shark Chase">
@@ -196,7 +212,6 @@ __LAUNCH_STAGE__
     <p class="lead">A few details so the app compares times against the right standards. You can change these later.</p>
     <p class="note-ok" id="s-erased" role="status" hidden>The sample swimmer is erased. Set up your swimmer below, or restore a backup file.</p></div>
     <aside class="su-side">
-    __AVFIELD__
     <div class="samplebox" id="sample-box" hidden>
       <p><b>Just looking?</b> Try Shark Chase with Nitro, a made-up 13-year-old swimmer with a season and a half of races, goals and upcoming meets.</p>
       <button class="btn" type="button" id="f-sample">Explore with a sample swimmer</button>
@@ -205,10 +220,10 @@ __LAUNCH_STAGE__
     <div class="su-have"><p class="su-h">Already use Shark Chase?</p>
     <details class="joinbox" id="join-box"><summary><b>Joining from another device?</b> Load their file instead of setting up.</summary>
       <p class="hint">On the device that already has Shark Chase, tap <b>Sync</b> at the top and tap <b>Send my changes</b>. Send the file to this device by Messages or AirDrop, save it to Files, then load it here.</p>
-      <div class="field whofield" role="radiogroup" aria-labelledby="l-jwho"><span class="legend" id="l-jwho">Who uses this device?</span>
-      <label class="who"><input type="radio" name="jwho" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
-      <label class="who"><input type="radio" name="jwho" value="parent"><span><b><i class="heat-ic"></i>Plain</b>The same app, clean and simple: goals, meets and results, without the game.</span></label>
-      <p class="hint">You can do everything in either view and switch anytime at the top of the app.</p>
+      <div class="field vpick" role="radiogroup" aria-labelledby="l-jwho"><span class="legend" id="l-jwho">Pick a view for this device</span>
+      <div class="vp-cards"><label class="vp vp-arc"><input type="radio" name="jwho" value="swimmer" checked><span class="vp-pic" aria-hidden="true"><i>SHARK CHASE</i><s></s></span><span class="vp-t"><b>Arcade</b>Does everything Plain does, but way more fun.</span></label>
+      <label class="vp vp-pl"><input type="radio" name="jwho" value="parent"><span class="vp-pic" aria-hidden="true"><i>Goals</i><s></s></span><span class="vp-t"><b>Plain</b>Times, goals and how close. Clean and simple.</span></label></div>
+      <p class="hint">Switch anytime with the gamepad at the top of the app.</p>
       <p class="err" id="e-jwho"></p></div>
       <div class="field su-devf"><label for="f-jdev">Name for this device</label><input id="f-jdev" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer">
       <p class="hint">The other devices see it when you sync.</p></div>
@@ -227,15 +242,7 @@ __LAUNCH_STAGE__
       <details class="aboutmore"><summary>Read more</summary><div class="about-note"></div></details></div></div>
     </aside>
     <div class="su-main">
-    <p class="su-sec">1 · This device</p>
-    <div class="field whofield" role="radiogroup" aria-labelledby="l-who"><span class="legend" id="l-who">Who uses this device?</span>
-      <label class="who"><input type="radio" name="who" value="swimmer"><span><b>Swimmer</b>The full Shark Chase: chase the shark, beast mode, GOATs.</span></label>
-      <label class="who"><input type="radio" name="who" value="parent"><span><b><i class="heat-ic"></i>Plain</b>The same app, clean and simple: goals, meets and results, without the game.</span></label>
-      <p class="hint">You can do everything in either view and switch anytime at the top of the app.</p>
-      <p class="err" id="e-who"></p></div>
-    <div class="field su-devf"><label for="f-dev">Name for this device</label><input id="f-dev" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer">
-      <p class="hint">Other devices see it when you sync, like "3 changes from Mom's phone".</p></div>
-    <p class="su-sec" id="su-sec2">2 · The swimmer</p>
+    <p class="su-sec" id="su-sec2">1 · The swimmer</p>
     <p class="hint su-whohint" id="su-whohint" hidden>Add your swimmer. Have more than one, or coach a team? Add everyone now, or later from Swimmers. You'll switch between them with a tap.</p>
     <div class="su-grid su-swc" id="su-sw1">
     <div class="field"><label for="f-name">Swimmer's name</label>
@@ -264,10 +271,19 @@ __LAUNCH_STAGE__
         <div class="cutgrid" id="cut-grid"></div>
         <p class="err" id="e-cuts"></p>
       </div></div>
-    <p class="su-sec" id="su-sec3">3 · The shark</p>
+    <p class="su-sec" id="su-sec1">2 · This device</p>
+    <div class="field su-devf"><label for="f-dev">Name for this device</label><input id="f-dev" maxlength="24" autocomplete="off" placeholder="e.g. Mom's phone, Family computer">
+      <p class="hint">Other devices see it when you sync, like "3 changes from Mom's phone".</p></div>
+    <div class="field vpick" role="radiogroup" aria-labelledby="l-who"><span class="legend" id="l-who">Pick a view</span>
+      <div class="vp-cards"><label class="vp vp-arc"><input type="radio" name="who" value="swimmer" checked><span class="vp-pic" aria-hidden="true"><i>SHARK CHASE</i><s></s></span><span class="vp-t"><b>Arcade</b>Does everything Plain does, but way more fun.</span></label>
+      <label class="vp vp-pl"><input type="radio" name="who" value="parent"><span class="vp-pic" aria-hidden="true"><i>Goals</i><s></s></span><span class="vp-t"><b>Plain</b>Times, goals and how close. Clean and simple.</span></label></div>
+      <p class="hint">Switch anytime with the gamepad at the top of the app.</p>
+      <p class="err" id="e-who"></p></div>
+    <details class="su-opts"><summary>More options</summary>
+      <p class="hint">Every event starts on this goal. Change any event's goal on its ladder later.</p>
+<p class="su-sec" id="su-sec3">Default goal</p>
 __CSFIELD__
-    <details><summary>More options</summary>
-      <div class="field"><label for="f-course">Pool</label><select id="f-course"><option value="SCY" selected>Short course yards (SCY)</option><option value="LCM" disabled>Long course meters (coming later)</option></select></div>
+          <div class="field"><label for="f-course">Pool</label><select id="f-course"><option value="SCY" selected>Short course yards (SCY)</option><option value="LCM" disabled>Long course meters (coming later)</option></select></div>
     </details>
     <p class="notice tm-note" id="su-note" hidden>Shark Chase is made for one swimmer or a family. It works for a team too, but devices share by passing files, so a big team means a lot of sending. Coaching a big team? After setup, paste your team's results in Add times and we'll add each swimmer for you.</p>
     <button class="btn pri" type="submit" id="su-go">Start chasing</button>
@@ -352,7 +368,7 @@ $('f-dev').addEventListener('input',()=>{delete $('f-dev').dataset.auto});
 $('f-name').addEventListener('input',devAuto);
 function fill(p){$('f-name').value=p.name||'';$('f-birth').value=p.bguess?'':p.birth||'';   // ADD-07: a guessed birth month must be filled in
   birthUI();document.querySelectorAll('input[name=sex]').forEach(r=>r.checked=r.value===p.sex);
-  document.querySelectorAll('input[name=who]').forEach(r=>r.checked=!!p.name&&typeof DEV!=='undefined'&&r.value===(DEV.view||'swimmer'));   // VIEW-04
+  document.querySelectorAll('input[name=who]').forEach(r=>r.checked=r.value===(p.name&&typeof DEV!=='undefined'&&DEV.view||'swimmer'));   // SETUP-11: Arcade picked to start
   $('f-dev').value=p.name&&typeof DEV!=='undefined'?DEV.name||'':'';delete $('f-dev').dataset.auto;devAuto();
   $('f-state').value=p.state||'none';$('f-cutname').value=p.customCuts?.label||'';buildGrid(p.customCuts?.cuts||{});csLoad(p);stateUI();suMode()}
 function showReady(s){const p=s.profile,a=ageAt(p.birth,T),nb=nextBday(p.birth),na=ageAt(p.birth,nb),d=new Date(nb);
@@ -369,16 +385,14 @@ function showReady(s){const p=s.profile,a=ageAt(p.birth,T),nb=nextBday(p.birth),
   Object.keys(USA[p.sex][ag]).forEach(ev=>{const tr=document.createElement('tr'),e=document.createElement('td'),c=document.createElement('td');e.textContent=ev;c.textContent=usaCut(p.sex,ag,ev,lv);tr.append(e,c);tb.append(tr)});
   $('setup').hidden=true;$('ready').hidden=false;$('ready').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function err(id,msg){$(id).textContent=msg||''}
-// SETUP-09: grown-up setup on a new phone asks "Who's swimming?": a card per swimmer, then "For everyone"
+// SETUP-12: setup on a new phone, with "+ Add another swimmer", asks "Who's swimming?": a card per swimmer, then "For everyone"
 let SUN=0;const SH_HINT=$('h-target').textContent;
-const suGU=()=>(document.querySelector('input[name=who]:checked')||{}).value==='parent'&&!load();
+const suGU=()=>!load();   // a new device can set up several swimmers, in either view (SETUP-11)
 const suCards=()=>[...$('su-more').querySelectorAll('.su-swx')];
-function suMode(){const gu=suGU(),n=1+suCards().length;$('setup').classList.toggle('gu',gu);
-  $('su-sec2').textContent=gu?"2 · Who's swimming?":'2 · The swimmer';$('su-whohint').hidden=!gu;$('su-addsw').hidden=!gu;$('su-more').hidden=!gu;
-  $('su-sec3').textContent=gu?'3 · For everyone':'3 · The shark';$('su-note').hidden=!gu;
-  $('h-target').textContent=gu?'Every swimmer starts here; change it per swimmer anytime.':SH_HINT;
-  if(gu)$('su-sec3').after($('su-statef'));else $('su-sw1').after($('su-more'),$('su-addsw'),$('su-statef'));
-  $('su-go').textContent=gu?(n>1?`Start with ${n} swimmers`:'Start'):'Start chasing'}
+function suMode(){const gu=suGU(),n=1+suCards().length,many=gu&&n>1;$('setup').classList.toggle('gu',many);
+  $('su-sec2').textContent=many?"1 · Who's swimming?":'1 · The swimmer';$('su-whohint').hidden=!many;$('su-addsw').hidden=!gu;$('su-more').hidden=!gu;
+  $('su-note').hidden=!many;$('h-target').textContent=many?'Every swimmer starts here; change it per swimmer anytime.':SH_HINT;
+  $('su-go').textContent=many?`Start with ${n} swimmers`:'Start'}
 function suAdd(){const i=++SUN,c=document.createElement('div');c.className='su-grid su-swc su-swx';c.dataset.i=i;
   const mons=['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,k)=>`<option value="${String(k+1).padStart(2,'0')}">${m}</option>`).join('');
   let yrs='';for(let y=today.getFullYear()-4;y>=today.getFullYear()-20;y--)yrs+=`<option>${y}</option>`;
@@ -390,8 +404,9 @@ function suAdd(){const i=++SUN,c=document.createElement('div');c.className='su-g
   $('su-more').append(c);suNumber();suMode();c.querySelector('.sx-name').focus()}
 function suNumber(){suCards().forEach((c,k)=>c.querySelector('.su-swh b').textContent=`Swimmer ${k+2}`);$('su-sw1').classList.toggle('su-has',suCards().length>0)}
 $('su-addsw').addEventListener('click',suAdd);
+suMode();   // SETUP-11: Start, or Start with N swimmers
 $('su-more').addEventListener('click',e=>{const b=e.target.closest('.su-rm');if(!b)return;b.closest('.su-swx').remove();suNumber();suMode();$('su-addsw').focus()});
-document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',()=>{suMode();devAuto()}));
+document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',devAuto));
 // the extra swimmers: checked like the first one; returns [{name,birth,sex}] or null with the errors shown
 function suExtra(){if(!suGU())return[];let ok=true;const out=[],names=[($('f-name').value||'').trim().toLowerCase()];
   suCards().forEach(c=>{const name=c.querySelector('.sx-name').value.trim(),m=c.querySelector('.sx-mon').value,y=c.querySelector('.sx-year').value,sex=(c.querySelector('input[type=radio]:checked')||{}).value,e=[];
@@ -406,7 +421,7 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   if(!/^\d{4}-\d{2}$/.test(birth)){err('e-birth','Pick the month and year they were born.');ok=false}
   else{const a=ageAt(birth,T);if(a<5||a>19){err('e-birth',`That makes them ${a}. Shark Chase is set up for swimmers aged 5 to 19.`);ok=false}}
   if(!sex){err('e-sex','Choose boys or girls standards.');ok=false}
-  const who=(document.querySelector('input[name=who]:checked')||{}).value;err('e-who');if(!who){err('e-who','Pick Swimmer or Plain.');ok=false}   // VIEW-04
+  const who=(document.querySelector('input[name=who]:checked')||{}).value;err('e-who');if(!who){err('e-who','Pick Arcade or Plain.');ok=false}   // SETUP-11
   let customCuts=null;err('e-cuts');
   if($('f-state').value==='custom'){const cuts={},bad=[];$('cut-grid').querySelectorAll('input').forEach(i=>{const n=normTime(i.value);i.classList.toggle('bad',!n.ok);if(!n.ok)bad.push(i.dataset.ev);else if(n.t){i.value=n.t;cuts[i.dataset.ev]=n.t}});
     if(bad.length){err('e-cuts',`Check the time for ${bad.join(', ')}. Use minutes:seconds.hundredths, like 1:05.20, or seconds like 27.40.`);ok=false}
@@ -416,13 +431,13 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   if(!ok){const f=document.querySelector('#setup .err:not(:empty)');if(f){f.previousElementSibling?.focus?.();f.scrollIntoView({block:'center'})}return}
   const prev=load()||{rows:[],goals:[],schedule:[]};
   const s={...prev,v:1,profile:{name,birth,sex,state:$('f-state').value,customCuts:customCuts||prev.profile?.customCuts||null,course:'SCY',target:$('f-target').value,sharks:CS.map(c=>({id:c.id,label:c.label,cuts:{...c.cuts}})),beastPct:prev.profile?.beastPct||3,created:prev.profile?.created||new Date().toISOString(),u:Date.now()}};
-  // the beast picked in the walkthrough is the swimmer's when the swimmer sets up (CHASE-14); Edit setup keeps the one they have
-  {const bst=prev.profile?prev.profile.beast:who==='swimmer'?ONB_PICK:null;if(BEASTS.includes(bst))s.profile.beast=bst}
-  if(extra.length){s.sid=s.sid||newSid();const o={},order=[s.sid],col={[s.sid]:0};   // SETUP-09: everyone else waits in sharkchase.others (TEAM-02)
+  if(prev.profile&&BEASTS.includes(prev.profile.beast))s.profile.beast=prev.profile.beast;   // Edit setup keeps the beast; a new arcade device picks it in HOW TO PLAY (ONB-23)
+  if(extra.length){s.sid=s.sid||newSid();const o={},order=[s.sid],col={[s.sid]:0};   // SETUP-12: everyone else waits in sharkchase.others (TEAM-02)
     extra.forEach((x,k)=>{const d={v:1,sid:newSid(),profile:{...s.profile,beast:undefined,name:x.name,birth:x.birth,sex:x.sex,sharks:s.profile.sharks.map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString()},rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0};o[d.sid]=d;order.push(d.sid);col[d.sid]=k+1});
     othersSave(o);teamSave({...teamGet(),order,col,next:order.length})}
-  if(!save(s))err('e-restore','This browser is blocking storage, so the setup could not be saved. Try turning off private browsing.');
-  DEV.view=who;const dn=$('f-dev').value.trim().slice(0,24);if(dn)DEV.name=dn;saveDev();applyView();afterSetup(s)});   // SYNC-21
+  if(!save(s)){err('e-restore','This browser is blocking storage, so the setup could not be saved. Try turning off private browsing.');return}
+  DEV.view=who;const dn=$('f-dev').value.trim().slice(0,24);if(dn)DEV.name=dn;saveDev();applyView();afterSetup(s);   // SYNC-21
+  if(!prev.profile&&who==='swimmer')htpOpen(true)});   // ONB-23: a new arcade device learns HOW TO PLAY and picks its beast
 // a backup, or a sync file / text from the other phone: both carry the profile and everything else
 function restoreFrom(raw){const f=normFile(raw);   // REL-18: throws 'newer' for a file from a newer format
     if(f.base)throw new Error('part');   // SYNC-29: a code with only the newest changes can't set up a device
@@ -445,23 +460,24 @@ $('r-edit').addEventListener('click',()=>{const s=load();if(s)fill(s.profile);$(
 __MAIN_JS__
 const s=load();if(s){fill(s.profile);afterSetup(s)}
 sampleUI();
-// Launch screen: shown until someone finishes setup; returning users go straight in.
-const L=$('launch');
+const L=$('launch'),RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;let TITLE_T=0;
+$('l-lane').innerHTML=px('shark','ll-shark')+px('bear','ll-bear');
+// LAUNCH-05: the arcade launch until someone finishes setup
 if(!s){L.hidden=false;document.body.style.overflow='hidden'}
+// LAUNCH-06: later opens on an arcade device show a short PRESS START title (gone after 2 seconds or a tap); plain opens on Home.
+// Automated browsers skip it so tests land in the app; ?title shows it anyway.
+else if(!PAR()&&!PREVIEW&&(!navigator.webdriver||/[?&]title\b/.test(location.search)))showTitle();
+function showTitle(){L.classList.add('title');$('l-who').textContent=String(P().name||'').toUpperCase();$('l-goats').textContent=Object.keys(goatsSeen()).length;
+  L.hidden=false;TITLE_T=setTimeout(closeTitle,2000)}
+function closeTitle(){clearTimeout(TITLE_T);if(L.hidden)return;L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out','title')},RM()?0:300)}
 function enterApp(){L.hidden=true;document.body.style.overflow='';window.scrollTo(0,0);$('f-name').focus({preventScroll:true});if(PREVIEW)backToLaunch()}
-// preview only: a way back to the launch screen after tapping Get started
+// preview only: a way back to the launch screen after tapping PRESS START
 function backToLaunch(){if(document.getElementById('pv-back'))return;const b=document.createElement('button');b.id='pv-back';b.type='button';b.textContent='↻ Back to the launch screen';
   b.style.cssText='position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;font:600 16px/1 Barlow,system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#0b1d2c;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap';
   b.onclick=()=>location.reload();document.body.appendChild(b)}
-$('l-go').addEventListener('click',()=>{
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return toOnb();
-  L.classList.add('go');setTimeout(()=>{const o=$('onb');o.style.zIndex='19';showOnb(INTRO_DONE);L.classList.add('out')},1050);setTimeout(()=>{L.hidden=true;$('onb').style.zIndex=''},1400)});
-let INTRO_DONE=enterApp;
-function toOnb(){L.hidden=true;showOnb(INTRO_DONE)}
-// Settings > Replay the intro: plays the launch screen and walkthrough again, then back to More. Nothing is erased.
-function replayIntro(){INTRO_DONE=()=>{INTRO_DONE=enterApp;document.body.style.overflow='';const b=$('m-replay');b&&b.focus({preventScroll:true})};
-  L.classList.remove('go','out');L.hidden=false;document.body.style.overflow='hidden'}
-document.addEventListener('click',e=>{if(e.target.closest('#m-replay'))replayIntro()});
+$('l-go').addEventListener('click',()=>{if(L.classList.contains('title'))return closeTitle();
+  if(RM())return enterApp();L.classList.add('out');setTimeout(()=>{enterApp();L.classList.remove('out')},300)});
+$('l-join').addEventListener('click',()=>{enterApp();const j=$('join-box');j.open=true;j.scrollIntoView({block:'start'})});
 }
 </script>
 </body>

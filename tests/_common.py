@@ -11,3 +11,8 @@ ROWS=str(PRIV/'em_rows.json') if (PRIV/'em_rows.json').exists() else str(TESTS/'
 SEED=str(PRIV/'em_seed.json') if (PRIV/'em_seed.json').exists() else str(TESTS/'fixtures'/'sample_seed.json')
 ICS=str(TESTS/'fixtures'/'sample.ics')
 CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
+
+def htp_done(pg):
+    """An arcade setup ends on HOW TO PLAY (ONB-23): close it so the test lands on Home."""
+    pg.wait_for_timeout(300)
+    if pg.evaluate("!!document.getElementById('htp')&&document.getElementById('htp').open"):pg.click('#htp-go');pg.wait_for_timeout(300)

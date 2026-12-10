@@ -2,10 +2,10 @@ import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from
 from playwright.sync_api import sync_playwright
 import json
 def setup(pg,restore=None):
-    pg.goto(URL);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(200)
+    pg.goto(URL);pg.click('#l-go');pg.wait_for_timeout(500)
     if restore: pg.set_input_files('#f-restore',restore);pg.wait_for_timeout(400)
     else:
-        pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');pg.wait_for_timeout(300)
+        pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');htp_done(pg);pg.wait_for_timeout(300)
 def rows(pg):return pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).rows")
 def goals(pg):return pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).goals")
 def send_file(pg,path):

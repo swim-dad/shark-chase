@@ -166,7 +166,7 @@ function burst(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   b.innerHTML=Array.from({length:18},(_,i)=>{const a=(i/18)*Math.PI*2+Math.random()*.3,r=70+Math.random()*70;return`<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r-40)}px;--r:${Math.round(Math.random()*540)}deg;background:${C[i%6]}"></i>`}).join('');
   el.append(b);setTimeout(()=>b.remove(),1400)}
 let RESGOATS=[];
-function showResults(ids,before){if(!ids.length)return;$('res').classList.remove('arc','arc-clear');$('res-ok').textContent='Done';$('res-more').hidden=true;RESNEXT=null;if(PAR())return parResults(ids);return arcResults(ids)}   // VIEW-48
+function showResults(ids,before){if(!ids.length)return;$('res').classList.remove('arc','arc-clear','made');$('res-ok').textContent='Done';$('res-more').hidden=true;RESNEXT=null;if(PAR())return parResults(ids);return arcResults(ids)}   // VIEW-48
 $('res-ok').addEventListener('click',()=>$('res').close());
 $('res-goat').addEventListener('click',()=>{$('res').close();const g=RESGOATS.slice(),seen=goatsSeen();g.forEach(o=>seen[o.ev]=o.x.t.s);try{localStorage.setItem(GKEY,JSON.stringify(seen))}catch(x){}showCel(g)});
 $('res-goals').addEventListener('click',()=>{$('res').close();if(RESNEXT){const n=RESNEXT;RESNEXT=null;chase(n.ev,n.key)}else openSeason()});   // STAGE CLEAR: NEXT SHARK (GOAT-09)
@@ -373,7 +373,7 @@ function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=nu
 function showMain(v){S=teamFix(load());if(!S)return;sampleUI();$('launch').hidden=true;document.body.style.overflow='';$('app').hidden=true;$('main').hidden=false;
   if(!$('a-date').value)$('a-date').value=isoToday();if(!$('a-ev').options.length)$('a-ev').innerHTML=evOptions('50 Free');
   if(location.hash.slice(1)!==v)location.hash=v;else route()}
-function afterSetup(s){S=s;const hv=location.hash.slice(1);if(s.rows&&s.rows.length)showMain(VIEWS.includes(hv)||hv.startsWith('event/')?hv:'home');else{$('main').hidden=true;$('app').hidden=false;delete document.body.dataset.view;showReady(s)}
+function afterSetup(s){S=s;const hv=location.hash.slice(1);showMain(VIEWS.includes(hv)||hv.startsWith('event/')?hv:'home');   // SETUP-11: straight to Home (Get going in plain, HOW TO PLAY first in arcade)
   shareIn()}   // SYNC-32: a file shared to the app while it was closed
 window.addEventListener('hashchange',route);
 // ----- wire up -----

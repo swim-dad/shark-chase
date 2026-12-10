@@ -11,7 +11,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     for w,h in((390,844),(1280,900)):
         pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
-        pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
+        pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
         # SETUP-07
         card=pg.locator('#su-about')
         check(f'{w}: setup card visible',card.is_visible())

@@ -11,7 +11,7 @@ DEVK="JSON.parse(localStorage.getItem('sharkchase.device'))"
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     ctx=b.new_context(viewport={'width':390,'height':844},accept_downloads=True);pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
+    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
     pg.click('#f-sample');pg.wait_for_timeout(900);pg.evaluate("()=>{try{newsDone()}catch(e){}}")
     # two devices that have sent files here, both behind; a third last heard from 90 days ago
     pg.evaluate("""()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.name="Nitro's phone";const t=Date.now();
