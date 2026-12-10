@@ -7,31 +7,16 @@ def rd(*p):
     with open(os.path.join(A,*p),encoding='utf-8') as f:return f.read()
 
 
-# 2. full-body avatar art (inlined into JS for the walkthrough and avatar pages)
-# full beasts: the swimming art with focus lines, glowing eyes and the beast-mode aura (gen_more.py); faces below still crop the standing art
-bear,orca,shark,goat,badger,turtle=(rd('avatars',f+'.svg') for f in ('bear_swim','orca_fx','shark','goat','badger_b','turtle_fx'))
-js_str=lambda t:'`'+t.replace('`','\\`')+'`'
-# each inline copy of an SVG needs its own ids, or it borrows gradients from a hidden copy and paints uncolored
-prefix=lambda svg,p:re.sub(r'url\(#',f'url(#{p}',re.sub(r'id="',f'id="{p}',svg))
-GBEAST=rd('avatars','avatars.html').replace('__BEARART__',prefix(bear,'pb')).replace('__ORCAART__',prefix(orca,'po')).replace('__BADGERART__',prefix(badger,'pa')).replace('__TURTLEART__',prefix(turtle,'pt'))
-# new-best art (gen_train.py) and the full beasts, as data: URIs for <img>, so repeated copies never share ids
+# 2. the goal sheet's beast cards (GOAL-21); the comic art is parked (LOOK-27, tag `classic`), arcade adds pixel sprites
+GBEAST=rd('avatars','avatars.html')
 import json
 from urllib.parse import quote
 duri=lambda svg:'data:image/svg+xml,'+quote(re.sub(r'>\s+<','><',svg.strip()),safe=" /:=;,.-()'!")
-TRAINART=json.dumps(dict({k:duri(rd('avatars',f+'.svg')) for k,f in (('bear','bear_swim'),('orca','orca_fx'),('badger','badger_b'),('turtle','turtle_fx'),('shark','shark'),('goat','goat'),('bear_power','bear_power'),('orca_power','orca_power'),
-  ('nerv1','shark_nerv1'),('nerv2','shark_nerv2'),('nerv3_bear','shark_nerv3_bear'),('nerv3_orca','shark_nerv3_orca'),
-  ('badger_power','badger_power'),('turtle_power','turtle_power'),('nerv3_badger','shark_nerv3_badger'),('nerv3_turtle','shark_nerv3_turtle'),
-  ('kid_calm','kid_calm'),('kid_charge','kid_charge'),('kid_half','kid_half'),('badger_stand','badger'))},   # kid_* and badger_stand: unused since the walkthrough left (ONB-23); removed in build 4 (LOOK-27)
-  # round face crops: the Orca's head sits top right of a tall drawing, so crop its viewBox to the head
-  orca_face=duri(rd('avatars','orca.svg').replace('viewBox="0 0 400 560"','viewBox="180 125 220 220"',1)),
-  badger_face=duri(rd('avatars','badger.svg').replace('viewBox="0 0 400 560"','viewBox="110 96 180 180"',1)),
-  turtle_face=duri(rd('avatars','turtle.svg').replace('viewBox="0 0 400 560"','viewBox="262 150 140 140"',1)),
-  bear_face=duri(rd('avatars','bear.svg').replace('viewBox="0 0 400 560"','viewBox="118 88 165 165"',1))))   # What's new card (REL-07)
 
 # release notes (REL-04): CHANGELOG.md -> the app's version and What's new
 sys.path.insert(0,os.path.join(R,'tools'));from changelog import parse as notes_parse
 NOTE_LIST=notes_parse()
-for e in NOTE_LIST:   # an optional picture for a big update (REL-11), inlined like everything else
+for e in NOTE_LIST:   # an optional picture for a big update (REL-22), inlined like everything else
     if e.get('pic'):
         import base64,mimetypes;pp=os.path.join(R,e['pic'])
         if not os.path.exists(pp):sys.exit(f"CHANGELOG.md entry {e['v']}: picture {e['pic']} not found")
@@ -48,9 +33,7 @@ VENDOR=vendor('libQR','qrcode.js')+vendor('libJsQR','jsQR.js')
 # 3. assemble the page from its pieces
 src=rd('index_src.html')
 src=src.replace('__CSFIELD__',rd('sharks','custom.html'))
-src=src.replace('__AVPAGE__',rd('avatars','avpage.html'))
-src=src.replace('__AVJS__',(rd('avatars','avatars.js')+rd('sharks','custom.js'))
-  .replace("'__BEARART__'",js_str(bear)).replace("'__ORCAART__'",js_str(orca)).replace("'__SHARKART__'",js_str(shark)).replace("'__GOATART__'",js_str(goat)).replace("'__BADGERART__'",js_str(badger)).replace("'__TURTLEART__'",js_str(turtle)))
+src=src.replace('__AVJS__',rd('avatars','avatars.js')+rd('sharks','custom.js'))
 src=src.replace('</style>',rd('avatars','avatars.css')+rd('sharks','custom.css')+'</style>',1)
 # the computer top bar's logo (LOOK-23): the app icon's fin and water in a circle instead of the rounded square
 def logo_disc(svg):
@@ -64,8 +47,8 @@ LOGO=duri(logo_disc(open(os.path.join(R,'icons','icon.svg'),encoding='utf-8').re
 import subprocess
 subprocess.run([sys.executable,os.path.join(A,'arcade','gen_px.py')],check=True,capture_output=True)
 PXART=json.dumps({f[3:-4]:open(os.path.join(A,'arcade',f)).read() for f in sorted(os.listdir(os.path.join(A,'arcade'))) if f.startswith('px_') and f.endswith('.svg')})
-src=src.replace('__MAIN_CSS__',rd('main.css')+rd('chase.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')+rd('plain.css')+rd('arcade','arcade.css')).replace('__MAIN_HTML__',rd('main.html').replace('__GOATCEL__',rd('avatars','goat_cel.svg')).replace('__LOGO__',LOGO))
-src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('chase_assets.js')+rd('main.js').replace('__TRAINART__',TRAINART)+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js')+rd('arcade','arcade.js').replace('__PXART__',PXART)+rd('qr.js')+VENDOR)
+src=src.replace('__MAIN_CSS__',rd('main.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')+rd('plain.css')+rd('arcade','arcade.css')).replace('__MAIN_HTML__',rd('main.html').replace('__LOGO__',LOGO))
+src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('main.js')+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js')+rd('arcade','arcade.js').replace('__PXART__',PXART)+rd('qr.js')+VENDOR)
 page=src
 # LAUNCH-05: the comic launch scene is parked (LOOK-L02); the arcade launch's styles are in arcade.css
 page=page.replace('__GBEAST__',GBEAST)

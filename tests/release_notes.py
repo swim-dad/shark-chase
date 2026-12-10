@@ -1,6 +1,6 @@
 """Versions and release notes (REL-01–22): the version in Settings and on Sync, the What's new list, the Home notice
 (new phones start caught up, existing phones see it, one combined notice after skipped versions, 7 days, ×, See all),
-its place in the one-notice order (HOME-28), no big-update page (REL-22: a big entry is a notice too), sync files
+its place in the one-notice order (HOME-35), no big-update page (REL-22: a big entry is a notice too), sync files
 carrying the version and refusing a newer format, and the "New version ready" bar."""
 import os,sys,json,re,threading,functools,http.server;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
@@ -22,7 +22,7 @@ def fake(notes,name):
 seed=json.loads(open(SEED).read());seed['schedule']=[]   # no "How did the meet go?" in front of the card
 NK="sharkchase.news"
 news=lambda pg:pg.evaluate(f"JSON.parse(localStorage.getItem('{NK}'))")
-NT='#par-home .pl-note[data-k=news]'   # the one Home notice, both modes (HOME-28, REL-22)
+NT='#par-home .pl-note[data-k=news]'   # the one Home notice, both modes (HOME-35, REL-22)
 notes=lambda pg:pg.locator('#par-home .pl-note').count()
 ntext=lambda pg:pg.text_content(NT) if pg.locator(NT).count() else ''
 def existing(pg,url,newsval=None):  # a phone that already has a swimmer
@@ -79,9 +79,9 @@ with sync_playwright() as p:
     # REL-22: no big-update page; a big entry is the same notice, in both modes
     u=fake(FAKE,'news_fake_big')
     existing(pg,u,{'seen':39})
-    t=ntext(pg);check('big entry: no page, a notice',pg.is_hidden('#nbig') and 'Set a goal for every event on one screen.' in t,t)
+    t=ntext(pg);check('big entry: no page, a notice',pg.locator('#nbig').count()==0 and 'Set a goal for every event on one screen.' in t,t)
     pg.goto(u+'#more');pg.wait_for_timeout(300);pg.evaluate("setView('parent',true)");pg.goto(u+'#home');pg.wait_for_timeout(500)
-    check('plain: the same notice',pg.is_hidden('#nbig') and 'Set a goal for every event' in ntext(pg),ntext(pg))
+    check('plain: the same notice',pg.locator('#nbig').count()==0 and 'Set a goal for every event' in ntext(pg),ntext(pg))
     pg.evaluate("setView('swimmer',true)")
     c=b.new_page(viewport={'width':1280,'height':860});c.on('pageerror',lambda e:errs.append(str(e)))
     existing(c,fake(FAKE[1:],'news_fake_normal'),{'seen':36});c.screenshot(path=OUT+'/news_card_desktop.png')

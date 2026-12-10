@@ -1,61 +1,23 @@
 // ================= event detail, goals, big goal, shark chase lanes, meets, data checks =================
-const STROKE=e=>/IM/.test(e)?'IM':/Free/.test(e)?'Free':/Back/.test(e)?'Back':/Breast/.test(e)?'Breast':/Fly/.test(e)?'Fly':'';
-const BPCT=()=>(+P().beastPct||3)/100;
-let EV=null,CHANIMS=[],IMTIMER=null,GSEL=null,GSHARK=null,GFOCUS='',DREAM=null;
+let EV=null,GSEL=null,GSHARK=null,GFOCUS='';
 const evHash=ev=>'#event/'+encodeURIComponent(ev);
-
-// ----- shark chase lanes -----
-function stopPool(){CHANIMS.forEach(a=>a.cancel());CHANIMS=[];clearInterval(IMTIMER)}
-function renderPool(box,list){stopPool();
-  if(!list.length){box.innerHTML='<p style="color:#fff;padding:16px;margin:0">No shark time for this event in this age group yet.</p>';return}
-  box.innerHTML=list.map(x=>{const gap=x.p.s-x.t.s,done=gap<=0,beast=!done&&gap/x.t.s<=(x.pct||pctFor(x.e))/100;
-    return`<div class="plane${done?' goat':''}" data-ev="${esc(x.e)}"><div class="plab">${done?'<span class="gstk" aria-hidden="true">GOAT!</span>':''}<b>${esc(x.e)}</b>${esc(fmt(x.p.s))} · shark ${fmt(x.t.s)}<br>${done?`<span class="ok">GOAT mode: ahead by ${gapTxt(gap)}</span>`:beast?`<span class="bst">BEAST MODE: ${gapTxt(gap)} to catch it</span>`:`<span class="gap">${gapTxt(gap)} to catch it</span>`}</div><div class="water${beast?' fast':''}"></div></div>`}).join('');
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  [...box.querySelectorAll('.plane')].forEach((ln,i)=>{const x=list[i],water=ln.querySelector('.water'),W=water.clientWidth;if(!W)return;
-    const pct=Math.max(0,(x.p.s-x.t.s)/x.t.s),done=pct<=0,beast=!done&&pct<=(x.pct||pctFor(x.e))/100,SWL=67,SKL=82,gapPx=done?34:Math.round(8+Math.min(1,pct/.15)*Math.max(40,W*.42));
-    const swX=done?SKL+gapPx:0,skX=done?0:SWL+gapPx,packW=SWL+gapPx+SKL;
-    const pack=document.createElement('div');pack.className='ppack';
-    const stk=STROKE(x.e),cls=stk==='IM'?'st-fly':'st-'+stk.toLowerCase();
-    pack.innerHTML=uniqIds(`<div class="rot ${cls}${done||beast?' gswap':''}${beast?' bswap':''}"${stk==='IM'?' data-im="1"':''} style="transform:translate(${swX+SWL}px,-14px) rotate(90deg)">${done||beast?`<span class="swv">${SWSVG}</span><span class="gtv">${done?GOAT:(LANEBEAST[x.beast||beastFor(x.e)]||BEAST)}</span>${done?'<i class="ghalo"></i>':''}<i class="poof"></i>`:SWSVG}</div><div class="rot" style="transform:translate(${skX+SKL}px,-17px) rotate(90deg)">${SKSVG}</div>`+(done?'<i class="spd"></i><i class="spd s2"></i><i class="spd s3"></i>':'<i class="poo"></i><i class="poo p2"></i><i class="poo p3"></i>'),`${box.id}${i}`);
-    water.appendChild(pack);
-    pack.querySelectorAll('.poo').forEach(el=>{el.style.left=(skX+4)+'px';el.style.top='-3px'});
-    pack.querySelectorAll('.spd').forEach(el=>el.style.left=(SKL+6)+'px');
-    if(reduce){pack.style.transform=`translateX(${Math.max(8,(W-packW)/2)}px)`;pack.classList.add('still');return}
-    // GOAT: a confetti burst from the goat each time it appears (same colors as the GOAT page)
-    if(done){const cx=swX+SWL/2,cols=['#ffd166','#ffffff','#7fe7f5','#ff7ab8','#a6ef7a','#c07ae8'];
-      for(let c=0;c<24;c++){const el=document.createElement('i');el.className='conf'+(c%4===0?' rd':'');el.style.background=cols[c%cols.length];el.style.left=cx+'px';pack.appendChild(el);
-        const ang=c/24*Math.PI*2+Math.random()*.4,r=30+Math.random()*44,tx=Math.cos(ang)*r*1.3,ty=Math.sin(ang)*r*.7,rot=Math.random()*720-360;
-        CHANIMS.push(el.animate([{transform:'translate(0,0) rotate(0)',opacity:0,offset:0},{transform:'translate(0,0) rotate(0)',opacity:0,offset:.3},{transform:'translate(0,0) rotate(0)',opacity:1,offset:.31,easing:'ease-out'},{transform:`translate(${tx}px,${ty}px) rotate(${rot}deg)`,opacity:1,offset:.45},{transform:`translate(${tx-12}px,${ty+14}px) rotate(${rot*1.4}deg)`,opacity:0,offset:.62},{opacity:0,offset:1}],{duration:7000,iterations:Infinity}))}}
-    if(beast){for(let c=0;c<8;c++){const el=document.createElement('i');el.className='cspray';el.style.left=(swX+6)+'px';el.style.top=((c%4)*6-10)+'px';pack.appendChild(el);
-        CHANIMS.push(el.animate([{transform:'translate(0,0) scaleX(.4)',opacity:0},{transform:'translate(-6px,0) scaleX(1)',opacity:.9,offset:.15},{transform:`translate(${-38-c*5}px,${(c%2?1:-1)*(6+c)}px) scaleX(1.6)`,opacity:0}],{duration:520+c*40,iterations:Infinity,delay:c*70}))}}
-    const dur=Math.max(beast?4200:7000,(W+packW)*(beast?7.5:13));
-    CHANIMS.push(pack.animate([{transform:`translateX(${-packW-10}px)`},{transform:`translateX(${W+10}px)`}],{duration:dur,iterations:Infinity,delay:-(i*1700%dur)}));
-    const v=(W+packW+20)/dur;pack.querySelectorAll('.poo').forEach((el,k)=>{const life=2400,d=v*life;
-      CHANIMS.push(el.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:`translate(${-d*.08}px,${k*2-2}px) scale(1)`,opacity:.95,offset:.08},{transform:`translate(${-d}px,${10+k*3}px) scale(.9)`,opacity:0}],{duration:life,iterations:Infinity,delay:k*800,easing:'linear'}))})});
-  const order=['st-fly','st-back','st-breast','st-free'];let imk=0;
-  if(!reduce&&box.querySelector('[data-im]'))IMTIMER=setInterval(()=>{imk=(imk+1)%4;box.querySelectorAll('[data-im]').forEach(el=>{el.classList.remove(...order);el.classList.add(order[imk])})},3200)}
 
 // ----- event detail -----
 function renderEvent(){const ev=EV,rows=D(),a=good(rows,ev),b=bestOf(a);if(ev!==ECHEV){ECHEV=ev;ECHART=false}   // each event opens on List (GOAL-22)
   $('h-event').textContent=ev;
   {const f=isFav(ev),el=$('e-fav');el.hidden=DEV.access==='view';el.setAttribute('aria-pressed',f);el.innerHTML=STAR(f)+`<span>${f?'Favorite':'Add to favorites'}</span>`}
-  if(!b){$('e-best').textContent='No times yet in this event.';$('e-status').textContent='';$('e-pool').innerHTML='';$('e-list').innerHTML='<p class="hint">Add a race in this event and it will show up here.</p>';$('e-goalbox').hidden=true;$('e-plm').innerHTML='';$('e-list').hidden=false;if(PAR())$('e-chart').hidden=true;return}
+  if(!b){$('e-best').textContent='No times yet in this event.';$('e-status').textContent='';$('e-list').innerHTML='<p class="hint">Add a race in this event and it will show up here.</p>';$('e-goalbox').hidden=true;$('e-plm').innerHTML='';$('e-list').hidden=false;if(PAR())$('e-chart').hidden=true;return}
   $('e-goalbox').hidden=false;
   const x=statusOf(ev,b),lv=levelOf(ev,b.s);
   $('e-best').innerHTML=`<b>${fmt(b.s)}</b><span>PR · ${esc(b.date)} · ${esc(b.meet)}${lv?` · USA ${lv} time`:''}</span>`;
   // LOOK-09: the shark carries its event's name
   const sh=x.t?`the ${ev} shark (${x.t.label} ${fmt(x.t.s)})`:'',gl=x.t?`the goal (${x.t.label} ${fmt(x.t.s)})`:'';
   $('e-status').textContent=PAR()?(x.k==='goat'?`Made ${gl}, by ${gapTxt(x.gap)}.`:x.k==='none'?'No cut for this event in this age group.':`${gapTxt(x.gap)} to go to ${gl}. That's ${x.pct.toFixed(1)}%.`):x.k==='goat'?`You're ahead of ${sh} by ${gapTxt(x.gap)}. GOAT.`:x.k==='beast'?`Beast mode: ${gapTxt(x.gap)} to catch ${sh}.`:x.k==='shark'?`${gapTxt(x.gap)} behind ${sh}. That's ${x.pct.toFixed(1)}%.`:'No shark time for this event in this age group.';
-  // on a computer the lane and the chart show together, so no switch
-  const wide=WIDE.matches,showChase=!PAR()&&(wide||$('e-vchase').getAttribute('aria-pressed')==='true');   // parent view: chart only (GOAL-22)
-  $('e-chase').hidden=!showChase;$('e-chart').hidden=showChase&&!wide;
-  // GOAL-22: plain shows the status chip and meter (HOME-32), and its swims as a List or a Chart (the chart moves under All swims)
-  if(!PAR())arcEvent(ev,a,b,x);   // GOAL-22: arcade's big lane
+  if(!PAR())arcEvent(ev,a,b,x);   // GOAL-22: arcade's big lane (arcade has no chart)
   if(PAR()){const o={ev,b,x,a},[k,word]=plainStatus(o);$('e-plm').innerHTML=x.t?`<p class="e-plt"><i class="pl-chip pc-${k}">${esc(word)}</i>${x.k==='beast'||x.k==='goat'?'':`<span>Beast mode ${gapS(Math.max(0,x.gap-x.t.s*pctFor(ev)/100))} away</span>`}</p>${meter(meterN(o),k)}`:'';
     $('e-chome').appendChild($('e-chart'));$('e-chart').hidden=!ECHART;$('e-list').hidden=ECHART;$('e-lcl').setAttribute('aria-pressed',String(!ECHART));$('e-lcc').setAttribute('aria-pressed',String(ECHART))}
-  else{$('e-chase').after($('e-chart'));$('e-list').hidden=false}
-  if(showChase){renderPool($('e-pool'),x.t?[{e:ev,p:b,t:x.t}]:[]);$('e-chase-note').textContent=x.t?`The gap in the lane grows with how far behind the shark you are. Within ${pctFor(ev)}% the swimmer turns into ${AV[beastFor(ev)].name}. Ahead of the shark, GOAT.`:''}
-  if(wide&&showChase)drawChart();else if(!showChase){stopPool();if(!PAR()||ECHART)drawChart()}
+  else $('e-list').hidden=false;
+  if(PAR()&&ECHART)drawChart();
   renderGoal(a,b);
   const list=a.concat(rows.filter(r=>r.event===ev&&r.s==null)).sort((p,q)=>(q.d?q.d.t:0)-(p.d?p.d.t:0));
   $('e-swh').textContent=W('High scores','All swims');   // VIEW-49
@@ -103,8 +65,6 @@ function plan(a,byT){const p=bestOf(a);if(!p)return null;const own=ownRate(a),ba
   const rates=[real*.5,real,real*1.6],floors=[.5,1,1.5],months=Math.min(18,Math.max(0,(byT-T)/(30.44*DAY)));
   const pct=rates.map((r,i)=>Math.max(r*months/12,floors[i]));return{p,own,months,pct,times:pct.map(x=>p.s*(1-x/100))}}
 const RN=['Comfortable','Realistic','Stretch','Very ambitious'];
-function rateOf(pl,s){const drop=(pl.p.s-s)/pl.p.s*100;if(drop<=0)return{k:0,text:'Already done! Pick something faster.'};const e=.02,k=drop<=pl.pct[0]+e?0:drop<=pl.pct[1]+e?1:drop<=pl.pct[2]+e?2:3;
-  return{k,text:RN[k]+(k===3?'. Maybe a later date or a smaller step.':'')}}
 // ----- your goal: the shark ladder (GOAL-07–17). The shark is the goal; "goal" on paper, "shark" in the water (LOOK-08). -----
 const goalFor=ev=>pickOf(ev);  // a goal the family picked; events without one chase the default shark
 function goalProgress(g,b){const s0=secs(g.start),st=(target(g.event)?.s)||secs(g.target),now=b?b.s:s0;
@@ -117,7 +77,7 @@ function byName(g){if(!g.by)return'';const m=meetsSorted().find(x=>isoOf(x.t)===
 function pickKey(ev){const b=bestOf(good(D(),ev));if(!b)return'time';const sn=sharkNow(ev),x=statusOf(ev,b);
   if(x.k!=='goat'&&sn&&!sn.picked){const f=sharkOpts(ev).filter(o=>o.s<sn.s-.004).sort((a,c)=>c.s-a.s)[0];if(f)return f.key}
   const n=nextShark(ev,b.s);return n?n.key:'time'}
-// when the dream could happen, from the projection the dream mapper uses
+// when the dream could happen, from the projection of past times (the dream rung, GOAL-26; the dream mapper is parked, GOAL-L04)
 function dreamWhen(a,s){const{paths}=project(a),r=paths[1].find(x=>x.s<=s)||paths[2].find(x=>x.s<=s);return r?`around ${MN[new Date(r.t).getUTCMonth()]} ${new Date(r.t).getUTCFullYear()}`:'a long way off'}
 let LALL=false,LADD=false,LEV=null;
 function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,sn=sharkNow(ev),x=statusOf(ev,b),g=goalOf(ev),pk=pickOf(ev),can=DEV.access!=='view',caught=x.k==='goat';
@@ -154,18 +114,17 @@ function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,s
   let L='';
   if(can)L+=`<button type="button" class="rung add" id="e-ladd" aria-expanded="${LADD}"><span class="dot" aria-hidden="true">+</span><span class="rl">${par?'Add a goal':'Add a shark'}</span></button>`
     +(LADD?`<div class="rung-add"><button type="button" class="btn" data-pick="time">My own time</button><button type="button" class="btn" id="e-acut">Cuts from a club or state</button></div>`:'');
-  if(g&&g.dream){const ds=secs(g.dream),dn=ds&&b.s<=ds;L+=tag('button',`rung dream${dn?' done':''}`,`<span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}Dream<small> · ${dn?'caught':esc(dreamWhen(a,ds))}</small></span><b class="rt">${esc(g.dream)}</b>`,'data-dream="1"')}
+  if(g&&g.dream){const ds=secs(g.dream),dn=ds&&b.s<=ds;L+=tag('div',`rung dream${dn?' done':''}`,`<span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}Dream<small> · ${dn?'caught':esc(dreamWhen(a,ds))}</small></span><b class="rt">${esc(g.dream)}</b>`)}
   L+=showF.map(rung).join('')+`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">${par?'PR':`You · PR${caught?' · GOAT':''}`}</span><b class="rt">${esc(fmt(b.s))}</b></div>`
     +showB.map(rung).join('');
   if(fold)L+=`<button type="button" class="rung fold" data-all="1">✓ ${fold} ${par?'made':'caught'} · show</button>`;
   else if(more)L+=`<button type="button" class="linkbtn rung-all" data-all="1">Show all cuts</button>`;
   else if(LALL&&faster.length+beaten.length>4)L+=`<button type="button" class="linkbtn rung-all" data-all="0">Show fewer</button>`;
   $('e-ladder').innerHTML=L;
-  $('e-ddel').hidden=!(g&&g.dream);
   // coming from the GOAT celebration or a Home card: open the sheet on that shark (GOAL-10)
   if(NEXT&&NEXT.ev===ev&&!NEXT.set){NEXT.set=1;const k=NEXT.key;setTimeout(()=>openSheet(k),80)}}
 
-// the sheet: "Make USA A (51.99) your 100 Free goal?" with an optional goal date (GOAL-10, GOAL-11)
+// the sheet: "Make USA A (51.99) your 100 Free goal?" with an optional goal date (GOAL-10, GOAL-25)
 function openSheet(key,pre={}){if(DEV.access==='view')return;LADD=false;const ev=EV,pk=pickOf(ev),o=key==='time'?null:sharkOpts(ev).find(x=>x.key===key);if(key!=='time'&&!o)key='time';
   GSHARK=key;GSEL=pre.s!=null?pre.s:o?o.s:pk&&(pk.shark||'time')==='time'?secs(pk.target):null;
   $('e-gtime').value=key==='time'&&GSEL?fmt(GSEL):'';GFOCUS=pk?.focus||'';
@@ -184,9 +143,7 @@ function sheet(){const ev=EV,a=good(D(),ev),b=bestOf(a),pk=pickOf(ev),o=GSHARK==
   const by=$('e-by').value;$('e-dates').innerHTML=opts.map(([l,v])=>`<button type="button" class="chip pick-date" data-v="${v}" aria-pressed="${by===v}">${esc(l)}</button>`).join('');
   const byT=by?Date.parse(by):0,pl=plan(a,byT>T?byT:T+56*DAY);
   if(GSHARK==='time'){const picks=pl.times.map((x,i)=>({label:RN[i],s:x}));
-    $('e-picks').innerHTML=picks.map((q,i)=>`<button type="button" class="pick" data-s="${Math.round(q.s*100)/100}" aria-pressed="${GSEL!=null&&Math.abs(GSEL-q.s)<.006}"><span>${esc(q.label)}</span><b>${fmt(q.s)}</b><span>cut ${gapTxt(b.s-q.s)}</span></button>`).join('')}
-  $('gs-rate').hidden=!(byT>T&&s);if(byT>T&&s){const r=rateOf(plan(a,byT),s);$('e-grate').innerHTML=`<span class="rate r${r.k}">${esc(r.text)}</span>`}
-  $('e-focus').innerHTML=(FOCUS[STROKE(ev)]||[]).map(f=>`<button type="button" class="chip" aria-pressed="${GFOCUS===f}">${esc(f)}</button>`).join('')}
+    $('e-picks').innerHTML=picks.map((q,i)=>`<button type="button" class="pick" data-s="${Math.round(q.s*100)/100}" aria-pressed="${GSEL!=null&&Math.abs(GSEL-q.s)<.006}"><span>${esc(q.label)}</span><b>${fmt(q.s)}</b><span>cut ${gapTxt(b.s-q.s)}</span></button>`).join('')}}
 function saveSheet(){const ev=EV,b=bestOf(good(D(),ev)),by=$('e-by').value,o=GSHARK==='time'?null:sharkOpts(ev).find(x=>x.key===GSHARK);
   const n=normTime($('e-gtime').value),t=o?o.t:n.ok&&n.t?n.t:'';
   if(!t){$('e-gs').textContent='Type your own time or pick a suggested one.';$('e-gtime').focus();return}
@@ -202,21 +159,6 @@ function openCuts(){$('ac-name').value='';$('ac-paste').value='';$('ac-msg').tex
 function project(a){const p=bestOf(a),own=ownRate(a),out=[[],[],[]];
   [.5,1,1.6].forEach((mu,k)=>{let t=p.s;for(let m=0;m<=72;m++){const tm=T+m*30.44*DAY,am=ageAt(P().birth,tm);out[k].push({m,t:tm,age:am,s:t});let base=AGERATE(am);if(m<12&&own&&own>base)base=(base+Math.min(own,12))/2;t*=1-base*mu/1200}});
   return{p,paths:out}}
-function dream(){$('e-dbtns').hidden=true;const n=normTime($('e-dream').value),tgt=n.ok?secs(n.t):null,a=good(D(),EV);if(!tgt||!a.length){$('e-dout').hidden=false;$('e-dsum').textContent='Type a time like 25.00 or 1:02.50.';$('e-dnote').hidden=true;$('e-dtab').innerHTML='';DREAM=null;return}
-  const{p,paths}=project(a);
-  if(tgt>=p.s){$('e-dout').hidden=false;$('e-dsum').textContent=`You've already beaten ${fmt(tgt)}. Dream bigger!`;$('e-dnote').hidden=true;$('e-dnote').hidden=true;$('e-dtab').innerHTML='';DREAM=null;return}
-  const reach=paths.map(ps=>ps.find(x=>x.s<=tgt)),r=reach[1],st=reach[2];
-  const when=x=>`${MN[new Date(x.t).getUTCMonth()]} ${new Date(x.t).getUTCFullYear()} (age ${x.age})`;
-  let sum=`${fmt(p.s)} to ${fmt(tgt)} is ${gapTxt(p.s-tgt)} (${((p.s-tgt)/p.s*100).toFixed(1)}%). `;
-  if(r)sum+=`On a realistic path, that's around <b>${when(r)}</b>${st&&st.m<r.m?`, or <b>${when(st)}</b> on a stretch path`:''}.`;
-  else if(st)sum+=`It's a stretch dream: a realistic path gets to about <b>${fmt(paths[1][72].s)}</b> in six years, but a stretch path gets there around <b>${when(st)}</b>.`;
-  else sum+=`That's a big one: even a stretch path only gets to about <b>${fmt(paths[2][72].s)}</b> in six years. The steps below still point the right way.`;
-  const use=r?1:st?2:1,end=(reach[use]||paths[use][72]).t,cps=[];
-  for(let y=today.getFullYear();cps.length<7;y++){const d=Date.UTC(y,1,28);if(d<=T+20*DAY)continue;if(d>end+365*DAY)break;const m=Math.round((d-T)/(30.44*DAY));if(m>72)break;const pt=paths[use][m];cps.push({d,age:ageAt(P().birth,d),s:Math.max(tgt,pt.s)});if(pt.s<=tgt)break}
-  $('e-dsum').innerHTML=sum+' Each step below is a goal for that season.';
-  $('e-dtab').innerHTML=`<tr><td><b>End of season</b></td><td><b>Age</b></td><td><b>Step</b></td></tr>`+cps.map(c=>{const lv=levelOf(EV,c.s,agFor(c.age)),sc=stateCut(EV).t&&c.s<=secs(stateCut(EV).t);const se=sectCut(EV).t&&c.s<=secs(sectCut(EV).t);
-    return`<tr><td>Feb ${new Date(c.d).getUTCFullYear()}${c.s<=tgt?' ★':''}</td><td>${c.age}</td><td><b>${fmt(c.s)}</b>${lv?` <span class="opt">USA ${lv}</span>`:''}${sc?' <span class="opt">state cut</span>':se?' <span class="opt">sectionals</span>':''}</td></tr>`}).join('');
-  $('e-dout').hidden=false;$('e-dnote').hidden=false;DREAM={tgt,cps,p};$('e-dbtns').hidden=false}  // the dream mapper is parked (GOAL-L04)
 
 // ----- meets -----
 function meetsSorted(){return(S.schedule||[]).filter(meetFor).map(m=>({...m,t:pdate(m.date)?.t})).filter(m=>m.t!=null).sort((a,b)=>a.t-b.t)}
@@ -263,32 +205,21 @@ function checks(){const rows=D(),out=[],dis=new Set(S.dismissed||[]);
 let CHKONLY=false;
 
 // ----- wiring -----
-$('e-vchase').addEventListener('click',()=>{$('e-vchase').setAttribute('aria-pressed','true');$('e-vchart').setAttribute('aria-pressed','false');renderEvent()});
-$('e-vchart').addEventListener('click',()=>{$('e-vchart').setAttribute('aria-pressed','true');$('e-vchase').setAttribute('aria-pressed','false');renderEvent()});
 $('e-list').addEventListener('click',e=>{const b=e.target.closest('.race');if(b)openEdit(b.dataset.id)});
 $('e-dates').addEventListener('click',e=>{const b=e.target.closest('.pick-date');if(!b)return;$('e-by').value=b.dataset.v;sheet()});
 $('e-by').addEventListener('change',sheet);$('e-gtime').addEventListener('input',sheet);
 $('e-gtime').addEventListener('blur',()=>{const n=normTime($('e-gtime').value);if(n.ok&&n.t)$('e-gtime').value=n.t});
 $('e-picks').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;$('e-gtime').value=fmt(+b.dataset.s);sheet()});
-$('e-focus').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;GFOCUS=GFOCUS===b.textContent?'':b.textContent;sheet()});
 $('e-gsave').addEventListener('click',saveSheet);
 $('gs').addEventListener('close',()=>{NEXT=null});
-// the goal panel: pick buttons, ladder rungs, + Add a shark, the dream rung, show all
+// the goal panel: pick buttons, ladder rungs, + Add a shark, show all
 $('e-goalbox').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||DEV.access==='view')return;
   if(t.dataset.pick)openSheet(t.dataset.pick);
   else if(t.dataset.key)openSheet(t.dataset.key);
   else if(t.dataset.all){LALL=t.dataset.all==='1';renderEvent()}
   else if(t.id==='e-ladd'){LADD=!LADD;renderEvent();$('e-ladd').focus()}
   else if(t.id==='e-acut')openCuts();
-  else if(t.dataset.dream){const g=goalOf(EV);dreamOpen(true);$('e-dream').value=g&&g.dream||'';dream()}});
-function dreamOpen(on){$('e-dbox').hidden=!on;$('e-dlink').setAttribute('aria-expanded',on);if(on){$('e-dbox').scrollIntoView({block:'nearest'});const g=goalOf(EV);if(g&&g.dream&&!$('e-dream').value)$('e-dream').value=g.dream}}
-$('e-dlink').addEventListener('click',()=>dreamOpen($('e-dbox').hidden));
-$('e-dgo').addEventListener('click',dream);$('e-dream').addEventListener('keydown',e=>{if(e.key==='Enter')dream()});
-// GOAL-17: one dream per event, kept on the goal record (shark 'def' when the event is on its default shark)
-$('e-dsave').addEventListener('click',()=>{if(!DREAM)return;const ev=EV,t=fmt(DREAM.tgt);
-  commit(()=>{let g=goalOf(ev);if(!g){g={id:uid(),event:ev,shark:'def',sharkLabel:'',target:'',by:'',start:'',focus:'',...beastRec(ev),beastPct:pctFor(ev),created:isoToday()};(S.goals=S.goals||[]).push(g)}g.dream=t},`Saved your ${ev} dream: ${t}.`,true);dreamOpen(false)});
-$('e-ddel').addEventListener('click',()=>{const ev=EV;commit(()=>{const g=goalOf(ev);if(!g)return;if(g.shark==='def')S.goals=S.goals.filter(x=>x!==g);else g.dream=''},`Removed your ${ev} dream.`,true);dreamOpen(false)});
-$('e-dgoal').addEventListener('click',()=>{if(!DREAM||!DREAM.cps.length)return;const c=DREAM.cps[0];openSheet('time',{s:Math.round(c.s*100)/100,by:isoOf(c.d)})});
+});
 // GOAL-16: a set of cuts pasted from the ladder joins the profile's own cuts (same reader as setup)
 $('ac-paste').addEventListener('input',()=>{const r=csParse($('ac-paste').value),n=Object.keys(r.cuts).length;$('ac-msg').textContent=n?`Found ${n} event${n>1?'s':''}${r.cuts[EV]?`, including the ${EV} (${r.cuts[EV]})`:''}.`:''});
 $('ac-save').addEventListener('click',()=>{const label=$('ac-name').value.trim(),r=csParse($('ac-paste').value),n=Object.keys(r.cuts).length;
@@ -327,11 +258,8 @@ $('r-chk').addEventListener('click',()=>{CHKONLY=!CHKONLY;renderRaces()});
 // the line under the beast row (CHASE-14): the swimmer's beast, or one just for this event
 function beastHint(){const ev=EV,k=$('f-avatar').value,n=AV[k].name,mine=myBeast();
   $('av-hint').textContent=k===defaultBeast(ev)?`${n} is ${mine?'your beast':`your ${ev} beast`}. Get within ${$('e-gbp').value}% of the ${ev} shark and you turn into ${n}.`
-    :`${n} just for the ${ev}.${mine?` Your other events keep ${AV[mine].name}.`:''}`;
-  $('av-meet').textContent=`Meet ${n} ›`}
+    :`${n} just for the ${ev}.${mine?` Your other events keep ${AV[mine].name}.`:''}`;}
 $('e-gbp').addEventListener('change',beastHint);
 
-// every lane gets its own gradient ids, so a lane never borrows colors from a copy in a hidden view
-function uniqIds(html,p){return html.replace(/id="([^"]+)"/g,`id="${p}-$1"`).replace(/url\(#([^)]+)\)/g,`url(#${p}-$1)`)}
 
 $('e-fav').addEventListener('click',()=>toggleFav(EV));

@@ -16,7 +16,6 @@ CUR="[...document.querySelectorAll('.tabbar a[aria-current=page]')].find(a=>a.of
 def sample(pg):
     pg.goto(URL);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(300)
     pg.click('#l-go');pg.wait_for_timeout(500);pg.click('#f-sample');pg.wait_for_timeout(1300)
-    if pg.is_visible('#nb-later'):pg.click('#nb-later')
     pg.evaluate("document.getElementById('toast').hidden=true")
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]

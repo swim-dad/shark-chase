@@ -17,49 +17,12 @@
 
   <div class="views">
   <!-- HOME -->
-  <section class="gcel" id="gcel" hidden role="dialog" aria-modal="true" aria-labelledby="gc-h">
-    <div class="gc-art">__GOATCEL__<p class="gc-stamp" id="gc-stamp" hidden></p></div>
-    <button type="button" class="gc-x" id="gc-x" aria-label="Close">×</button>
-    <div class="gc-body">
-      <p class="gc-eye" id="gc-eye"></p>
-      <h2 class="gc-h" id="gc-h" tabindex="-1"></h2>
-      <p class="gc-time" id="gc-time"></p>
-      <p class="gc-say" id="gc-say"></p>
-      <div class="gc-next" id="gc-next"></div>
-      <div class="gc-cards" id="gc-cards" aria-label="Your new GOATs"></div>
-      <div class="gc-dots" id="gc-dots" aria-hidden="true"></div>
-      <div class="gc-act"><button type="button" class="gc-go edit-only" id="gc-go"></button><button type="button" class="gc-home" id="gc-home">Back to Home</button></div>
-    </div>
-  </section>
-  <section class="nbig" id="nbig" hidden role="dialog" aria-modal="true" aria-labelledby="nb-h">
-    <div class="nb-art"><img id="nb-art" alt=""><p class="nb-stk" aria-hidden="true">New!</p></div>
-    <div class="nb-body">
-      <p class="nb-k" id="nb-k"></p>
-      <h2 class="nb-h" id="nb-h" tabindex="-1"></h2>
-      <ul class="nb-l" id="nb-l"></ul>
-      <img class="nb-pic" id="nb-pic" alt="" hidden>
-      <div class="nb-act"><button type="button" class="nb-go" id="nb-go"></button><button type="button" class="nb-later" id="nb-later" hidden>Later</button></div>
-    </div>
-  </section>
   <section class="view" id="v-home" aria-labelledby="h-home">
     <h2 id="h-home" class="vh sr"></h2>
     <button type="button" class="sstrip" id="home-sync" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.5 13.5 7 17l3.5-3.5M17 20V7M13.5 10.5 17 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="home-sync-t"></span><b id="home-sync-go"></b></button>
     <button type="button" class="notice bnote" id="h-birth" hidden><b>Add birth month for USA cuts.</b> Their age came from meet results, so USA cuts are a guess until then.</button>
     <div class="ph" id="par-home" hidden></div>
-    <div class="hero hero-meet" id="home-meet" hidden><img class="hero-art" id="meet-art" alt=""><div class="hm-in"><p class="hm-k" id="home-meet-k"></p><h3 class="hm-h" id="home-meet-h"></h3><p class="hm-t" id="home-meet-t"></p>
-      <button type="button" class="btn pri" id="home-meet-go"></button><button type="button" class="hm-x" id="home-meet-x">Not this one</button></div></div>
-    <div class="newsc" id="home-news" role="status" hidden><img class="nw-face" id="nw-face" alt=""><p class="nw-h" id="nw-h"></p><button type="button" class="nw-x" id="nw-x" aria-label="Close">×</button><ul class="nw-l" id="nw-l"></ul><a class="nw-all" href="#news">See all ›</a></div>
     <div class="notice bk" id="home-bk" hidden><p id="home-bk-t"></p><div class="bkbtns"><button type="button" class="btn pri" id="home-bk-save">Save a backup now</button><button type="button" class="btn" id="home-bk-later">Remind me next week</button></div></div>
-    <div class="notice" id="home-bday" hidden></div>
-    <a class="notice chklink" id="home-chk" href="#races" hidden></a>
-    <a class="goalsline" id="home-goals" href="#goals" hidden></a>
-    <div class="empty" id="home-empty" hidden>
-      <p><b>No races yet.</b> Add a few times and the shark will show up in every event.</p>
-      <a class="btn pri full-only" href="#add">Add race times</a>
-    </div>
-    <div class="seg2 seg3" id="home-seg" role="group" aria-label="View"><button type="button" id="h-vchase" aria-pressed="true">Shark chase</button><button type="button" id="h-vcards" aria-pressed="false">Cards</button><button type="button" id="h-vstr" aria-pressed="false">Strengths</button></div>
-    <div class="cards" id="cards"></div>
-    <div class="pool" id="home-pool" hidden></div>
     <p class="fine" id="home-std"></p>
   </section>
 
@@ -134,11 +97,6 @@
     <p class="e-best" id="e-best"></p>
     <p class="e-status" id="e-status"></p>
     <div class="e-plm" id="e-plm"></div>
-    <div class="seg2" id="e-seg" role="group" aria-label="View">
-      <button type="button" id="e-vchase" aria-pressed="true">Shark chase</button>
-      <button type="button" id="e-vchart" aria-pressed="false">Times chart</button>
-    </div>
-    <div id="e-chase"><div class="pool" id="e-pool"></div><p class="fine" id="e-chase-note"></p></div>
     <div id="e-chart" hidden><div class="chartbox"><svg id="e-svg" role="img" aria-label="Times over time"></svg><div class="tip" id="e-tip"></div></div><p class="fine" id="e-chart-note"></p></div>
     </div>
     <div class="ev-side">
@@ -147,14 +105,6 @@
       <p class="bridge" id="e-bridge"></p>
       <div id="e-gmeta"></div>
       <div class="ladder" id="e-ladder"></div>
-      <button type="button" class="linkbtn e-dlink" id="e-dlink" aria-expanded="false">Dream bigger ›</button>
-      <div id="e-dbox" hidden>
-        <p class="hint">Dreaming bigger, like a state cut or a time a few seasons away? Type it in to see roughly when it could happen and the steps along the way. A dream sits at the top of your ladder; it's never your shark.</p>
-        <div class="row2"><div class="field"><label for="e-dream">Dream time</label><input id="e-dream" inputmode="decimal" autocomplete="off" placeholder="e.g. 25.00"></div><div class="field" style="align-self:end"><button class="btn" type="button" id="e-dgo">Map it</button></div></div>
-        <div id="e-dout" hidden><p id="e-dsum"></p><table class="cuts steps"><tbody id="e-dtab"></tbody></table><p class="fine tight" id="e-dnote" hidden>A rough guess from your past times, not a promise. Every swimmer grows at their own pace.</p>
-          <div class="bkbtns edit-only" id="e-dbtns"><button class="btn pri" type="button" id="e-dsave">Save as my dream</button><button class="btn" type="button" id="e-dgoal">Make the next step my goal</button></div></div>
-        <button type="button" class="linkbtn edit-only" id="e-ddel" hidden>Remove my dream</button>
-      </div>
     </div>
 
     </div>
@@ -272,7 +222,6 @@
       <h3 class="sh" id="m-bh">Your beast</h3>
       <p class="hint" id="m-bnote"></p>
       <div class="avpick edit-only" id="m-bpick" role="radiogroup" aria-labelledby="m-bh"></div>
-      <button type="button" class="linkbtn av-meet" id="m-bmeet"></button>
       <div class="m-bown" id="m-bown"></div>
     </div>
     <div class="panel">
@@ -392,16 +341,12 @@
   </div>
 
   <dialog id="res" class="res" aria-labelledby="res-h">
-    <div class="res-hero" id="res-hero" hidden><img id="res-art" alt=""><p class="res-stk" id="res-stk" aria-hidden="true"></p></div>
-    <div class="res-burst" id="res-burst" aria-hidden="true"></div>
     <p class="res-k" id="res-k"></p>
     <h2 class="res-h" id="res-h" tabindex="-1"></h2>
-    <div class="res-meter" id="res-meter" hidden><p class="rm-k" id="rm-k"></p><div class="rm-bar" aria-hidden="true"><i id="rm-fill"></i><b id="rm-mark"></b></div>
-      <p class="rm-l"><span id="rm-a"></span><span id="rm-b"></span></p><p class="rm-m" id="rm-m"></p></div>
     <p class="res-drop" id="res-drop"></p>
     <ul class="res-list" id="res-list"></ul>
     <div class="notice" id="res-sync" hidden><p id="res-sync-t"></p><button type="button" class="btn" id="res-sync-go">Send them</button></div>
-    <div class="res-btns"><button type="button" class="btn pri gold" id="res-goat" hidden>See the GOAT</button><button type="button" class="btn pri" id="res-goals" hidden>Set my next goals</button><button type="button" class="btn" id="res-more" hidden>ADD ANOTHER</button><button type="button" class="btn" id="res-ok">Done</button></div>
+    <div class="res-btns"><button type="button" class="btn pri" id="res-goals" hidden>Set my next goals</button><button type="button" class="btn" id="res-more" hidden>ADD ANOTHER</button><button type="button" class="btn" id="res-ok">Done</button></div>
   </dialog>
 
   <dialog id="ed" aria-labelledby="ed-h">
@@ -428,10 +373,8 @@
         <div class="field"><span class="legend">Suggested times</span><div class="picks" id="e-picks"></div></div>
       </div>
       <div class="field"><span class="legend">Goal date <span class="opt">(optional)</span></span><div class="chips" id="e-dates"></div><input id="e-by" type="date" aria-label="Goal date"></div>
-      <div class="field" id="gs-rate"><span class="legend">How hard?</span><p id="e-grate" class="grate"></p></div>
 __GBEAST__
       <details class="moreopt" id="e-more"><summary id="e-more-s">More options: beast mode</summary>
-        <div class="field sw-only" id="gs-focus"><span class="legend">One thing to focus on <span class="opt">(optional)</span></span><div class="chips" id="e-focus"></div><p class="fine tight" id="e-focus-note">Ideas to try. Your coach knows your stroke best.</p></div>
         <div class="field" style="margin:12px 0 0"><label for="e-gbp">Beast mode starts within</label><select id="e-gbp"><option value="2">2% of the shark</option><option value="3" selected>3% of the shark</option><option value="4">4% of the shark</option><option value="5">5% of the shark</option></select></div>
         <p class="hint par-only" id="gbp-par"></p>
       </details>

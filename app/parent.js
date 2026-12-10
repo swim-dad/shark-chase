@@ -25,7 +25,7 @@ function applyView(){const par=PAR();if($('main').hidden)delete document.body.da
   [['h-races','Meets','Level select'],['h-meets','Meets','Level select'],['h-more','Settings','Options'],['h-sync','Sync','Link phones'],['rv-h','Check the changes','Pick the winners']].forEach(([id,pl,ar])=>{const e=$(id);if(e)e.textContent=par?pl:ar});tl('add',par?'+ Add time':'+ Time');   // NAV-09
   document.querySelectorAll('.ab-vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===(par?'parent':'swimmer'))));devLine();
   $('sb-view').textContent=par?'Try arcade mode':'Try plain view';                                   // VIEW-19
-  if(par)stopPool()}
+  }
 function setView(v,quiet){v=v==='parent'?'parent':'swimmer';if(v===(DEV.view||'swimmer')){applyView();return}
   DEV.view=v;saveDev();applyView();renderAll();   // no one-time line any more (VIEW-42); the toast says how to switch back
   if(!quiet)toast(v==='parent'?`Plain view is on. Switch back ${switchWhere()}.`:'Arcade mode is on.')}
@@ -72,7 +72,7 @@ function plainStatus(o){if(o.x.k==='goat')return['goat','GOAT!'];if(o.x.k==='bea
 const meterN=o=>o.x.k==='goat'?10:Math.max(0,Math.min(9,Math.round(10*(1-o.x.pct/6))));
 const meter=(n,k)=>`<span class="pm pm-${k}" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i${i<n?' class="on"':''}></i>`).join('')}</span>`;
 function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'),can=DEV.access!=='view',full=DEV.access==='full';
-  stopPool();box.hidden=false;
+  box.hidden=false;
   const arc=!PAR();$('h-home').textContent=arc?'Your sharks':'Goals';   // arcade draws the same list as pixel lanes (VIEW-45)
   const st=evs.map(ev=>{const a=good(rows,ev);return{ev,a,b:bestOf(a),l:latestOf(a)}}).map(o=>({...o,x:statusOf(o.ev,o.b)}));
   const cutoff=T-365*DAY,live=st.filter(o=>o.l.d.t>=cutoff),old=st.length-live.length;
@@ -81,7 +81,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   if(m){const d=Math.round((m.t-T)/DAY),wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()];
     meet=`<a class="pl-meet" href="#meets">Next meet <b>${esc(m.meet)}</b> · ${esc(`${wd} ${shortDate(m.t)}`)} · ${d<=0?'today':d===1?'tomorrow':`in ${d} days`}</a>`}
   else meet=`<a class="pl-meet" href="#meets">No meet on the schedule${full?' · <b>Add one ›</b>':''}</a>`;
-  // one notice at a time, most important first (HOME-28): the meet just swum, What's new (REL-22), backup, checks, birthday
+  // one notice at a time, most important first (HOME-35): the meet just swum, What's new (REL-22), backup, checks, birthday
   const nt=[];const mq=meetDue(),nq=parNews();
   if(mq)nt.push({k:'meet',t:`How did <b>${esc(mq.meet)}</b> go?`,go:'Add times',x:'Not this one'});
   if(nq)nt.push({k:'news',t:`<b>New in Shark Chase${nq.length>1?'':` (Version ${nq[0].v})`}:</b> ${nq.flatMap(e=>e.app).slice(0,3).map(esc).join(' ')}`,go:'See all',x:'×'});
@@ -118,7 +118,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
     else if(x){const k=x.dataset.x;
       if(k==='news'){newsDone();renderHome()}
       else if(k==='bk')$('home-bk-later').click(),renderHome();
-      else if(k==='meet'){MEETQ=mq;$('home-meet-x').click()}}}}
+      else if(k==='meet')meetHide(mq)}}}
 // a swim's plain tags: a PR and a cut it made (VIEW-48, HOME-29)
 function swimTags(r,rows){const prior=bestOf(good(rows,r.event).filter(o=>o.id!==r.id&&o.d.t<r.d.lo)),t=target(r.event),out=[];
   if(!prior)out.push(['first','First swim']);else if(r.s<prior.s-.004)out.push(['pb',`PR −${(Math.round((prior.s-r.s)*100)/100).toFixed(2)}`]);
@@ -132,13 +132,13 @@ function parNewsShown(u){const n=newsGet()||{};if(n.firstFor!==u[0].v){n.first=D
 function parResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>set.has(r.id));if(!added.length)return;
   const out=added.map(r=>({r,tags:r.relay||r.s==null?[]:swimTags(r,rows)})).sort((a,b)=>b.tags.length-a.tags.length||(ORDER.indexOf(a.r.event)+1||99)-(ORDER.indexOf(b.r.event)+1||99));
   const pbs=out.filter(o=>o.tags.some(t=>t[0]==='pb')).length,cuts=out.filter(o=>o.tags.some(t=>t[0]==='made')).length,meets=[...new Set(added.map(r=>r.meet))];
-  $('res').classList.add('plain');$('res-hero').hidden=$('res-meter').hidden=true;
+  $('res').classList.add('plain');
   $('res-k').textContent=meets.length===1?`${meets[0]} · ${added[0].date}`:'';
   $('res-h').textContent=`${added.length} swim${added.length>1?'s':''} added`;
   $('res-drop').textContent=[pbs?`${pbs} PR${pbs>1?'s':''}`:'',cuts?`${cuts} cut${cuts>1?'s':''} made`:''].filter(Boolean).join(' · ');
   $('res-list').innerHTML=out.map(({r,tags})=>`<li class="rs${tags.length?' hit':''}"><span class="rs-ev">${esc(r.event)}</span><b class="rs-t">${esc(r.time)}</b>${tags.length?`<span class="rs-tags">${tags.map(([k,t])=>`<i class="pt pt-${k}">${esc(k==='pb'?'New PR':t)}</i>`).join('')}</span>`:''}${tags.some(t=>t[0]==='pb')?resNext(r.event,rows):''}</li>`).join('');
   const u=unsent();$('res-sync').hidden=!u;if(u)$('res-sync-t').textContent=unsentTxt(u)+' Send them so the devices match.';
-  RESGOATS=[];$('res-goat').hidden=true;$('res-goals').textContent='Set next goals';
+  $('res-goals').textContent='Set next goals';
   $('res-goals').hidden=DEV.access==='view'||!pbs&&!cuts;
   // GOAT-09: a goal this batch made is a "Goal made" screen: GOAT! chip, the swim and the goal it beat, and the next goal to set
   const rest=rows.filter(r=>!set.has(r.id)),made=[...new Set(added.map(r=>r.event))].map(ev=>{const b=bestOf(good(rows,ev)),x=b&&statusOf(ev,b);

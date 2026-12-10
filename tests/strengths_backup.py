@@ -10,7 +10,7 @@ with sync_playwright() as p:
     pg.goto(url+'#more');pg.wait_for_timeout(300);pg.set_input_files('#m-import',ROWS);pg.wait_for_timeout(300)
     print('bkstat',pg.inner_text('#m-bkstat'))
     pg.goto(url+'#home');pg.reload();pg.wait_for_timeout(400)
-    # the backup reminder is Home's one notice (HOME-28, MORE-03); Strengths is parked (STR-L01)
+    # the backup reminder is Home's one notice (HOME-35, MORE-03); Strengths is parked (STR-L01)
     bk=pg.locator('#par-home [data-go=bk]');print('reminder',bk.is_visible());assert bk.is_visible()
     pg.screenshot(path=OUT+'/s_bk.png')
     with pg.expect_download() as d: bk.click()

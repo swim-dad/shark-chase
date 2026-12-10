@@ -99,19 +99,17 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css+review.css+plain.css+arcade/arcade.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+arcade/arcade.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
-| `__AVPAGE__` | avatars/avpage.html (single beast page dialog) |
-| `__AVJS__` | avatars/avatars.js + sharks/custom.js, with the full-body SVGs inlined as JS strings (beasts use the swimming art: bear_swim, badger_b, orca_fx, turtle_fx) |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+event.css+news.css+parent.css+review.css+plain.css+arcade/arcade.css / main.html / news.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+arcade/arcade.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
+| `__AVJS__` | avatars/avatars.js (the beasts' names and text, `beastFor()`) + sharks/custom.js |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
-| `__GBEAST__` | avatars/avatars.html (the row of four beast cards, the hint and "Meet X ›"), placed under the goal date in the pick sheet (`#gs`) in main.html (GOAL-21); the beast % select is in main.html under More options |
-| `__TRAINART__` | (inside main.js) JSON of `data:image/svg+xml` URIs for the results-screen hero art: bear, badger, orca, turtle (the swimming art), shark, goat, bear/badger/orca/turtle_power (powering up), nerv1–2, nerv3_bear/badger/orca/turtle, plus the `*_face` crops (cut from the standing bear/badger/orca/turtle.svg), and kid_calm (unused since the walkthrough left, ONB-23; removed in build 4)/kid_charge/kid_half and badger_stand (Honey standing). Data URIs in `<img>` so copies never share SVG ids |
+| `__GBEAST__` | avatars/avatars.html (the row of four beast cards and the hint; arcade.js puts a pixel sprite on each, plain hides the row), placed under the goal date in the pick sheet (`#gs`) in main.html (GOAL-21); the beast % select is in main.html under More options |
 | `__NOTES__` | (inside news.js) `CHANGELOG.md` read by `tools/changelog.py`: `[{v, date, level, go, title, pic, app}]`, newest first. The top entry is the app's version (`VER`); `sw.js` gets it as `APPVER` |
 | `__LOGO__` | (inside main.html) the computer top bar's fin logo: `icons/icon.svg` turned into a circle by `logo_disc()`, as a data URI (LOOK-23) |
 | `__FONTS__` | `@font-face` rules with app/fonts/*.woff2 inlined as data (TECH-11) |
 | `__PXART__` | (inside arcade.js) JSON `{name: svg}` of the pixel sprites (VIEW-50): build.py runs app/arcade/gen_px.py first, which writes app/arcade/px_*.svg from the grids in it |
 | `__CSP__` | the page rule (SEC-08); `tools/csp_hash.py` `rehash()` fills in the script's sha256 last, after everything else is in |
 
-Extra CSS appended: avatars.css, custom.css. The launch's styles are in arcade.css (LAUNCH-05); app/launch/ and the walkthrough's kid_* art are parked and leave in build 4 (LOOK-27).
+Extra CSS appended: avatars.css, custom.css. The launch's styles are in arcade.css (LAUNCH-05). There is no comic art in the app or the repo any more (LOOK-27): the only drawings are the pixel sprites (`__PXART__`) and the icons; the old art and its generators are in the git tag `classic`.
 The build fails if any `__PLACEHOLDER__` is left. Keep `dist/` generated; edit only `app/`.
 
 Everything runs in one `<script>`. Order matters: code from `__AVJS__` runs **before** main.js,
@@ -133,7 +131,7 @@ CHANGELOG.md         one entry per PR; the build turns it into the app's version
 app/main.js          state, routing (route() lights the tab: races → Meets, news → Settings), Home (`renderHome()` → renderParHome()), showResults() (→ parResults()/arcResults()), Settings, target()/sharkTime()/sharkOpts()/statusOf(), commit/undo,
                      Swimmers → Your beast (renderMyBeast(), setMyBeast(), CHASE-14)
                      ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
-app/event.js         event page, chase lanes (renderPool; a lane item's `beast` forces its beast), "Your goal" panel: shark ladder, pick sheet (`#gs`), dream mapper, add cuts (`#acut`); meet list, goal card (printable, MEETS-08)
+app/event.js         event page (plain's List | Chart, `drawChart()`; arcade's lane is arcEvent()), "Your goal" panel: shark ladder with the dream rung, pick sheet (`#gs`), add cuts (`#acut`); meet list, goal card (printable, MEETS-08)
 app/strengths.js     backup reminder, install help (the Strengths view is parked: STR-L01, tag `classic`)
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot (on ⚙ on a phone), Home's sync strip
                      (`syncStrip()`), Settings' Sync card (`syncCard()`), per-phone access levels, goal-date repair
@@ -146,24 +144,17 @@ app/qr.js            same-room sync (SYNC-29–32): the Send / Get chooser (`sxO
                      take turns), Scan a code (`qsOpen()`, `#qs`, camera + jsQR or BarcodeDetector), files shared to the app (`shareIn()`)
 app/vendor/          the only outside code: qrcode-generator (draws QR) and jsQR (reads QR), copied unchanged; README has versions and
                      hashes, `qr_sync.py` checks them. Updating one needs CJ (SEC-14)
-app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
+app/news.js          versions and release notes: unseen()/newsDone(), What's new list, update bar (REL); the Home notice is parNews() in parent.js
 app/parent.js        plain view (VIEW-42; the code still says "parent", `DEV.view==='parent'`): PAR()/W() for parent words, renderParHome() (plain Home: next meet, one notice, Get going card,
                      the Goals list in `evRank()` order with plainStatus() chips and meter() blocks, HOME-29–33), resNext() (VIEW-48), parResults(), parGoalCard(), parSheet(), the switch, the Event order setting (`DEV.evOrder`, HOME-30),
                      the heat-sheet icon (HEAT, filled into every .heat-ic), the arcade screen names (VIEW-49, in applyView()); parent.css hides swimmer-only parts with body[data-view=parent]
-app/arcade/          arcade mode (VIEW-42–50, LOOK-26): arcade.css (`body[data-view=swimmer]`; `data-view` is unset while setup shows, so setup keeps its look until the first-run PR, and plain.css's shared rules use `body[data-view]`: black screens, pixel fonts, square buttons, the
+app/arcade/          arcade mode (VIEW-42–50, LOOK-26): arcade.css (`body[data-view=swimmer]`; `data-view` is unset while setup shows, so setup and the launch keep their own look, and plain.css's shared rules use `body[data-view]`: black screens, pixel fonts, square buttons, the
                      stepped lane animations, the cabinet on a computer), arcade.js (px()/pxSwimmer() sprites, arcLanes() for Home, arcEvent() and
                      arcScores() HIGH SCORES for the event page, arcResults() NEW RECORD / STAGE CLEAR, arcMeetTag() BOSS / CLEAR ★ on Meets, the
                      PICK YOUR BEAST sprites), gen_px.py (the sprite grids → px_*.svg, run by build.py)
 app/sample.js        sample swimmer "Nitro" (made-up 13-year-old boy) and teammates Jet and Blaze (SAMPLE-06, sampleLoad()) loaded from setup, yellow sample bar, erase back to setup
-app/chase_assets.js  top-down lane SVGs: swimmer, shark, BEAST (bear), HONEY, ORCA, TURTLE, GOAT; `LANEBEAST` maps a beast key to its lane art
-app/avatars/         full-body beast art + generators (gen.py bear+orca, gen_more.py Honey (badger*) + Turtle + the swimming/aura art,
-                     gen_shark.py, gen_goat.py → goat.svg + goat_cel.svg, topdown.py lane orca,
-                     gen_train.py → {bear,badger,orca,turtle}_power (powering up) + shark_nerv1/2/3_<beast> (the hunt); gen.py, gen_more.py and gen_shark.py are importable),
-                     gen_kid.py → kid_calm/kid_charge/kid_half.svg (Maya, parked with the walkthrough: LOOK-L02),
-                     gen_wisps.py (run last: swaps the slow aura filter in the swim and _power art for a soft glow + drawn wisps, LOOK-16),
-                     beast page dialog, beast cards for the planner (avatars.html)
+app/avatars/         avatars.js (the four beasts: names, text, `beastFor()`, CHASE-14/15), avatars.html (the goal sheet's beast cards), avatars.css
 app/sharks/          "your own cuts": named sets pasted from anywhere, paste parser csParse()
-app/launch/          the parked comic launch scene generator (LOOK-L02; no longer built, removed in build 4)
 icons/               app icons (committed) + icons/tools to regenerate them
 tests/               Playwright scripts (see run_all.py for the list), fixtures/ (made-up sample data)
 eslint.config.mjs    ESLint rules (bugs only, TECH-14); package.json/package-lock.json pin it (dev only, never shipped)
@@ -258,12 +249,12 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   Swimmers (`#tm-me` in `#v-team`), not Settings; `renderTeam()` calls `renderMore()` to fill them. The name chip (`#ab-team`)
   is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. It shows with one swimmer too (TEAM-20): there is no
   `#m-who` name line any more; tests read the name from `#ab-team` and the age group from the menu's `[aria-current] small`. Tests that need What's new out of the way call `newsDone()`.
-- **Plain view (VIEW-42, `PAR()` in code; it was "grown-up view").** Plain keeps the game words in chips (BEAST MODE, POWER UP, GOAT!, VIEW-43) but has no art,
-  lanes or hero: `.sw-only` hides a block, `.par-only` shows one, or use a `PAR()` branch. The gamepad (`#ab-view`) flips Plain ↔ Arcade (arcade is `DEV.view` 'swimmer', or missing);
-  the Home tab reads Goals, the Goals and Swimmers tabs are hidden in both modes (Swimmers is a row in Settings) and ⚙ lights on `#team`. Plain never marks GOATs celebrated (HOME-32) and never
-  opens the big What's new page (REL-22). Setup's `input[name=who]` (Pick a view, SETUP-11) starts on Arcade; tests that submit arcade setup call `htp_done(pg)` (tests/_common.py) to close HOW TO PLAY.
+- **Plain view (VIEW-42, `PAR()` in code; it was "grown-up view").** Plain keeps the game words in chips (BEAST MODE, POWER UP, GOAT!, VIEW-43) but has no art or
+  lanes: `.sw-only` hides a block, `.par-only` shows one, or use a `PAR()` branch. The gamepad (`#ab-view`) flips Plain ↔ Arcade (arcade is `DEV.view` 'swimmer', or missing);
+  the Home tab reads Goals, the Goals and Swimmers tabs are hidden in both modes (Swimmers is a row in Settings) and ⚙ lights on `#team`. Plain never marks GOATs celebrated (HOME-32); there is no big What's new
+  page in either mode (REL-22). Setup's `input[name=who]` (Pick a view, SETUP-11) starts on Arcade; tests that submit arcade setup call `htp_done(pg)` (tests/_common.py) to close HOW TO PLAY.
 - **Sync (SYNC-33).** `#ab-sync` is in the header on every width and carries the "a device is behind" dot; Settings has no Sync card
-  (`#m-scard` is hidden). Home's strip `#home-sync` sits first in `#v-home`, outside `NOTICES`, in both modes.
+  (`#m-scard` is hidden). Home's strip `#home-sync` sits first in `#v-home`, above the one Home notice (HOME-35, built in `renderParHome()`), in both modes.
 - **View button and device name (NAV-10, SYNC-21–23).** The app bar's `#ab-view` (phone) and the top bar's `.ab-vseg` (computer, two
   icons; the words are hidden with `font-size:0` so screen readers still read them) live in parent.js (`vMenu()`, `devLine()`); on a
   computer the device's name is the last item of the chip menu (`.ab-mdev` in `abMenu()`). `devLine()` fills Sync's `#s-me` and is
@@ -288,16 +279,10 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   outside `S` (like `sharkchase.goats`) must move in `switchTo()`. Sync files and backups must never carry `others`
   except the whole-phone backup (`#m-export`).
 
-- **Duplicate SVG ids paint uncolored.** If the same inline SVG appears twice and the first copy is inside a
-  hidden element, the visible copy's `url(#gradient)` resolves to the hidden one and renders without fills.
-  Every repeated drawing gets unique ids: build.py `prefix()` for planner cards, 
-  event.js `uniqIds()` per chase lane. Do the same for any new repeated art.
-- **Beast aura.** gen_more.py/gen_train.py still draw it with `auradef()` (a ~40-step SVG filter of noise, displacement and
-  dilation, on a copy of the beast placed *behind* it: the filter outputs only the glow, so on the beast itself it would vanish).
-  That filter took a phone up to a second to paint, so `gen_wisps.py` must run after them: it reads each silhouette in Chromium and
-  rewrites the aura as one blur (the glow) plus three drawn wispy paths (LOOK-16), ~25-50 ms to paint. `per_event_beast.py` fails
-  if feTurbulence, feDisplacementMap or feMorphology reach the page. gen_train.py cuts the beasts out of the generated SVGs by
-  text markers (`<!-- torso -->` etc.), so renaming a comment in gen.py/gen_more.py breaks the powering-up art; rerun all three.
+- **Duplicate SVG ids paint uncolored.** If the same inline SVG with ids appears twice and the first copy is hidden, the visible
+  copy's `url(#…)` resolves to the hidden one and renders without fills. The pixel sprites have no ids; give any new repeated art unique ids.
+- **No slow SVG filters (LOOK-27).** `per_event_beast.py` fails if feTurbulence, feDisplacementMap or feMorphology reach the page:
+  the old comic aura used them and took a phone up to a second to paint.
 - Tests reading text styled with `text-transform` should use `text_content()`: `inner_text()` returns it uppercased.
 - Routing: `route()` must pass the **full** hash (`event/100%20Free`) to `showMain`, or reloading an event page
   lands on Home.
@@ -311,9 +296,6 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   app bar and setup bar keep their blue but add ~20px above the title (test: `ios_app_header`).
 - iPhone: data in Safari and in the home-screen app are separate stores. Downloads (backup/CSV) don't work inside
   the claude.ai artifact viewer, only on the real site.
-- The beast page (`#avpage`, a plain section) would open *under* a modal dialog, so `showAv()` moves it into the open
-  dialog (the pick sheet) and `closeAv()` moves it back. `showAv(k, ctx)` takes what its Choose button does (`ctx.pick`): the sheet's
-  "Meet X ›" picks for the event, Swimmers' picks the swimmer's beast.
 - Layout audit (`tests/layout_audit.py`) skips controls scrolled out of view inside a sideways scroller.
 - Lint (TECH-14): a function a test or main.js calls through `window.x=`  must be listed in
   `eslint.config.mjs` globals, or `no-undef` fails. Don't silence a real `no-undef` that way: it's usually a typo.

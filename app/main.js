@@ -65,7 +65,7 @@ function sharkTime(ev,key,ag=agNow()){const p=P();
 function sharkOpts(ev){const o=[];LEVELS.forEach(l=>{const x=sharkTime(ev,l);if(x)o.push({key:l,...x})});
   ['sect','state'].forEach(k=>{const x=sharkTime(ev,k);if(x)o.push({key:k,...x})});
   (P().sharks||[]).forEach(c=>{const x=sharkTime(ev,'c:'+c.id);if(x)o.push({key:'c:'+c.id,...x})});return o}
-// goalOf: the event's goal record, if any. A record with shark 'def' only keeps a dream (GOAL-17) and beast settings:
+// goalOf: the event's goal record, if any. A record with shark 'def' only keeps a dream (GOAL-26) and beast settings:
 // the event is still on the default shark. pickOf: a goal the family picked (GOAL-07: the shark is the goal).
 const goalOf=ev=>(S&&S.goals||[]).find(g=>g.event===ev);
 const pickOf=ev=>{const g=goalOf(ev);return g&&g.shark!=='def'?g:null};
@@ -100,75 +100,23 @@ const goatsSeen=()=>{try{return JSON.parse(localStorage.getItem(GKEY))||{}}catch
 function goatNotice(st){const seen=goatsSeen();NEWGOATS=st.filter(o=>o.x.k==='goat'&&seen[o.ev]!==o.x.t.s)}
 function goatsDone(){const seen=goatsSeen();NEWGOATS.forEach(o=>seen[o.ev]=o.x.t.s);try{localStorage.setItem(GKEY,JSON.stringify(seen))}catch(x){}}
 
-// ----- See the GOAT: a celebration page. One new GOAT shows it big with the next shark to chase;
-// two or more show a card for each. "Chase" opens that event's goal planner with the next shark picked. -----
+// GOAL-10: the event page's goal sheet can open on a given shark (the next one after a GOAT)
 let NEXT=null; // {ev,key,set}: the shark the event page's sheet opens on (GOAL-10)
 function nextShark(ev,s){return sharkOpts(ev).filter(o=>o.s<s-.004).sort((a,b)=>b.s-a.s)[0]||null}
-const SAYS=['You worked for this. Enjoy it. Then go find a faster shark.','Greatest of all time. For now. The next shark is already circling.','That\'s what all those early practices were for.'];
 // opens the event page with the "Make … your goal?" sheet on the next shark (GOAL-10)
-function chase(ev,key){NEXT={ev,key:key||pickKey(ev)};closeCel();if(location.hash===evHash(ev))renderEvent();else location.hash=evHash(ev)}
-function showCel(list){if(!list.length)return;const one=list.length===1,o=list[0],nums=['','one','two','three','four','five','six'];
-  $('gc-stamp').hidden=one;$('gc-stamp').innerHTML=one?'':`${list.length} new<br>GOATs!`;
-  $('gc-eye').hidden=!one;$('gc-time').hidden=!one;$('gc-say').hidden=!one;$('gc-next').hidden=!one;$('gc-go').hidden=!one;
-  $('gc-cards').hidden=one;$('gc-dots').hidden=one;
-  if(one){const n=nextShark(o.ev,o.b.s);
-    $('gc-eye').textContent=`${o.ev} · ${o.b.meet}`;$('gc-h').textContent='You\'re the GOAT!';
-    $('gc-time').innerHTML=`<b>${esc(fmt(o.b.s))}</b> ${esc(gapTxt(-o.x.gap))} faster than your ${esc(o.ev)} shark (${esc(o.x.t.label)} ${esc(fmt(o.x.t.s))}).`;
-    $('gc-say').textContent=SAYS[o.ev.length%SAYS.length];
-    $('gc-next').innerHTML=n?`<p class="gn-k">Next ${esc(o.ev)} shark</p><p class="gn-t">${esc(n.t)}</p><p class="gn-l">${esc(n.label)} · ${esc(gapTxt(o.b.s-n.s))} to go</p>`:
-      `<p class="gn-k">Next shark</p><p class="gn-l">You've beaten every cut we have for the ${esc(o.ev)}. Pick your own time next.</p>`;
-    $('gc-go').textContent=n?`Chase the next ${o.ev} shark ›`:'Set your own time ›';$('gc-go').onclick=()=>chase(o.ev)}
-  else{$('gc-h').textContent=`Rare air, ${P().name}.`;
-    $('gc-say').hidden=false;$('gc-say').textContent=`Most swimmers never catch their shark. You caught ${nums[list.length]||list.length}.`;
-    $('gc-cards').innerHTML=list.map(g=>{const n=nextShark(g.ev,g.b.s);return`<div class="gcard"><p class="gk-top"><b>${esc(g.ev)}</b><b class="gk-t">${esc(fmt(g.b.s))}</b></p>
-      <p class="gk-m">Beat ${esc(g.x.t.label)} by ${esc(gapTxt(-g.x.gap))}</p><p class="gk-n"><b>Next:</b> ${n?`${esc(n.label)} ${esc(n.t)} · ${esc(gapTxt(g.b.s-n.s))} to go`:'your own time'}</p>
-      <button type="button" class="gc-go edit-only" data-ev="${esc(g.ev)}">Set my next goal ›</button></div>`}).join('');
-    $('gc-dots').innerHTML=list.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('');
-    $('gc-cards').querySelectorAll('.gc-go').forEach(b=>b.onclick=()=>chase(b.dataset.ev))}
-  const c=$('gcel');c.classList.toggle('multi',!one);c.hidden=false;c.scrollTop=0;$('gc-cards').scrollLeft=0;document.body.style.overflow='hidden';$('gc-h').focus({preventScroll:true})}
-function closeCel(){$('gcel').hidden=true;document.body.style.overflow=''}
-$('gc-x').addEventListener('click',closeCel);$('gc-home').addEventListener('click',()=>{closeCel();location.hash='home'});
-$('gc-cards').addEventListener('scroll',()=>{const c=$('gc-cards'),w=c.firstElementChild?c.firstElementChild.offsetWidth+12:1,i=Math.round(c.scrollLeft/w);
-  [...$('gc-dots').children].forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gcel').hidden)closeCel()});
+function chase(ev,key){NEXT={ev,key:key||pickKey(ev)};if(location.hash===evHash(ev))renderEvent();else location.hash=evHash(ev)}
 
 // ----- after adding times: what changed (new bests, sharks caught, beast mode), season drops, a burst for every new best -----
 const seasonStart=(t=T)=>{const d=new Date(t),y=d.getUTCFullYear();return Date.UTC(d.getUTCMonth()>=8?y:y-1,8,1)};  // seasons start Sep 1
-function seasonDrops(rows=D()){const ss=seasonStart();let tot=0,n=0;
-  evsWith(rows).forEach(ev=>{const a=good(rows,ev),pre=bestOf(a.filter(r=>r.d.t<ss)),now=bestOf(a);if(pre&&now&&now.s<pre.s-.004){tot+=pre.s-now.s;n++}});return{tot,n}}
-const dropTxt=d=>d.n?`This season: ${gapTxt(d.tot)} dropped across ${d.n} event${d.n>1?'s':''}.`:'';
 function snapBests(rows=D()){const m={};evsWith(rows).forEach(ev=>{const b=bestOf(good(rows,ev)),x=statusOf(ev,b);m[ev]={b,k:x.k,x}});return m}
-// ----- what a new best means, by how far the shark is: powering up (more than the beast % behind), beast mode unlocked,
-// the hunt (already in beast mode: the shark gets nervous in 3 steps, at the beast %, a third of it and a sixth of it), GOAT -----
-const ART=__TRAINART__;   // data: URIs (built from app/avatars/gen_train.py output), so copies never share SVG ids
 {const ab=document.querySelector('.appbar'),abh=()=>document.documentElement.style.setProperty('--abh',ab.offsetHeight+'px');new ResizeObserver(abh).observe(ab);addEventListener('resize',abh)}
-document.querySelectorAll('.su-faces img[data-face]').forEach(i=>{i.src=ART[i.dataset.face+'_face']||ART[i.dataset.face]});
-const BNAME=ev=>AV[beastFor(ev)].name;
-function nerves(ev,x){if(!x||x.k!=='beast')return 0;const p=pctFor(ev);return x.pct<=p/6?3:x.pct<=p/3?2:1}
-const toBeast=(ev,x)=>x&&x.k==='shark'?x.gap-x.t.s*pctFor(ev)/100:0;   // seconds still to cut for beast mode
 function seasonPBs(a){const ss=seasonStart();let n=0;a.slice().sort((p,q)=>p.d.t-q.d.t).forEach((r,i,s)=>{if(r.d.t<ss)return;const prior=bestOf(s.slice(0,i));if(prior&&r.s<prior.s-.004)n++});return n}
-const NERVE=['','The shark glanced back!','The shark is sweating!','You\'re on its tail!'];
-function resHero(h){const box=$('res-hero'),m=$('res-meter');box.hidden=m.hidden=!h;if(!h)return null;
-  const{k,ev,r,was,x}=h,N=BNAME(ev),bk=beastFor(ev),p=pctFor(ev),wx=was&&was.x&&was.x.k!=='none'?was.x:null;
-  box.className='res-hero rh-'+k+' rh-'+bk+(k==='hunt'&&h.l===3?' rh-hunt3':'');$('res-art').src=k==='power'?ART[bk+'_power']:k==='unlocked'?ART[bk]:h.l===3?ART['nerv3_'+bk]:ART['nerv'+h.l];
-  $('res-art').alt=k==='power'?`Your ${N} powering up toward beast mode`:k==='unlocked'?`Your ${N} in beast mode`:h.l===3?`The shark panicking, your ${N}'s shadow behind it`:'The shark looking nervous';
-  $('res-stk').textContent=k==='power'?'You PR’d!':`${N} mode`;
-  let L,fill,mark,a,b,msg;
-  if(k==='power'){L=Math.max(wx?wx.pct:0,x.pct+p,p*2);fill=1-x.pct/L;mark=1-p/L;a=wx?`Was ${wx.pct.toFixed(1)}% behind`:'';b=`Now ${x.pct.toFixed(1)}% · beast at ${p}%`;msg=`${gapTxt(toBeast(ev,x))} more and your ${N} goes beast mode.`}
-  else{L=Math.max(wx?wx.gap:0,x.gap*2,.01);fill=1-x.gap/L;mark=1;a=wx?`Was ${gapTxt(wx.gap)} behind`:'';b=`Now ${gapTxt(x.gap)} · the shark`;
-    msg=`${gapTxt(x.gap)} from catching ${x.t.label==='Your own time'?'your own time':x.t.label} ${fmt(x.t.s)}.`+(k==='unlocked'?` You're within ${p}% now.`:h.l===3?' One more swim like that.':' Keep closing in.')}
-  $('rm-k').textContent=`${ev} · ${k==='power'?'powering up to beast mode':'closing in on the shark'}`;
-  $('rm-fill').style.width=Math.round(Math.max(.04,Math.min(1,fill))*100)+'%';$('rm-mark').style.left=`calc(${Math.round(mark*100)}% - 2px)`;
-  $('rm-a').textContent=a;$('rm-b').textContent=b;$('rm-m').textContent=msg;
-  return k==='power'?`Your ${N} is powering up!`:k==='unlocked'?`${N} mode unlocked!`:NERVE[h.l]}
 function burst(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=box||document.body,b=document.createElement('div');b.className='burst'+(box?' in':'');b.setAttribute('aria-hidden','true');
   const C=['#ffd166','#ff5d8f','#4cc9f0','#7bd389','#b388ff','#ff9f1c'];
   b.innerHTML=Array.from({length:18},(_,i)=>{const a=(i/18)*Math.PI*2+Math.random()*.3,r=70+Math.random()*70;return`<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r-40)}px;--r:${Math.round(Math.random()*540)}deg;background:${C[i%6]}"></i>`}).join('');
   el.append(b);setTimeout(()=>b.remove(),1400)}
-let RESGOATS=[];
 function showResults(ids,before){if(!ids.length)return;$('res').classList.remove('arc','arc-clear','made');$('res-ok').textContent='Done';$('res-more').hidden=true;RESNEXT=null;if(PAR())return parResults(ids);return arcResults(ids)}   // VIEW-48
 $('res-ok').addEventListener('click',()=>$('res').close());
-$('res-goat').addEventListener('click',()=>{$('res').close();const g=RESGOATS.slice(),seen=goatsSeen();g.forEach(o=>seen[o.ev]=o.x.t.s);try{localStorage.setItem(GKEY,JSON.stringify(seen))}catch(x){}showCel(g)});
 $('res-goals').addEventListener('click',()=>{$('res').close();if(RESNEXT){const n=RESNEXT;RESNEXT=null;chase(n.ev,n.key)}else openSeason()});   // STAGE CLEAR: NEXT SHARK (GOAT-09)
 $('res-more').addEventListener('click',()=>{$('res').close();location.hash='add'});   // VIEW-48: ADD ANOTHER
 $('res-sync-go').addEventListener('click',()=>{$('res').close();sendTo(x=>x.swims&&live(x.p))});   // SYNC-31: asks how
@@ -182,18 +130,8 @@ const isoOf=t=>new Date(t).toISOString().slice(0,10);
 // ADD-09: + Add time from an event page fills in that event, and today's meet when one is on the schedule; both can be changed
 function addFrom(ev){if([...$('a-ev').options].some(o=>o.value===ev))$('a-ev').value=ev;const m=meetsSorted().find(m=>isoOf(m.t)===isoToday());if(m)useMeet(m)}
 function useMeet(m){$('a-date').value=isoOf(m.t);$('a-meet').value=m.meet;$('b-date').value=isoOf(m.t);$('b-meet').value=m.meet;$('e-a-meet').textContent=''}
-let MEETQ=null;
-function meetNotice(){MEETQ=meetDue();$('home-meet').hidden=!MEETQ;if(!MEETQ)return;const m=MEETQ,today=m.t>=T,rows=D();
-  // closest shark the swimmer could have caught there, to make adding times worth it
-  const cl=evsWith(rows).map(ev=>({ev,x:statusOf(ev,bestOf(good(rows,ev)))})).filter(o=>o.x.k==='beast'||o.x.k==='shark').sort((a,b)=>a.x.pct-b.x.pct)[0];
-  $('meet-art').src=ART.shark;$('home-meet-k').textContent=today?'Meet day':'Meet results';$('home-meet-h').textContent=`How did ${m.meet} go?`;
-  $('home-meet-t').textContent=`Add your times and see if you caught ${cl?`the ${cl.ev} shark. You were ${gapTxt(cl.x.gap)} away.`:'a shark.'}`;
-  $('home-meet-go').textContent=`Add my ${m.meet.length>22?'meet':m.meet} times`}
-$('home-meet-go').addEventListener('click',()=>{if(!MEETQ)return;useMeet(MEETQ);location.hash='add'});
-$('home-meet-x').addEventListener('click',()=>{if(!MEETQ)return;const id='meet:'+MEETQ.id;commit(()=>{S.dismissed=[...(S.dismissed||[]),id]},'Hidden. You can still add times from the Add tab.',true)});
-// only one notice on Home at a time, most important first
-const NOTICES=['home-news','home-bk','home-chk','home-bday'];   // HOME-28 (new GOATs and the meet prompt live in the hero; the sync reminder is its own strip, SYNC-33)
-function oneNotice(){let shown=false;NOTICES.forEach(id=>{if(!$(id).hidden){if(shown)$(id).hidden=true;shown=true}})}
+// Home's "How did the meet go?" notice: Not this one hides it for good (HOME-35)
+function meetHide(m){const id='meet:'+m.id;commit(()=>{S.dismissed=[...(S.dismissed||[]),id]},'Hidden. You can still add times from the Add tab.',true)}
 
 // ----- Add form: one-tap meets (scheduled ones from the last 10 days and the next 2) and usual events -----
 function meetChips(){const list=meetsSorted().filter(m=>m.t>=T-10*DAY&&m.t<=T+2*DAY).reverse().slice(0,4);
@@ -350,11 +288,9 @@ function renderMore(){const p=P(),a=ageNow(),nb=nextBday(p.birth),na=ageAt(p.bir
 function setMyBeast(k){const p=S.profile;if(BEASTS.includes(k))p.beast=k;else delete p.beast;p.u=Date.now();persist();renderAll()}
 function renderMyBeast(){const mine=myBeast(),own=(S.goals||[]).map(g=>({ev:g.event,k:ownBeast(g)})).filter(o=>o.k&&o.k!==mine).sort((a,b)=>(ORDER.indexOf(a.ev)+1||99)-(ORDER.indexOf(b.ev)+1||99));
   $('m-bnote').textContent=mine?`${AV[mine].name} is your beast in every event that doesn't have its own.`:'No beast picked yet, so 50s and 100s get the Grizzly and longer races get the Orca. Tap one to make it yours.';
-  $('m-bpick').innerHTML=BEASTS.map(k=>`<button type="button" class="avcard" data-mb="${k}" role="radio" aria-checked="${k===mine}"><span class="avthumb"><img src="${ART[k]}" alt=""></span>${px(k,'avpx')}<span class="avtxt"><b>${AV[k].name}</b></span><i class="avcheck" aria-hidden="true">✓</i></button>`).join('');
-  $('m-bmeet').textContent=`Meet ${AV[mine||'bear'].name} ›`;
+  $('m-bpick').innerHTML=BEASTS.map(k=>`<button type="button" class="avcard" data-mb="${k}" role="radio" aria-checked="${k===mine}">${px(k,'avpx')}<span class="avtxt"><b>${AV[k].name}</b></span><i class="avcheck" aria-hidden="true">✓</i></button>`).join('');
   $('m-bown').innerHTML=own.length?`<p class="m-bown-h">These events have their own beast</p>${own.map(o=>`<a class="m-bown-r" href="#event/${encodeURIComponent(o.ev)}"><span>${esc(o.ev)}</span><b>${AV[o.k].name}</b></a>`).join('')}<p class="fine tight">Change those on each event's goal.</p>`:''}
 $('m-bpick').addEventListener('click',e=>{const c=e.target.closest('[data-mb]');if(!c||DEV.access==='view')return;const k=c.dataset.mb;if(k===myBeast())return;setMyBeast(k);toast(`${AV[k].name} is your beast.`)});
-$('m-bmeet').addEventListener('click',()=>showAv(myBeast()||'bear',{cur:()=>myBeast(),pick:k=>{if(k!==myBeast())setMyBeast(k)},fe:'',ro:DEV.access==='view'}));
 function renderStd(){const p=P(),ag=$('m-ag').value,lv=$('m-lv').value,sc=p.state!=='none',se=!!sectCut('100 Free').t,mine=p.sharks||[];
   $('m-std-note').textContent=`USA Swimming ${lv} times for ${ag} ${p.sex}`+(sc?`, with ${p.state==='ny'?(se?'New York Sectionals (Division 1) and state cuts':'New York state cuts'):(p.customCuts?.label||'your state cuts')} where there is one`:'')+(mine.length?`, plus your own shark speeds`:'')+'.';
   const cols=[[`USA ${lv}`,ev=>usaCut(p.sex,ag,ev,lv)]];if(se)cols.push(['Sect.',ev=>sectCut(ev).t]);if(sc)cols.push(['State',ev=>stateCut(ev).t]);mine.forEach(c=>cols.push([c.label,ev=>c.cuts[ev]]));
@@ -365,7 +301,7 @@ const fileTag=()=>`${P().name.replace(/[^A-Za-z0-9]+/g,'-')}-${isoToday()}`;
 // ----- routing -----
 function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hidden=!P().bguess||DEV.access!=='full';meetsList();teamUI();
   ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
-function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}if(v!=='event'&&v!=='home')stopPool();
+function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}
   if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}
   if(v==='add'&&TAB==='event'&&EV)addFrom(EV);   // ADD-09
   TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const pl=PAR(),tv=v==='event'||(pl&&v==='goals')?'home':v==='races'?'meets':v==='news'?'more':v==='sync'||(pl&&v==='team')?'':v;$('ab-set').toggleAttribute('aria-current',v==='more'||v==='news'||v==='sync'||(pl&&v==='team'));/* NAV-09: plain has three tabs; Swimmers lives under ⚙ */if(v!=='team'){TMOPEN=false;TMDEL=false}$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -395,11 +331,6 @@ $('b-add').addEventListener('click',()=>{if(TP){tpSave();return}const add=PREV.f
   PREV=[];$('b-prev').hidden=true;$('b-text').value='';location.hash='races';showResults(add.map(r=>r.id),before)});
 $('r-ev').addEventListener('change',renderRaces);$('r-q').addEventListener('input',renderRaces);
 $('r-list').addEventListener('click',e=>{const rs=e.target.closest('[data-rs]');if(rs){const k=rs.dataset.rs;RSORT=RSORT.k===k?{k,d:-RSORT.d}:{k,d:k==='date'?-1:1};renderRaces();$('r-list').querySelector(`[data-rs=${k}]`).focus();return}const ok=e.target.closest('[data-ok]');if(ok){const id=ok.dataset.ok;commit(()=>{S.dismissed=[...(S.dismissed||[]),id]},'Marked as fine.',true);return}const b=e.target.closest('.race');if(b)openEdit(b.dataset.id)});
-$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash=evHash(c.dataset.ev)});
-$('v-home').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=evHash(c.dataset.ev)}});
-$('v-home').addEventListener('click',e=>{const c=e.target.closest('.older .card');if(c)location.hash=evHash(c.dataset.ev)});
-['h-vcards','h-vchase','h-vstr'].forEach(id=>$(id).addEventListener('click',()=>{['h-vcards','h-vchase','h-vstr'].forEach(x=>$(x).setAttribute('aria-pressed',x===id));renderHome()}));
-$('home-pool').addEventListener('click',e=>{const l=e.target.closest('.plane');if(l)location.hash=evHash(l.dataset.ev)});
 let RW=0;new ResizeObserver(()=>{const w=document.body.clientWidth;if(Math.abs(w-RW)>20){RW=w;if(!$('main').hidden&&(TAB==='event'||TAB==='home'))renderAll()}}).observe(document.body);
 $('ed-f').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value!=='save')return;const tm=raceTime($('ed-time').value);
   if(!tm.ok||!$('ed-date').value||!$('ed-meet').value.trim()){e.preventDefault();$('e-ed').textContent=!tm.ok?'Type the time like 1:05.20, or seconds like 27.40.':'Date and meet are needed.';return}
@@ -408,7 +339,7 @@ $('ed-f').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value!=='sav
 $('ed-del').addEventListener('click',()=>{const id=EDIT,r=S.rows.find(x=>x.id===id);$('ed').close();S.goals=S.goals||[];commit(()=>{S.rows=S.rows.filter(x=>x.id!==id)},`Deleted ${r.event} ${r.time}.`,true)});
 $('m-ag').addEventListener('change',()=>{$('m-ag').dataset.touched=1;renderStd()});$('m-lv').addEventListener('change',()=>{$('m-ag').dataset.touched=1;renderStd()});
 $('h-birth').addEventListener('click',()=>{if(DEV.access==='full')$('m-edit').click()});
-$('m-edit').addEventListener('click',()=>{fill(P());$('main').hidden=true;delete document.body.dataset.view;$('app').hidden=false;$('ready').hidden=true;$('setup').hidden=false;history.replaceState(null,'',location.pathname);window.scrollTo(0,0);$('f-name').focus()});
+$('m-edit').addEventListener('click',()=>{fill(P());$('main').hidden=true;delete document.body.dataset.view;$('app').hidden=false;$('setup').hidden=false;history.replaceState(null,'',location.pathname);window.scrollTo(0,0);$('f-name').focus()});
 $('m-export').addEventListener('click',()=>{const bk={...payload({backup:true}),exported:new Date().toISOString()};   // MORE-06: every swimmer, the team, the meets
   download(`shark-chase-backup-${multi()?slugify(teamGet().name||'team'):''}${multi()?'-':''}${fileTag()}.json`,JSON.stringify(bk),'application/json');S.lastBackup=new Date().toISOString();S.dirty=0;S.backupSnooze=null;persist();renderAll();toast('Backup saved. Keep the file somewhere safe, like iCloud Drive or Google Drive.')});
 $('m-csv').addEventListener('click',()=>{const q=v=>/[",\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;

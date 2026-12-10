@@ -194,7 +194,6 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 | ID | Idea | Status | Why / bring back when | Since |
 |---|---|---|---|---|
 | VIEW-L01 | A "plain stats" setting | ruled out | Grown-up view does it (VIEW-20). | 2026-12-06 |
-| VIEW-L02 | A much simpler app: a handful of game features, and maybe one view instead of two | shaped | Decided 2026-12-10 as option E (VIEW-42–VIEW-50 and the rows in that log entry); moves to Built when built. Mockups: the design canvas. | 2026-12-09 |
 
 #### VIEW-L02 · A pared-down app
 - **CJ's idea:** make a much more pared-down version of the whole app, and ask whether both a swimmer and a grown-up view are needed. Maybe keep it very simple with a handful of features that gamify it: keep the intro and How it works, strip much of the rest of the swimmer view.
@@ -216,6 +215,7 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 
 | ID | Idea | Became | When |
 |---|---|---|---|
+| VIEW-L02 | A much simpler app: a handful of game features, one Plain / Arcade switch instead of two views | VIEW-42–VIEW-50, NAV-09, NAV-10, HOME-29–HOME-35, GOAL-22–GOAL-26, LAUNCH-05, LAUNCH-06, SETUP-11, SETUP-12, ONB-23, ONB-24, LOOK-25–LOOK-27 (built in #84–#87) | 2026-12-10 |
 | ADD-L01 | Append new meet results as CJ sends them (paste from SwimCloud into Add → Paste) | ADD-03, ADD-07 | 2026-12-08 (recorded) |
 
 ## Renumbered

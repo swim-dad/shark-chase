@@ -2,9 +2,6 @@
 .back{display:inline-block;color:var(--blue);font-weight:600;text-decoration:none;padding:6px 0;margin-bottom:2px}
 .e-best{margin:6px 0 4px}.e-best b{display:block;font:700 52px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.e-best span{color:var(--mute);font-size:14px}
 .e-status{margin:6px 0 4px;font-size:16px}
-#v-event .pool .plane{min-height:96px}#v-event .pool .water{height:96px}
-#v-event .pool{margin-bottom:6px}
-@media(max-width:600px){#v-event .pool .water{height:84px}}
 .chartbox{position:relative;background:var(--card);border-radius:12px;padding:6px}
 #e-svg{display:block;width:100%;height:300px}
 .tip{position:absolute;pointer-events:none;opacity:0;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:7px 10px;border-radius:8px;transition:opacity .15s;max-width:220px}
@@ -15,23 +12,17 @@
 .pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .pick b{font:700 24px/1.05 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.pick span{font-size:13px;color:var(--mute)}
 .pick[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset}
-.grate{margin:10px 0 0;min-height:24px}
 .rate{font-weight:700;padding:4px 10px;border-radius:6px;font-size:14px}
-.rate.r0{background:light-dark(#e3f4ea,#12321f);color:var(--ok)}.rate.r1{background:light-dark(#e2eefa,#11304d);color:var(--blue)}.rate.r2{background:var(--goldbg);color:var(--gold)}.rate.r3{background:light-dark(#fde7e4,#3d1512);color:var(--err)}
-.goalcard .gc-h{font:700 34px/1 "Barlow Condensed",sans-serif;margin:0 0 8px}.goalcard .gc-h span{font:500 15px Barlow,sans-serif;color:var(--mute)}
+.rate.r0{background:light-dark(#e3f4ea,#12321f);color:var(--ok)}
 .gbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.gbar i{display:block;height:100%;background:var(--gold);border-radius:6px}
-.gc-m{margin:10px 0 2px}
-.c-goal{margin-top:10px;font-size:14px;color:var(--mute)}.c-goal .gbar{height:6px;margin-top:4px}
 .card{cursor:pointer;transition:transform .12s}.card:hover{transform:translateY(-1px)}.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .steps td:last-child{text-align:left}.steps td{padding:7px 4px}
-#home-pool .plane{cursor:pointer}
 /* data checks */
 .chk{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:999px;padding:8px 14px;background:light-dark(#fff1d6,#3a2a0a);color:light-dark(#8a5a00,#ffcf70);cursor:pointer;margin:6px 0 0}
 .chk.on{background:var(--card);color:var(--ink)}
 .race.flag .ev::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0a100;margin-right:8px;vertical-align:middle}
 .race .why{display:block;font-size:13px;color:light-dark(#8a5a00,#ffcf70);margin-top:2px}
 .okbtn{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--blue);padding:6px 2px 10px;cursor:pointer;text-decoration:underline}
-.chklink{display:block;text-decoration:none;color:inherit;border-left-color:#e0a100}
 /* meets */
 .mt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .mt.past{opacity:.55}
@@ -56,34 +47,9 @@
   #print-sheet th:last-child,#print-sheet td:last-child{background:#f6f6f6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #print-sheet .ps{margin-top:10px}
 }
-/* ---------- strengths ---------- */
-.seg3{grid-template-columns:repeat(3,minmax(0,1fr))}.seg3 button{white-space:nowrap;padding:0 4px;font-size:clamp(14px,4vw,16px)}
-#home-str .panel{margin:12px 0}
-.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;min-height:44px}
-.srow:last-child{border-bottom:0}
-.sn{font-weight:600}.sn small{display:block;font-weight:400;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.sv{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}.sv.good{color:var(--ok);font-weight:600}
-.sbar{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;align-items:center;gap:10px;padding:6px 0}
-.sbar .track{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}.sbar i{display:block;height:100%;background:var(--blue);opacity:.55;border-radius:6px}.sbar i.top{background:var(--gold);opacity:1}
-.sbar .sv{text-align:right;font-size:14px}
-.lvls{display:flex;flex-wrap:wrap;gap:8px}.lv{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}.lv b{color:var(--gold)}
+.sn{font-weight:600}.sn small{display:block;font-weight:400;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.lv{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}.lv b{color:var(--gold)}
 /* scouting report on top of Strengths (TECH-17): a dark card like the beast page, stat bars like its stats */
 .scout{margin:12px 0;padding:18px;border-radius:18px;background:radial-gradient(120% 70% at 90% 0%,#1d4f8a,#0a1a33 70%);color:#fff}
-.sc-kind{margin:0;font:700 13px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fc8e8}
-.sc-h{margin:6px 0 4px;font:700 30px/1.05 "Barlow Condensed",sans-serif}.sc-h em{color:#ffd166}
-.sc-tag{margin:0 0 12px;font-size:17px;font-weight:600;color:#d8e8f5}
-.sc-stats{display:grid;gap:7px;margin:0 0 10px}
-.sc-stat{display:grid;grid-template-columns:100px minmax(0,220px) 88px;gap:10px;align-items:center;font-weight:600;font-size:15px}
-.sc-stat small{font-weight:400;font-size:12.5px;color:#b9cfe2;text-align:right;justify-self:end;line-height:1.2}
-.scout .pips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.scout .pips i{height:11px;border-radius:3px;background:rgba(255,255,255,.15);transform:skewX(-14deg)}.scout .pips i.on{background:#ffd166}
-.sc-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;min-height:44px}
-a.sc-row:hover .sc-v b{text-decoration:underline}
-.sc-k{font:700 14px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#ffd166;padding-top:2px}
-.sc-v b{display:block;font-size:17px}.sc-v span{font-size:14px;color:#b9cfe2}
-.sc-foot{display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:14px;color:#b9cfe2}.sc-foot img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#1d4f8a}
-.str-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--blue);border:1.5px solid var(--line);border-radius:12px}
-.str-more>summary::after{content:" ›";margin-left:4px}.str-more[open]>summary::after{content:" ⌄"}
-.sc-par p{margin:6px 0}
 /* ---------- backup reminder ---------- */
 .notice.bk{border-left-color:var(--gold)}.notice.bk p{margin:0 0 10px}
 .bkbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:420px){.bkbtns{grid-template-columns:1fr}}.bkbtns .btn{min-height:44px;font-size:15px}
@@ -101,22 +67,6 @@ body[data-access=goals] .full-only,body[data-access=view] .full-only,body[data-a
 .edbtns.one{grid-template-columns:1fr}.edbtns.one #ed-save{display:none}
 input:disabled,select:disabled{opacity:.75;background:var(--card)}
 #d-peers{margin-top:10px}
-
-.gc-beast{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 10px;font-size:15px}
-.gc-swap{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--deep);font:600 14px Barlow,sans-serif;cursor:pointer}
-
-.sharkopts{display:flex;flex-direction:column;gap:10px}
-.shcard{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;padding:12px 14px;border:2px solid var(--deep);border-radius:12px;background:light-dark(#eaf3fb,#0d2740)}
-.shcard .sh-l{font-weight:700;font-size:15px}.shcard b{grid-row:1/3;grid-column:2;font:700 34px/1 "Barlow Condensed",sans-serif;align-self:center}
-.shcard .sh-g{font-size:14px;color:var(--mute)}.shcard.beat .sh-g{color:var(--ok,#1b7a3e);font-weight:700}.shcard i{font-style:normal}
-.shchange{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--deep)}
-.sopt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 11px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:64px}
-.sopt span{font-size:13px;color:var(--mute);line-height:1.2}.sopt span:first-child{font-weight:700;color:var(--ink);font-size:14px}
-.sopt b{font:700 20px/1.1 "Barlow Condensed",sans-serif}
-.sopt[aria-pressed=true]{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep);background:#eaf3fb}
-.sopt.beat{opacity:.62}.sopt.own b{font-size:18px}
-.gc-k{margin:0;font:700 14px Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--deep)}
-.gc-pct{width:auto;flex:none;min-height:36px;border:1px solid var(--line);border-radius:999px;padding:0 8px;background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif}
 /* Meets tab (MEETS-03, MEETS-08, MEETS-09): intro, big yellow Add meet that opens the form in place, goal card, then the list */
 .mt-intro{font-size:16px;line-height:1.45;margin:0 0 14px}
 .mt-addbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:19px;font-weight:700;background:#ffd166;color:#06090f;border:2px solid #06090f;border-radius:12px;box-shadow:3px 3px 0 #06090f;margin:0 0 14px}
@@ -165,9 +115,5 @@ button.rung.sh:hover{background:light-dark(#dcebf8,#12324f)}
 .rung-add{display:flex;flex-wrap:wrap;gap:8px;padding:2px 12px 8px 42px}.rung-add .btn{min-height:40px;padding:6px 14px;font-size:15px}
 .rung.fold{color:var(--ok);font-weight:700;display:block;padding-left:42px}
 .rung-all{align-self:flex-start;margin-left:30px;font-size:14px}
-.e-dlink{font-weight:700;text-decoration:none;font-size:15px;padding:10px 2px 4px;border-top:1px solid var(--line);width:100%;text-align:left;margin-top:4px}
-#e-dbox{margin-top:8px}#e-ddel{font-size:14px;margin-top:6px}
 .gs-h{font:700 24px/1.15 "Barlow Condensed",sans-serif;margin:0 0 6px;outline:none}#gs-sub{margin:0 0 14px}
 dialog#gs{max-height:calc(100dvh - 32px);overflow:auto}
-/* Home catch cards (HOME-29) */
-.ct-def{margin:auto 0 10px;font-size:14px;opacity:.9}.ct.goat .ct-gap b{color:#ffd166}

@@ -17,7 +17,7 @@ with sync_playwright() as p:
     assert pg.evaluate('location.hash')=='#event/200%20IM'
     # arcade event page: the big lane and HIGH SCORES (VIEW-49), no chart, no dream mapper (GOAL-L04)
     assert pg.is_visible('#e-plm .al-big') and pg.text_content('#e-swh')=='High scores' and pg.locator('#e-list .hs-n').count()>0
-    assert pg.is_hidden('#e-chart') and pg.is_hidden('#e-dlink')
+    assert pg.is_hidden('#e-chart') and pg.locator('#e-dlink').count()==0
     assert pg.text_content('#e-gh')=='Pick your shark'
     pg.screenshot(path=OUT+'/e_event1.png',full_page=True)
     pg.click('#e-ladd');pg.click('.rung-add [data-pick=time]');pg.wait_for_timeout(200)
