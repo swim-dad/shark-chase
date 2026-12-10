@@ -21,6 +21,12 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 86 · 2026-12-10 · normal
+- App: Arcade mode now opens with a PRESS START title screen.
+- App: Settings › How it works is now one HOW TO PLAY screen, where you can also pick your beast.
+- App: In Plain view, beating a goal now shows a "Goal made" screen and lets you pick the next one.
+- First run (VIEW-L02 build 3 of 4): arcade launch, one setup screen with Pick a view, no walkthrough or ready screen. The comic launch and walkthrough are parked (tag `classic`).
+
 ## 85 · 2026-12-10 · normal
 - App: Swimmer view is now Arcade mode: every event is a pixel pool lane where you chase the shark, turn into your beast and knock it out.
 - App: Swim a PR and you get NEW RECORD!; beat your shark and it's STAGE CLEAR!
