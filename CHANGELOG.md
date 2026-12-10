@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 90 · 2026-12-10 · silent
+- The SHARK CHASE title in the header is bigger and the same size in arcade and plain (NAV-11).
+
 ## 89 · 2026-12-10 · silent
 - The swimmer chip in the header shows only with 2 or more swimmers on the device (TEAM-22).
 
