@@ -17,6 +17,7 @@ picked per event). Beat the shark and they're the **GOAT**.
 python3 build.py                      # app/ -> dist/ (one self-contained index.html + sw.js, manifest, icons)
 python3 tests/run_all.py              # all browser tests against dist/ (Playwright + Chromium)
 python3 tests/run_all.py shark_goal   # one test
+TEXT_SCALE=2 python3 tests/layout_audit.py 390   # the layout audit with the text at 2× (LOOK-28; large_text.py runs it too)
 python3 tests/ledger.py               # DECISIONS.md + BACKLOG.md check only (no browser): duplicate IDs, bad rows, stale citations
 python3 tests/lint.py                 # ESLint on dist/ (build first), reported at app/ file:line; part of the suite (TECH-14)
 PRIVATE_WORDS="$(cat list.txt)" python3 tools/word_check.py   # SEC-12: fails if a private word is in the repo (never prints it)
@@ -46,6 +47,13 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
   says so** ("merge it"). Merging to `main` deploys to the live site. After merging, wait for the Pages run and say it's live.
 - **Mock up first for big visual changes** (new screens, layout reworks); for small fixes, build it and show screenshots.
   Look at the screenshots yourself before saying something works (phone 390px wide and computer 1280px).
+- **Every mock-up is a review artifact** (CJ, 2026-12-10), a claude.ai page published with the artifacts tools, made like the
+  "Shark Chase: bigger text review": the app's blue header band with the finding/recommendation as the title and a short lede;
+  a comparison viewer right under it (today's screen beside the chosen option in phone frames, switched by Screen and Option
+  buttons, a one-line note per pairing on what works or breaks); option cards with the recommendation marked; the fixes needed
+  whichever option wins; how the mock was made (what's real, what's approximate); and a "Decisions to make" box at the end.
+  Use real screenshots of the app (a scratch copy changed for the mock, sample swimmer, 390px), not drawings, and never
+  real swimmer data. Give CJ the link.
 - **Review before opening a PR:** run `/code-review` on the branch, fix what's real, and say in the PR what it found.
 - **Run the full suite before opening a PR**, with `private/` moved out of the repo while it runs, then put it back:
   `mv private /tmp/private_hold && python3 tests/run_all.py; mv /tmp/private_hold private` (check `private/` is back,
@@ -296,6 +304,12 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   app bar and setup bar keep their blue but add ~20px above the title (test: `ios_app_header`).
 - iPhone: data in Safari and in the home-screen app are separate stores. Downloads (backup/CSV) don't work inside
   the claude.ai artifact viewer, only on the real site.
+- **Text sizes (LOOK-28, TECH-18).** No `px` font sizes in the CSS: reading text uses `rem` (the base follows the phone's text
+  size, up to 2×), the pixel font, the SHARK CHASE title and arcade numbers use `calc(Npx*var(--art))` (at most 1.4×), other
+  numbers 30px and up `calc(Npx*var(--big))` (at most 1.25×). The launch screen keeps px. Rows of text next to each other should
+  be able to wrap; `html.bigtext` (1.3× and up) is the hook for large-text layout changes. `large_text.py` checks every main
+  screen at 2× and saves `lt_*.png`; look at them after layout changes. In a test, `setTextScale(2)` (or an init script
+  calling it on DOMContentLoaded, so it survives reloads) stands in for the iPhone setting.
 - Layout audit (`tests/layout_audit.py`) skips controls scrolled out of view inside a sideways scroller.
 - Lint (TECH-14): a function a test or main.js calls through `window.x=`  must be listed in
   `eslint.config.mjs` globals, or `no-undef` fails. Don't silence a real `no-undef` that way: it's usually a typo.

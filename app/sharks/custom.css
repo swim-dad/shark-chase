@@ -2,12 +2,12 @@
 .cs-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.cs-list:empty{display:none}
 .cs-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .cs-list li span{min-width:0;overflow-wrap:anywhere}
-.cs-edit{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--deep);font:600 15px Barlow,sans-serif;cursor:pointer}
+.cs-edit{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--deep);font:600 0.9375rem Barlow,sans-serif;cursor:pointer}
 .cs-add{margin-top:10px;width:100%}
 .cs-editor{margin-top:12px}
-.cs-h{margin:0 0 4px;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
-.cs-editor textarea{width:100%;box-sizing:border-box;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:120px;background:var(--card);color:var(--ink)}
-.cs-msg{margin:4px 0 8px;font-size:15px;color:var(--deep);font-weight:600}.cs-msg:empty{display:none}
+.cs-h{margin:0 0 4px;font:700 1.25rem "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.cs-editor textarea{width:100%;box-sizing:border-box;font:0.9375rem/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;resize:vertical;min-height:120px;background:var(--card);color:var(--ink)}
+.cs-msg{margin:4px 0 8px;font-size:0.9375rem;color:var(--deep);font-weight:600}.cs-msg:empty{display:none}
 .cs-more summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
 .cs-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
-.cs-del{display:block;margin:12px auto 0;background:none;border:0;color:#b42318;font:600 15px Barlow,sans-serif;text-decoration:underline;cursor:pointer;min-height:40px}
+.cs-del{display:block;margin:12px auto 0;background:none;border:0;color:#b42318;font:600 0.9375rem Barlow,sans-serif;text-decoration:underline;cursor:pointer;min-height:40px}
