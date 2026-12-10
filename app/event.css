@@ -105,7 +105,7 @@ label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
 button.rung{cursor:pointer}button.rung:hover{background:light-dark(#f1f5f9,#10263a)}
 .rung .dot{width:calc(14px*var(--art));height:calc(14px*var(--art));border-radius:50%;border:2px solid light-dark(#b9c3cf,#4b6278);box-sizing:border-box;display:grid;place-items:center;font:700 calc(14px*var(--art))/1 Barlow,sans-serif;color:var(--blue)}
 .rung .rl small{font-size:0.8125rem;font-weight:600;color:var(--mute)}.rung .rl .tag{font:700 0.6875rem Barlow,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.04em;background:var(--line);color:var(--mute);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-.rung .rt{font:700 1.375rem/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.rung .rt{font:700 calc(22px*var(--big))/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .rung.sh{background:light-dark(#eaf3fb,#0d2740);outline:2px solid var(--deep);outline-offset:-2px;font-weight:700}.rung.sh .dot{background:var(--deep);border-color:var(--deep)}.rung.sh .rl small{color:var(--deep)}
 button.rung.sh:hover{background:light-dark(#dcebf8,#12324f)}
 .rung.you{background:var(--goldbg);font-weight:700}.rung.you .dot{background:var(--gold);border-color:light-dark(#06090f,#ffd166)}

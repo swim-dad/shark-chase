@@ -230,7 +230,8 @@ function textScale(){
     e.style.cssText='font:-apple-system-body;position:absolute;visibility:hidden';document.body.appendChild(e);
     s=parseFloat(getComputedStyle(e).fontSize)/17;e.remove()}
   s=Math.min(2,Math.max(1,s||1));
-  r.style.fontSize=16*s+'px';   // pinned: other browsers keep 16px even if their default is biggerr.style.setProperty('--art',Math.min(s,1.4));r.style.setProperty('--big',Math.min(s,1.25));
+  // the base is pinned: other browsers keep 16px even if their default is bigger
+  r.style.fontSize=16*s+'px';r.style.setProperty('--art',Math.min(s,1.4));r.style.setProperty('--big',Math.min(s,1.25));
   r.classList.toggle('bigtext',s>=1.3);return s}
 function setTextScale(s){TSF=+s||0;return textScale()}
 textScale();addEventListener('pageshow',textScale);
