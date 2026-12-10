@@ -13,6 +13,8 @@ def load(pg,sched,rows=None,access=None):
     s=dict(seed);s['schedule']=sched
     if rows is not None:s['rows']=rows
     pg.goto(URL);pg.evaluate("s=>localStorage.setItem('sharkchase.v1',s)",json.dumps(s))
+    # the computer half runs in plain, which has the two-column Meets (MEETS-10); arcade is a phone-width cabinet (DESK-06)
+    if pg.viewport_size['width']>=1024:pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device')||'{}');d.view='parent';localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
     if access:pg.evaluate("a=>{const d=JSON.parse(localStorage.getItem('sharkchase.device')||'{}');d.access=a;localStorage.setItem('sharkchase.device',JSON.stringify(d))}",access)
     pg.goto(URL+'#meets');pg.reload();pg.wait_for_timeout(700)
 with sync_playwright() as p:
@@ -47,7 +49,7 @@ with sync_playwright() as p:
         check(tag+': form closes after adding, fields cleared',pg.is_hidden('#mt-form') and pg.is_visible('#mt-open') and pg.input_value('#mt-name')=='')
         check(tag+': intro is one line now',pg.inner_text('#mt-intro').startswith('Your meets set goal dates'),pg.inner_text('#mt-intro'))
         check(tag+': sheet ready with Print',pg.is_visible('#mt-print') and 'wait' not in pg.get_attribute('#mt-sheet','class'))
-        check(tag+': it is the goal card, never "meet sheet" (MEETS-08)','Print goal card' in pg.inner_text('#mt-print') and 'Goal card' in pg.text_content('#mt-sheet') and 'meet sheet' not in pg.text_content('#v-meets').lower(),pg.text_content('#mt-sheet'))
+        check(tag+': it is the goal card, never "meet sheet" (MEETS-08)','Print goal card' in pg.text_content('#mt-print') and 'Goal card' in pg.text_content('#mt-sheet') and 'meet sheet' not in pg.text_content('#v-meets').lower(),pg.text_content('#mt-sheet'))
         pg.evaluate('buildSheet()');check(tag+': printed title says goal card',"'s goal card" in pg.text_content('#print-sheet h1'),pg.text_content('#print-sheet h1'))
         check(tag+': list heading and meet shown',pg.is_visible('#mt-lh') and pg.locator('#mt-list .mt').count()==1)
         ys=pg.evaluate("['mt-intro','mt-open','mt-sheet','mt-lh','mt-list'].map(i=>document.getElementById(i).getBoundingClientRect().top)")
@@ -68,7 +70,7 @@ with sync_playwright() as p:
         load(pg,[{'id':'m0','date':'Jan 5, 2020','meet':'Old Meet','where':'','start':''}])
         check(tag+': only past meets: hint',pg.is_visible('.mt-none') and pg.is_visible('#mt-pastbox'))
         pg.check('#mt-past');pg.wait_for_timeout(100)
-        check(tag+': past shown, heading All meets',pg.locator('#mt-list .mt').count()==1 and pg.inner_text('#mt-lh')=='All meets',pg.inner_text('#mt-lh'))
+        check(tag+': past shown, heading All meets',pg.locator('#mt-list .mt').count()==1 and pg.text_content('#mt-lh')=='All meets',pg.text_content('#mt-lh'))
         # goals phone: no Add meet, sheet still prints
         load(pg,[{'id':'m1','date':'Mar 1, 2030','meet':'Spring Open','where':'','start':''}],access='goals')
         check(tag+': goals phone: no Add meet',pg.is_hidden('#mt-open') and pg.is_hidden('#mt-form'))

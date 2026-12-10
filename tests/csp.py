@@ -30,7 +30,7 @@ check('no unsafe-eval, wildcard or other site in the CSP',not re.search(r"unsafe
 outside=sorted(set(re.findall(r'''(?:src|href)=["']?(https?://[^"' >]+)''',page)+re.findall(r'''url\(\s*["']?(https?://[^)"']+)''',page)+re.findall(r'@import',page)))
 check('nothing on the page loads from another site (TECH-11)',not outside,outside)
 check('Google Fonts gone (TECH-11)','fonts.googleapis' not in page and 'gstatic' not in page)
-check('fonts inlined (TECH-11)',page.count('font/woff2;base64')==6)   # Barlow + Barlow Condensed weights + Press Start 2P (TECH-16)
+check('fonts inlined (TECH-11)',page.count('font/woff2;base64')==7)   # Barlow + Barlow Condensed weights + Press Start 2P + VT323 (TECH-16)
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass

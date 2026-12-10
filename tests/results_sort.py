@@ -1,8 +1,8 @@
-"""Results (MEETS-11, MEETS-12, LOOK-24) and the computer's page widths (DESK-05, MEETS-10, MORE-07).
-All events: a card per meet, three across on a computer, newest first. One event picked: a plain list (date, meet, time)
+"""Results (MEETS-14, MEETS-12, LOOK-24) and the computer's page widths (DESK-06, MEETS-10, MORE-07).
+All events: a card per meet, two across on a computer in plain (MEETS-14), newest first. One event picked: a plain list (date, meet, time)
 with Date and Time sort buttons on every device; Time sorts fastest first, tap again for slowest; Date newest first, tap
 again for oldest; DQ/NS rows stay at the bottom of a time sort. The fastest swim is tagged PR, never Best.
-On a computer every tab has the same left and right edges as Home."""
+On a computer every tab has the same left and right edges as Home (plain's 720px column)."""
 import os,sys,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 bad=[]
@@ -21,17 +21,17 @@ def ts(d):   # 'Dec 3, 2026' -> sortable
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':1280,'height':900},device_scale_factor=1);pg.on('pageerror',lambda e:errs.append(str(e)+(e.stack or '')[:600]))
-    sample(pg)
-    # DESK-05: same edges on every tab
+    sample(pg);pg.click('#sb-view');pg.wait_for_timeout(500)   # plain: the computer's full layouts (arcade is a phone-width cabinet, DESK-06)
+    # DESK-06: same edges on every tab
     edges={}
     for h in ('home','goals','meets','races','team','add','more','sync'):
         pg.evaluate(f"location.hash='#{h}'");pg.wait_for_timeout(400)
         edges[h]=pg.evaluate("(()=>{const v=[...document.querySelectorAll('.views>section')].find(s=>!s.hidden&&s.offsetParent).getBoundingClientRect();return [Math.round(v.left),Math.round(v.right)]})()")
-    check('every tab has the same left and right edges (DESK-05)',len(set(map(tuple,edges.values())))==1 and edges['home']==[90,1190],edges)
-    # MEETS-11: cards three across
+    check('every tab has the same left and right edges (DESK-06)',len(set(map(tuple,edges.values())))==1 and edges['home']==[280,1000],edges)
+    # MEETS-14: cards three across
     pg.evaluate("location.hash='#races'");pg.wait_for_timeout(400)
     xs=sorted({round(pg.locator('#r-list .meet').nth(i).bounding_box()['x']) for i in range(6)})
-    check('all events: a card per meet, three across (MEETS-11)',len(xs)==3 and xs[0]==90,xs)
+    check('all events: a card per meet, two across in the 720px column (MEETS-14)',len(xs)==2 and xs[0]==280,xs)
     c0,c1=box(pg,'#r-list .meet:nth-child(1)'),box(pg,'#r-list .meet:nth-child(2)')
     d0,d1=pg.text_content('#r-list .meet:nth-child(1) .meet-h span'),pg.text_content('#r-list .meet:nth-child(2) .meet-h span')
     check('newest meet first, left to right',c0['y']==c1['y'] and c1['x']>c0['x'] and ts(d0)>=ts(d1),(d0,d1))
@@ -68,10 +68,10 @@ with sync_playwright() as p:
     # MEETS-10 and MORE-07
     pg.evaluate("location.hash='#meets'");pg.wait_for_timeout(400)
     l,s=box(pg,'#mt-list'),box(pg,'#mt-sheet')
-    check('Meets: list on the left, goal card on the right (MEETS-10)',l['x']==90 and s['x']+s['width']==1190 and l['x']+l['width']<s['x'],(l,s))
+    check('Meets: list on the left, goal card on the right (MEETS-10)',l['x']==280 and s['x']+s['width']==1000 and l['x']+l['width']<s['x'],(l,s))
     pg.evaluate("location.hash='#more'");pg.wait_for_timeout(400)
-    a,k=box(pg,'#m-scard'),box(pg,'#m-about')
-    check('Settings: cards in two columns (MORE-07)',a['x']==90 and k['x']>600 and k['x']+k['width']<=1191,(a,k))
+    a,k=box(pg,'#m-view'),box(pg,'#m-about')
+    check('Settings: cards in two columns (MORE-07)',a['x']==280 and k['x']>600 and k['x']+k['width']<=1001,(a,k))
     pg.screenshot(path=OUT+'/settings_two_cols.png')
     # phone: the same list and buttons, no cards
     pp=b.new_page(viewport={'width':390,'height':844},device_scale_factor=1);pp.on('pageerror',lambda e:errs.append(str(e)))

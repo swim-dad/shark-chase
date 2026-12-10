@@ -79,7 +79,7 @@ function onbTf(i,run){i=Math.max(0,Math.min(ONB_TFS.length-1,i||0));ONB_TF=i;ONB
   $('onb-tf-tag').textContent=tag;$('onb-tf-h').textContent=h;$('onb-tf-p').textContent=p;
   [...$('onb-season').children].forEach((li,j)=>{const b=li.firstChild;li.className=j<i?'done':j===i?'now':'';b.setAttribute('aria-current',j===i?'step':'false')});
   $('onb-tf-go').innerHTML=i===last?'Watch it again ↺':`Maya’s next meet <span aria-hidden="true">›</span>`;$('onb-tf-again').hidden=i!==2||still;
-  // the GOAT: the celebration page's own scene (GOAT-04), copied with its own ids so the hidden original can't steal its fills
+  // the GOAT: the celebration page's own scene (GOAT-09), copied with its own ids so the hidden original can't steal its fills
   const g=$('onb-tf-goat');if(i===4&&!g.firstChild){const src=document.querySelector('#gcel .gc-art svg');if(src)g.innerHTML=uniqIds(src.outerHTML,'otf')+'<p class="tf-stamp">GOAT!</p>'}
   const box=$('onb-pool');if(!box||typeof renderPool!=='function')return;
   renderPool(box,[{e:'50 Free',p:{s:t},t:{s:ONB_SH},pct:3,beast:'badger'}]);

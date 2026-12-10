@@ -97,5 +97,5 @@ $('f-sample').addEventListener('click',()=>{if(load())return;teamForget();const 
 $('sb-erase').addEventListener('click',()=>{const b=$('sb-erase'),own=sampleOwn();
   if(own&&!b.dataset.armed){b.dataset.armed=1;b.textContent=`Tap again to erase, including ${own} race${own===1?'':'s'} you added`;return}
   try{localStorage.removeItem(KEY)}catch(x){}goatsForget();teamForget();S=null;
-  $('main').hidden=true;$('app').hidden=false;$('ready').hidden=true;$('setup').hidden=false;$('launch').hidden=true;document.body.style.overflow='';
+  $('main').hidden=true;delete document.body.dataset.view;$('app').hidden=false;$('ready').hidden=true;$('setup').hidden=false;$('launch').hidden=true;document.body.style.overflow='';
   fill({});history.replaceState(null,'',location.pathname);sampleUI();$('s-erased').hidden=false;window.scrollTo(0,0);$('f-name').focus({preventScroll:true})});

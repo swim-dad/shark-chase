@@ -1,4 +1,4 @@
-"""Sync out of the phone's app bar (SYNC-24–26) on a phone with several swimmers (the sample team, made up):
+"""Sync out of the phone's app bar (SYNC-33–26) on a phone with several swimmers (the sample team, made up):
 Home's strip sends straight away even before the Sync screen was ever opened, ticks only the devices it names,
 and leaves alone a device silent for 60 days; the Settings card lists each device."""
 import os,sys,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.goto(URL+'#home');pg.reload();pg.wait_for_timeout(900)   # fresh page: the Sync screen was never drawn
     t=pg.text_content('#home-sync')
     check('strip names the two devices, not the old iPad',"Mom's phone and Dad's phone are missing 1 swim" in t and 'Old iPad' not in t,t)
-    check('several swimmers: no Sync button in the bar, dot on ⚙',pg.is_hidden('#ab-sync') and pg.is_visible('#ab-setdot') and pg.evaluate("document.body.classList.contains('multi')"))
+    check('several swimmers: Sync button in the bar with the dot (SYNC-33)',pg.is_visible('#ab-sync') and pg.is_visible('#ab-dot') and pg.evaluate("document.body.classList.contains('multi')"))
     pg.screenshot(path=OUT+'/sync_strip_home.png')
     # only Mom ends up behind → the strip names only her, and Send ticks only her
     pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.peers.f.ack=Date.now()+1e6;localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
@@ -35,7 +35,7 @@ with sync_playwright() as p:
     check('Send from the strip works before Sync was ever opened, with every swimmer',len(f.get('swimmers',[]))==3,[s['profile']['name'] for s in f.get('swimmers',[])])
     pg.wait_for_timeout(300);dv=pg.evaluate(DEVK);now=pg.evaluate('Date.now()')
     check('only Mom is marked as sent',dv['peers']['m'].get('sentAt',0)>now-60000 and not dv['peers']['o'].get('sentAt'),{k:v.get('sentAt') for k,v in dv['peers'].items()})
-    check('strip and dot gone',pg.is_hidden('#home-sync') and pg.is_hidden('#ab-setdot'))
+    check('strip and dot gone',pg.is_hidden('#home-sync') and pg.is_hidden('#ab-dot'))
     # Settings: each device and its state
     pg.goto(URL+'#more');pg.wait_for_timeout(400);ph=pg.inner_text('#m-sph')
     check('Settings card lists the devices',"Mom's phone" in ph and "Dad's phone" in ph and 'has your changes' in ph,ph)

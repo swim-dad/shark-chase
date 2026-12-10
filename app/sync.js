@@ -96,11 +96,11 @@ $('m-import').addEventListener('change',async e=>{const f=e.target.files[0];e.ta
 function markSent(){const ids=[...document.querySelectorAll('#s-phones input:checked')].map(i=>i.value),now=Date.now();
   if(ids.length)ids.forEach(id=>{if(DEV.peers[id])DEV.peers[id].sentAt=now});else if(!Object.keys(DEV.peers).length)DEV.sentAt=now;else Object.values(DEV.peers).forEach(p=>p.sentAt=now);
   saveDev();syncDot()}
-// the orange dot while any device is behind: on ⚙ on a phone (SYNC-24), on the top bar's Sync on a computer
+// the orange dot while any device is behind: on ⚙ on a phone (SYNC-33), on the top bar's Sync on a computer
 function syncDot(){const L=peerList().filter(x=>x.n&&live(x.p)),on=!!L.length&&DEV.access!=='view',u=unsent(),t=on?(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'';
   $('ab-dot').hidden=$('ab-setdot').hidden=!on;$('ab-sync').setAttribute('aria-label','Sync with another device'+(t?'. '+t:''));$('ab-set').setAttribute('aria-label','Settings'+(t?'. '+t:''));
   syncStrip();syncCard()}
-// SYNC-24: Home's sync strip, under the app bar, until it's done (no Later): swims a device is missing (Send), else a device
+// SYNC-33: Home's sync strip, under the app bar, until it's done (no Later): swims a device is missing (Send), else a device
 // that has sent files here before but nothing for 7 days (Get). A device silent for 60 days is taken as gone and not asked about.
 const QUIET=7*DAY,GONE=60*DAY,cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const live=p=>!p.mergedAt||Date.now()-p.mergedAt<GONE;   // a device silent for 60 days: no strip or dot for it
@@ -113,7 +113,7 @@ $('home-sync').addEventListener('click',()=>{if($('home-sync').dataset.go==='sen
 function tickFor(want){renderPhones();renderSendWho();const L=peerList();document.querySelectorAll('#s-phones input').forEach(i=>{const x=L.find(y=>y.id===i.value);i.checked=!!x&&!!want(x)});swFromDevices(true)}
 function sendTo(want){tickFor(want);sxOpen('send')}
 function goDev(){location.hash='sync';setTimeout(()=>{$('m-device').scrollIntoView({block:'center'});$('d-name').focus({preventScroll:true})},80)}
-// SYNC-25: Sync is the first card in Settings: this device, each device and what it's missing, Send and Get, then the Sync screen
+// SYNC-33: Sync is the first card in Settings: this device, each device and what it's missing, Send and Get, then the Sync screen
 function syncCard(){if(!S)return;const L=peerList(),pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
   $('m-sme').innerHTML=DEV.name?`This device: <b>${esc(DEV.name)}</b> · ${esc(ACC[DEV.access]||'Everything')}`:'This device has no name yet. <a href="#sync" id="m-sname">Name it ›</a>';
   $('m-sph').hidden=!L.length;$('m-syncst').hidden=!!L.length;

@@ -9,18 +9,23 @@ with sync_playwright() as p:
     pg.goto(url+'#more');pg.wait_for_timeout(300);pg.set_input_files('#m-import',ROWS);pg.wait_for_timeout(300)
     pg.goto(url+'#home');pg.reload();pg.wait_for_timeout(500)
     print('chk notice',pg.is_visible('#home-chk'),pg.inner_text('#home-chk') if pg.is_visible('#home-chk') else '')
-    pg.click('#h-vchase');pg.wait_for_timeout(800);pg.evaluate("document.getElementById('toast').hidden=true");pg.screenshot(path=OUT+'/e_homechase.png',full_page=True)
-    pg.click('#h-vcards');pg.wait_for_timeout(200)
-    pg.locator('.card').filter(has_text='200 IM').first.click();pg.wait_for_timeout(800)
-    print('hash',pg.evaluate('location.hash'),pg.inner_text('#h-event'),'|',pg.inner_text('#e-status'))
+    # arcade Home (VIEW-45): a lane per event, each a link to its event page
+    pg.evaluate("document.getElementById('toast').hidden=true");pg.screenshot(path=OUT+'/e_homechase.png',full_page=True)
+    n=pg.locator('#par-home .al').count();assert n>3,n
+    pg.locator('#par-home a.al',has_text='200 IM').click();pg.wait_for_timeout(800)
+    print('hash',pg.evaluate('location.hash'),pg.inner_text('#h-event'))
+    assert pg.evaluate('location.hash')=='#event/200%20IM'
+    # arcade event page: the big lane and HIGH SCORES (VIEW-49), no chart, no dream mapper (GOAL-L04)
+    assert pg.is_visible('#e-plm .al-big') and pg.text_content('#e-swh')=='High scores' and pg.locator('#e-list .hs-n').count()>0
+    assert pg.is_hidden('#e-chart') and pg.is_hidden('#e-dlink')
+    assert pg.text_content('#e-gh')=='Pick your shark'
     pg.screenshot(path=OUT+'/e_event1.png',full_page=True)
-    pg.click('#e-vchart');pg.wait_for_timeout(400);pg.screenshot(path=OUT+'/e_chart.png')
-    pg.click('#e-vchase');pg.wait_for_timeout(200);pg.click('#e-ladd');pg.click('.rung-add [data-pick=time]');pg.wait_for_timeout(200)
-    pg.locator('#e-dates .chip',has_text='8 weeks').click();pg.locator('.pick').nth(1).click();pg.wait_for_timeout(100);print('rate',pg.inner_text('#e-grate'),pg.input_value('#e-gtime'))
+    pg.click('#e-ladd');pg.click('.rung-add [data-pick=time]');pg.wait_for_timeout(200)
+    assert pg.text_content('#l-av')=='Pick your beast' and pg.text_content('#e-gsave')=='Start ►'
+    assert pg.locator('#gs .avcard .avpx').first.is_visible() and pg.locator('#gs .avcard .avthumb').first.is_hidden()
+    pg.locator('#e-dates .chip',has_text='8 weeks').click();pg.locator('.pick').nth(1).click();pg.wait_for_timeout(100)
     pg.click('#e-gsave');pg.wait_for_timeout(300);print('goal',pg.inner_text('#e-gmeta')[:80])
-    pg.click('#e-dlink');pg.fill('#e-dream','2:10.00');pg.click('#e-dgo');pg.wait_for_timeout(200);print('dream',pg.inner_text('#e-dsum')[:160]);print(pg.inner_text('#e-dtab').replace('\n',' | ')[:200])
     pg.screenshot(path=OUT+'/e_event2.png',full_page=True)
-    pg.goto(url+'#home');pg.wait_for_timeout(300);pg.click('#h-vcards');pg.wait_for_timeout(200);print('card goal',pg.locator('.c-goal').count())
     pg.goto(url+'#meets');pg.wait_for_timeout(300)
     pg.click('#mt-open');pg.fill('#mt-date','2026-12-19');pg.fill('#mt-name','Winter Invitational');pg.click('#mt-add');pg.wait_for_timeout(200)
     pg.click('#mt-open');pg.click('#mt-t2');pg.set_input_files('#mt-ics',ICS);pg.wait_for_timeout(300);print('meets',pg.locator('.mt').count(),pg.inner_text('#t-msg'))

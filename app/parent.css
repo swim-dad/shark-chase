@@ -1,8 +1,8 @@
-/* ---------- swimmer view and parent view (VIEW-01–24) ---------- */
+/* ---------- plain view and the Plain / Arcade switch (VIEW-42–50) ---------- */
 .par-only{display:none}
 body[data-view=parent] .sw-only{display:none!important}
 body[data-view=parent] .par-only{display:block}
-/* VIEW-41: the view button (the icon of the view this device is in) and its menu; on a computer, the two views as icons (DESK-04) */
+/* NAV-10: the view button (the icon of the view this device is in) and its menu; on a computer, the two views as icons (DESK-04) */
 .ab-view{display:inline-grid;place-items:center;align-self:center;flex:none;width:32px;height:32px;box-sizing:border-box;margin-left:auto;padding:0;border-radius:50%;background:#ffd166;border:2px solid #06090f;cursor:pointer}
 .ab-view i{line-height:0}.ab-view i svg{width:23px;height:23px;display:block}
 .ab-view:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -25,7 +25,7 @@ body[data-view=parent] .ab-vsw,body:not([data-view=parent]) .ab-vpar{display:non
 .heat-ic{flex:none;display:inline-block;font-style:normal;line-height:0;vertical-align:middle}
 .heat-ic svg{width:22px;height:22px}
 /* parent Home replaces everything else on Home (HOME-29) */
-body[data-view=parent] #v-home>:not(#par-home):not(h2):not(#h-birth):not(#home-sync){display:none!important}
+#v-home>:not(#par-home):not(h2):not(#h-birth):not(#home-sync){display:none!important}   /* both modes: plain rows or arcade lanes (HOME-29, VIEW-45) */
 body[data-view=parent] #v-event #e-seg,body[data-view=parent] #v-event #e-chase,body[data-view=parent] #v-event #e-bridge{display:none!important}
 body[data-view=parent] #v-event #e-chart:not([hidden]){display:block!important}   /* GOAL-22: shown when Chart is picked */
 .ph-cols{display:block}
@@ -69,7 +69,7 @@ body[data-view=parent] #v-event #e-chart:not([hidden]){display:block!important} 
 @media(min-width:1024px){
   .ph-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
   .ph-tab{font-size:15px}}
-/* VIEW-05/23: the switch at the top of More */
+/* NAV-10/23: the switch at the top of More */
 .mv-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .mv-joke{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;line-height:1.35;color:var(--ink)}
 .mv-joke .heat-ic svg{width:34px;height:34px}
@@ -83,7 +83,7 @@ body[data-view=parent] #v-event #e-chart:not([hidden]){display:block!important} 
 .res.plain .res-burst{display:none}
 /* VIEW-16: the pick sheet keeps the beast % only */
 body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data-view=parent] #gs #l-av,body[data-view=parent] #gs #av-meet{display:none!important}
-/* TEAM-07/08: grown-up Team compares swimmers */
+/* TEAM-21/08: grown-up Team compares swimmers */
 .tm-cmp{margin-top:18px}
 .tm-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .tm-ctl select{flex:1 1 160px;min-height:44px;font:inherit;font-weight:600}
