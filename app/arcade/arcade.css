@@ -15,7 +15,7 @@ body[data-view=swimmer] .chip,body[data-view=swimmer] .seg2,body[data-view=swimm
 body[data-view=swimmer] a{color:var(--ar-c)}
 /* the header (NAV-10): the chip reads 1UP NITRO, the gamepad is lit while the game is on */
 body[data-view=swimmer] .ab-team span{font-family:"Press Start 2P",monospace;font-size:10px;text-transform:uppercase}
-@media(max-width:1023px){body[data-view=swimmer] .ab-team{max-width:none;flex:0 1 auto}body[data-view=swimmer] .ab-team span{font-size:8px}body[data-view=swimmer] .ab-name{font-size:9px}}
+@media(max-width:1023px){body[data-view=swimmer] .ab-team{max-width:none;flex:0 1 auto}body[data-view=swimmer] .ab-team span{font-size:8px}}
 body[data-view=swimmer] .ab-team span::before{content:"1UP ";color:var(--ar-y)}
 @media(min-width:1024px){body[data-view=swimmer] .ab-team{max-width:220px}}
 body[data-view=swimmer] .ab-view{background:var(--ar-y);border-color:var(--ar-y);color:#000;border-radius:0}

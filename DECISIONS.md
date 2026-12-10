@@ -118,6 +118,7 @@ replaced IDs.
 | NAV-04 | In the iPhone Home Screen app, the app bar and setup bar keep their blue but add about 20px above the title, so the title clears the strip iOS 26 blurs under the status bar. Safari is unchanged. | iOS 26 blurs that strip even over a solid bar. | `html.ios-app` in `main.css` (set from `navigator.standalone` in main.js) | `ios_app_header.py` | live | 2026-12-05 · #21 |
 | NAV-09 | Three tabs: Goals (the Home screen), + Add time and Meets (Results inside). Settings is the gear; Swimmers move into Settings. Same tabs in plain and arcade (arcade: GOALS, + TIME, MEETS). | VIEW-L02: a much simpler app. | — | — | live | 2026-12-10 · #83 · #85 |
 | NAV-10 | The header, in both modes, on phones and computers: SHARK CHASE on one line in the pixel font, yellow with a red shadow (2px), then the swimmer chip (2 or more swimmers, TEAM-22), the Arcade switch, the Sync button and the gear. Arcade's chip reads "1UP NITRO ▾". | One look ties the two modes together; the header is what you see on every screen. | — | — | live | 2026-12-10 · #83 · #85 |
+| NAV-11 | The SHARK CHASE title is the same size in arcade and plain: 16px on a computer, 13px on a phone (11px at 374px wide and narrower), and 10px on a phone with the swimmer chip (2 or more swimmers, TEAM-22). | CJ: make the title bigger and the same in both views. Decided while building: family phones keep 10px, because a bigger title squeezes the chip down to one letter. | `.ab-name` in `plain.css` | `team.py` | live | 2026-12-10 · #90 |
 
 ## HOME · Home
 
