@@ -54,9 +54,9 @@ document.querySelectorAll('.ab-vseg button').forEach(b=>b.addEventListener('clic
 function devLine(){$('s-me-n').textContent=DEV.name?`This device: ${DEV.name}`:'This device has no name yet';$('s-me-e').textContent=DEV.name?'Edit':'Name it';
   $('s-me-d').textContent=`${DEV.view==='parent'?'Plain':'Arcade'} · ${ACC[DEV.access]||'Everything'}`}
 $('s-me').addEventListener('click',()=>{$('m-device').scrollIntoView({block:'center'});$('d-name').focus({preventScroll:true})});
-// setup and "Joining from another phone?" ask who uses the phone (VIEW-04); nothing is pre-selected
+// setup and "Joining from another phone?" ask for a view (SETUP-11); Arcade is picked to start
 const whoOf=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||'';
-function joinWho(e){const w=whoOf('jwho');$('e-jwho').textContent=w?'':'Pick Swimmer or Plain first.';if(!w){e.preventDefault();e.stopImmediatePropagation();return}
+function joinWho(e){const w=whoOf('jwho');$('e-jwho').textContent=w?'':'Pick Arcade or Plain first.';if(!w){e.preventDefault();e.stopImmediatePropagation();return}
   DEV.view=w;const dn=$('f-jdev').value.trim().slice(0,24);if(dn)DEV.name=dn;saveDev()}   // SYNC-21
 $('f-joinfile').addEventListener('click',joinWho);$('f-joingo').addEventListener('click',joinWho,true);
 
@@ -140,6 +140,15 @@ function parResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>se
   const u=unsent();$('res-sync').hidden=!u;if(u)$('res-sync-t').textContent=unsentTxt(u)+' Send them so the devices match.';
   RESGOATS=[];$('res-goat').hidden=true;$('res-goals').textContent='Set next goals';
   $('res-goals').hidden=DEV.access==='view'||!pbs&&!cuts;
+  // GOAT-09: a goal this batch made is a "Goal made" screen: GOAT! chip, the swim and the goal it beat, and the next goal to set
+  const rest=rows.filter(r=>!set.has(r.id)),made=[...new Set(added.map(r=>r.event))].map(ev=>{const b=bestOf(good(rows,ev)),x=b&&statusOf(ev,b);
+    return x&&x.k==='goat'&&x.t&&statusOf(ev,bestOf(good(rest,ev))).k!=='goat'?{ev,b,x}:null}).filter(Boolean).sort((p,q)=>evRank(p.ev)-evRank(q.ev));
+  $('res').classList.toggle('made',!!made.length);
+  if(made.length){const g=made[0],n=nextShark(g.ev,g.b.s);
+    $('res-h').textContent=made.length>1?`${made.length} goals made`:'Goal made';
+    $('res-drop').innerHTML=made.map(o=>`<span class="rs-made"><i class="pl-chip pc-goat">GOAT!</i> ${esc(o.ev)} · <b>${esc(fmt(o.b.s))}</b> beat ${esc(o.x.t.label)} ${esc(fmt(o.x.t.s))}</span>`).join('')+(pbs?`<span>${pbs} PR${pbs>1?'s':''}</span>`:'');
+    $('res-goals').textContent=n?`Next ${g.ev} goal: ${n.label} ${fmt(n.s)}`:`Set your next ${g.ev} goal`;$('res-goals').hidden=DEV.access==='view';
+    RESNEXT={ev:g.ev,key:n?n.key:'time'}}
   $('res').showModal();$('res-h').focus()}
 
 // VIEW-48: under a new PR, where the event stands now: its chip, the meter and the next step ("4.10 to go · Beast mode 0.17 away")

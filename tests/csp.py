@@ -43,7 +43,7 @@ with sync_playwright() as p:
     pg.on('console',lambda m:viol.append(m.text) if 'Content Security Policy' in m.text else None)
     pg.on('pageerror',lambda e:errs.append(str(e)))
     ctx.on('request',lambda r:away.append(r.url) if not r.url.startswith((BASE,'data:','blob:')) else None)
-    pg.goto(BASE);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
+    pg.goto(BASE);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
     pg.click('#f-sample');pg.wait_for_timeout(900)
     for hsh in ('#home','#add','#races','#meets','#more','#sync','#goals','#team','#news'):
         pg.goto(BASE+hsh);pg.wait_for_timeout(500)

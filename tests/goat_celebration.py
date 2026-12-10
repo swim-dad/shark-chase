@@ -1,6 +1,6 @@
-"""The GOAT moments: the walkthrough's celebration art (until the first-run PR), arcade Home's GOAT lanes, whose K.O. and
+"""The GOAT moments: arcade Home's GOAT lanes, whose K.O. and
 confetti play once per beaten shark on this phone and come back when the sample is reset, and STAGE CLEAR! after a swim
-(GOAT-09, VIEW-47/48)."""
+(GOAT-09, VIEW-47/48). Plain's Goal made screen is in first_run.py."""
 import os,sys,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 bad=[]
@@ -10,16 +10,7 @@ def check(label,ok,got=''):
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700)
-    # walkthrough: Maya's last meet shows the GOAT celebration scene (ONB-19)
-    pg.click('#onb-next');pg.wait_for_timeout(600)
-    for _ in range(4):pg.click('#onb-tf-go');pg.wait_for_timeout(300)
-    pg.wait_for_timeout(500);g=pg.locator('#onb-tf-goat')
-    check('walkthrough GOAT step has the celebration art',g.is_visible() and g.locator('svg').count()==1 and pg.inner_text('.tf-stamp').upper().startswith('GOAT'),g.locator('svg').count())
-    check('its ids are unique (otf prefix)',pg.evaluate("[...document.querySelectorAll('#onb-tf-goat [id]')].every(e=>e.id.startsWith('otf'))"))
-    pg.screenshot(path=OUT+'/goat_walkthrough.png')
-    pg.click('#onb-skip');pg.wait_for_timeout(300)
-
+    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
     pg.click('#f-sample');pg.wait_for_timeout(900)
     goat=pg.locator('#v-home .al-goat')
     evs=[pg.locator('#v-home a.al-goat').nth(i).get_attribute('data-ev') for i in range(pg.locator('#v-home a.al-goat').count())]

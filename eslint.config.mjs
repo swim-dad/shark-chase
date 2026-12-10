@@ -18,8 +18,7 @@ export default [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "script",
-      // onb.js hangs these on window for main.js to call
-      globals: { ...globals.browser, onbGo: "readonly", onbRT: "readonly", onbUpd: "readonly" },
+      globals: { ...globals.browser },
     },
     rules: bugsOnly,
   },

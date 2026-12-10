@@ -3,7 +3,7 @@ A test passes when it exits cleanly and reports no page errors.
 Usage: python3 tests/run_all.py [name ...]"""
 import subprocess,sys,os,pathlib,time
 T=pathlib.Path(__file__).resolve().parent
-TESTS=['ledger','lint','walkthrough','launch_to_walkthrough','event_page','strengths_backup','two_phone_sync','replay_intro','custom_cuts','per_event_beast','shark_goal','layout_audit','edit_meet','meets_tab','sample_swimmer','goat_celebration','desktop_layout','results_sort','workflow','sync_strip','ios_app_header','release_notes','disclaimer','parent_view','team','setup_team','sync_review','qr_sync','paste_team','nav_tabs','csp','words']
+TESTS=['ledger','lint','first_run','event_page','strengths_backup','two_phone_sync','custom_cuts','per_event_beast','shark_goal','layout_audit','edit_meet','meets_tab','sample_swimmer','goat_celebration','desktop_layout','results_sort','workflow','sync_strip','ios_app_header','release_notes','disclaimer','parent_view','team','setup_team','sync_review','qr_sync','paste_team','nav_tabs','csp','words']
 pick=sys.argv[1:] or TESTS;bad=[]
 for n in pick:
     t0=time.time();args=[sys.executable,str(T/f'{n}.py')]+(['390','320'] if n=='layout_audit' else [])

@@ -10,24 +10,22 @@ def check(label,ok,got=''):
 DEVJ="JSON.parse(localStorage.getItem('sharkchase.device')||'{}')"
 GAME=re.compile(r'shark|beast|GOAT|Grizzly|Orca',re.I)
 def start(pg):
-    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
+    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
-    # VIEW-04: setup asks who uses the phone, nothing picked, and it's required
+    # SETUP-11: setup's Pick a view, Arcade picked to start (it replaces the old "who uses this device?")
     start(pg)
-    check('setup asks who uses the phone',pg.is_visible('input[name=who][value=parent]') and 'switch anytime at the top of the app' in pg.inner_text('#setup'))
-    check('nothing pre-selected',pg.evaluate("!document.querySelector('input[name=who]:checked')"))
-    pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.click('button[type=submit]');pg.wait_for_timeout(300)
-    check('setup needs a pick',pg.inner_text('#e-who')=='Pick Swimmer or Plain.',pg.inner_text('#e-who'))
-    pg.locator('.whofield >> nth=1').screenshot(path=OUT+'/pv_setup_who.png')
-    pg.check('input[name=who][value=swimmer]');pg.wait_for_timeout(100)
+    check('setup asks for a view',pg.is_visible('.su-main .vp-pl') and 'Switch anytime with the gamepad' in pg.inner_text('#setup'))
+    check('Arcade picked to start',pg.is_checked('input[name=who][value=swimmer]'))
+    pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.wait_for_timeout(100)
+    pg.locator('.su-main .vpick').screenshot(path=OUT+'/pv_setup_who.png')
     check("swimmer: the device name is filled in (SYNC-21)",pg.input_value('#f-dev')=="Sam's computer",pg.input_value('#f-dev'))
     pg.check('input[name=who][value=parent]');pg.wait_for_timeout(100)
     check('plain: it starts empty',pg.input_value('#f-dev')=='',pg.input_value('#f-dev'))
     pg.fill('#f-dev',"Mom's phone");pg.click('button[type=submit]');pg.wait_for_timeout(400)
     check('the name is saved',pg.evaluate(DEVJ).get('name')=="Mom's phone")
-    check('parent saved on this phone (setup screens carry no view look)',pg.evaluate(DEVJ).get('view')=='parent' and pg.evaluate("document.body.dataset.view") is None)
+    check('plain saved on this phone, Home opens in plain (no ready screen)',pg.evaluate(DEVJ).get('view')=='parent' and pg.evaluate("document.body.dataset.view")=='parent' and pg.is_visible('#v-home'))
     check('access stays Everything (VIEW-03)',pg.evaluate(DEVJ).get('access')=='full')
     # the sample swimmer, in parent view
     pg.evaluate("localStorage.clear()");start(pg);pg.click('#f-sample');pg.wait_for_timeout(1500)

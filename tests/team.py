@@ -54,7 +54,7 @@ with sync_playwright() as p:
     check('Swimmers lists the one swimmer, with details and cuts',pg.locator('.tm-row').count()==1 and pg.is_visible('#m-facts') and pg.is_visible('#m-std') and pg.is_visible('#tm-open'))
     check('no team name field with one swimmer',pg.is_hidden('#m-teambox'))
 
-    # add a swimmer from Swimmers (TEAM-17, SETUP-09's "For everyone" copied)
+    # add a swimmer from Swimmers (TEAM-17, SETUP-12's "For everyone" copied)
     pg.click('#tm-open');pg.wait_for_timeout(300)
     check('the form opens',pg.url.endswith('#team') and pg.is_visible('#tm-form') and pg.is_visible('#tm-name'))
     check('says what it copies',"same high school state" in pg.inner_text('#tm-every') and 'Sam' in pg.inner_text('#tm-every'))

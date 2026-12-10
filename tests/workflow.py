@@ -15,7 +15,7 @@ def edit(pg,js):  # change the saved state, then reload so the app reads it
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME);errs=[]
     pg=b.new_page(viewport={'width':390,'height':844});pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
+    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500)
     check('setup: high school state starts at None',pg.eval_on_selector('#f-state','e=>e.value')=='none')
     check('setup: join from another device offered',pg.is_visible('#join-box') and 'Joining from another device' in pg.text_content('#join-box'))
     pg.click('#f-sample');pg.wait_for_timeout(1200)
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.fill('.pg-h input[data-gk=meet]','Winter Open Day 2');pg.press('.pg-h input[data-gk=meet]','Tab');pg.wait_for_timeout(200)
     pg.screenshot(path=OUT+'/workflow_paste.png',full_page=True)
     pg.click('#b-add');pg.wait_for_timeout(600)
-    check('results after paste: the caught shark is a cut made',pg.is_visible('#res') and 'cut' in pg.text_content('#res-drop'),pg.text_content('#res-drop'))
+    check('results after paste: the caught shark is Goal made (GOAT-09)',pg.is_visible('#res') and pg.text_content('#res-h') in ('Goal made','2 goals made') and pg.locator('#res-drop .pc-goat').count()>=1,(pg.text_content('#res-h'),pg.text_content('#res-drop')))
     check('meet heading edit applies to every swim',pg.text_content('#res-k').startswith('Winter Open Day 2'),pg.text_content('#res-k'))
     pg.click('#res-ok');pg.wait_for_timeout(200)
     # goals list + season goals
@@ -124,7 +124,7 @@ with sync_playwright() as p:
     # join from another phone: a changes file from the setup page
     data=pg.evaluate("JSON.stringify(payload())".replace('payload()','{kind:"sharkchase",v:2,from:{id:"dX",name:"Dad"},sent:Date.now(),...JSON.parse(localStorage.getItem("sharkchase.v1"))}'))
     pg2=b.new_page(viewport={'width':390,'height':844});pg2.on('pageerror',lambda e:errs.append(str(e)))
-    pg2.goto(URL);pg2.wait_for_timeout(300);pg2.click('#l-go');pg2.wait_for_timeout(1700);pg2.click('#onb-skip');pg2.wait_for_timeout(300)
+    pg2.goto(URL);pg2.wait_for_timeout(300);pg2.click('#l-go');pg2.wait_for_timeout(500)
     pg2.click('#join-box summary');pg2.set_input_files('#f-restore',files=[{'name':'changes.json','mimeType':'application/json','buffer':data.encode()}]);pg2.wait_for_timeout(1000)
     check('joining loads the other phone\'s swimmer',pg2.is_visible('#main') and 'Nitro' in pg2.text_content('#ab-team'))
     print(errs);b.close()

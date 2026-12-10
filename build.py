@@ -5,10 +5,7 @@ import os,re,hashlib,shutil,subprocess,sys
 R=os.path.dirname(os.path.abspath(__file__));A=os.path.join(R,'app');D=os.path.join(R,'dist')
 def rd(*p):
     with open(os.path.join(A,*p),encoding='utf-8') as f:return f.read()
-TAG=os.environ.get('TAGLINE','Set your goal. Catch the shark.')
 
-# 1. the comic launch scene is generated
-subprocess.run([sys.executable,os.path.join(A,'launch','gen_fincomic.py')],check=True,stdout=subprocess.DEVNULL)
 
 # 2. full-body avatar art (inlined into JS for the walkthrough and avatar pages)
 # full beasts: the swimming art with focus lines, glowing eyes and the beast-mode aura (gen_more.py); faces below still crop the standing art
@@ -24,7 +21,7 @@ duri=lambda svg:'data:image/svg+xml,'+quote(re.sub(r'>\s+<','><',svg.strip()),sa
 TRAINART=json.dumps(dict({k:duri(rd('avatars',f+'.svg')) for k,f in (('bear','bear_swim'),('orca','orca_fx'),('badger','badger_b'),('turtle','turtle_fx'),('shark','shark'),('goat','goat'),('bear_power','bear_power'),('orca_power','orca_power'),
   ('nerv1','shark_nerv1'),('nerv2','shark_nerv2'),('nerv3_bear','shark_nerv3_bear'),('nerv3_orca','shark_nerv3_orca'),
   ('badger_power','badger_power'),('turtle_power','turtle_power'),('nerv3_badger','shark_nerv3_badger'),('nerv3_turtle','shark_nerv3_turtle'),
-  ('kid_calm','kid_calm'),('kid_charge','kid_charge'),('kid_half','kid_half'),('badger_stand','badger'))},   # kid_* and badger_stand: the walkthrough's change (ONB-19)
+  ('kid_calm','kid_calm'),('kid_charge','kid_charge'),('kid_half','kid_half'),('badger_stand','badger'))},   # kid_* and badger_stand: unused since the walkthrough left (ONB-23); removed in build 4 (LOOK-27)
   # round face crops: the Orca's head sits top right of a tall drawing, so crop its viewBox to the head
   orca_face=duri(rd('avatars','orca.svg').replace('viewBox="0 0 400 560"','viewBox="180 125 220 220"',1)),
   badger_face=duri(rd('avatars','badger.svg').replace('viewBox="0 0 400 560"','viewBox="110 96 180 180"',1)),
@@ -50,12 +47,11 @@ VENDOR=vendor('libQR','qrcode.js')+vendor('libJsQR','jsQR.js')
 
 # 3. assemble the page from its pieces
 src=rd('index_src.html')
-src=src.replace('__AVFIELD__','<button type="button" class="su-how" id="onb-open"><b>How does Shark Chase work?</b><span class="su-faces" aria-hidden="true"><img data-face="shark" alt="">›<img data-face="bear" alt="">›<img data-face="orca" alt="">›<img data-face="goat" alt=""></span><span>Set a goal, chase the shark, lock into beast mode, become the GOAT.</span><em>See how it works ›</em></button>')
 src=src.replace('__CSFIELD__',rd('sharks','custom.html'))
-src=src.replace('__AVPAGE__',rd('avatars','avpage.html')+rd('avatars','onb.html'))
-src=src.replace('__AVJS__',(rd('avatars','avatars.js')+rd('avatars','onb.js')+rd('sharks','custom.js'))
+src=src.replace('__AVPAGE__',rd('avatars','avpage.html'))
+src=src.replace('__AVJS__',(rd('avatars','avatars.js')+rd('sharks','custom.js'))
   .replace("'__BEARART__'",js_str(bear)).replace("'__ORCAART__'",js_str(orca)).replace("'__SHARKART__'",js_str(shark)).replace("'__GOATART__'",js_str(goat)).replace("'__BADGERART__'",js_str(badger)).replace("'__TURTLEART__'",js_str(turtle)))
-src=src.replace('</style>',rd('avatars','avatars.css')+rd('avatars','onb.css')+rd('sharks','custom.css')+'</style>',1)
+src=src.replace('</style>',rd('avatars','avatars.css')+rd('sharks','custom.css')+'</style>',1)
 # the computer top bar's logo (LOOK-23): the app icon's fin and water in a circle instead of the rounded square
 def logo_disc(svg):
   for a,b in (('<clipPath id="up">','<clipPath id="disc"><circle cx="512" cy="512" r="512"/></clipPath><clipPath id="up">'),
@@ -70,10 +66,8 @@ subprocess.run([sys.executable,os.path.join(A,'arcade','gen_px.py')],check=True,
 PXART=json.dumps({f[3:-4]:open(os.path.join(A,'arcade',f)).read() for f in sorted(os.listdir(os.path.join(A,'arcade'))) if f.startswith('px_') and f.endswith('.svg')})
 src=src.replace('__MAIN_CSS__',rd('main.css')+rd('chase.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')+rd('plain.css')+rd('arcade','arcade.css')).replace('__MAIN_HTML__',rd('main.html').replace('__GOATCEL__',rd('avatars','goat_cel.svg')).replace('__LOGO__',LOGO))
 src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('chase_assets.js')+rd('main.js').replace('__TRAINART__',TRAINART)+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js')+rd('arcade','arcade.js').replace('__PXART__',PXART)+rd('qr.js')+VENDOR)
-page=src.replace('__LAUNCH_BG__',rd('launch','fincomic.svg.html')).replace('__LAUNCH_STAGE__','')
-page=page.replace('</style>',rd('launch','fin2.css')+rd('launch','fin2_keys.css')+rd('launch','blue.css')+'.launch.blue.comic::after{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.28))}</style>',1)
-page=page.replace('<section class="launch" id="launch"','<section class="launch fin blue comic" id="launch"',1)
-page=page.replace('<p>Track your swims, set goals, and chase down your next cut.</p>','<p>'+TAG+'</p>',1)
+page=src
+# LAUNCH-05: the comic launch scene is parked (LOOK-L02); the arcade launch's styles are in arcade.css
 page=page.replace('__GBEAST__',GBEAST)
 # the fonts, inlined (TECH-11): latin subsets of the weights the app uses, no outside connection
 import base64

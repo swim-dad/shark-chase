@@ -358,9 +358,8 @@
     </div>
     <div class="panel" id="m-howp">
       <h3 class="sh">How it works</h3>
-      <p class="hint">Go through the three How it works screens again: goals, the chase and your beast. Nothing is erased.</p>
-      <div class="bkbtns"><button class="btn pri" type="button" id="m-how">How it works</button><button class="btn" type="button" id="m-replay">▶ Replay the intro</button></div>
-      <p class="hint">Replay the intro shows the launch screen first.</p>
+      <p class="hint">One screen: the shark, powering up, beast mode and the GOAT, and your beast.</p>
+      <div class="bkbtns"><button class="btn pri" type="button" id="m-how">How it works</button></div>
     </div>
     <div class="panel" id="m-install" hidden>
       <h3 class="sh">Put it on your home screen</h3>
@@ -520,4 +519,18 @@ __GBEAST__
   <div class="updbar" id="updbar" role="status" hidden><span>New version ready</span><button type="button" id="upd-go">Update</button></div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="t-msg"></span><button type="button" id="t-undo" hidden>Undo</button></div>
   <div id="print-sheet" aria-hidden="true"></div>
+  <!-- ONB-23: HOW TO PLAY, the one How it works screen: after an arcade device's setup, and from Settings -->
+  <dialog id="htp" class="htp" aria-labelledby="htp-h">
+    <h2 id="htp-h" tabindex="-1">How to play</h2>
+    <ol class="htp-rules">
+      <li><span class="htp-art" data-px="shark"></span><p><b>The shark is your goal time.</b> Every event has one.</p></li>
+      <li><span class="htp-art" data-px="swim"></span><p><b>Every PR powers you up.</b> Your swimmer moves up the lane.</p></li>
+      <li><span class="htp-art htp-fx" data-px="beast"></span><p><b id="htp-pct">Within 3% you go beast mode.</b> Your beast is on the shark's tail.</p></li>
+      <li><span class="htp-art" data-px="goat"></span><p><b>Beat it and you're the GOAT.</b> Then pick a faster shark.</p></li>
+    </ol>
+    <div id="htp-pick"><h3 id="htp-bh">Pick your beast</h3>
+      <div class="htp-beasts" role="radiogroup" aria-labelledby="htp-bh" id="htp-beasts"></div>
+      <p class="hint" id="htp-bline"></p></div>
+    <button class="btn pri" type="button" id="htp-go">Press start</button>
+  </dialog>
 </section>

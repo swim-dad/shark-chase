@@ -70,3 +70,22 @@ function meetPRs(m,at){const rows=D();return(at||atMeet(m,rows)).filter(r=>r.s!=
 // CLEAR only once the swimmer has times there; an upcoming (or today's, not yet swum) Sectionals or States is the BOSS
 function arcMeetTag(m){const at=atMeet(m,D());if(!at.length)return isoOf(m.t)>=isoToday()&&/sectional|state champ/i.test(m.meet)?' <i class="mt-tag mt-boss">BOSS</i>':'';
   const n=meetPRs(m,at);return` <i class="mt-tag mt-clear">CLEAR${n?` <b>${'★'.repeat(Math.min(n,5))}</b>`:''}</i>`}
+
+// ----- HOW TO PLAY (ONB-23): the one How it works screen. First run: after an arcade device's setup (PRESS START → Home);
+// Settings › How it works opens it in either mode (Done). PICK YOUR BEAST saves the swimmer's beast (CHASE-14). -----
+let HTP_FIRST=false;
+function htpOpen(first){HTP_FIRST=!!first;const can=DEV.access!=='view',mine=myBeast()||(first?'bear':null),p=(S.profile&&S.profile.beastPct)||3;
+  $('htp-pct').textContent=`Within ${p}% you go beast mode.`;
+  document.querySelectorAll('#htp .htp-art').forEach(a=>{const k=a.dataset.px;a.innerHTML=k==='swim'?pxSwimmer():px(k==='beast'?(mine||'bear'):k)});
+  $('htp-pick').hidden=!can;
+  $('htp-beasts').innerHTML=BEASTS.map(k=>`<button type="button" role="radio" data-hb="${k}" aria-checked="${k===mine}">${px(k)}<b>${AV[k].name}</b></button>`).join('');
+  htpLine(mine);$('htp-go').textContent=first?'Press start':'Done';
+  if(first&&can&&!myBeast())setMyBeast('bear');   // the Grizzly until they pick
+  const d=$('htp');if(!d.open)d.showModal();$('htp-h').focus()}
+function htpLine(k){$('htp-bline').textContent=k?`${AV[k].name}: ${AV[k].kind}. ${AV[k].tag}`:'Your beast shows up in every lane in beast mode.'}
+$('htp-beasts').addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(!b||DEV.access==='view')return;const k=b.dataset.hb;
+  $('htp-beasts').querySelectorAll('[data-hb]').forEach(x=>x.setAttribute('aria-checked',x===b));setMyBeast(k);htpLine(k);
+  $('htp').querySelector('.htp-fx').innerHTML=px(k)});
+$('htp-go').addEventListener('click',()=>{$('htp').close()});
+$('htp').addEventListener('close',()=>{if(HTP_FIRST){HTP_FIRST=false;location.hash='home'}else{const b=$('m-how');b&&b.focus({preventScroll:true})}});
+$('m-how').addEventListener('click',()=>htpOpen(false));

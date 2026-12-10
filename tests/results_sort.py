@@ -14,7 +14,7 @@ def secs(t):
     m=re.fullmatch(r'(?:(\d+):)?(\d+(?:\.\d+)?)',t.strip());return None if not m else int(m.group(1) or 0)*60+float(m.group(2))
 ROWS_JS="[...document.querySelectorAll('#r-list .race')].map(b=>[b.querySelector('.rs-dt')?.textContent||'',b.querySelector('.tm').textContent,!!b.querySelector('.tag')])"
 def sample(pg):
-    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300);pg.click('#f-sample');pg.wait_for_timeout(1200)
+    pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(500);pg.click('#f-sample');pg.wait_for_timeout(1200)
     pg.evaluate("document.getElementById('toast').hidden=true")
 def ts(d):   # 'Dec 3, 2026' -> sortable
     import datetime;return datetime.datetime.strptime(d,'%b %d, %Y')

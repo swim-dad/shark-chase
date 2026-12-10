@@ -19,9 +19,9 @@ def decode(code):
     m=re.match(r'SHARKCHASE([01]):(.+)',code.strip());b=base64.b64decode(m.group(2))
     return json.loads(zlib.decompress(b,-15) if m.group(1)=='1' else b)
 def setup(pg,restore=None,name=None):
-    pg.goto(URL);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(200)
+    pg.goto(URL);pg.click('#l-go');pg.wait_for_timeout(500)
     if restore:pg.set_input_files('#f-restore',restore);pg.wait_for_timeout(500)
-    else:pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');pg.wait_for_timeout(300)
+    else:pg.fill('#f-name','Sam');pg.select_option('#f-bmon','04');pg.select_option('#f-byear','2012');pg.check('input[value=boys]');pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');htp_done(pg);pg.wait_for_timeout(300)
     pg.evaluate("()=>{try{newsDone()}catch(e){}}")
     if name:pg.goto(URL+'#sync');pg.wait_for_timeout(200);pg.fill('#d-name',name);pg.press('#d-name','Tab')
 def send_file(pg,path):
@@ -102,7 +102,7 @@ with sync_playwright() as p:
     check('gap: says to show everything',"Some earlier changes from Mom's phone aren’t in this code" in res and 'Show everything' in res,res)
     check('gap: got stays back',mom and mom[0]['got']<delta['base'],mom)
     # setup can't start from a code with only the newest changes
-    D=ctx().new_page();D.goto(URL);D.click('#l-go');D.wait_for_timeout(1700);D.click('#onb-skip');D.wait_for_timeout(200)
+    D=ctx().new_page();D.goto(URL);D.click('#l-go');D.wait_for_timeout(500)
     D.evaluate("()=>{document.getElementById('join-box').open=true}");D.check('input[name=jwho][value=parent]');D.fill('#f-joincode',d['code']);D.click('#f-joingo');D.wait_for_timeout(400)
     check('setup refuses a partial code','only the newest changes' in D.text_content('#e-join'),D.text_content('#e-join'))
     # frames for the camera: rebuild the parts the dialog showed
@@ -135,7 +135,7 @@ with sync_playwright() as p:
     threading.Thread(target=srv.serve_forever,daemon=True).start()
     H=f'http://127.0.0.1:{port}/'
     b3=p.chromium.launch(**CHROME);F=b3.new_context(viewport={'width':390,'height':844}).new_page();F.on('pageerror',lambda e:errs.append(str(e)))
-    F.goto(H);F.click('#l-go');F.wait_for_timeout(1700);F.click('#onb-skip');F.wait_for_timeout(200);F.set_input_files('#f-restore',OUT+'/qr_A1.json');F.wait_for_timeout(500)
+    F.goto(H);F.click('#l-go');F.wait_for_timeout(500);F.set_input_files('#f-restore',OUT+'/qr_A1.json');F.wait_for_timeout(500)
     F.wait_for_function("navigator.serviceWorker&&navigator.serviceWorker.ready.then(()=>true)",timeout=10000);F.reload();F.wait_for_timeout(500)
     st=F.evaluate("""async(t)=>{const fd=new FormData();fd.append('file',new File([t],'changes.json',{type:'application/json'}));
       const r=await fetch('./share-in',{method:'POST',body:fd});return {url:r.url,red:r.redirected}}""",json.dumps(fd))

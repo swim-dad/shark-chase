@@ -111,7 +111,7 @@ Event 9  Boys 100 Yard Backstroke
     # SAMPLE-06
     ctx=b.new_context(viewport={'width':390,'height':844});pg=ctx.new_page();pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(URL);pg.evaluate("localStorage.clear()");pg.reload();pg.wait_for_timeout(300)
-    pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300);pg.click('#f-sample');pg.wait_for_timeout(1200)
+    pg.click('#l-go');pg.wait_for_timeout(500);pg.click('#f-sample');pg.wait_for_timeout(1200)
     o=pg.evaluate(OTH);t=pg.evaluate(TM)
     v=pg.evaluate(V1);check('sample: Nitro opens first',v['profile']['name']=='Nitro' and t['order'][0]==v['sid'] and len(t['order'])==3)
     check('sample: a girl and an older boy, lighter',sorted((d['profile']['name'],d['profile']['sex']) for d in o.values())==[('Blaze','boys'),('Jet','girls')] and all(len(d['rows'])<20 for d in o.values()))
