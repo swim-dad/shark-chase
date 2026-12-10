@@ -1,0 +1,96 @@
+/* ---------- Plain (VIEW-42, LOOK-25): one app, the plain look. Plain is the old grown-up view: body[data-view=parent] ---------- */
+html:has(body[data-view=parent]),body[data-view=parent]{background:#000}   /* iPhone status bar takes the page color (NAV-03) */
+body[data-view=parent]{--deep:#1c38a8;--blue:light-dark(#1c38a8,#9db0ff)}
+body[data-view=parent] .appbar{background:#000}
+body[data-view=parent] .ab-dot{border-color:#000}
+/* NAV-10: SHARK CHASE on one line in the pixel font, yellow with a red shadow */
+body[data-view=parent] .ab-name{align-self:center;flex:none;font:10px/1 "Press Start 2P",monospace;letter-spacing:0;color:#fcd840;text-shadow:2px 2px 0 #d82800;white-space:nowrap}
+body[data-view=parent] .ab-name span{color:inherit}
+body[data-view=parent] .ab-logo{display:none!important}
+body[data-view=parent] .btn.pri{background:#fcd840;border-color:#fcd840;color:#000}
+body[data-view=parent] .ab-team[aria-current],body[data-view=parent] .ab-set[aria-current],body[data-view=parent] .ab-sync[aria-current]{background:#fcd840;color:#000}
+/* the view switch: a gamepad in a yellow ring; one tap goes to the game (VIEW-42) */
+body[data-view=parent] .ab-view{background:none;border-color:#fcd840;color:#fcd840}
+body[data-view=parent] .ab-view .ab-vpar svg{width:22px;height:22px}
+/* SYNC-33: Sync is in the header on phones too, and carries the "a device is behind" dot; the gear has none */
+body[data-view=parent] #ab-setdot{display:none!important}
+@media(max-width:1023px){body[data-view=parent] .ab-sync{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;padding:0;margin-left:0}
+  body[data-view=parent] .ab-sync svg{width:18px;height:18px}}
+/* NAV-09: three tabs, Goals (Home) · + Add time · Meets */
+body[data-view=parent] .tabbar a[data-v=goals],body[data-view=parent] .tabbar a[data-v=team]{display:none}
+@media(max-width:1023px){
+  body[data-view=parent] .tabbar a{justify-content:center;min-height:56px;padding:6px 0 8px;font-size:15px;font-weight:700}
+  body[data-view=parent] .tabbar a svg{display:none}
+  body[data-view=parent] .tabbar a[aria-current=page]{color:var(--blue)}
+  body[data-view=parent] .tabbar a[data-v=add]{color:#000}
+  body[data-view=parent] .tabbar a[data-v=add] .tl{background:#fcd840;border-radius:999px;padding:7px 18px}}
+@media(min-width:1024px){
+  body[data-view=parent] .tabbar a{color:#fff}
+  body[data-view=parent] .tabbar a[aria-current=page]{color:#fcd840;box-shadow:inset 0 -3px 0 #fcd840}
+  body[data-view=parent] .tabbar a[href="#add"]{background:#fcd840;color:#000}
+  body[data-view=parent] .tabbar a[href="#add"]:hover{background:#ffe066}
+  body[data-view=parent] .ab-name{font-size:12px;margin-right:14px}
+  /* DESK-06: plain pages are one 720px column */
+  body[data-view=parent] .views{max-width:800px}}
+
+/* ---------- Plain Home (HOME-29–HOME-33) ---------- */
+.ph .pl-meet{display:block;padding:2px 0 12px;border-bottom:1px solid var(--line);color:var(--mute);text-decoration:none;font-size:15px}
+.ph .pl-meet b{color:var(--ink)}
+.pl-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--card)}
+.pl-note p{flex:1 1 220px;margin:0;line-height:1.4}
+.pl-note span{display:flex;gap:8px;margin-left:auto}
+.pl-go{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#fcd840;color:#000;font:700 15px Barlow,sans-serif;cursor:pointer}
+.pl-x{min-height:36px;padding:0 10px;border:0;background:none;color:var(--mute);font:600 15px Barlow,sans-serif;cursor:pointer}
+.pl-gg{margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pl-gg h3{display:flex;align-items:baseline;margin:0;font:italic 700 22px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.pl-gg h3 small{margin-left:auto;font:400 13px Barlow,sans-serif;text-transform:none;color:var(--mute)}
+.pl-gg>p{margin:6px 0 4px;font-size:14px;line-height:1.35;color:var(--mute)}
+.pl-gg ol{list-style:none;margin:0;padding:0;counter-reset:gg}
+.pl-gg li{counter-increment:gg;display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.pl-gg li::before{content:counter(gg);flex:none;display:grid;place-items:center;width:24px;height:24px;box-sizing:border-box;border:2px solid var(--blue);border-radius:50%;color:var(--blue);font-weight:700;font-size:13px}
+.pl-gg li.done::before{content:"✓";background:#6844fc;border-color:#6844fc;color:#fff}
+.pl-gg li.done b{color:var(--mute);text-decoration:line-through}
+.pl-gg a{flex:1;display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.pl-gg a span{font-size:13px;color:var(--mute)}
+.pl-h{margin:18px 0 2px;font:700 14px/1 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.pl-gl{list-style:none;margin:0;padding:0}
+.pl-g{display:block;padding:11px 0 12px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.pl-top{display:flex;align-items:baseline;gap:8px}
+.pl-ev{font-size:18px}
+.pl-gap{margin-left:auto;font-size:16px;white-space:nowrap}
+.pl-goat .pl-gap{color:#6844fc}
+.pl-chip{flex:none;align-self:center;padding:1px 6px;border-radius:4px;font:normal 700 12px/1.5 Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.pc-beast{background:#fcd840;color:#000}.pc-power{background:#3cbcfc;color:#000}.pc-goat{background:#6844fc;color:#fff;text-transform:none}.pc-chase{background:light-dark(#e3ebf1,#1d3a52);color:var(--mute)}
+/* HOME-31: ten blocks, filled to how close the best is, in the status color */
+.pm{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:8px 0 6px}
+.pm i{height:8px;background:light-dark(#e3ebf1,#1d3a52)}
+.pm-beast i.on{background:#e0b800}.pm-power i.on{background:#3cbcfc}.pm-goat i.on{background:#6844fc}.pm-chase i.on{background:#9fb3c3}
+.pl-bot{display:block;font-size:14px;color:var(--mute)}
+.pl-gnot .pl-bot{margin-top:4px}
+.pl-more{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--blue);font-weight:700;font-size:15px;text-decoration:none}
+.pl-more span{color:var(--mute);font-weight:600}
+
+/* MORE-08 / SYNC-33: plain Settings has a Swimmers row and no Sync card (Sync is the header button) */
+body[data-view=parent] #m-scard{display:none}
+.m-row{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.m-row b{font-size:16px}.m-row span{flex:1;color:var(--mute,#5b6b7a);font-size:14px}.m-row i{font-style:normal;font-size:20px;color:var(--mute,#5b6b7a)}
+/* the computer's add tab: the label already starts with + */
+@media (min-width:1024px){body[data-view=parent] .tabbar a[data-v=add] svg{display:none}}
+/* DESK-06: on a computer each goal row spreads into three columns: event · chip, meter and line · to go */
+@media (min-width:1024px){
+  .pl-g:not(.pl-gnot){display:grid;grid-template-columns:170px 1fr 120px;column-gap:24px;row-gap:6px;align-items:center}
+  .pl-g:not(.pl-gnot) .pl-top{display:contents}
+  .pl-g:not(.pl-gnot) .pl-ev{grid-column:1;grid-row:1/4}
+  .pl-g:not(.pl-gnot) .pl-chip{grid-column:2;grid-row:1;justify-self:start}
+  .pl-g:not(.pl-gnot) .pm{grid-column:2;grid-row:2;margin:0}
+  .pl-g:not(.pl-gnot) .pl-bot{grid-column:2;grid-row:3;margin:0}
+  .pl-g:not(.pl-gnot) .pl-gap{grid-column:3;grid-row:1/4;margin:0;text-align:right}}
+/* GOAL-22: the plain event page's chip, meter and List | Chart switch */
+.e-plm{margin:6px 0 12px}.e-plt{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px;color:var(--mute)}
+body[data-view=parent] #v-event .e-lc{display:grid}
+.e-swh{display:flex;align-items:center;gap:12px;margin-top:20px}.e-swh .sh{margin:0}.e-lc{margin:0 0 0 auto;width:auto}.e-lc button{padding:6px 16px}
+body[data-view=parent] #e-svg{--gold:#6844fc;--pr:#1d9bd8}   /* LOOK-25: purple goal, cyan PR */
+body[data-view=parent] #gs-rate,body[data-view=parent] #e-dlink,body[data-view=parent] #e-dbox{display:none!important}   /* GOAL-23: no How hard or Dream bigger in plain (GOAL-L04) */
+/* VIEW-48: plain after a swim: NEW PR in cyan, then the event's chip, meter and next step */
+body[data-view=parent] .pt-pb{background:#3cbcfc;color:#000}
+body[data-view=parent] .rs.hit{box-shadow:inset 4px 0 0 #3cbcfc}
+.rs-next{grid-column:1/-1;display:block;margin-top:8px}.rs-nl{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;color:var(--mute)}

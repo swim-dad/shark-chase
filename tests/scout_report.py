@@ -39,14 +39,6 @@ with sync_playwright() as p:
         check(f'{tag}: stays open after a redraw',pg.is_visible('#home-str .str-more .panel'))
         if tag=='phone':
             pg.screenshot(path=OUT+'/scout_phone_full.png',full_page=True)
-            # grown-up view: plain words only (VIEW-20, STR-06)
-            pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device')||'{}');d.view='parent';localStorage.setItem('sharkchase.device',JSON.stringify(d))}");pg.reload();pg.wait_for_timeout(500)
-            pg.click('#ph-str summary');pg.wait_for_timeout(300)
-            check('parent: no report card',pg.locator('#ph-str .scout').count()==0)
-            gl=pg.locator('#ph-str .sc-par').text_content()
-            check('parent: At a glance',gl.startswith('At a glance') and 'Strongest: freestyle sprints (2 goals made)' in gl and 'Room to grow: butterfly' in gl,gl)
-            check('parent: no shark, beast or GOAT words',not any(x in gl.lower() for x in ['shark','beast','goat','apex']),gl)
-            check('parent: numbers open',pg.is_visible('#ph-str .panel:not(.sc-par)'))
             # a new swimmer with a few swims is the Rookie
             rows=json.load(open(FIX))['rows'][:4]
             pg.evaluate("localStorage.removeItem('sharkchase.device')");pg.evaluate(SAM.replace('ROWS',json.dumps(rows)));pg.reload();pg.wait_for_timeout(500)
