@@ -67,7 +67,7 @@
 .sbar .track{height:12px;border-radius:6px;background:var(--bg);overflow:hidden}.sbar i{display:block;height:100%;background:var(--blue);opacity:.55;border-radius:6px}.sbar i.top{background:var(--gold);opacity:1}
 .sbar .sv{text-align:right;font-size:14px}
 .lvls{display:flex;flex-wrap:wrap;gap:8px}.lv{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}.lv b{color:var(--gold)}
-/* scouting report on top of Strengths (STR-01): a dark card like the beast page, stat bars like its stats */
+/* scouting report on top of Strengths (TECH-17): a dark card like the beast page, stat bars like its stats */
 .scout{margin:12px 0;padding:18px;border-radius:18px;background:radial-gradient(120% 70% at 90% 0%,#1d4f8a,#0a1a33 70%);color:#fff}
 .sc-kind{margin:0;font:700 13px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9fc8e8}
 .sc-h{margin:6px 0 4px;font:700 30px/1.05 "Barlow Condensed",sans-serif}.sc-h em{color:#ffd166}
@@ -169,5 +169,5 @@ button.rung.sh:hover{background:light-dark(#dcebf8,#12324f)}
 #e-dbox{margin-top:8px}#e-ddel{font-size:14px;margin-top:6px}
 .gs-h{font:700 24px/1.15 "Barlow Condensed",sans-serif;margin:0 0 6px;outline:none}#gs-sub{margin:0 0 14px}
 dialog#gs{max-height:calc(100dvh - 32px);overflow:auto}
-/* Home catch cards (HOME-23) */
+/* Home catch cards (HOME-29) */
 .ct-def{margin:auto 0 10px;font-size:14px;opacity:.9}.ct.goat .ct-gap b{color:#ffd166}

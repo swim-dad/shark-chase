@@ -1,3 +1,4 @@
+"""Backup reminder on Home and the backup status in Settings (MORE-01, MORE-03); install help hides on file://."""
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 url=URL
@@ -9,11 +10,10 @@ with sync_playwright() as p:
     pg.goto(url+'#more');pg.wait_for_timeout(300);pg.set_input_files('#m-import',ROWS);pg.wait_for_timeout(300)
     print('bkstat',pg.inner_text('#m-bkstat'))
     pg.goto(url+'#home');pg.reload();pg.wait_for_timeout(400)
-    print('reminder',pg.is_visible('#home-bk'),pg.inner_text('#home-bk-t'))
+    # the backup reminder is Home's one notice (HOME-28, MORE-03); Strengths is parked (STR-L01)
+    bk=pg.locator('#par-home [data-go=bk]');print('reminder',bk.is_visible());assert bk.is_visible()
     pg.screenshot(path=OUT+'/s_bk.png')
-    pg.click('#h-vstr');pg.wait_for_timeout(300);pg.screenshot(path=OUT+'/s_str.png',full_page=True)
-    print([t.split('\n')[0] for t in pg.locator('#home-str .sh').all_inner_texts()])
-    with pg.expect_download() as d: pg.click('#home-bk-save')
-    pg.wait_for_timeout(300);print('after backup visible',pg.is_visible('#home-bk'))
+    with pg.expect_download() as d: bk.click()
+    pg.wait_for_timeout(300);pg.goto(url+'#home');pg.wait_for_timeout(300);print('after backup visible',bk.count());assert bk.count()==0
     pg.goto(url+'#more');pg.wait_for_timeout(200);print('bkstat',pg.inner_text('#m-bkstat'),'install hidden on file://',pg.is_hidden('#m-install'))
     print(errs)

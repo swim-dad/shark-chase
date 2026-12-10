@@ -1,4 +1,4 @@
-"""Swimmer view and plain view (VIEW-01–05, VIEW-42, VIEW-43): setup asks who uses the device, the switch in Settings / Sync / sample bar /
+"""Swimmer view and plain view (VIEW-42–05, VIEW-42, VIEW-43): setup asks who uses the device, the switch in Settings / Sync / sample bar /
 the header gamepad (NAV-10), plain Home (HOME-29–HOME-32: the goals list with chips and meters, event order HOME-30), the plain event page with
 List | Chart (GOAL-22), the plain goal sheet (GOAL-23), + Add time from an event page (ADD-09), plain results (VIEW-48), and the computer layout (DESK-06)."""
 import os,sys,json,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
@@ -27,18 +27,18 @@ with sync_playwright() as p:
     check('plain: it starts empty',pg.input_value('#f-dev')=='',pg.input_value('#f-dev'))
     pg.fill('#f-dev',"Mom's phone");pg.click('button[type=submit]');pg.wait_for_timeout(400)
     check('the name is saved',pg.evaluate(DEVJ).get('name')=="Mom's phone")
-    check('parent saved on this phone',pg.evaluate(DEVJ).get('view')=='parent' and pg.evaluate("document.body.dataset.view")=='parent')
+    check('parent saved on this phone (setup screens carry no view look)',pg.evaluate(DEVJ).get('view')=='parent' and pg.evaluate("document.body.dataset.view") is None)
     check('access stays Everything (VIEW-03)',pg.evaluate(DEVJ).get('access')=='full')
     # the sample swimmer, in parent view
     pg.evaluate("localStorage.clear()");start(pg);pg.click('#f-sample');pg.wait_for_timeout(1500)
     if pg.is_visible('#nb-later'):pg.click('#nb-later');pg.wait_for_timeout(200)
-    check('sample opens in swimmer view (VIEW-19)',pg.evaluate("document.body.dataset.view")=='swimmer' and pg.is_visible('#home-hero'))
+    check('sample opens in arcade (VIEW-19)',pg.evaluate("document.body.dataset.view")=='swimmer' and pg.locator('#par-home .al').count()>0)
     goats0=pg.evaluate("localStorage.getItem('sharkchase.goats')")
     pg.click('#sb-view');pg.wait_for_timeout(600)
-    check('sample bar switches to parent view',pg.evaluate("document.body.dataset.view")=='parent' and pg.inner_text('#sb-view')=='Try swimmer view')
-    check('parent Home replaces the hero, catches and lanes',pg.is_visible('#par-home') and not pg.is_visible('#home-hero') and not pg.is_visible('#home-catch') and not pg.is_visible('#home-pool'))
-    # the sample has teammates (SAMPLE-06), so the title is smaller (VIEW-40)
-    check('the gamepad switches straight to swimmer view (NAV-10)',pg.is_visible('#ab-view .ab-vpar svg') and pg.get_attribute('#ab-view','aria-label')=='Plain view. Switch to swimmer view' and not pg.get_attribute('#ab-view','aria-haspopup'))
+    check('sample bar switches to parent view',pg.evaluate("document.body.dataset.view")=='parent' and pg.inner_text('#sb-view')=='Try arcade mode')
+    check('plain Home: the goals list, no lanes',pg.is_visible('#par-home') and pg.locator('#par-home .al').count()==0 and not pg.is_visible('#home-pool'))
+    # the sample has teammates (SAMPLE-06), so the title is smaller (NAV-10)
+    check('the gamepad is the Arcade switch (NAV-10)',pg.is_visible('#ab-view .ab-vpar svg') and pg.get_attribute('#ab-view','aria-label')=='Arcade mode: off. Turn it on' and pg.get_attribute('#ab-view','aria-pressed')=='false' and not pg.get_attribute('#ab-view','aria-haspopup'))
     tabs=pg.eval_on_selector_all('.tabbar a',"a=>a.filter(e=>e.offsetParent).map(e=>e.textContent.trim())")
     check('three tabs: Goals, + Add time, Meets (NAV-09)',tabs==['Goals','+ Add time','Meets'],tabs)
     check('Sync is a header button on a phone (SYNC-33)',pg.is_visible('#ab-sync') and not pg.is_visible('#ab-setdot'))
@@ -100,18 +100,16 @@ with sync_playwright() as p:
     # What's new in plain view: never the big page (REL-22)
     pg.evaluate("localStorage.setItem('sharkchase.news',JSON.stringify({seen:29}))");pg.goto(URL+'#home');pg.reload();pg.wait_for_timeout(900)
     check('no big page in plain view',not pg.is_visible('#nbig'))
-    # the switch: Settings, Sync, the gamepad (VIEW-05, VIEW-07, NAV-10)
+    # the switch: Settings, Sync, the gamepad (NAV-10, VIEW-07, NAV-10)
     pg.goto(URL+'#more');pg.wait_for_timeout(400)
     mv=pg.inner_text('#m-view')
     check('Settings: joke and sync lines',"You've earned this" in mv and 'Syncing works the same in either view' in mv,mv)
     pg.goto(URL+'#sync');pg.wait_for_timeout(300)
     check('Sync: this device shows the view',pg.is_checked('input[name=dview][value=parent]') and pg.inner_text('#d-view')=="This device: Plain view. Views don't affect syncing.",pg.inner_text('#d-view'))
     pg.goto(URL+'#home');pg.wait_for_timeout(300);pg.click('#ab-view');pg.wait_for_timeout(400)
-    check('the gamepad switches to swimmer view in one tap',pg.evaluate(DEVJ).get('view')=='swimmer' and pg.is_hidden('#ab-vmenu') and not pg.is_visible('#par-home'))
+    check('the gamepad turns arcade on in one tap',pg.evaluate(DEVJ).get('view')=='swimmer' and pg.is_hidden('#ab-vmenu') and pg.locator('#par-home .al').count()>0 and pg.get_attribute('#ab-view','aria-pressed')=='true')
     if pg.is_visible('#nb-later'):pg.click('#nb-later');pg.wait_for_timeout(200)
-    pg.click('#ab-view');pg.wait_for_timeout(200)
-    check('swimmer view keeps its menu (VIEW-41)',pg.is_visible('#ab-vmenu') and 'Plain view' in pg.inner_text('#ab-vmenu'),pg.inner_text('#ab-vmenu'))
-    pg.click('#ab-vmenu [data-v=parent]');pg.wait_for_timeout(300)
+    pg.click('#ab-view');pg.wait_for_timeout(300)
     check('…and back to plain',pg.evaluate(DEVJ).get('view')=='parent')
     tabs5=None
     # a computer: three columns per goal row (DESK-06)

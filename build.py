@@ -64,8 +64,12 @@ def logo_disc(svg):
     assert a in svg,'icons/icon.svg changed: update logo_disc() in build.py';svg=svg.replace(a,b,1)
   i=svg.rindex('</svg>');return svg[:i]+'</g>'+svg[i:]
 LOGO=duri(logo_disc(open(os.path.join(R,'icons','icon.svg'),encoding='utf-8').read()))
-src=src.replace('__MAIN_CSS__',rd('main.css')+rd('chase.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')+rd('plain.css')).replace('__MAIN_HTML__',rd('main.html').replace('__GOATCEL__',rd('avatars','goat_cel.svg')).replace('__LOGO__',LOGO))
-src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('chase_assets.js')+rd('main.js').replace('__TRAINART__',TRAINART)+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js')+rd('qr.js')+VENDOR)
+# the arcade's pixel sprites (VIEW-50): app/arcade/px_*.svg from gen_px.py, as SVG text (the swimmer's cap is recolored at run time)
+import subprocess
+subprocess.run([sys.executable,os.path.join(A,'arcade','gen_px.py')],check=True,capture_output=True)
+PXART=json.dumps({f[3:-4]:open(os.path.join(A,'arcade',f)).read() for f in sorted(os.listdir(os.path.join(A,'arcade'))) if f.startswith('px_') and f.endswith('.svg')})
+src=src.replace('__MAIN_CSS__',rd('main.css')+rd('chase.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')+rd('plain.css')+rd('arcade','arcade.css')).replace('__MAIN_HTML__',rd('main.html').replace('__GOATCEL__',rd('avatars','goat_cel.svg')).replace('__LOGO__',LOGO))
+src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('chase_assets.js')+rd('main.js').replace('__TRAINART__',TRAINART)+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js')+rd('arcade','arcade.js').replace('__PXART__',PXART)+rd('qr.js')+VENDOR)
 page=src.replace('__LAUNCH_BG__',rd('launch','fincomic.svg.html')).replace('__LAUNCH_STAGE__','')
 page=page.replace('</style>',rd('launch','fin2.css')+rd('launch','fin2_keys.css')+rd('launch','blue.css')+'.launch.blue.comic::after{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.28))}</style>',1)
 page=page.replace('<section class="launch" id="launch"','<section class="launch fin blue comic" id="launch"',1)
@@ -73,7 +77,7 @@ page=page.replace('<p>Track your swims, set goals, and chase down your next cut.
 page=page.replace('__GBEAST__',GBEAST)
 # the fonts, inlined (TECH-11): latin subsets of the weights the app uses, no outside connection
 import base64
-FONTS=[('Barlow',400),('Barlow',500),('Barlow',600),('Barlow Condensed',600),('Barlow Condensed',700),('Press Start 2P',400)]   # Press Start 2P: the pixel logo (NAV-10, TECH-16)
+FONTS=[('Barlow',400),('Barlow',500),('Barlow',600),('Barlow Condensed',600),('Barlow Condensed',700),('Press Start 2P',400),('VT323',400)]   # the pixel fonts: Press Start 2P (titles, buttons), VT323 (arcade text, times) (TECH-16)
 page=page.replace('__FONTS__',''.join("@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}\n"
   %(f,w,base64.b64encode(open(os.path.join(A,'fonts',f.replace(' ','')+f'-{w}.woff2'),'rb').read()).decode()) for f,w in FONTS),1)
 # the page rule (SEC-08): only the one inline script the app ships may run, by its hash

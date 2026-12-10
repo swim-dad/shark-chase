@@ -1,6 +1,6 @@
-"""Versions and release notes (REL-01–19): the version in More and on Sync, the What's new list, the Home card
-(new phones start caught up, existing phones see it, one combined card after skipped versions, 7 days, ×),
-its place in the one-notice order (HOME-28), the big-update page with Try it / Later / Let's go, sync files
+"""Versions and release notes (REL-01–22): the version in Settings and on Sync, the What's new list, the Home notice
+(new phones start caught up, existing phones see it, one combined notice after skipped versions, 7 days, ×, See all),
+its place in the one-notice order (HOME-28), no big-update page (REL-22: a big entry is a notice too), sync files
 carrying the version and refusing a newer format, and the "New version ready" bar."""
 import os,sys,json,re,threading,functools,http.server;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
@@ -22,8 +22,9 @@ def fake(notes,name):
 seed=json.loads(open(SEED).read());seed['schedule']=[]   # no "How did the meet go?" in front of the card
 NK="sharkchase.news"
 news=lambda pg:pg.evaluate(f"JSON.parse(localStorage.getItem('{NK}'))")
-NOTES_IDS=['home-news','home-bk','home-chk','home-bday']
-shown=lambda pg:pg.evaluate("ids=>ids.filter(i=>!document.getElementById(i).hidden)",NOTES_IDS)
+NT='#par-home .pl-note[data-k=news]'   # the one Home notice, both modes (HOME-28, REL-22)
+notes=lambda pg:pg.locator('#par-home .pl-note').count()
+ntext=lambda pg:pg.text_content(NT) if pg.locator(NT).count() else ''
 def existing(pg,url,newsval=None):  # a phone that already has a swimmer
     pg.goto(url);pg.evaluate("s=>localStorage.setItem('sharkchase.v1',s)",json.dumps(seed))
     pg.evaluate(f"v=>v===null?localStorage.removeItem('{NK}'):localStorage.setItem('{NK}',JSON.stringify(v))",newsval)
@@ -37,7 +38,7 @@ with sync_playwright() as p:
     # REL-16: a new phone starts caught up, so the sample swimmer shows no What's new
     pg.goto(URL);pg.wait_for_timeout(300);pg.click('#l-go');pg.wait_for_timeout(1700);pg.click('#onb-skip');pg.wait_for_timeout(300)
     pg.click('#f-sample');pg.wait_for_timeout(900)
-    check('new phone: caught up, no card',pg.is_hidden('#home-news') and news(pg)['seen']==TOP,news(pg))
+    check('new phone: caught up, no notice',pg.locator(NT).count()==0 and news(pg)['seen']==TOP,news(pg))
     # REL-03: version at the bottom of More, the list, the Sync screen
     pg.goto(URL+'#more');pg.wait_for_timeout(500)
     want=f"Version {TOP} · "
@@ -47,81 +48,44 @@ with sync_playwright() as p:
     check('What\'s new list',pg.evaluate('location.hash')=='#news' and pg.locator('#news-list .nw-ver').count()==sum(e['level']!='silent' for e in REAL))
     check('⚙ stays lit on the list (NAV-08)',pg.get_attribute('#ab-set','aria-current') is not None)
     pg.goto(URL+'#sync');pg.wait_for_timeout(400)
-    check('Sync shows this phone\'s version',pg.text_content('#d-ver')==f'This phone: Version {TOP}.',pg.text_content('#d-ver'))
+    check('Sync shows this phone\'s version',pg.text_content('#d-ver')==f'This device: Version {TOP}.',pg.text_content('#d-ver'))
 
-    # REL-16: a phone that already had a swimmer before What's new existed sees the current notes
-    if REAL[0]['level']=='big':   # the real top entry is a big update: its page opens instead of the card (REL-11)
-        existing(pg,URL)
-        check('existing phone: big page for the real top entry',pg.is_visible('#nbig') and pg.text_content('#nb-h')==REAL[0]['title'],pg.text_content('#nb-h'))
-        pg.click('#nb-later' if pg.is_visible('#nb-later') else '#nb-go');pg.wait_for_timeout(300)
-    # the card itself, with the real version number but a normal entry (the real top entry may be big or silent)
+    # REL-16: a phone that already had a swimmer before What's new existed sees the current notes, as a notice
     NORM=[{'v':TOP,'date':REAL[0]['date'],'level':'normal','go':'','title':'','pic':'','app':['Card line 1.','Card line 2.']}]
     existing(pg,fake(NORM,'news_fake_top'))
-    check('existing phone: card shows',pg.is_visible('#home-news') and pg.text_content('#nw-h')==f'New in Version {TOP}',pg.text_content('#nw-h'))
-    check('card lines from the changelog',pg.locator('#nw-l li').count()==len(NORM[0]['app']))
-    check('one notice at a time',len(shown(pg))==1,shown(pg))
+    t=ntext(pg);check('existing phone: notice shows',f'New in Shark Chase (Version {TOP}):' in t and 'Card line 1. Card line 2.' in t,t)
+    check('one notice at a time',notes(pg)==1,notes(pg))
     pg.screenshot(path=OUT+'/news_card.png')
-    pg.click('#nw-x');pg.wait_for_timeout(300)
-    check('× hides it',pg.is_hidden('#home-news') and news(pg)['seen']==TOP)
+    pg.click(NT+' .pl-x');pg.wait_for_timeout(300)
+    check('× hides it',pg.locator(NT).count()==0 and news(pg)['seen']==TOP)
     pg.reload();pg.wait_for_timeout(600)
-    check('stays hidden after reload',pg.is_hidden('#home-news'))
+    check('stays hidden after reload',pg.locator(NT).count()==0)
 
-    # REL-10: skipped versions → one combined card (silent left out, at most 4 lines)
+    # REL-10: skipped versions → one combined notice (silent left out, 3 lines at most)
     u=fake(FAKE[1:],'news_fake_normal')
     existing(pg,u,{'seen':36})
-    check('combined card',pg.is_visible('#home-news') and pg.text_content('#nw-h')=="What's new since you last looked",pg.text_content('#nw-h'))
-    li=pg.locator('#nw-l li').all_inner_texts()
-    check('combined lines: newest first, 4 at most',li==['Line from 39.','Line A from 37.','Line B from 37.','Line C from 37.'],li)
+    t=ntext(pg);check('combined notice, newest first',t.startswith('New in Shark Chase:') and 'Line from 39. Line A from 37. Line B from 37.' in t and 'Line C' not in t,t)
     check('first shown recorded',news(pg).get('firstFor')==39,news(pg))
     pg.screenshot(path=OUT+'/news_card_combined.png')
     # REL-09: gone 7 days after it was first shown
     pg.evaluate(f"()=>{{const n=JSON.parse(localStorage.getItem('{NK}'));n.first=Date.now()-8*864e5;localStorage.setItem('{NK}',JSON.stringify(n))}}")
     pg.reload();pg.wait_for_timeout(600)
-    check('gone after 7 days',pg.is_hidden('#home-news') and news(pg)['seen']==39,news(pg))
+    check('gone after 7 days',pg.locator(NT).count()==0 and news(pg)['seen']==39,news(pg))
     # See all marks it read
     existing(pg,u,{'seen':37})
-    pg.click('#home-news .nw-all');pg.wait_for_timeout(400)
+    pg.click(NT+' .pl-go');pg.wait_for_timeout(400)
     check('See all opens the list and marks it read',pg.evaluate('location.hash')=='#news' and news(pg)['seen']==39)
 
-    # HOME-28 / REL-20: a new GOAT is a hero slide (HOME-16), so the What's new card no longer waits for it
-    pg.goto(u);pg.evaluate("s=>localStorage.setItem('sharkchase.v1',s)",json.dumps(seed));pg.evaluate(f"localStorage.setItem('{NK}',JSON.stringify({{seen:36}}))")
-    pg.evaluate("localStorage.removeItem('sharkchase.goats')");pg.goto(u+'#home');pg.reload();pg.wait_for_timeout(700)
-    if 'GOAT' in (pg.text_content('#hero-stk') or ''):
-        check('GOAT in the hero, What\'s new card shows too',shown(pg)==['home-news'],shown(pg))
-    else:print('(no new GOAT in this data: check skipped)')
-
-    # REL-11/12: big update page, once, Try it opens the named screen
+    # REL-22: no big-update page; a big entry is the same notice, in both modes
     u=fake(FAKE,'news_fake_big')
     existing(pg,u,{'seen':39})
-    check('big page opens',pg.is_visible('#nbig') and pg.text_content('#nb-h')=='New moves!',pg.text_content('#nb-h'))
-    check('Try it and Later',pg.text_content('#nb-go')=='Try it' and pg.is_visible('#nb-later'))
-    check('no Home card under it',pg.is_hidden('#home-news'))
-    pg.wait_for_timeout(700);pg.screenshot(path=OUT+'/news_big.png')
-    pg.click('#nb-go');pg.wait_for_timeout(500)
-    check('Try it opens Goals',pg.evaluate('location.hash')=='#goals' and pg.is_hidden('#nbig') and news(pg)['seen']==40,news(pg))
-    pg.goto(u+'#home');pg.reload();pg.wait_for_timeout(600)
-    check('big page only once',pg.is_hidden('#nbig') and pg.is_hidden('#home-news'))
-    existing(pg,u,{'seen':39});pg.click('#nb-later');pg.wait_for_timeout(300)
-    check('Later closes to Home',pg.is_hidden('#nbig') and pg.evaluate('location.hash')=='#home' and news(pg)['seen']==40)
-    # no screen named → Let's go; a screen a view-only phone can't use → Let's go
-    nogo=[dict(FAKE[0],go='')]+FAKE[1:];u2=fake(nogo,'news_fake_nogo')
-    existing(pg,u2,{'seen':39})
-    check('Let\'s go without a screen',pg.text_content('#nb-go')=="Let's go" and pg.is_hidden('#nb-later'))
-    pg.click('#nb-go');pg.wait_for_timeout(300);check('Let\'s go closes',pg.is_hidden('#nbig') and pg.evaluate('location.hash')=='#home')
-    addgo=[dict(FAKE[0],go='add')]+FAKE[1:];u3=fake(addgo,'news_fake_add')
-    pg.goto(u3);pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.access='view';localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
-    existing(pg,u3,{'seen':39})
-    check('view-only phone: no Try it into Add',pg.text_content('#nb-go')=="Let's go",pg.text_content('#nb-go'))
-    pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.access='full';localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
-    # REL-17: not during the launch screen or setup
-    existing(pg,u,{'seen':39});pg.click('#nb-later')
+    t=ntext(pg);check('big entry: no page, a notice',pg.is_hidden('#nbig') and 'Set a goal for every event on one screen.' in t,t)
+    pg.goto(u+'#more');pg.wait_for_timeout(300);pg.evaluate("setView('parent',true)");pg.goto(u+'#home');pg.wait_for_timeout(500)
+    check('plain: the same notice',pg.is_hidden('#nbig') and 'Set a goal for every event' in ntext(pg),ntext(pg))
+    pg.evaluate("setView('swimmer',true)")
     c=b.new_page(viewport={'width':1280,'height':860});c.on('pageerror',lambda e:errs.append(str(e)))
-    existing(c,u,{'seen':39});c.wait_for_timeout(700);c.screenshot(path=OUT+'/news_big_desktop.png')
-    check('computer: big page fits',c.evaluate("()=>{const r=document.querySelector('.nb-body').getBoundingClientRect();return r.bottom<=innerHeight+1&&r.width<=600}"))
-    c.click('#nb-later');c.wait_for_timeout(300)
-    existing(c,fake(FAKE[1:],'news_fake_normal'),{'seen':36});c.screenshot(path=OUT+'/news_card_desktop.png');c.close()
-    pg.goto(u);pg.evaluate("localStorage.clear()");pg.goto(u);pg.wait_for_timeout(500)
-    check('launch screen: no big page',pg.is_visible('#launch') and pg.is_hidden('#nbig'))
+    existing(c,fake(FAKE[1:],'news_fake_normal'),{'seen':36});c.screenshot(path=OUT+'/news_card_desktop.png')
+    check('computer: notice shows',c.locator(NT).count()==1);c.close()
 
     # REL-18: sync files carry the version; a newer format is refused; a newer version is reported
     existing(pg,URL,{'seen':TOP})
@@ -134,7 +98,7 @@ with sync_playwright() as p:
     check('newer version reported',"Mom's phone has a newer Shark Chase (Version 999). Open the app online to update." in msg,msg)
     pg.evaluate("applyAccess()")
     dv=pg.text_content('#d-ver')
-    check('Sync screen shows both versions',f"This phone: Version {TOP}." in dv and "Mom's phone: Version 999 (newer" in dv,dv)
+    check('Sync screen shows both versions',f"This device: Version {TOP}." in dv and "Mom's phone: Version 999 (newer" in dv,dv)
     pg.locator('#d-ver').scroll_into_view_if_needed();pg.screenshot(path=OUT+'/news_sync.png')
     pg.close()
 

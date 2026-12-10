@@ -257,9 +257,9 @@ details.moreopt>summary{cursor:pointer;font-weight:700;color:var(--deep);padding
   .samplebar p{flex:1 1 auto}
   .samplebar button{font-size:14px;min-height:34px;padding:0 12px}
   .views{max-width:1180px;padding:32px 40px 48px}
-  /* DESK-05: every page is the same 1100px; only forms and one-event lists stay 720px, against the same left edge */
+  /* DESK-06: every page is the same 1100px; only forms and one-event lists stay 720px, against the same left edge */
   #v-add>:not(.vh),#v-races .filt,#r-list.one{max-width:720px}
-  /* MEETS-11: all events = a card per meet, three across, newest first left to right */
+  /* MEETS-14: all events = a card per meet, three across, newest first left to right */
   #r-list:not(.one):has(.meet){display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start;margin-top:12px}
   #r-list:not(.one) .meet{margin:0;background:var(--card);border-radius:14px;padding:12px 16px 4px}
   #r-list:not(.one) .meet-h{padding:2px 0 8px}
@@ -410,15 +410,15 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .ab-team:hover{background:rgba(255,255,255,.22)}.ab-team[aria-current]{background:#ffd166;color:#06090f}
 .ab-team:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ab-sync{padding:5px 8px}.ab-sync span{display:none}   /* SYNC-28: icon only, next to the swimmer chip (computer top bar) */
-@media(max-width:1023px){.ab-sync{display:none}}   /* SYNC-24: on phones and tablets Sync lives in Settings, Home's strip and the view menu */
+@media(max-width:1023px){.ab-sync{display:none}}   /* SYNC-33: on phones and tablets Sync lives in Settings, Home's strip and the view menu */
 .ab-set .ab-dot{top:-1px;right:-1px}
-/* SYNC-24: Home's sync strip, full width under the app bar (a rounded bar on a computer) */
+/* SYNC-33: Home's sync strip, full width under the app bar (a rounded bar on a computer) */
 .sstrip{display:flex;align-items:center;gap:10px;width:calc(100% + 2*max(5vw,16px));box-sizing:border-box;margin:-18px calc(-1*max(5vw,16px)) 16px;min-height:48px;padding:8px max(5vw,16px);border:0;border-bottom:2px solid #ff6b3d;background:#fff4ec;color:var(--ink,#06090f);font:inherit;font-size:15px;line-height:1.3;text-align:left;cursor:pointer}
 .sstrip[hidden]{display:none}.sstrip svg{width:19px;height:19px;flex:none;color:#c2410c}
 .sstrip span{flex:1;min-width:0}.sstrip b{flex:none;color:#c2410c;white-space:nowrap}
 .sstrip:hover{background:#ffeadb}.sstrip:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 #home-sync:not([hidden])~.hero,#home-sync:not([hidden])~.hero-bar{margin-top:0}
-/* SYNC-25: the Sync card at the top of Settings */
+/* SYNC-33: the Sync card at the top of Settings */
 .m-sph{list-style:none;margin:6px 0 4px;padding:0}.m-sph[hidden]{display:none}
 .m-sph li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.m-sph li:first-child{border-top:0}
 .m-sph b.bad{color:#c2410c}.m-sph b.good{color:#2b7a3b}
@@ -456,7 +456,7 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .tpr-f{grid-column:2/-1;font-size:13px;color:var(--mute)}.tpr-f:empty{display:none}
 .bnote[hidden]{display:none!important}
 .bnote{border:0;border-left:4px solid var(--gold);color:var(--ink);display:block;width:100%;text-align:left;font:inherit;cursor:pointer;margin:0 0 12px}
-/* NAV-07: settings gear in the app bar, the swimmer switch menu, Meets' Coming up | Results */
+/* NAV-09: settings gear in the app bar, the swimmer switch menu, Meets' Coming up | Results */
 .ab-in{position:relative}
 .ab-set{position:relative;display:inline-grid;place-items:center;align-self:center;flex:none;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
 .ab-set svg{width:19px;height:19px}.ab-set:hover{background:rgba(255,255,255,.22)}.ab-set[aria-current]{background:#ffd166;color:#06090f}

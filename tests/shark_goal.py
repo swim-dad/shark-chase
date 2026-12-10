@@ -1,5 +1,6 @@
-"""The shark is the goal (GOAL-07–17, LOOK-08/09): the event page's "Your <event> goal" panel with the shark ladder,
-the "Make … your goal?" sheet, optional goal date, back to the default, date passed, the dream rung, + Add a shark."""
+"""The shark is the goal (GOAL-07–17, GOAL-23, LOOK-08/09), in arcade: the event page's PICK YOUR SHARK panel with the
+shark ladder, the "Make … your goal?" sheet, optional goal date, back to the default, date passed, the dream rung (Dream bigger
+is parked, GOAL-L04), + Add a shark."""
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 seed=open(SEED).read();bad=[]
@@ -13,10 +14,9 @@ with sync_playwright() as p:
     pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(URL);pg.evaluate("s=>localStorage.setItem('sharkchase.v1',s)",seed);edit(pg,"s.goals=[]")
     pg.goto(URL+'#event/100%20Breast');pg.reload();pg.wait_for_timeout(900)
-    # default shark (GOAL-12), the bridge (GOAL-08), the event named (LOOK-09)
-    check('panel is "Your 100 Breast goal"',pg.inner_text('#e-gh')=='Your 100 Breast goal',pg.inner_text('#e-gh'))
-    check('bridge line',pg.inner_text('#e-bridge')=="Your goal is the 100 Breast shark. Catch it and you're the GOAT.",pg.inner_text('#e-bridge'))
-    st=pg.inner_text('#e-status');check('status names the event\'s shark',' behind the 100 Breast shark (USA B ' in st,st)
+    # default shark (GOAL-12), the bridge (GOAL-24), the event named (LOOK-09)
+    check('panel is PICK YOUR SHARK (VIEW-49)',pg.text_content('#e-gh')=='Pick your shark',pg.text_content('#e-gh'))
+    check('no bridge or status line: the lane says it (GOAL-24)',pg.is_hidden('#e-bridge') and pg.is_hidden('#e-status') and 'TO GO' in pg.text_content('#e-plm .al-gap'))
     m=pg.inner_text('#e-gmeta');check('default copy',m.startswith('USA B is your starting 100 Breast shark. Ready for a faster one? ') and ' away.' in m,m)
     check('default rung is the shark, tagged default',pg.locator('#e-ladder .rung.sh').count()==1 and 'DEFAULT' in pg.inner_text('#e-ladder .rung.sh').upper(),pg.inner_text('#e-ladder'))
     check('your best is a rung',pg.locator('#e-ladder .rung.you').count()==1)
@@ -25,11 +25,11 @@ with sync_playwright() as p:
     box(pg,'sg_default.png')
     # the sheet (GOAL-10): starts on the cut the card names; date optional (GOAL-11)
     pg.click('.gm-pick');pg.wait_for_timeout(300)
-    h=pg.inner_text('#gs-h');check('sheet asks "Make … your 100 Breast goal?"',h.startswith('Make ') and h.endswith(' your 100 Breast goal?'),h)
+    h=pg.text_content('#gs-h');check('sheet asks "Make … your 100 Breast goal?"',h.startswith('Make ') and h.endswith(' your 100 Breast goal?'),h)
     check('sheet says what it replaces',' This replaces your default USA B ' in pg.inner_text('#gs-sub'),pg.inner_text('#gs-sub'))
-    check('No date is picked, no "How hard?" without a date',pg.locator('#e-dates .chip[aria-pressed=true]').inner_text()=='No date' and pg.is_hidden('#gs-rate'))
+    check('No date is picked',pg.locator('#e-dates .chip[aria-pressed=true]').text_content()=='No date')
     pg.locator('#e-dates .chip',has_text='8 weeks').click();pg.wait_for_timeout(100)
-    check('"How hard?" with a date',pg.is_visible('#gs-rate') and pg.inner_text('#e-grate')!='')
+    check('no "How hard?" (GOAL-23)',pg.is_hidden('#gs-rate'))
     pg.screenshot(path=OUT+'/sg_sheet.png')
     pg.locator('#e-dates .chip',has_text='No date').click();pg.click('#e-gsave');pg.wait_for_timeout(500)
     g=goals(pg);check('goal saved with no date',len(g)==1 and g[0]['by']=='' and g[0]['shark'] not in ('time','def'),g)
@@ -52,27 +52,19 @@ with sync_playwright() as p:
     pg.click('.rung-add [data-pick=time]');pg.wait_for_timeout(300)
     check('own time: suggestions shown',pg.is_visible('#e-own') and pg.locator('#e-picks .pick').count()==3)
     pg.locator('#e-picks .pick').nth(1).click();pg.wait_for_timeout(100)
-    check('heading shows the typed time',pg.inner_text('#gs-h').startswith('Make 1:') ,pg.inner_text('#gs-h'))
+    check('heading shows the typed time',pg.text_content('#gs-h').startswith('Make 1:') ,pg.text_content('#gs-h'))
     pg.click('#e-gsave');pg.wait_for_timeout(500)
     g=goals(pg);check('own time saved',g[0]['shark']=='time' and g[0]['target'],g)
     check('own time is a rung and the shark',pg.locator('#e-ladder .rung.sh').inner_text().startswith('Your own time'),pg.inner_text('#e-ladder'))
-    # the dream (GOAL-17)
-    pg.click('#e-dlink');pg.fill('#e-dream','1:05.00');pg.click('#e-dgo');pg.wait_for_timeout(200);pg.click('#e-dsave');pg.wait_for_timeout(400)
-    check('dream saved on the goal',goals(pg)[0].get('dream')=='1:05.00',goals(pg))
-    d=pg.locator('#e-ladder .rung.dream');check('dashed dream rung',d.count()==1 and d.inner_text().startswith('Dream'),d.all_inner_texts())
-    check('a dream is never the shark: the status still chases your own time','100 Breast shark (Your own time ' in pg.inner_text('#e-status'),pg.inner_text('#e-status'))
+    # the dream (GOAL-17): a saved dream shows as a dashed rung; Dream bigger, which sets one, is parked (GOAL-L04)
+    check('no Dream bigger link',pg.is_hidden('#e-dlink'))
+    edit(pg,"s.goals[0].dream='1:05.00'");pg.reload();pg.wait_for_timeout(800)
+    d=pg.locator('#e-ladder .rung.dream');check('dashed dream rung',d.count()==1 and d.text_content().startswith('Dream'),d.all_text_contents())
+    check('a dream is never the shark: your own time still is',pg.locator('#e-ladder .rung.sh').text_content().startswith('Your own time'),pg.inner_text('#e-ladder'))
     box(pg,'sg_dream.png')
     pg.click('#e-gdef');pg.wait_for_timeout(500)
     g=goals(pg);check('back to the default keeps the dream (shark "def")',len(g)==1 and g[0]['shark']=='def' and g[0]['dream']=='1:05.00',g)
     check('back on the default copy',pg.inner_text('#e-gmeta').startswith('USA B is your starting'),pg.inner_text('#e-gmeta'))
-    pg.goto(URL+'#goals');pg.wait_for_timeout(400)
-    check('a dream alone is not listed as a goal',pg.locator('.goalrow').count()==0)
-    pg.goto(URL+'#event/100%20Breast');pg.wait_for_timeout(600)
-    pg.click('#e-dlink');pg.click('#e-ddel');pg.wait_for_timeout(400);check('remove the dream',goals(pg)==[],goals(pg))
-    # dream: make the next step my goal opens the sheet with that time and date
-    pg.click('#e-dlink');pg.fill('#e-dream','1:10.00');pg.click('#e-dgo');pg.wait_for_timeout(200);pg.click('#e-dgoal');pg.wait_for_timeout(300)
-    check('next step opens the sheet',pg.is_visible('#gs') and pg.input_value('#e-gtime')!='' and pg.input_value('#e-by')!='',(pg.input_value('#e-gtime'),pg.input_value('#e-by')))
-    pg.click('#gs [value=cancel]');pg.wait_for_timeout(200)
     # cuts from a club or state (GOAL-16)
     pg.click('#e-ladd');pg.click('#e-acut');pg.wait_for_timeout(200)
     pg.fill('#ac-name','Club champs');pg.fill('#ac-paste','100 Breast 1:22.00\n50 Free 27.00');pg.wait_for_timeout(100)
@@ -89,7 +81,7 @@ with sync_playwright() as p:
     # caught (GOAL-13): a GOAT event
     pg.goto(URL+'#event/50%20Free');pg.wait_for_timeout(800)
     m=pg.inner_text('#e-gmeta');check('caught: GOAT wording, no "Goal hit"',m.startswith("You caught the 50 Free shark · You're the GOAT") and 'Goal hit' not in m,m)
-    check('caught: Pick your next shark',pg.locator('.gm-pick').inner_text()=='Pick your next shark ›')
+    check('caught: Pick your next shark',pg.locator('.gm-pick').text_content()=='Pick your next shark ›')
     box(pg,'sg_caught.png')
     # view only: the ladder shows but can't be tapped
     pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.access='view';localStorage.setItem('sharkchase.device',JSON.stringify(d))}");pg.reload();pg.wait_for_timeout(800)

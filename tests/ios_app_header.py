@@ -23,8 +23,9 @@ with sync_playwright() as p:
         pg.screenshot(path=f'{OUT}/ios_{mode}_home.png',clip={'x':0,'y':0,'width':390,'height':260})
         ctx.close()
     print(res)
-    # <17: with 2+ swimmers the title is 23px on a phone (VIEW-41), which centers it half a pixel lower
-    check('Safari: title near the top as before',res['safari','home']<17 and res['safari','setup']<24,res)
+    # the pixel title (NAV-10) is small and centered in the bar, so its top sits about 24px down in Safari
+    check('Safari: title near the top as before',res['safari','home']<28 and res['safari','setup']<24,res)
+    check('Home Screen app: title about 20px lower than Safari',15<=res['app','home']-res['safari','home']<=25,res)
     check('Home Screen app: app bar title clear of the top strip',res['app','home']>=28,res)
     check('Home Screen app: setup title clear of the top strip',res['app','setup']>=32,res)
     b.close()

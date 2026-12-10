@@ -11,7 +11,7 @@ with sync_playwright() as p:
     pg.click('#l-go');pg.wait_for_timeout(1700);print('onb',pg.is_visible('#onb'))
     for i in range(2):pg.click('#onb-next');pg.wait_for_timeout(700)
     pg.click('#onb-next');pg.wait_for_timeout(400)
-    print('back on more',pg.is_visible('#v-more'),'setup hidden',not pg.is_visible('#f-name'),'name kept',pg.inner_text('#ab-team'),'focus',pg.evaluate('document.activeElement.id'))
+    print('back on more',pg.is_visible('#v-more'),'setup hidden',not pg.is_visible('#f-name'),'name kept',pg.text_content('#ab-team'),'focus',pg.evaluate('document.activeElement.id'))
     pg.goto(URL+'#more');pg.wait_for_timeout(400)
     # Settings → How it works opens the three screens straight away, no launch, and ends with Done (ONB-17)
     def need(label,ok,got=''):
@@ -26,7 +26,7 @@ with sync_playwright() as p:
     need('last Next says Done when set up',pg.inner_text('#onb-next')=='Done ›',pg.inner_text('#onb-next'));pg.click('#onb-next');pg.wait_for_timeout(500)
     need('back on Settings with focus on the button',pg.is_visible('#v-more') and pg.is_hidden('#onb') and pg.evaluate('document.activeElement.id')=='m-how',pg.evaluate('document.activeElement.id'))
     # grown-up view: Maya's story reads the same (ONB-19); reduced motion hides Again
-    pg.click('#ab-view');pg.wait_for_timeout(200);pg.click('#ab-vmenu [data-v=parent]');pg.wait_for_timeout(300)
+    pg.click('#ab-view');pg.wait_for_timeout(300)   # the gamepad: arcade → plain (NAV-10)
     pg.emulate_media(reduced_motion='reduce');pg.goto(URL+'#more');pg.wait_for_timeout(500)
     pg.click('#m-how');pg.wait_for_timeout(600);pg.click('#onb-next');pg.wait_for_timeout(600)
     need('grown-up view follows Maya too',pg.text_content('#onb-tf-h')=='First meet: 30.40' and pg.text_content('#onb-tf-tag')=='Maya',pg.text_content('#onb-tf-h'))

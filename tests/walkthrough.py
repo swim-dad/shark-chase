@@ -73,7 +73,7 @@ with sync_playwright() as p:
     pg.click('#onb-bk-grid .bk-beast[data-k=badger] .bk-go');pg.wait_for_timeout(500);pg.screenshot(path=OUT+'/onb_badger.png')
     chk('Meet it opens its page with a Beast mode tag, no hand-off',pg.is_visible('#onb-det .avslide[data-k=badger]') and pg.locator('#onb-det .av-badge.beast').count()==1 and pg.locator('#onb-det .onb-hand').count()==0)
     pg.click('#onb-det .onb-choose');pg.wait_for_timeout(200)
-    chk('the page can make it your beast',pg.inner_text('#onb-det .onb-choose')=='✓ Honey is your beast' and pg.locator('#onb-bk-grid [data-k=badger].on').count()==1,pg.inner_text('#onb-det .onb-choose'))
+    chk('the page can make it your beast',pg.text_content('#onb-det .onb-choose')=='✓ Honey is your beast' and pg.locator('#onb-bk-grid [data-k=badger].on').count()==1,pg.inner_text('#onb-det .onb-choose'))
     pg.click('#bk-back');pg.wait_for_timeout(300);chk('All beasts closes the page',pg.is_hidden('#onb-det'))
     pg.click('#onb-next');pg.wait_for_timeout(500)
     print('onb hidden',pg.is_hidden('#onb'),'setup visible',pg.is_visible('#f-name'))

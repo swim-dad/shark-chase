@@ -1,5 +1,5 @@
 """Disclaimer (LOOK-10): setup card with Read more (SETUP-07), About panel in More (MORE-04), cut-sheet line under
-Shark times (MORE-05), the coach line under the focus chips (GOAL-19) and the dream note (GOAL-20).
+Shark times (MORE-05). The focus chips and Dream bigger are parked (GOAL-L04).
 Screenshots at phone 390 and computer 1280."""
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
@@ -29,27 +29,13 @@ with sync_playwright() as p:
         pg.click('#f-sample');pg.wait_for_timeout(800)
         pg.goto(URL+'#more');pg.wait_for_timeout(500)
         ab=pg.locator('#m-about')
-        check(f'{w}: About panel in Settings',ab.is_visible() and 'About Shark Chase' in ab.inner_text())
+        check(f'{w}: About panel in Settings',ab.is_visible() and 'About Shark Chase' in ab.text_content())
         check(f'{w}: About uses the same text as setup',pg.inner_html('#m-about .about-note')==pg.inner_html('#su-about .about-note'))
         check(f'{w}: About sits just before What\'s new',pg.evaluate("document.getElementById('m-about').nextElementSibling.id")=='m-news')
         ab.scroll_into_view_if_needed();pg.wait_for_timeout(150);ab.screenshot(path=f'{OUT}/disclaimer_about_{w}.png')
-        # MORE-05: the Shark times table is on Swimmers now (NAV-07)
+        # MORE-05: the Shark times table is on Swimmers now (NAV-09)
         pg.goto(URL+'#team');pg.wait_for_timeout(400)
         check(f'{w}: cut-sheet line under Shark times',pg.is_visible('#m-std-check') and 'official sheet' in pg.inner_text('#m-std-check'))
-        # GOAL-19 / GOAL-20 on an event page
-        ev=pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('sharkchase.v1'));const g=new Set(s.goals.map(x=>x.event));return s.rows.map(r=>r.event).find(e=>!g.has(e)&&!/Relay/.test(e))})()")
-        pg.goto(URL+'#event/'+ev.replace(' ','%20'));pg.wait_for_timeout(700)  # an event with no goal
-        pg.click('.gm-pick');pg.wait_for_timeout(300);pg.click('#e-more summary');pg.wait_for_timeout(150)
-        check(f'{w}: coach line under focus chips',pg.is_visible('#e-focus-note') and pg.inner_text('#e-focus-note')=='Ideas to try. Your coach knows your stroke best.')
-        pg.locator('#e-focus-note').scroll_into_view_if_needed();pg.screenshot(path=f'{OUT}/disclaimer_focus_{w}.png')
-        pg.click('#gs [value=cancel]');pg.wait_for_timeout(200);pg.click('#e-dlink');pg.wait_for_timeout(150)  # Dream bigger (GOAL-17)
-        check(f'{w}: dream note hidden before Map it',not pg.is_visible('#e-dnote'))
-        pg.fill('#e-dream','abc');pg.click('#e-dgo');pg.wait_for_timeout(200)
-        check(f'{w}: no note on a bad time',not pg.is_visible('#e-dnote'))
-        pg.fill('#e-dream','20.00');pg.click('#e-dgo');pg.wait_for_timeout(200)
-        check(f'{w}: dream note with a path',pg.is_visible('#e-dnote') and 'not a promise' in pg.inner_text('#e-dnote'),pg.inner_text('#e-dsum'))
-        pg.locator('#e-dnote').scroll_into_view_if_needed();pg.screenshot(path=f'{OUT}/disclaimer_dream_{w}.png')
-        pg.fill('#e-dream','9:59.00');pg.click('#e-dgo');pg.wait_for_timeout(200)
-        check(f'{w}: note hides again when already beaten',not pg.is_visible('#e-dnote'),pg.inner_text('#e-dsum'))
+        # the focus chips and Dream bigger, with their notes, are parked (GOAL-23, GOAL-L04)
         pg.close()
     print('bad',bad);print(errs+bad)
