@@ -1,4 +1,4 @@
-"""Tabs (NAV-09, NAV-08, TEAM-20, MORE-08): Goals · + Add time · Meets in both modes, one swimmer or three (arcade says
+"""Tabs (NAV-09, NAV-08, TEAM-22, MORE-08): Goals · + Add time · Meets in both modes, one swimmer or three (arcade says
 + Time); Results sits inside Meets (Coming up | Results); ⚙ opens Settings (OPTIONS in arcade, VIEW-49), with a Swimmers
 row that holds the list, the open swimmer's details and the Shark times table; the name chip opens a short switch menu.
 Made-up swimmers only (the sample team and Sam)."""
@@ -25,7 +25,7 @@ with sync_playwright() as p:
     pg.goto(URL+'#home');pg.reload();pg.wait_for_timeout(600);pg.evaluate('newsDone()');pg.reload();pg.wait_for_timeout(600)
     one=pg.evaluate(TABS)
     check('one swimmer: Goals · + Time · Meets',one==['Goals','+ Time','Meets'],one)
-    check('one swimmer: the chip (TEAM-20) and ⚙ in the bar',pg.is_visible('#ab-team') and 'Sam' in pg.text_content('#ab-team') and pg.is_visible('#ab-set'))
+    check('one swimmer: no chip (TEAM-22), ⚙ in the bar',pg.is_hidden('#ab-team') and pg.is_visible('#ab-set'))
     pg.click('#ab-set');pg.wait_for_timeout(300);pg.click('#m-swim a');pg.wait_for_timeout(300)
     check('Swimmers: Sam, details, cuts, add',pg.locator('.tm-row').count()==1 and 'Sam' in pg.inner_text('#m-facts') and pg.is_visible('#m-std') and pg.is_visible('#tm-open') and pg.text_content('#h-team')=='Swimmers')
     check('Edit button names the swimmer',pg.text_content('#m-edit')=="Edit Sam's details")

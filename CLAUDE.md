@@ -247,8 +247,8 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   `#r-list.one` = one event picked (plain list + Date/Time sort, `RSORT`, MEETS-12), otherwise meet cards on a computer (MEETS-14).
 - **Tabs (NAV-09):** the swimmer's details (`#m-facts`, `#m-edit`, team name) and the Shark times table (`#m-std`) live on
   Swimmers (`#tm-me` in `#v-team`), not Settings; `renderTeam()` calls `renderMore()` to fill them. The name chip (`#ab-team`)
-  is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. It shows with one swimmer too (TEAM-20): there is no
-  `#m-who` name line any more; tests read the name from `#ab-team` and the age group from the menu's `[aria-current] small`. Tests that need What's new out of the way call `newsDone()`.
+  is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. It shows only with 2 or more swimmers (TEAM-22); with one, Swimmers is reached from Settings and there is no
+  name in the header. Tests read the name from `#ab-team` (`text_content` works while hidden) and the age group from the menu's `[aria-current] small`. Tests that need What's new out of the way call `newsDone()`.
 - **Plain view (VIEW-42, `PAR()` in code; it was "grown-up view").** Plain keeps the game words in chips (BEAST MODE, POWER UP, GOAT!, VIEW-43) but has no art or
   lanes: `.sw-only` hides a block, `.par-only` shows one, or use a `PAR()` branch. The gamepad (`#ab-view`) flips Plain ↔ Arcade (arcade is `DEV.view` 'swimmer', or missing);
   the Home tab reads Goals, the Goals and Swimmers tabs are hidden in both modes (Swimmers is a row in Settings) and ⚙ lights on `#team`. Plain never marks GOATs celebrated (HOME-32); there is no big What's new

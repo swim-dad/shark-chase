@@ -309,7 +309,7 @@ details.aboutmore{margin:4px 0 0;border:0;padding:0}
 .ab-menu button,.ab-menu a{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:44px;padding:8px 14px;border:0;background:none;font:inherit;font-weight:600;color:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .ab-menu button:hover,.ab-menu a:hover{background:var(--card)}.ab-menu [aria-current]{background:var(--card)}.ab-menu b{margin-left:auto;color:var(--blue)}
 .ab-menu a{border-top:1px solid var(--line);color:var(--blue);margin-top:4px}.ab-menu a.ab-madd{border-top:0;margin-top:0}
-.ab-menu span small{display:block;font-size:13px;font-weight:500;color:var(--mute)}   /* TEAM-20: the open swimmer's age group */
+.ab-menu span small{display:block;font-size:13px;font-weight:500;color:var(--mute)}   /* TEAM-22: the open swimmer's age group */
 .mr-seg{margin:6px 0 16px}
 .mr-seg a{display:grid;place-items:center;font-weight:600;min-height:44px;border-radius:8px;color:var(--mute);text-decoration:none}
 .mr-seg a[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
