@@ -21,6 +21,10 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 88 · 2026-12-10 · normal
+- App: On an iPhone, the text now follows your Text Size setting (Settings › Accessibility › Display & Text Size › Larger Text), up to twice as big.
+- Bigger text (LOOK-28, LOOK-29, TECH-18): font sizes are relative, read from Safari's `-apple-system-body`; pixel art type at most 1.4×; large-text layout fixes; new `large_text.py`.
+
 ## 87 · 2026-12-10 · silent
 - Cleanup (VIEW-L02 build 4 of 4): the parked comic art, its generators and the screens nobody could reach are out of the app and the repo (tag `classic` keeps them). The page is 869 KB instead of 1592 KB.
 
