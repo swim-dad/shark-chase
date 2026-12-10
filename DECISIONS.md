@@ -360,7 +360,7 @@ replaced IDs.
 | TEAM-15 | Adding and removing swimmers is for phones set to Everything (SYNC-02); other phones can switch between swimmers. A new swimmer opens on their Home with "No races yet". CJ confirmed 2026-12-07. | Who is on the phone is a bigger change than a race. | `renderTeam()` | `team.py` | live | 2026-12-06 · #1 |
 | TEAM-16 | Details of the grown-up comparisons: "Closest goal" is the swimmer's picked goal with the least % to go; a swimmer with no goal picked shows their closest default cut greyed with "no goal yet". "Fastest" shows only for one event (All events has no single time to order by). Swimmers who haven't swum the event in the last year are counted under the table. Tapping a row opens that swimmer: their event page, or their Home from All events. On a phone the table drops the initial circles. | Keeps every row useful and gets from a stat to the swimmer in one tap. | `renderTeamCmp()` | `team_compare.py` | live | 2026-12-06 · #44 |
 | TEAM-21 | Several swimmers stay: the chip switches, Settings › Swimmers adds and removes. Team comparisons are parked (TEAM-L02). | Families need switching; comparisons were for coaches. | — | — | live | 2026-12-10 · #83 · #85 |
-| TEAM-22 | The swimmer chip ("Sam ▾") and its switch menu show in the header only with 2 or more swimmers on the device. The menu lists each swimmer (the open one with its age group and boys/girls, ✓ on it; tap another to switch, staying on the same screen), then "All swimmers ›" (Swimmers), "+ Add a swimmer" (Full access only) and, on a computer, "This device · <name> ›". With one swimmer the header is the title, the view button, Sync and ⚙; Swimmers (to see details or add a swimmer) is under Settings (NAV-09), and the device's name is on the Sync screen. | CJ: the chip only earns its space when there's someone to switch to. | `#ab-team`, `#ab-menu`, `abMenu()`, `teamUI()` | `team.py`, `nav_tabs.py` | live | 2026-12-10 · #88 |
+| TEAM-22 | The swimmer chip ("Sam ▾") and its switch menu show in the header only with 2 or more swimmers on the device. The menu lists each swimmer (the open one with its age group and boys/girls, ✓ on it; tap another to switch, staying on the same screen), then "All swimmers ›" (Swimmers), "+ Add a swimmer" (Full access only) and, on a computer, "This device · <name> ›". With one swimmer the header is the title, the view button, Sync and ⚙; Swimmers (to see details or add a swimmer) is under Settings (NAV-09), and the device's name is on the Sync screen. | CJ: the chip only earns its space when there's someone to switch to. | `#ab-team`, `#ab-menu`, `abMenu()`, `teamUI()` | `team.py`, `nav_tabs.py` | live | 2026-12-10 · #89 |
 
 ## Later
 
@@ -548,7 +548,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 ## Log
 
 ### 2026-12-10 · Swimmer chip only with 2 or more swimmers
-- PR: https://github.com/swim-dad/shark-chase/pull/88
+- PR: https://github.com/swim-dad/shark-chase/pull/89
 - Added: TEAM-22 (CJ's call); decided while building, please confirm: with one swimmer on a computer, the device's name is only on the Sync screen
 - Changed (wording only): SYNC-28, NAV-10, DESK-04 (the chip shows with 2 or more swimmers)
 - Replaced: TEAM-20 → TEAM-22
