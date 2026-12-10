@@ -159,6 +159,8 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 |---|---|---|---|---|
 | LOOK-L01 | PR or PB, and add SB (season best) | idea | From CJ's list. Reopens LOOK-24 (PR everywhere) and adds season bests. | 2026-12-08 |
 | LOOK-L02 | The comic art and its generators | parked | E uses no comic art (LOOK-27). Bring back for an App Store look, posters or a future design. | 2026-12-10 |
+| LOOK-L03 | Large text on Android and computers | idea | LOOK-28 follows the iPhone's text size only (Safari's `-apple-system-body`, TECH-18). Android Chrome and desktop browsers have their own text settings; following them needs the base size from the browser's default instead of 16px. Bring back if an Android family asks. | 2026-12-10 |
+| LOOK-L04 | Large text on an iPad's computer layout | idea | At 1024px+ with 2× text, plain's goal panel next to the event (the shark ladder) gets narrow and its names wrap. Phones are fine. Bring back if someone uses an iPad with large text. | 2026-12-10 |
 
 #### LOOK-L01 · PR or PB, and SB
 - LOOK-24 settled on "PR" for every best, new or current. Switching to PB would replace LOOK-24 (every tag, toast and sticker).

@@ -1,5 +1,6 @@
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 # Walk every screen at several widths; report overlapping controls and horizontal overflow.
+# TEXT_SCALE=2 runs the walk with the text at 2x, as a phone set to a large text size shows it (LOOK-28, large_text.py).
 from playwright.sync_api import sync_playwright
 import json,sys
 JS=r"""
@@ -16,11 +17,13 @@ JS=r"""
  if(document.documentElement.scrollWidth>W+1)out.push(['page-scrollx',document.documentElement.scrollWidth,W]);
  return out})()
 """
+TS=float(os.environ.get('TEXT_SCALE') or 1)
 widths=[int(x) for x in sys.argv[1:]] or [320,360,390,430,768,1024,1440]
 with sync_playwright() as p:
     b=p.chromium.launch(**CHROME)
     for w in widths:
         ctx=b.new_context(viewport={'width':w,'height':900});pg=ctx.new_page()
+        if TS!=1:pg.add_init_script(f"addEventListener('DOMContentLoaded',()=>setTextScale({TS}))")
         res={}
         pg.goto(URL);pg.wait_for_timeout(300)
         pg.click('#l-go');pg.wait_for_timeout(500)

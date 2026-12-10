@@ -3,19 +3,19 @@
 /* the 8-bit palette over the app's own color names, so every screen turns dark at once */
 body[data-view=swimmer]{color-scheme:dark;--bg:#000;--ink:#fcfcfc;--mute:#a4b0c8;--line:#24306a;--card:#0c1438;--deep:#1c38a8;--blue:#3cbcfc;
   --gold:#fcd840;--goldbg:#2a2408;--ok:#58d854;--err:#f83800;--ar-y:#fcd840;--ar-c:#3cbcfc;--ar-r:#f83800;--ar-p:#6844fc;--ar-g:#58d854}
-body[data-view=swimmer] #main{background:#000;color:var(--ink);font-family:"VT323",monospace;font-size:20px}
-body[data-view=swimmer] #main :is(input,select,textarea){font-family:"VT323",monospace;font-size:20px;border-radius:0}
+body[data-view=swimmer] #main{background:#000;color:var(--ink);font-family:"VT323",monospace;font-size:1.25rem}
+body[data-view=swimmer] #main :is(input,select,textarea){font-family:"VT323",monospace;font-size:1.25rem;border-radius:0}
 body[data-view=swimmer] :is(.vh,.sh:not(.rung),.res-h,.gs-h,h2,h3){font-family:"Press Start 2P",monospace;font-style:normal;font-weight:400;letter-spacing:0;text-transform:uppercase}
-body[data-view=swimmer] .vh{font-size:16px;line-height:1.4;color:var(--ar-y);text-shadow:2px 2px 0 var(--ar-r)}
-body[data-view=swimmer] .sh:not(.rung){font-size:11px;line-height:1.5;color:var(--ar-c)}
+body[data-view=swimmer] .vh{font-size:calc(16px*var(--art));line-height:1.4;color:var(--ar-y);text-shadow:2px 2px 0 var(--ar-r)}
+body[data-view=swimmer] .sh:not(.rung){font-size:calc(11px*var(--art));line-height:1.5;color:var(--ar-c)}
 body[data-view=swimmer] .panel,body[data-view=swimmer] .notice{border-radius:0;border:2px solid var(--line)}
-body[data-view=swimmer] .btn{border-radius:0;font-family:"Press Start 2P",monospace;font-size:11px;text-transform:uppercase;box-shadow:4px 4px 0 #24306a}
+body[data-view=swimmer] .btn{border-radius:0;font-family:"Press Start 2P",monospace;font-size:calc(11px*var(--art));text-transform:uppercase;box-shadow:4px 4px 0 #24306a}
 body[data-view=swimmer] .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #24306a}
 body[data-view=swimmer] .chip,body[data-view=swimmer] .seg2,body[data-view=swimmer] .seg2 button{border-radius:0}
 body[data-view=swimmer] a{color:var(--ar-c)}
 /* the header (NAV-10): the chip reads 1UP NITRO, the gamepad is lit while the game is on */
-body[data-view=swimmer] .ab-team span{font-family:"Press Start 2P",monospace;font-size:10px;text-transform:uppercase}
-@media(max-width:1023px){body[data-view=swimmer] .ab-team{max-width:none;flex:0 1 auto}body[data-view=swimmer] .ab-team span{font-size:8px}body[data-view=swimmer] .ab-name{font-size:9px}}
+body[data-view=swimmer] .ab-team span{font-family:"Press Start 2P",monospace;font-size:calc(10px*var(--art));text-transform:uppercase}
+@media(max-width:1023px){body[data-view=swimmer] .ab-team{max-width:none;flex:0 1 auto}body[data-view=swimmer] .ab-team span{font-size:calc(8px*var(--art))}body[data-view=swimmer] .ab-name{font-size:calc(9px*var(--art))}}
 body[data-view=swimmer] .ab-team span::before{content:"1UP ";color:var(--ar-y)}
 @media(min-width:1024px){body[data-view=swimmer] .ab-team{max-width:220px}}
 body[data-view=swimmer] .ab-view{background:var(--ar-y);border-color:var(--ar-y);color:#000;border-radius:0}
@@ -24,13 +24,13 @@ body[data-view=swimmer] .ab-view{background:var(--ar-y);border-color:var(--ar-y)
 /* the tabs: chunky pixel buttons */
 @media(max-width:1023px){
   body[data-view=swimmer] .tabbar{background:#000;border-top:3px solid var(--deep)}
-  body[data-view=swimmer] .tabbar a{font:10px/1 "Press Start 2P",monospace;text-transform:uppercase;color:#fcfcfc}
+  body[data-view=swimmer] .tabbar a{font:calc(10px*var(--art))/1 "Press Start 2P",monospace;text-transform:uppercase;color:#fcfcfc}
   body[data-view=swimmer] .tabbar a[aria-current=page]{color:var(--ar-y)}
   body[data-view=swimmer] .tabbar a[data-v=add]{color:#000}
   body[data-view=swimmer] .tabbar a[data-v=add][aria-current=page] .tl{outline:2px solid #fcfcfc;outline-offset:2px}
   body[data-view=swimmer] .tabbar a[data-v=add] .tl{border-radius:0;padding:9px 12px;box-shadow:3px 3px 0 #9c7c00}}
 @media(min-width:1024px){
-  body[data-view=swimmer] .tabbar a{font:10px/1 "Press Start 2P",monospace;text-transform:uppercase}
+  body[data-view=swimmer] .tabbar a{font:calc(10px*var(--art))/1 "Press Start 2P",monospace;text-transform:uppercase}
   /* DESK-06: arcade is the phone screen as a cabinet in the middle of a dark pixel grid */
   body[data-view=swimmer] #main{background:#05081a linear-gradient(#0d1540 1px,transparent 1px) 0 0/16px 16px,#05081a linear-gradient(90deg,#0d1540 1px,transparent 1px) 0 0/16px 16px}
   body[data-view=swimmer] .views{max-width:520px;min-height:calc(100vh - var(--abh,64px));box-sizing:border-box;padding:28px 24px 48px;background:#000;border-left:4px solid var(--deep);border-right:4px solid var(--deep)}}
@@ -39,17 +39,17 @@ body[data-view=swimmer] .ab-view{background:var(--ar-y);border-color:var(--ar-y)
 body[data-view=swimmer] .ph .pl-meet{color:var(--mute);border-color:var(--line)}
 body[data-view=swimmer] .ph .pl-meet b{color:var(--ar-y)}
 body[data-view=swimmer] .pl-note{border-radius:0;background:var(--card);border:2px solid var(--ar-c)}
-body[data-view=swimmer] .pl-go{border-radius:0;font:10px "Press Start 2P",monospace;text-transform:uppercase}
-body[data-view=swimmer] .pl-x{font-family:"VT323",monospace;font-size:20px}
+body[data-view=swimmer] .pl-go{border-radius:0;font:calc(10px*var(--art)) "Press Start 2P",monospace;text-transform:uppercase}
+body[data-view=swimmer] .pl-x{font-family:"VT323",monospace;font-size:1.25rem}
 body[data-view=swimmer] .pl-more{color:var(--mute);border-color:var(--line)}
-body[data-view=swimmer] .pl-more b{color:var(--ar-c);font:10px "Press Start 2P",monospace;text-transform:uppercase}
-body[data-view=swimmer] .pl-chip{border-radius:0;font:8px/1 "Press Start 2P",monospace;padding:4px 5px}
+body[data-view=swimmer] .pl-more b{color:var(--ar-c);font:calc(10px*var(--art)) "Press Start 2P",monospace;text-transform:uppercase}
+body[data-view=swimmer] .pl-chip{border-radius:0;font:calc(8px*var(--art))/1 "Press Start 2P",monospace;padding:4px 5px}
 .al-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .al{display:block;padding:8px 10px 8px;border:3px solid var(--deep);background:#000;color:#fcfcfc;text-decoration:none}
 a.al:focus-visible{outline:3px solid var(--ar-y);outline-offset:2px}
-.al-top{display:flex;align-items:center;gap:8px;min-height:24px}
-.al-ev{font:10px/1 "Press Start 2P",monospace;text-transform:uppercase;color:#fcfcfc}
-.al-gap{margin-left:auto;font:400 22px/1 "VT323",monospace;color:var(--ar-y);white-space:nowrap}
+.al-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:24px}   /* wraps with large text, LOOK-28 */
+.al-ev{white-space:nowrap;font:calc(10px*var(--art))/1 "Press Start 2P",monospace;text-transform:uppercase;color:#fcfcfc}
+.al-gap{margin-left:auto;font:400 calc(22px*var(--art))/1 "VT323",monospace;color:var(--ar-y);white-space:nowrap}
 .al-goat .al-gap{color:#b4a4fc}
 /* the lane: deep water with a red and white rope along the bottom */
 .al-pool{position:relative;display:block;height:46px;margin-top:6px;overflow:hidden;
@@ -85,7 +85,7 @@ a.al:focus-visible{outline:3px solid var(--ar-y);outline-offset:2px}
 .al-fx::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fcfcfc66 0 12px,transparent 12px 48px) 0 12px/48px 2px repeat-x,linear-gradient(90deg,#fcfcfc44 0 18px,transparent 18px 72px) 0 30px/72px 2px repeat-x;animation:ar-speed .4s steps(4) infinite}
 /* GOAT: the GOAT rests over the flipped shark (GOAT-09) */
 .al-ko{left:38%!important;transform:scaleY(-1);bottom:4px!important;opacity:.85}
-.al-kotxt{position:absolute;left:calc(38% + 4px);top:4px;font:8px/1 "Press Start 2P",monospace;font-style:normal;color:var(--ar-r)}
+.al-kotxt{position:absolute;left:calc(38% + 4px);top:4px;font:calc(8px*var(--art))/1 "Press Start 2P",monospace;font-style:normal;color:var(--ar-r)}
 .al-goat .al-hero{left:66%}
 /* a new GOAT plays once: the charge, the K.O., confetti and GOAT! */
 @keyframes ar-charge{0%{left:6%}100%{left:66%}}
@@ -96,46 +96,46 @@ a.al:focus-visible{outline:3px solid var(--ar-y);outline-offset:2px}
 .al-new .al-ko{animation:ar-flip 1.2s steps(4) both}
 .al-conf{position:absolute;left:60%;top:50%;width:4px;height:4px;background:#fcd840;animation:ar-conf 1s steps(5) 1.2s both;
   box-shadow:-30px -14px #f83800,24px -16px #3cbcfc,-18px 12px #58d854,34px 8px #6844fc,-40px 2px #fcfcfc,10px -22px #f878a8,44px -6px #fcd840,-8px 18px #3cbcfc}
-.al-goat .al-goat{position:absolute;right:8px;top:6px;font:12px/1 "Press Start 2P",monospace;color:#b4a4fc;animation:ar-blink .3s steps(1) 1.2s 6 both}
-.al-score{display:flex;justify-content:space-between;gap:8px;margin:14px 0 0;padding:8px 10px;border:2px solid var(--line);font:9px/1.6 "Press Start 2P",monospace;color:var(--mute)}
-.al-score b{display:block;font:400 26px/1 "VT323",monospace;color:var(--ar-y)}
+.al-goat .al-goat{position:absolute;right:8px;top:6px;font:calc(12px*var(--art))/1 "Press Start 2P",monospace;color:#b4a4fc;animation:ar-blink .3s steps(1) 1.2s 6 both}
+.al-score{display:flex;justify-content:space-between;gap:8px;margin:14px 0 0;padding:8px 10px;border:2px solid var(--line);font:calc(9px*var(--art))/1.6 "Press Start 2P",monospace;color:var(--mute)}
+.al-score b{display:block;font:400 calc(26px*var(--art))/1 "VT323",monospace;color:var(--ar-y)}
 @media (prefers-reduced-motion:reduce){.al,.al *,.al::before,.al-pool::before{animation:none!important}
   .px-swimmer .f2{visibility:hidden}.al-new .al-hero{left:66%}.al-new .al-ko{transform:scaleY(-1);left:38%}.al-conf{display:none}}
 
 /* ---------- the event page in arcade: a big lane and HIGH SCORES (GOAL-22) ---------- */
 body[data-view=swimmer] #v-event #e-chart,
 body[data-view=swimmer] #v-event #e-status,body[data-view=swimmer] #v-event #e-bridge{display:none!important}
-body[data-view=swimmer] .e-best b{font:400 56px/1 "VT323",monospace;color:var(--ar-y)}
+body[data-view=swimmer] .e-best b{font:400 calc(56px*var(--art))/1 "VT323",monospace;color:var(--ar-y)}
 body[data-view=swimmer] .e-plm{display:block;margin:10px 0 14px}
-body[data-view=swimmer] #e-list .race{border-radius:0;font-family:"VT323",monospace;font-size:20px}
-.hs-n{flex:none;width:28px;font:10px/1 "Press Start 2P",monospace;color:var(--ar-c)}
+body[data-view=swimmer] #e-list .race{border-radius:0;font-family:"VT323",monospace;font-size:1.25rem}
+.hs-n{flex:none;width:28px;font:calc(10px*var(--art))/1 "Press Start 2P",monospace;color:var(--ar-c)}
 body[data-view=swimmer] #e-list .race:first-child .hs-n{color:var(--ar-y)}
-body[data-view=swimmer] #e-list .tm{font:400 24px/1 "VT323",monospace}
-body[data-view=swimmer] #e-list .tag{border-radius:0;background:var(--ar-y);color:#000;font:8px/1 "Press Start 2P",monospace;padding:4px}
+body[data-view=swimmer] #e-list .tm{font:400 calc(24px*var(--art))/1 "VT323",monospace}
+body[data-view=swimmer] #e-list .tag{border-radius:0;background:var(--ar-y);color:#000;font:calc(8px*var(--art))/1 "Press Start 2P",monospace;padding:4px}
 
 /* ---------- PICK YOUR SHARK (GOAL-23) ---------- */
 body[data-view=swimmer] #gs{background:#000;color:#fcfcfc;border:4px solid var(--deep);border-radius:0}
-body[data-view=swimmer] #gs .gs-h{font-size:12px;line-height:1.5;color:var(--ar-y)}
+body[data-view=swimmer] #gs .gs-h{font-size:calc(12px*var(--art));line-height:1.5;color:var(--ar-y)}
 body[data-view=swimmer] .ladder>*{border-radius:0}
 
 /* ---------- NEW RECORD! and STAGE CLEAR (VIEW-48, GOAT-09) ---------- */
-.res.arc{background:#000;color:#fcfcfc;border:4px solid var(--ar-y);border-radius:0;font-family:"VT323",monospace;font-size:20px}
-.res.arc .res-h{font:16px/1.4 "Press Start 2P",monospace;color:var(--ar-y);text-shadow:2px 2px 0 var(--ar-r);animation:ar-blink .5s steps(1) 4}
+.res.arc{background:#000;color:#fcfcfc;border:4px solid var(--ar-y);border-radius:0;font-family:"VT323",monospace;font-size:1.25rem}
+.res.arc .res-h{font:calc(16px*var(--art))/1.4 "Press Start 2P",monospace;color:var(--ar-y);text-shadow:2px 2px 0 var(--ar-r);animation:ar-blink .5s steps(1) 4}
 .res.arc-clear{border-color:var(--ar-p)}
 .res.arc .res-k{color:var(--mute)}
 .res.arc .rs{background:var(--card);border-radius:0}
-.res.arc .rs-t{font:400 28px/1 "VT323",monospace;color:var(--ar-y)}
-.res.arc .pt{border-radius:0;font:8px/1 "Press Start 2P",monospace;padding:4px 5px}
+.res.arc .rs-t{font:400 calc(28px*var(--art))/1 "VT323",monospace;color:var(--ar-y)}
+.res.arc .pt{border-radius:0;font:calc(8px*var(--art))/1 "Press Start 2P",monospace;padding:4px 5px}
 .res.arc .pt-pb{background:var(--ar-c);color:#000}
-.rs-pw{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:8px;font:9px/1.4 "Press Start 2P",monospace;color:var(--ar-y)}
+.rs-pw{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:8px;font:calc(9px*var(--art))/1.4 "Press Start 2P",monospace;color:var(--ar-y)}
 .rs-beast{height:34px;width:auto;animation:ar-aura .3s steps(1) infinite}
-.res.arc .res-drop{display:block;color:var(--ar-c);font:10px/1.6 "Press Start 2P",monospace}
+.res.arc .res-drop{display:block;color:var(--ar-c);font:calc(10px*var(--art))/1.6 "Press Start 2P",monospace}
 .sc-art{position:relative;display:block;height:70px;margin:8px 0 10px;background:#0a2a8c}
 .sc-art .px{position:absolute;bottom:8px;height:44px;width:auto}
 .sc-ko{left:12%;transform:scaleY(-1)}.sc-goat{left:52%;animation:ar-bob .6s steps(1) infinite}
-.sc-kotxt{position:absolute;left:12%;top:6px;font:10px "Press Start 2P",monospace;font-style:normal;color:var(--ar-r)}
-.sc-tally{display:grid;gap:4px;font:9px/1.6 "Press Start 2P",monospace;color:#fcfcfc}
-.sc-tally span{display:flex;justify-content:space-between}.sc-tally b{font:400 24px/1 "VT323",monospace;color:var(--ar-y)}
+.sc-kotxt{position:absolute;left:12%;top:6px;font:calc(10px*var(--art)) "Press Start 2P",monospace;font-style:normal;color:var(--ar-r)}
+.sc-tally{display:grid;gap:4px;font:calc(9px*var(--art))/1.6 "Press Start 2P",monospace;color:#fcfcfc}
+.sc-tally span{display:flex;justify-content:space-between}.sc-tally b{font:400 calc(24px*var(--art))/1 "VT323",monospace;color:var(--ar-y)}
 @media (prefers-reduced-motion:reduce){.res.arc *{animation:none!important}}
 body[data-view=swimmer] .rung .rl small{color:var(--ar-c)}
 /* PICK YOUR BEAST (GOAL-23) */
@@ -144,22 +144,22 @@ body[data-view=swimmer] .avcard .avpx{display:block;width:56px;height:48px;objec
 body[data-view=swimmer] .avcard .avcheck{display:none}
 body[data-view=swimmer] .avcard{border-radius:0;background:#000;border:2px solid var(--line)}
 body[data-view=swimmer] .avcard[aria-checked=true]{border-color:var(--ar-y);box-shadow:0 0 0 2px var(--ar-y)}
-body[data-view=swimmer] .avcard .avtxt b{font:9px/1.4 "Press Start 2P",monospace;text-transform:uppercase}
-body[data-view=swimmer] #l-av{font:10px/1.4 "Press Start 2P",monospace;color:var(--ar-y);text-transform:uppercase}
+body[data-view=swimmer] .avcard .avtxt b{font:calc(9px*var(--art))/1.4 "Press Start 2P",monospace;text-transform:uppercase}
+body[data-view=swimmer] #l-av{font:calc(10px*var(--art))/1.4 "Press Start 2P",monospace;color:var(--ar-y);text-transform:uppercase}
 /* LEVEL SELECT (VIEW-49) */
-.mt-tag{display:inline-block;margin-left:6px;padding:3px 5px;font:8px/1 "Press Start 2P",monospace;font-style:normal;vertical-align:2px}
+.mt-tag{display:inline-block;margin-left:6px;padding:3px 5px;font:calc(8px*var(--art))/1 "Press Start 2P",monospace;font-style:normal;vertical-align:2px}
 .mt-boss{background:var(--ar-r);color:#fcfcfc;animation:ar-blink 1s steps(1) infinite}
 .mt-clear{color:var(--ar-y);border:2px solid var(--ar-y)}
 @media(prefers-reduced-motion:reduce){.mt-boss{animation:none}}
 /* PICK THE WINNERS (VIEW-49): each call is a round, its versions face off with a VS */
 body[data-view=swimmer] #rv{counter-reset:round}
 body[data-view=swimmer] .rv-c{counter-increment:round;border-radius:0;border:2px solid var(--line)}
-body[data-view=swimmer] .rv-c legend::before{content:"ROUND " counter(round);display:block;margin-bottom:4px;font:9px/1 "Press Start 2P",monospace;color:var(--ar-c)}
+body[data-view=swimmer] .rv-c legend::before{content:"ROUND " counter(round);display:block;margin-bottom:4px;font:calc(9px*var(--art))/1 "Press Start 2P",monospace;color:var(--ar-c)}
 body[data-view=swimmer] .rv-v{border-radius:0}
 body[data-view=swimmer] .rv-v:has(input:checked){outline:3px solid var(--ar-y);outline-offset:-3px}
 body[data-view=swimmer] .rv-v+.rv-v{position:relative;margin-top:26px}
-body[data-view=swimmer] .rv-v+.rv-v::before{content:"VS";position:absolute;left:50%;top:-20px;transform:translateX(-50%);font:12px/1 "Press Start 2P",monospace;color:var(--ar-r)}
-.mt-clear{display:inline-flex;align-items:center;gap:4px}.mt-clear b{font:14px/1 VT323,monospace}
+body[data-view=swimmer] .rv-v+.rv-v::before{content:"VS";position:absolute;left:50%;top:-20px;transform:translateX(-50%);font:calc(12px*var(--art))/1 "Press Start 2P",monospace;color:var(--ar-r)}
+.mt-clear{display:inline-flex;align-items:center;gap:4px}.mt-clear b{font:calc(14px*var(--art))/1 VT323,monospace}
 /* DESK-06: the cabinet is phone-width, so the computer's two-column layouts stay one column in arcade */
 @media(min-width:1024px){
   body[data-view=swimmer] #v-event:not([hidden]),
@@ -198,16 +198,16 @@ body[data-view=swimmer] .rv-v+.rv-v::before{content:"VS";position:absolute;left:
 @media(prefers-reduced-motion:reduce){#launch.alaunch *{animation:none!important}.ll-lane .ll-shark{left:62%}.ll-lane .ll-bear{left:30%}}
 
 /* ONB-23: HOW TO PLAY in arcade */
-body[data-view=swimmer] #htp{background:#000;color:#fcfcfc;border:4px solid #fcfcfc;border-radius:0;font:20px/1.2 VT323,monospace}
-body[data-view=swimmer] #htp h2{font:20px/1.2 "Press Start 2P",monospace;color:#fcd840;text-shadow:3px 3px 0 #d82800;text-transform:uppercase;text-align:center}
-body[data-view=swimmer] .htp-rules p{font:20px/1.1 VT323,monospace;color:#bcbcbc}
-body[data-view=swimmer] .htp-rules b{font:10px/1.5 "Press Start 2P",monospace;color:#fcfcfc;text-transform:uppercase;margin-bottom:4px}
+body[data-view=swimmer] #htp{background:#000;color:#fcfcfc;border:4px solid #fcfcfc;border-radius:0;font:1.25rem/1.2 VT323,monospace}
+body[data-view=swimmer] #htp h2{font:calc(20px*var(--art))/1.2 "Press Start 2P",monospace;color:#fcd840;text-shadow:3px 3px 0 #d82800;text-transform:uppercase;text-align:center}
+body[data-view=swimmer] .htp-rules p{font:1.25rem/1.1 VT323,monospace;color:#bcbcbc}
+body[data-view=swimmer] .htp-rules b{font:calc(10px*var(--art))/1.5 "Press Start 2P",monospace;color:#fcfcfc;text-transform:uppercase;margin-bottom:4px}
 body[data-view=swimmer] .htp-art{border-radius:0;border-top:3px solid #fcfcfc;border-bottom:3px solid #fcfcfc}
 body[data-view=swimmer] .htp-fx{animation:arFxB .5s steps(1) infinite}
 @keyframes arFxB{50%{box-shadow:0 0 0 3px #fcd840}}
-body[data-view=swimmer] #htp-pick h3{font:11px/1.4 "Press Start 2P",monospace;color:#3cbcfc;text-transform:uppercase}
-body[data-view=swimmer] .htp-beasts button{background:#000;border-radius:0;border-color:#545454;color:#fcfcfc;font:9px/1.2 "Press Start 2P",monospace;text-transform:uppercase}
+body[data-view=swimmer] #htp-pick h3{font:calc(11px*var(--art))/1.4 "Press Start 2P",monospace;color:#3cbcfc;text-transform:uppercase}
+body[data-view=swimmer] .htp-beasts button{background:#000;border-radius:0;border-color:#545454;color:#fcfcfc;font:calc(9px*var(--art))/1.2 "Press Start 2P",monospace;text-transform:uppercase}
 body[data-view=swimmer] .htp-beasts button[aria-checked=true]{border-color:#fcd840;box-shadow:none;background:#202020}
-body[data-view=swimmer] #htp-bline{color:#bcbcbc;font:18px/1.1 VT323,monospace}
+body[data-view=swimmer] #htp-bline{color:#bcbcbc;font:1.125rem/1.1 VT323,monospace}
 body[data-view=swimmer] #htp-go{text-transform:uppercase;animation:llBlink 1s steps(1) infinite}
 @media(prefers-reduced-motion:reduce){body[data-view=swimmer] #htp *{animation:none!important}}

@@ -10,10 +10,10 @@ body[data-view=parent] .par-only{display:block}
 body[data-view=parent] .ab-vsw,body:not([data-view=parent]) .ab-vpar{display:none}
 .ab-vmenu i{line-height:0}.ab-vmenu i svg{width:26px;height:26px}
 .ab-vmenu a.ab-vsync{position:relative}.ab-vsync svg{width:22px;height:22px;flex:none}.ab-vsync .ab-dot{position:static;margin-left:-4px;border-color:#fff}
-.ab-vmenu a.ab-vdev,.ab-menu a.ab-mdev{margin-top:0;flex-direction:column;align-items:flex-start;gap:0}.ab-vdev small{font-weight:400;font-size:13px;color:var(--mute)}
+.ab-vmenu a.ab-vdev,.ab-menu a.ab-mdev{margin-top:0;flex-direction:column;align-items:flex-start;gap:0}.ab-vdev small{font-weight:400;font-size:0.8125rem;color:var(--mute)}
 .ab-vseg{display:none}
 .ab-in{align-items:center}
-@media(max-width:420px){.ab-in{gap:6px}.ab-team{margin-left:2px}.ab-name{font-size:23px;white-space:nowrap;flex:none}}
+@media(max-width:420px){.ab-in{gap:6px}.ab-team{margin-left:2px}.ab-name{font-size:calc(23px*var(--art));white-space:nowrap;flex:none}}
 @media(min-width:1024px){.ab-view,.ab-vmenu{display:none!important}
   /* DESK-04: in the top bar the two views are icons (the words stay for screen readers and show as a tooltip) */
   .ab-vseg{display:flex;flex:none;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
@@ -28,7 +28,7 @@ body[data-view=parent] .ab-vsw,body:not([data-view=parent]) .ab-vpar{display:non
 #v-home>:not(#par-home):not(h2):not(#h-birth):not(#home-sync){display:none!important}   /* both modes: plain rows or arcade lanes (HOME-29, VIEW-45) */
 body[data-view=parent] #v-event #e-bridge{display:none!important}
 body[data-view=parent] #v-event #e-chart:not([hidden]){display:block!important}
-.pt{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--bg);color:var(--ink)}
+.pt{font-style:normal;font-size:0.75rem;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--bg);color:var(--ink)}
 .pt-pb{background:light-dark(#e3f5ea,#123222);color:light-dark(#16703d,#7fd8a4)}
 .pt-made{background:light-dark(#e6eefb,#14243d);color:light-dark(#0a4f8f,#9cc4ff)}
 .ok{color:light-dark(#16703d,#7fd8a4);font-weight:700}
@@ -36,7 +36,7 @@ body[data-view=parent] #v-event #e-chart:not([hidden]){display:block!important}
 
 /* NAV-10/23: the switch at the top of More */
 .mv-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.mv-joke{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14px;line-height:1.35;color:var(--ink)}
+.mv-joke{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:0.875rem;line-height:1.35;color:var(--ink)}
 .mv-joke .heat-ic svg{width:34px;height:34px}
 /* VIEW-16: the pick sheet keeps the beast % only */
 body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data-view=parent] #gs #l-av{display:none!important}
@@ -45,8 +45,8 @@ body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data
 /* SETUP-12: setup with several swimmers, a card per swimmer */
 #setup.gu .su-swc{background:var(--card);border-radius:14px;padding:12px 14px 2px;margin:0 0 12px}
 .su-swh{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;margin:0 0 6px}
-.su-swh b{font-size:15px}
-.su-rm{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--err);background:none;color:var(--err);cursor:pointer}
+.su-swh b{font-size:0.9375rem}
+.su-rm{font:inherit;font-weight:600;font-size:0.875rem;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--err);background:none;color:var(--err);cursor:pointer}
 .su-swx .sx-err{grid-column:1/-1}.su-swx .sx-err:empty{display:none}
 .su-addsw{margin:0 0 6px}
 #setup.gu #su-note{margin:18px 0 14px}
@@ -54,4 +54,4 @@ body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data
 /* Grown-up Home in three parts: Coming up, Last meet, This season's goals (HOME-29–35) */
 .ph-part{margin:0 0 26px}
 /* the kind of goal (HOME-31): blue USA, purple Sectionals / state, teal your own cuts, grey own time */
-.pk{font-style:normal;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.pk{font-style:normal;font-size:0.8125rem;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
