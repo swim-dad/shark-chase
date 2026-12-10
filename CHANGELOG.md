@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 87 · 2026-12-10 · silent
+- Cleanup (VIEW-L02 build 4 of 4): the parked comic art, its generators and the screens nobody could reach are out of the app and the repo (tag `classic` keeps them). The page is 869 KB instead of 1592 KB.
+
 ## 86 · 2026-12-10 · normal
 - App: Arcade mode now opens with a PRESS START title screen.
 - App: Settings › How it works is now one HOW TO PLAY screen, where you can also pick your beast.
