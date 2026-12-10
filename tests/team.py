@@ -35,6 +35,18 @@ with sync_playwright() as p:
         pg.screenshot(path=OUT+f'/team_one_header_{w}.png',clip={'x':0,'y':0,'width':w,'height':120})
     pg.set_viewport_size({'width':1280,'height':800});pg.wait_for_timeout(200)
     check('computer, one swimmer: no chip, Sync icon only (TEAM-22, SYNC-28, DESK-04)',pg.is_hidden('#ab-team') and pg.is_visible('#ab-sync svg') and pg.is_hidden('#ab-sync span'))
+    # NAV-11: the title is the same size in arcade and plain: 13px on a phone (11px at 374px and narrower), 16px on a computer
+    FS="getComputedStyle(document.querySelector('.ab-name')).fontSize"
+    def setv(v):
+        pg.evaluate("v=>{const d=JSON.parse(localStorage.getItem('sharkchase.device')||'{}');d.view=v;d.parIntro=2;localStorage.setItem('sharkchase.device',JSON.stringify(d))}",v);pg.reload();pg.wait_for_timeout(600)
+    sz={}
+    for v in ('parent','swimmer'):
+        setv(v)
+        for w in (1280,390,360):
+            pg.set_viewport_size({'width':w,'height':844});pg.wait_for_timeout(100);sz[(v,w)]=pg.evaluate(FS)
+            if w==390:pg.screenshot(path=OUT+f'/team_one_title_{v}_390.png',clip={'x':0,'y':0,'width':390,'height':80})
+    check('one swimmer: title 16px on a computer, 13px on a phone, 11px small phone, in both views (NAV-11)',all(sz[(v,1280)]=='16px' and sz[(v,390)]=='13px' and sz[(v,360)]=='11px' for v in ('parent','swimmer')),sz)
+    pg.set_viewport_size({'width':1280,'height':800});pg.wait_for_timeout(100)
     pg.screenshot(path=OUT+'/team_one_header_1280.png',clip={'x':0,'y':0,'width':1280,'height':80})
     pg.set_viewport_size({'width':390,'height':844})
     # NAV-09 / MORE-08: Swimmers is a row in Settings, with one swimmer too
@@ -199,6 +211,7 @@ with sync_playwright() as p:
         pgx.goto(URL+'#home');pgx.reload();pgx.wait_for_timeout(800)
         check(f'{w}: the view shows as plain (the gamepad, NAV-10)',pgx.is_visible('#ab-view .ab-vpar svg') and pgx.get_attribute('#ab-view','aria-pressed')=='false')
         ok,r=nolap(pgx);check(f'{w}: title, view, chip, Sync, Settings and Add clear of each other',ok,r)
+        check(f'{w}: family title {"16px" if w>1000 else "10px"} so the chip keeps its name (NAV-11)',pgx.evaluate(FS)==('16px' if w>1000 else '10px'),pgx.evaluate(FS))
         pgx.screenshot(path=OUT+f'/team_parent_{w}.png')
     # SYNC-23: the swimmers in the file follow the devices ticked; SYNC-22: each device lists its swimmers
     pg.evaluate("""()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));const t=JSON.parse(localStorage.getItem('sharkchase.team'));d.view='swimmer';

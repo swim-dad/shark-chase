@@ -5,8 +5,10 @@ body[data-view=parent]{--deep:#1c38a8;--blue:light-dark(#1c38a8,#9db0ff)}
 body[data-view] .appbar{background:#000}
 body[data-view] .ab-dot{border-color:#000}
 /* NAV-10: SHARK CHASE on one line in the pixel font, yellow with a red shadow */
-body[data-view] .ab-name{align-self:center;flex:none;font:10px/1 "Press Start 2P",monospace;letter-spacing:0;color:#fcd840;text-shadow:2px 2px 0 #d82800;white-space:nowrap}
+body[data-view] .ab-name{align-self:center;flex:none;font:13px/1 "Press Start 2P",monospace;letter-spacing:0;color:#fcd840;text-shadow:2px 2px 0 #d82800;white-space:nowrap}
 body[data-view] .ab-name span{color:inherit}
+@media(max-width:374px){body[data-view] .ab-name{font-size:11px}}
+body.multi[data-view] .ab-name{font-size:10px}   /* NAV-11: one size in both views; smaller on small phones and with the swimmer chip, so its name fits */
 body[data-view] .ab-logo{display:none!important}
 body[data-view] .btn.pri{background:#fcd840;border-color:#fcd840;color:#000}
 body[data-view] .ab-team[aria-current],body[data-view] .ab-set[aria-current],body[data-view] .ab-sync[aria-current]{background:#fcd840;color:#000}
@@ -30,7 +32,7 @@ body[data-view] .tabbar a[data-v=goals],body[data-view] .tabbar a[data-v=team]{d
   body[data-view] .tabbar a[aria-current=page]{color:#fcd840;box-shadow:inset 0 -3px 0 #fcd840}
   body[data-view] .tabbar a[href="#add"]{background:#fcd840;color:#000}
   body[data-view] .tabbar a[href="#add"]:hover{background:#ffe066}
-  body[data-view] .ab-name{font-size:12px;margin-right:14px}
+  body[data-view] .ab-name,body.multi[data-view] .ab-name{font-size:16px;margin-right:14px}   /* NAV-11 */
   /* DESK-06: plain pages are one 720px column */
   body[data-view=parent] .views{max-width:800px}}
 
