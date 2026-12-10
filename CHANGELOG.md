@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 83 · 2026-12-10 · silent
+- Decisions: a pared-down app with a Plain / Arcade switch (VIEW-L02, option E), all to build; parked pieces in BACKLOG.md.
+
 ## 82 · 2026-12-09 · silent
 - Backlog: GOAL-L03 (meet-by-meet plan to a goal), VIEW-L02 (a pared-down app).
 
