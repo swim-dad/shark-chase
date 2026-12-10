@@ -21,6 +21,12 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 85 · 2026-12-10 · normal
+- App: Swimmer view is now Arcade mode: every event is a pixel pool lane where you chase the shark, turn into your beast and knock it out.
+- App: Swim a PR and you get NEW RECORD!; beat your shark and it's STAGE CLEAR!
+- App: Tap the gamepad at the top to switch between Arcade and Plain any time.
+- Arcade mode (VIEW-L02 build 2 of 4): pixel sprites and fonts, Home lanes, HIGH SCORES, NEW RECORD / STAGE CLEAR, LEVEL SELECT, the computer cabinet. Strengths, the Home hero and carousel, Team comparisons and the beast pages are parked (tag `classic`). What's new is a Home notice with no big page (REL-22).
+
 ## 84 · 2026-12-10 · normal
 - App: Grown-up view is now Plain view: one list of goals with how close each one is, and three tabs: Goals, Add time and Meets.
 - App: Open an event and tap Chart to see every swim on a graph, with the beast mode zone marked.
