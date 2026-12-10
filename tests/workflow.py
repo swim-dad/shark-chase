@@ -8,7 +8,7 @@ bad=[]
 def check(label,ok,got=''):
     print(('ok  ' if ok else 'FAIL'),label,'' if ok else got)
     if not ok:bad.append(label)
-shown=lambda pg:pg.evaluate("[...document.querySelectorAll('#par-home .pl-note')].map(n=>n.dataset.k)")   # one notice line, both modes (HOME-28); the sync reminder is its own strip (SYNC-33)
+shown=lambda pg:pg.evaluate("[...document.querySelectorAll('#par-home .pl-note')].map(n=>n.dataset.k)")   # one notice line, both modes (HOME-35); the sync reminder is its own strip (SYNC-33)
 MEET='#par-home .pl-note[data-k=meet]'
 def edit(pg,js):  # change the saved state, then reload so the app reads it
     pg.evaluate("js=>{const s=JSON.parse(localStorage.getItem('sharkchase.v1'));(new Function('s',js))(s);localStorage.setItem('sharkchase.v1',JSON.stringify(s))}",js);pg.reload();pg.wait_for_timeout(900)
@@ -79,7 +79,7 @@ with sync_playwright() as p:
     sh=pg.inner_text('#e-ladder .rung.sh');check('default shark is the highlighted rung',sh.startswith('USA B') and 'DEFAULT' in sh.upper(),sh)
     pg.click('.gm-pick');pg.wait_for_timeout(300)
     check('the sheet starts on a cut faster than the default',pg.inner_text('#gs-h').startswith('Make ') and 'USA B (' not in pg.inner_text('#gs-h'),pg.inner_text('#gs-h'))
-    check('focus and beast under More options',pg.is_hidden('#e-focus') and pg.locator('#e-more').count()==1)
+    check('focus and beast under More options',pg.locator('#e-focus').count()==0 and pg.locator('#e-more').count()==1)
     pg.click('#gs [value=cancel]');pg.wait_for_timeout(200)
     edit(pg,"s.goals=s.goals.filter(g=>g.event!=='100 Free')")
     pg.goto(URL+'#event/100%20Free');pg.wait_for_timeout(800);pg.click('#e-ladder [data-all="1"]');pg.wait_for_timeout(200)

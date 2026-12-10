@@ -32,7 +32,6 @@ with sync_playwright() as p:
     pg.click('.cs-edit >> nth=1');pg.click('#cs-del');pg.wait_for_timeout(150);print('after delete target:',pg.input_value('#f-target'),'| list:',pg.inner_text('#cs-list'))
     pg.select_option('#f-target',label='Indiana HS Sectionals')
     pg.check('input[name=who][value=swimmer]');pg.click('button[type=submit]');htp_done(pg);pg.wait_for_timeout(400)
-    print('ready:',pg.inner_text('#r-facts').replace('\n',' | ')[:260])
     pr=pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).profile");print('saved:',pr['target'],pr['sharks'])
     pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.set_input_files('#m-import',ROWS);pg.wait_for_timeout(400)
     pg.goto(URL+'#event/100%20Free');pg.wait_for_timeout(600);print('status:',pg.inner_text('#e-status'),'| ladder:',pg.inner_text('#e-ladder').replace('\n',' '));pg.screenshot(path=OUT+'/cs_event.png')

@@ -90,7 +90,6 @@ body[data-view] #m-scard{display:none}   /* SYNC-33: Sync is the header button, 
 body[data-view=parent] #v-event .e-lc{display:grid}
 .e-swh{display:flex;align-items:center;gap:12px;margin-top:20px}.e-swh .sh{margin:0}.e-lc{margin:0 0 0 auto;width:auto}.e-lc button{padding:6px 16px}
 body[data-view=parent] #e-svg{--gold:#6844fc;--pr:#1d9bd8}   /* LOOK-25: purple goal, cyan PR */
-body[data-view=parent] #gs-rate,body[data-view=parent] #e-dlink,body[data-view=parent] #e-dbox{display:none!important}   /* GOAL-23: no How hard or Dream bigger in plain (GOAL-L04) */
 /* VIEW-48: plain after a swim: NEW PR in cyan, then the event's chip, meter and next step */
 body[data-view=parent] .pt-pb{background:#3cbcfc;color:#000}
 body[data-view=parent] .rs.hit{box-shadow:inset 4px 0 0 #3cbcfc}

@@ -42,7 +42,7 @@ function arcResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>se
   const seen=goatsSeen(),evs=[...new Set(added.map(r=>r.event))].sort((p,q)=>evRank(p)-evRank(q));
   const st=evs.map(ev=>{const a=good(rows,ev),b=bestOf(a);return{ev,a,b,x:b&&!isRelay(ev)?statusOf(ev,b):{k:'none'},mine:b&&set.has(b.id)}});
   const goats=st.filter(o=>o.mine&&o.x.k==='goat'&&o.x.t&&seen[o.ev]!==o.x.t.s),pbs=added.filter(r=>!r.relay&&r.s!=null&&swimTags(r,rows).some(t=>t[0]==='pb'));
-  const res=$('res');res.classList.add('plain','arc');res.classList.toggle('arc-clear',!!goats.length);$('res-hero').hidden=$('res-meter').hidden=true;$('res-goat').hidden=true;
+  const res=$('res');res.classList.add('plain','arc');res.classList.toggle('arc-clear',!!goats.length);
   const meets=[...new Set(added.map(r=>r.meet))];$('res-k').textContent=meets.length===1?`${meets[0]} · ${added[0].date}`:'';
   $('res-h').textContent=goats.length?'STAGE CLEAR!':pbs.length?'NEW RECORD!':`${added.length} SWIM${added.length>1?'S':''} ADDED`;
   if(goats.length){const g=goats[0],n=nextShark(g.ev,g.b.s);
@@ -60,8 +60,8 @@ function arcResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>se
     try{localStorage.setItem(GKEY,JSON.stringify(s2))}catch(x){}}
   res.showModal();$('res-h').focus()}
 
-// PICK YOUR BEAST (GOAL-23): pixel sprites on the beast cards; arcade.css shows them in place of the comic art
-document.querySelectorAll('.avcard').forEach(c=>{const t=c.querySelector('.avthumb');if(t)t.insertAdjacentHTML('afterend',px(c.dataset.av,'avpx'))});
+// PICK YOUR BEAST (GOAL-23): pixel sprites on the goal sheet's beast cards, shown in arcade only (arcade.css)
+document.querySelectorAll('#gs .avcard').forEach(c=>c.insertAdjacentHTML('afterbegin',px(c.dataset.av,'avpx')));
 
 // LEVEL SELECT (VIEW-49): Sectionals is the BOSS; a past meet is CLEAR with a star per PR swum there
 // swims at a meet: same name, or dates that overlap the meet's (day 2, or a pasted name that differs), as meetDue() matches

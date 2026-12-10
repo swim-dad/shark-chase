@@ -16,33 +16,7 @@ if(!newsGet())newsSet({seen:load()?0:VER});
 function unseen(){const n=newsGet()||{seen:VER},i=NOTES.findIndex(e=>e.v===n.seen);return(i<0?NOTES:NOTES.slice(0,i)).filter(e=>e.level!=='silent')}
 function newsDone(v){newsSet({seen:v||VER})}
 
-// Home card (REL-07–10)
-let NEWSQ=[];
-function newsNotice(){const box=$('home-news');box.hidden=true;NEWSQ=[];const u=unseen();if(!u.length)return;
-  const big=u.find(e=>e.level==='big');if(big){if($('nbig').hidden)showBig(big);return}   // REL-11: the big page instead of the card
-  const n=newsGet();if(n.first&&n.firstFor===u[0].v&&Date.now()-n.first>7*DAY){newsDone();return}   // REL-09: gone after 7 days
-  NEWSQ=u;const one=u.length===1;
-  $('nw-face').src=ART.bear_face;
-  $('nw-h').textContent=one?`New in Version ${u[0].v}`:'What\'s new since you last looked';
-  $('nw-l').innerHTML=u.flatMap(e=>e.app).slice(0,one?3:4).map(l=>`<li>${esc(l)}</li>`).join('');
-  box.hidden=false}
-// the 7 days count from when this phone first actually showed the card (not while a GOAT was in front of it)
-function newsShown(){if($('home-news').hidden||!NEWSQ.length)return;const n=newsGet()||{};if(n.firstFor!==NEWSQ[0].v){n.first=Date.now();n.firstFor=NEWSQ[0].v;newsSet(n)}}
-$('nw-x').addEventListener('click',()=>{newsDone();$('home-news').hidden=true;renderHome()});
-$('home-news').addEventListener('click',e=>{if(e.target.closest('.nw-all'))newsDone()});
-
-// Big update page (REL-11/12)
-let BIG=null;
-function showBig(e){BIG=e;const go=e.go&&!(e.go==='add'&&DEV.access!=='full')?e.go:'';
-  $('nb-art').src=ART.bear;$('nb-k').textContent=verTxt(e);$('nb-h').textContent=e.title;
-  $('nb-l').innerHTML=e.app.map(l=>`<li>${esc(l)}</li>`).join('');
-  $('nb-pic').hidden=!e.pic;if(e.pic)$('nb-pic').src=e.pic;
-  $('nb-go').textContent=go?'Try it':'Let\'s go';$('nb-go').dataset.go=go;$('nb-later').hidden=!go;
-  $('nbig').hidden=false;document.body.style.overflow='hidden';$('nb-h').focus({preventScroll:true})}
-function closeBig(){if(!BIG)return;newsDone(BIG.v);BIG=null;$('nbig').hidden=true;document.body.style.overflow=''}
-$('nb-go').addEventListener('click',()=>{const go=$('nb-go').dataset.go;closeBig();if(go)location.hash=go;else renderHome()});
-$('nb-later').addEventListener('click',()=>{closeBig();renderHome()});
-$('nbig').addEventListener('keydown',e=>{if(e.key==='Escape'){closeBig();renderHome()}});
+// Home's What's new notice is built by parNews() in parent.js (REL-22, no big page)
 
 // What's new list in More (REL-03)
 function renderNews(){$('news-ver').textContent=`You have ${verTxt(NOTES[0])}.`;
