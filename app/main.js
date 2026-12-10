@@ -204,7 +204,7 @@ function burst(box){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   b.innerHTML=Array.from({length:18},(_,i)=>{const a=(i/18)*Math.PI*2+Math.random()*.3,r=70+Math.random()*70;return`<i style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r-40)}px;--r:${Math.round(Math.random()*540)}deg;background:${C[i%6]}"></i>`}).join('');
   el.append(b);setTimeout(()=>b.remove(),1400)}
 let RESGOATS=[];
-function showResults(ids,before){if(!ids.length)return;if(PAR())return parResults(ids);   // VIEW-14
+function showResults(ids,before){if(!ids.length)return;if(PAR())return parResults(ids);   // VIEW-48
   $('res').classList.remove('plain');$('res-goals').textContent='Set my next goals';
   const rows=D(),set=new Set(ids),added=rows.filter(r=>set.has(r.id));if(!added.length)return;
   const out=[],goats=[],heroes=[];let pbs=0,beasts=0;
@@ -242,6 +242,8 @@ let BATCH=null;
 function meetDue(){if(DEV.access!=='full')return null;const dis=new Set(S.dismissed||[]),rows=D();
   return meetsSorted().filter(m=>m.t<=T&&m.t>=T-2*DAY&&!dis.has('meet:'+m.id)).reverse().find(m=>{const d=pdate(m.date);return d&&!rows.some(r=>r.d&&r.d.lo<=d.hi&&d.lo<=r.d.hi)})||null}
 const isoOf=t=>new Date(t).toISOString().slice(0,10);
+// ADD-09: + Add time from an event page fills in that event, and today's meet when one is on the schedule; both can be changed
+function addFrom(ev){if([...$('a-ev').options].some(o=>o.value===ev))$('a-ev').value=ev;const m=meetsSorted().find(m=>isoOf(m.t)===isoToday());if(m)useMeet(m)}
 function useMeet(m){$('a-date').value=isoOf(m.t);$('a-meet').value=m.meet;$('b-date').value=isoOf(m.t);$('b-meet').value=m.meet;$('e-a-meet').textContent=''}
 let MEETQ=null;
 function meetNotice(){MEETQ=meetDue();$('home-meet').hidden=!MEETQ;if(!MEETQ)return;const m=MEETQ,today=m.t>=T,rows=D();
@@ -523,8 +525,9 @@ function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hid
   ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
 function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}if(v!=='event'&&v!=='home')stopPool();
   if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}
+  if(v==='add'&&TAB==='event'&&EV)addFrom(EV);   // ADD-09
   if(v==='home'&&TAB!=='home')HI=0;   // Home opens on the first hero slide, alerts first (HOME-16)
-  TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const tv=v==='event'?'home':v==='races'?'meets':v==='news'?'more':v==='sync'?'':v;$('ab-set').toggleAttribute('aria-current',v==='more'||v==='news'||v==='sync');if(v!=='team'){TMOPEN=false;TMDEL=false}$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const pl=PAR(),tv=v==='event'||(pl&&v==='goals')?'home':v==='races'?'meets':v==='news'?'more':v==='sync'||(pl&&v==='team')?'':v;$('ab-set').toggleAttribute('aria-current',v==='more'||v==='news'||v==='sync'||(pl&&v==='team'));/* NAV-09: plain has three tabs; Swimmers lives under ⚙ */if(v!=='team'){TMOPEN=false;TMDEL=false}$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   renderAll();window.scrollTo(0,0)}
 function showMain(v){S=teamFix(load());if(!S)return;sampleUI();$('launch').hidden=true;document.body.style.overflow='';$('app').hidden=true;$('main').hidden=false;
   if(!$('a-date').value)$('a-date').value=isoToday();if(!$('a-ev').options.length)$('a-ev').innerHTML=evOptions('50 Free');

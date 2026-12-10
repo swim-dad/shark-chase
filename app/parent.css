@@ -24,10 +24,10 @@ body[data-view=parent] .ab-vsw,body:not([data-view=parent]) .ab-vpar{display:non
   .ab-vseg i svg{width:22px;height:22px;display:block}.ab-vseg i{line-height:0}}
 .heat-ic{flex:none;display:inline-block;font-style:normal;line-height:0;vertical-align:middle}
 .heat-ic svg{width:22px;height:22px}
-/* parent Home replaces everything else on Home (VIEW-32) */
+/* parent Home replaces everything else on Home (HOME-29) */
 body[data-view=parent] #v-home>:not(#par-home):not(h2):not(#h-birth):not(#home-sync){display:none!important}
 body[data-view=parent] #v-event #e-seg,body[data-view=parent] #v-event #e-chase,body[data-view=parent] #v-event #e-bridge{display:none!important}
-body[data-view=parent] #v-event #e-chart{display:block!important}
+body[data-view=parent] #v-event #e-chart:not([hidden]){display:block!important}   /* GOAL-22: shown when Chart is picked */
 .ph-cols{display:block}
 .ph-card{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 14px}
 .ph-h{font:700 13px/1.2 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 8px}
@@ -65,7 +65,7 @@ body[data-view=parent] #v-event #e-chart{display:block!important}
 .ph-tab .gap{color:light-dark(#b4570a,#ffb066);font-weight:600}
 .ok{color:light-dark(#16703d,#7fd8a4);font-weight:700}
 .ph-foot{margin:8px 0 0;font-size:13px;color:var(--mute)}
-/* VIEW-36: two columns on a computer */
+/* DESK-06: two columns on a computer */
 @media(min-width:1024px){
   .ph-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
   .ph-tab{font-size:15px}}
@@ -79,7 +79,7 @@ body[data-view=parent] #v-event #e-chart{display:block!important}
 .who span{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mute)}
 .who b{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--ink)}
 .who:has(input:checked){border-color:var(--blue,#0a4f8f);background:light-dark(#eef4fb,#13263b)}
-/* VIEW-14: plain results */
+/* VIEW-48: plain results */
 .res.plain .res-burst{display:none}
 /* VIEW-16: the pick sheet keeps the beast % only */
 body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data-view=parent] #gs #l-av,body[data-view=parent] #gs #av-meet{display:none!important}
@@ -112,7 +112,7 @@ body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data
 .ph-wn>span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ph-wn b{color:var(--ink)}
 
-/* Grown-up Home in three parts: Coming up, Last meet, This season's goals (VIEW-32–35) */
+/* Grown-up Home in three parts: Coming up, Last meet, This season's goals (HOME-29–35) */
 .ph-part{margin:0 0 26px}
 .ph-sh{font:700 30px/1.1 'Barlow Condensed',Barlow,sans-serif;color:light-dark(var(--deep),#9cc4ff);margin:0 0 4px}
 .ph-part>.ph-sub{margin:0 0 10px;font-size:16px}
@@ -137,7 +137,7 @@ body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data
 .ph-made{display:flex;align-items:flex-start;gap:8px;border-radius:14px;padding:10px 4px 10px 14px;margin:14px 0 0}
 .ph-made p{flex:1;margin:0;font-size:16px;line-height:1.35}.ph-made span{display:block;color:var(--ink)}
 .ph-made .ph-x{min-height:32px}
-/* the kind of goal (VIEW-35): blue USA, purple Sectionals / state, teal your own cuts, grey own time */
+/* the kind of goal (HOME-31): blue USA, purple Sectionals / state, teal your own cuts, grey own time */
 .pk{font-style:normal;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
 .pk-usa{background:light-dark(#dbe9f6,#14304f);color:light-dark(#0a4f8f,#9cc4ff)}
 .pk-sect{background:light-dark(#ece4f8,#2e1d4a);color:light-dark(#5b2d9c,#cdb2f5)}

@@ -71,7 +71,7 @@ function scoutHtml(c){const a=AV[c.fit];
     <div class="sc-stats">${c.stats.map(([l,n,note])=>`<div class="sc-stat"><span>${l}</span><span class="pips" role="img" aria-label="${n} of 5">${[1,2,3,4,5].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span><small>${esc(note)}</small></div>`).join('')}</div>
     <div class="sc-rep">${c.lines.map(([k,b,t,ev])=>{const inner=`<span class="sc-k">${k}</span><span class="sc-v"><b>${esc(b)}</b><span>${esc(t)}</span></span>`;return ev?`<a class="sc-row" href="${evHash(ev)}">${inner}</a>`:`<div class="sc-row">${inner}</div>`}).join('')}</div>
     <p class="sc-foot"><img src="${ART[c.fit+'_face']}" alt="">Swims like ${c.fit==='badger'?'Honey':(/^[AEIOU]/.test(a.name)?'an ':'a ')+a.name}: ${esc(a.kind.replace(/^The /,'the '))}.</p></section>`}
-// grown-up view: the same facts in plain words, no profile names, sharks or beasts (VIEW-20, STR-06)
+// grown-up view: the same facts in plain words, no profile names, sharks or beasts (the old grown-up Strengths; plain Home has no Strengths since HOME-29, so this is unused until the cleanup PR)
 function scoutPar(c){const r=[];if(c.top)r.push(['Strongest',`${STRW[c.top.k]} ${c.engine?'distance races':'sprints'}${c.goats?` (${c.goats} goal${c.goats>1?'s':''} made)`:''}`]);
   if(c.imp)r.push(['Most improved',`${c.imp.ev}, ${gapTxt(c.imp.drop)} faster this year`]);if(c.low&&c.low.avg>0)r.push(['Room to grow',`${STRW[c.low.k]}, ${Math.round(c.low.avg)}% off the goal`]);
   return r.length?`<div class="panel sc-par"><h3 class="sh">At a glance</h3>${r.map(([k,v])=>`<p><b>${k}:</b> ${esc(v)}</p>`).join('')}</div>`:''}
@@ -105,7 +105,7 @@ function renderStrengths(rows,st,box=$('home-str')){const cut=T-365*DAY,p=P();
   if(!parts.length){box.innerHTML='<p class="hint">Add a few more races to see strengths.</p>';return}
   if(!withT.length){box.innerHTML=parts.join('');return}
   const c=scout(rows,st,withT,by,imp,cut);
-  // grown-up view: the plain summary, then the numbers open; swimmer view: the report, then the numbers folded (STR-01, STR-06)
+  // grown-up view: the plain summary, then the numbers open; swimmer view: the report, then the numbers folded (STR-01; the plain half is unused since HOME-29)
   if(PAR()){box.innerHTML=scoutPar(c)+parts.join('');return}
   box.innerHTML=scoutHtml(c)+`<details class="str-more"${STRMORE?' open':''}><summary>All the numbers</summary>${parts.join('')}</details>`;
   box.querySelector('.str-more').addEventListener('toggle',e=>{STRMORE=e.target.open})}

@@ -48,7 +48,7 @@ with sync_playwright() as p:
     check('Alex: 1 goal set, closest 50 Free 0.10 to go','50 Free\n0.10 to go' in pg.inner_text('#tm-tab tbody tr[data-sid=sB]'),pg.inner_text('#tm-tab tbody tr[data-sid=sB]'))
     check('last meet shown',"Turkey Meet" in pg.inner_text('#tm-tab tbody tr[data-sid=sB]'))
     check('Fastest toggle hidden on All events',pg.is_hidden('#tm-cmp .tm-sort'))
-    check('plain words (VIEW-20)',not any(w.lower() in txt.lower() for w in GAME),txt)
+    check('plain words (VIEW-43)',not any(w.lower() in txt.lower() for w in GAME),txt)
     pg.screenshot(path=f'{OUT}/team_compare_all.png',full_page=True)
 
     # one event: 50 Free, then Fastest

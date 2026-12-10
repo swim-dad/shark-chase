@@ -205,7 +205,7 @@ with sync_playwright() as p:
     for pgx,w in ((pg,390),(pc,1280)):
         pgx.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device')||'{}');d.view='parent';d.parIntro=2;localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
         pgx.goto(URL+'#home');pgx.reload();pgx.wait_for_timeout(800)
-        check(f'{w}: the view shows as the heat sheet',pgx.is_visible('#ab-view .heat-ic svg') if w<1024 else pgx.get_attribute('#ab-vs-par','aria-pressed')=='true' and pgx.is_visible('#ab-vs-par svg'))
+        check(f'{w}: the view shows as plain (the gamepad, NAV-10)',pgx.is_visible('#ab-view .ab-vpar svg') if w<1024 else pgx.get_attribute('#ab-vs-par','aria-pressed')=='true' and pgx.is_visible('#ab-vs-par svg'))
         ok,r=nolap(pgx);check(f'{w}: title, view, chip, Sync, Settings and Add clear of each other',ok,r)
         pgx.screenshot(path=OUT+f'/team_parent_{w}.png')
     # SYNC-23: the swimmers in the file follow the devices ticked; SYNC-22: each device lists its swimmers

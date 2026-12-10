@@ -99,7 +99,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css+review.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+chase.css+event.css+news.css+parent.css+review.css+plain.css / main.html / news.js+chase_assets.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
 | `__AVPAGE__` | avatars/avpage.html (single beast page dialog) + avatars/onb.html (walkthrough) |
 | `__AVJS__` | avatars/avatars.js + avatars/onb.js + sharks/custom.js, with the full-body SVGs inlined as JS strings (beasts use the swimming art: bear_swim, badger_b, orca_fx, turtle_fx) |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
@@ -149,7 +149,8 @@ app/qr.js            same-room sync (SYNC-29–32): the Send / Get chooser (`sxO
 app/vendor/          the only outside code: qrcode-generator (draws QR) and jsQR (reads QR), copied unchanged; README has versions and
                      hashes, `qr_sync.py` checks them. Updating one needs CJ (SEC-14)
 app/news.js          versions and release notes: What's new card, big-update page, What's new list, update bar (REL)
-app/parent.js        grown-up view (VIEW; the code says "parent"): PAR()/W() for parent words, renderParHome() (Coming up, Last meet, goals with goalKind() tags), parResults(), parGoalCard(), parSheet(), the switch,
+app/parent.js        plain view (VIEW-42; the code still says "parent", `DEV.view==='parent'`): PAR()/W() for parent words, renderParHome() (plain Home: next meet, one notice, Get going card,
+                     the Goals list in `evRank()` order with plainStatus() chips and meter() blocks, HOME-29–33), resNext() (VIEW-48), parResults(), parGoalCard(), parSheet(), the switch, the Event order setting (`DEV.evOrder`, HOME-30),
                      the heat-sheet icon (HEAT, filled into every .heat-ic); parent.css hides swimmer-only parts with body[data-view=parent]
 app/sample.js        sample swimmer "Nitro" (made-up 13-year-old boy) and teammates Jet and Blaze (SAMPLE-06, sampleLoad()) loaded from setup, yellow sample bar, erase back to setup
 app/chase_assets.js  top-down lane SVGs: swimmer, shark, BEAST (bear), HONEY, ORCA, TURTLE, GOAT; `LANEBEAST` maps a beast key to its lane art
@@ -168,7 +169,8 @@ eslint.config.mjs    ESLint rules (bugs only, TECH-14); package.json/package-loc
 tools/changelog.py   reads CHANGELOG.md for build.py; `python3 tools/changelog.py <PR>` is the PR check
 tools/csp_hash.py    the page rule's script hash (SEC-08), used by build.py and test copies
 tools/word_check.py  SEC-12 word check (runs in pages.yml with the PRIVATE_WORDS secret); tools/private_words.py drafts the list
-app/fonts/           Barlow + Barlow Condensed woff2 (Latin) and their license, inlined by build.py (TECH-11)
+app/fonts/           Barlow + Barlow Condensed + Press Start 2P (the pixel logo, TECH-16) woff2 (Latin) and their license, inlined by build.py (TECH-11)
+app/plain.css        plain view's look (LOOK-25): black header with the pixel SHARK CHASE (NAV-10), yellow buttons, the three tabs (NAV-09), Home's chips and 10-block meters (HOME-31/32), the event page's List | Chart (GOAL-22), DESK-06
 SECURITY.md          security checklist of CJ's GitHub settings, how to report a problem
 tools/make_seed.py   rebuilds private/em_seed.json from private/em_rows.json + old board's schedule
 private/             the swimmer's real data (gitignored). Tests use it if present, else tests/fixtures/sample_*.json
@@ -184,7 +186,7 @@ open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets
 `sharkchase.team` = `{order, col, next, name?, removed?}`: swimmer order, avatar colors, team name, swimmers removed here (TEAM-12)
 (`sample: true` only while the sample swimmer is loaded; sample row ids start with `smp-`)
 `sharkchase.device` = `{id, name (the device's name, asked in setup and at the first Send, SYNC-21), access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze, heroMin, favOnly, pbSeen}` (per phone, never synced;
-`view` = swimmer or grown-up view (VIEW-01; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made whose "New cuts made" box parent view already closed (VIEW-12; an old `parPb` key is unused);
+`view` = swimmer or grown-up view (VIEW-01; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made whose "New cuts made" box parent view already closed (HOME-32; an old `parPb` key is unused);
 `sentAt` = last time this phone sent its changes, for Home's "Mom's phone is missing N swims" strip; `syncSnooze` is no longer used)
 `sharkchase.goats` = `{event: shark seconds}`: GOATs this phone already celebrated (per phone, never synced)
 `sharkchase.news` = `{seen, first?, firstFor?}`: the version this phone has caught up to, and when the What's new card
@@ -257,9 +259,10 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   Swimmers (`#tm-me` in `#v-team`), not Settings; `renderTeam()` calls `renderMore()` to fill them. The name chip (`#ab-team`)
   is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. It shows with one swimmer too (TEAM-20): there is no
   `#m-who` name line any more; tests read the name from `#ab-team` and the age group from the menu's `[aria-current] small`. Tests that need What's new out of the way call `newsDone()`.
-- **Grown-up view (VIEW, `PAR()` in code).** Any new screen or line that says shark, beast or GOAT needs a parent version: `W(swimmer, parent)`
-  for words, `.sw-only` to hide a block, or a `PAR()` branch. Grown-up view never marks GOATs celebrated (VIEW-12) and never
-  opens the big What's new page (VIEW-13). Tests that submit setup must pick `input[name=who]` (VIEW-04).
+- **Plain view (VIEW-42, `PAR()` in code; it was "grown-up view").** Plain keeps the game words in chips (BEAST MODE, POWER UP, GOAT!, VIEW-43) but has no art,
+  lanes or hero: `.sw-only` hides a block, `.par-only` shows one, or use a `PAR()` branch. Plain's gamepad (`#ab-view`) switches straight to swimmer view;
+  in plain the Home tab reads Goals, the Goals and Swimmers tabs are hidden (Swimmers is a row in Settings) and ⚙ lights on `#team`. Plain never marks GOATs celebrated (HOME-32) and never
+  opens the big What's new page (REL-22). Tests that submit setup must pick `input[name=who]` (VIEW-04).
 - **Sync on a phone (SYNC-24–26).** `#ab-sync` is hidden below 1024px (it's the top bar's button on a computer); the dot that matters
   on a phone is `#ab-setdot` on ⚙. Home's strip `#home-sync` sits first in `#v-home`, outside `NOTICES`, and shows in grown-up view too
   (parent.css lets it through). Tests that check "a device is behind" on a phone look at `#ab-setdot` and `#home-sync`.
