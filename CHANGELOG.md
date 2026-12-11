@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 91 · 2026-12-11 · normal
+- App: Give a goal a date on one of your meets, then tap See the road on its event page: a time to aim for at each meet on the way.
+- App: Turn on Show benchmark times to see the other cuts along the road.
+- The road to a goal at `#road/<event>`, linked from the ladder, with a benchmark switch that starts off (GOAL-27, GOAL-28).
+
 ## 90 · 2026-12-10 · silent
 - The SHARK CHASE title in the header is bigger and the same size in arcade and plain (NAV-11).
 
