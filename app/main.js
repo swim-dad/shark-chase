@@ -1,7 +1,7 @@
 // ================= main app: home, add races, races list, more =================
 const ORDER=['50 Free','100 Free','200 Free','500 Free','1000 Free','1650 Free','50 Back','100 Back','200 Back','50 Breast','100 Breast','200 Breast','50 Fly','100 Fly','200 Fly','100 IM','200 IM','400 IM'];
 const RELAYS=['200 FR-R (Split)','200 FR-R (Anchor)','200 MED-R (Back)','200 MED-R (Breast)','200 MED-R (Fly)','200 MED-R (Free)','200 MED-R (Anchor)','400 FR-R (Split)','400 FR-R (Anchor)','100 FR-R (Split)','100 FR-R (Anchor)','100 MED-R (Back)','100 MED-R (Breast)','100 MED-R (Fly)','100 MED-R (Free)','100 MED-R (Anchor)','400 MED-R (Back)','400 MED-R (Breast)','400 MED-R (Fly)','400 MED-R (Free)'];
-const VIEWS=['home','add','races','meets','more','event','goals','sync','news','team'],DAY=864e5,MON=Object.fromEntries(MN.map((m,i)=>[m,i]));
+const VIEWS=['home','add','races','meets','more','event','road','goals','sync','news','team'],DAY=864e5,MON=Object.fromEntries(MN.map((m,i)=>[m,i]));
 const secs=t=>{const m=String(t??'').trim().match(/^(?:(\d+):)?(\d{1,2}\.\d{2})$/);return m?(m[1]?+m[1]*60:0)+ +m[2]:null};
 const fmt=s=>{if(s==null)return'—';s=Math.round(s*100)/100;const m=Math.floor(s/60),r=(s-m*60).toFixed(2);return m?m+':'+r.padStart(5,'0'):r};
 const gapTxt=s=>(Math.round(Math.abs(s)*100)/100).toFixed(2)+'s';
@@ -300,16 +300,16 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 const fileTag=()=>`${P().name.replace(/[^A-Za-z0-9]+/g,'-')}-${isoToday()}`;
 // ----- routing -----
 function renderAll(){if(!S||$('main').hidden)return;applyView();$('h-birth').hidden=!P().bguess||DEV.access!=='full';meetsList();teamUI();
-  ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
-function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v==='event')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}
+  ({home:renderHome,add:renderAdd,goals:renderGoals,races:renderRaces,meets:renderMeets,more:renderMore,event:renderEvent,road:renderRoad,sync:applyAccess,news:renderNews,team:renderTeam})[TAB]();syncDot()}
+function route(){let v=location.hash.slice(1);if(!v.startsWith('event/'))NEXT=null;if(v.startsWith('event/')){EV=decodeURIComponent(v.slice(6));v='event'}else if(v.startsWith('road/')){RDEV=decodeURIComponent(v.slice(5));v='road'}else if(v==='event'||v==='road')v='home';if(!VIEWS.includes(v))return;if(v==='add'&&DEV.access!=='full'){location.replace('#home');return}
   if($('main').hidden){if(!S)S=teamFix(load());if(!S)return;showMain(location.hash.slice(1));return}
   if(v==='add'&&TAB==='event'&&EV)addFrom(EV);   // ADD-09
-  TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const pl=PAR(),tv=v==='event'||(pl&&v==='goals')?'home':v==='races'?'meets':v==='news'?'more':v==='sync'||(pl&&v==='team')?'':v;$('ab-set').toggleAttribute('aria-current',v==='more'||v==='news'||v==='sync'||(pl&&v==='team'));/* NAV-09: plain has three tabs; Swimmers lives under ⚙ */if(v!=='team'){TMOPEN=false;TMDEL=false}$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  TAB=v;VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});const pl=PAR(),tv=v==='event'||v==='road'||(pl&&v==='goals')?'home':v==='races'?'meets':v==='news'?'more':v==='sync'||(pl&&v==='team')?'':v;$('ab-set').toggleAttribute('aria-current',v==='more'||v==='news'||v==='sync'||(pl&&v==='team'));/* NAV-09: plain has three tabs; Swimmers lives under ⚙ */if(v!=='team'){TMOPEN=false;TMDEL=false}$('ab-sync').toggleAttribute('aria-current',v==='sync');document.querySelectorAll('.tabbar a').forEach(a=>a.dataset.v===tv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   renderAll();window.scrollTo(0,0)}
 function showMain(v){S=teamFix(load());if(!S)return;sampleUI();$('launch').hidden=true;document.body.style.overflow='';$('app').hidden=true;$('main').hidden=false;
   if(!$('a-date').value)$('a-date').value=isoToday();if(!$('a-ev').options.length)$('a-ev').innerHTML=evOptions('50 Free');
   if(location.hash.slice(1)!==v)location.hash=v;else route()}
-function afterSetup(s){S=s;const hv=location.hash.slice(1);showMain(VIEWS.includes(hv)||hv.startsWith('event/')?hv:'home');   // SETUP-11: straight to Home (Get going in plain, HOW TO PLAY first in arcade)
+function afterSetup(s){S=s;const hv=location.hash.slice(1);showMain(VIEWS.includes(hv)||hv.startsWith('event/')||hv.startsWith('road/')?hv:'home');   // SETUP-11: straight to Home (Get going in plain, HOW TO PLAY first in arcade)
   shareIn()}   // SYNC-32: a file shared to the app while it was closed
 window.addEventListener('hashchange',route);
 // ----- wire up -----

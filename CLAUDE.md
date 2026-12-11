@@ -132,6 +132,7 @@ app/main.js          state, routing (route() lights the tab: races → Meets, ne
                      Swimmers → Your beast (renderMyBeast(), setMyBeast(), CHASE-14)
                      ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
 app/event.js         event page (plain's List | Chart, `drawChart()`; arcade's lane is arcEvent()), "Your goal" panel: shark ladder with the dream rung, pick sheet (`#gs`), add cuts (`#acut`); meet list, goal card (printable, MEETS-08)
+                     the road to a goal (`#road/<event>`, `#v-road`, GOAL-27/28): `roadOf(ev)` works the steps out fresh from the PR, `renderRoad()`, the benchmark switch `RDB`
 app/strengths.js     backup reminder, install help (the Strengths view is parked: STR-L01, tag `classic`)
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot (on ⚙ on a phone), Home's sync strip
                      (`syncStrip()`), Settings' Sync card (`syncCard()`), per-phone access levels, goal-date repair
@@ -284,8 +285,8 @@ device's clock (per device, never synced). A code (QR or text) carries only item
 - **No slow SVG filters (LOOK-27).** `per_event_beast.py` fails if feTurbulence, feDisplacementMap or feMorphology reach the page:
   the old comic aura used them and took a phone up to a second to paint.
 - Tests reading text styled with `text-transform` should use `text_content()`: `inner_text()` returns it uppercased.
-- Routing: `route()` must pass the **full** hash (`event/100%20Free`) to `showMain`, or reloading an event page
-  lands on Home.
+- Routing: `route()` must pass the **full** hash (`event/100%20Free`, `road/100%20Free`) to `showMain`, or reloading an event
+  page or a road lands on Home. Both light the Goals tab.
 - **The PRESS START title (LAUNCH-06) is skipped in automated browsers** (`navigator.webdriver`) unless the URL has `?title`,
   so tests land on Home; `first_run.py` loads with `?title` to test it. The first-open launch still shows: tests click `#l-go`.
 - iPhone status bar (iOS 26): Safari ignores theme-color and tints the top from the html/body background (both are the
