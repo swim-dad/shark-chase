@@ -117,11 +117,13 @@ button.rung.sh:hover{background:light-dark(#dcebf8,#12324f)}
 .rung-all{align-self:flex-start;margin-left:30px;font-size:14px}
 .gs-h{font:700 24px/1.15 "Barlow Condensed",sans-serif;margin:0 0 6px;outline:none}#gs-sub{margin:0 0 14px}
 dialog#gs{max-height:calc(100dvh - 32px);overflow:auto}
-/* the road to a goal (GOAL-27, GOAL-28) */
+/* the road to a goal (GOAL-28, GOAL-29): the goal panel's Ladder | Road switch and the road under it */
+.e-gsw{margin:12px 0 8px}.e-gsw[hidden],.ladder[hidden],.e-rd[hidden]{display:none}
+@media(min-width:1024px){#v-event .e-gsw:not([hidden]){display:grid}}
+.rd-h{font:700 20px/1.15 "Barlow Condensed",sans-serif;margin:8px 0 0}
+.rd-next{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:8px 12px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.rd-next .rt{font:700 22px/1 "Barlow Condensed",sans-serif}
 .rd-sub{margin:4px 0 12px;color:var(--mute)}
-.rd-sw{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:2px;margin-bottom:6px}
-.rd-sw b{font:700 22px/1 "Barlow Condensed",sans-serif}
-.rd-sw button{width:44px;height:44px;border:0;background:none;color:var(--blue);font:700 24px/1 Barlow,sans-serif;cursor:pointer}
 .rd-bsw{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;cursor:pointer}
 .rd-bsw>span{flex:1}.rd-bsw b{display:block;font-size:15px}.rd-bsw small{display:block;font-size:13px;color:var(--mute)}
 .rd-bsw input{position:absolute;opacity:0;width:1px;height:1px}
@@ -148,5 +150,4 @@ dialog#gs{max-height:calc(100dvh - 32px);overflow:auto}
 .rd-bench .rt{font-size:18px;color:var(--ink)}
 .rd-list .rung.you{position:relative}
 .rd-made{margin:6px 0 0 54px;color:var(--ok);font-weight:600;font-size:14px}
-.rd-link{display:block;margin:10px 0 0 12px;color:var(--blue);font-weight:700;text-decoration:none;padding:6px 0}
-.rd-sw[hidden],.rd-bsw[hidden],.rd-boss[hidden],.rd-list[hidden],.rd-made[hidden]{display:none}
+.rd-bsw[hidden],.rd-boss[hidden],.rd-list[hidden],.rd-made[hidden]{display:none}

@@ -104,7 +104,18 @@
       <h3 class="sh" id="e-gh">Your goal</h3>
       <p class="bridge" id="e-bridge"></p>
       <div id="e-gmeta"></div>
+      <div class="seg2 e-gsw" id="e-gsw" role="group" aria-label="Show the goal as" hidden><button type="button" id="e-gswl" aria-pressed="true">Ladder</button><button type="button" id="e-gswr" aria-pressed="false">Road</button></div>
       <div class="ladder" id="e-ladder"></div>
+      <!-- THE ROAD TO A GOAL (GOAL-28–30): the Road side of the switch -->
+      <div class="e-rd" id="e-rd" hidden>
+        <h4 class="rd-h" id="h-road">Road to your goal</h4>
+        <p class="rd-sub" id="rd-sub"></p>
+        <div class="rd-boss" id="rd-boss" hidden></div>
+        <div class="ladder rd-list" id="rd-list"></div>
+        <p class="rd-made" id="rd-made" hidden></p>
+        <label class="rd-bsw" id="rd-bsw"><span><b>Show benchmark times</b><small>Other cuts, for reference</small></span><input type="checkbox" role="switch" id="rd-b"><i class="rd-tog" aria-hidden="true"></i></label>
+        <p class="fine" id="rd-note"></p>
+      </div>
     </div>
 
     </div>
@@ -113,19 +124,6 @@
     <div id="e-chome"></div>
     <div id="e-list"></div>
     </div>
-  </section>
-
-  <!-- THE ROAD TO A GOAL (GOAL-27, GOAL-28) -->
-  <section class="view" id="v-road" aria-labelledby="h-road" hidden>
-    <a class="back" id="rd-back" href="#home">‹ Home</a>
-    <h2 id="h-road" class="vh">Road to your goal</h2>
-    <p class="rd-sub" id="rd-sub"></p>
-    <div class="rd-sw" id="rd-sw"><button type="button" id="rd-prev" aria-label="Previous event">‹</button><b id="rd-ev"></b><button type="button" id="rd-next" aria-label="Next event">›</button></div>
-    <label class="rd-bsw" id="rd-bsw"><span><b>Show benchmark times</b><small>Other cuts, for reference</small></span><input type="checkbox" role="switch" id="rd-b"><i class="rd-tog" aria-hidden="true"></i></label>
-    <div class="rd-boss" id="rd-boss" hidden></div>
-    <div class="ladder rd-list" id="rd-list"></div>
-    <p class="rd-made" id="rd-made" hidden></p>
-    <p class="fine" id="rd-note"></p>
   </section>
 
   <!-- GOALS -->
