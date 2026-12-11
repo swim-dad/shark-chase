@@ -117,3 +117,36 @@ button.rung.sh:hover{background:light-dark(#dcebf8,#12324f)}
 .rung-all{align-self:flex-start;margin-left:30px;font-size:14px}
 .gs-h{font:700 24px/1.15 "Barlow Condensed",sans-serif;margin:0 0 6px;outline:none}#gs-sub{margin:0 0 14px}
 dialog#gs{max-height:calc(100dvh - 32px);overflow:auto}
+/* the road to a goal (GOAL-27, GOAL-28) */
+.rd-sub{margin:4px 0 12px;color:var(--mute)}
+.rd-sw{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:2px;margin-bottom:6px}
+.rd-sw b{font:700 22px/1 "Barlow Condensed",sans-serif}
+.rd-sw button{width:44px;height:44px;border:0;background:none;color:var(--blue);font:700 24px/1 Barlow,sans-serif;cursor:pointer}
+.rd-bsw{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;cursor:pointer}
+.rd-bsw>span{flex:1}.rd-bsw b{display:block;font-size:15px}.rd-bsw small{display:block;font-size:13px;color:var(--mute)}
+.rd-bsw input{position:absolute;opacity:0;width:1px;height:1px}
+.rd-tog{width:48px;height:28px;flex:none;border-radius:999px;background:light-dark(#c9cedb,#3d4a5c);position:relative;transition:background .15s}
+.rd-tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:left .15s}
+.rd-bsw input:checked+.rd-tog{background:var(--deep)}.rd-bsw input:checked+.rd-tog::after{left:23px}
+.rd-bsw input:focus-visible+.rd-tog{outline:3px solid var(--blue);outline-offset:2px}
+.rd-boss{display:flex;align-items:center;gap:12px;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;color:var(--mute)}
+.rd-boss svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2}.rd-boss b{display:block;color:var(--ink)}.rd-boss small{font-size:13px}
+.rd-list{position:relative;display:flex;flex-direction:column;gap:6px}
+.rd-list::before{content:"";position:absolute;left:23px;top:16px;bottom:16px;border-left:3px dotted light-dark(#c5cbe0,#3d4a5c)}
+.rd-list .rung{position:relative;grid-template-columns:24px minmax(0,1fr) auto}
+.rd-step{border:1px solid var(--line);background:var(--bg)}
+.rd-step .dot{width:24px;height:24px;border:2px solid var(--blue);background:var(--bg);font-size:12px;color:var(--blue)}
+.rd-step.nx{border:2px solid var(--ink)}.rd-step.nx .dot{background:#fcd840;border-color:#111;color:#000}
+.rd-step.sh .dot{color:#fff}
+.rd-step .rl{font-weight:700;line-height:1.2}.rd-step .rl small{display:block;font-weight:600}
+.rd-aim{text-align:right}.rd-aim small{display:block;font-size:11px;color:var(--mute);font-weight:600}
+.rd-tag{display:inline-block;font:700 11px Barlow,sans-serif;font-style:normal;border-radius:4px;padding:1px 6px;vertical-align:2px}
+.rd-tag.nx{background:#fcd840;color:#000}.rd-tag.goal{background:var(--deep);color:#fff}
+.rd-bench{min-height:30px;padding-top:2px;padding-bottom:2px;color:var(--mute)}
+.rd-bench .dot{width:12px;height:12px;justify-self:center;background:var(--bg)}
+.rd-bench .rl{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}.rd-bench .rl::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.rd-bench .rt{font-size:18px;color:var(--ink)}
+.rd-list .rung.you{position:relative}
+.rd-made{margin:6px 0 0 54px;color:var(--ok);font-weight:600;font-size:14px}
+.rd-link{display:block;margin:10px 0 0 12px;color:var(--blue);font-weight:700;text-decoration:none;padding:6px 0}
+.rd-sw[hidden],.rd-bsw[hidden],.rd-boss[hidden],.rd-list[hidden],.rd-made[hidden]{display:none}

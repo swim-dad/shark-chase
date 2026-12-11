@@ -35,7 +35,7 @@ function switchTo(sid,view){if(!S||!sid||sid===S.sid)return false;const o=others
   try{ng?localStorage.setItem(GKEY,ng):localStorage.removeItem(GKEY)}catch(x){}
   delete o[sid];othersSave(o);
   S=next;RECENT=[];BATCH=null;PENDING=null;NEWGOATS=[];
-  const v=view||location.hash.slice(1)||'home';showMain(/^event\//.test(v)?'home':v);return true}
+  const v=view||location.hash.slice(1)||'home';showMain(/^(event|road)\//.test(v)?'home':v);return true}
 // a new swimmer copies "For everyone" from the open one: state, own cuts, default goal (SETUP-12)
 function newSwimmer(name,birth,sex){const p=P();
   return{v:1,sid:newSid(),profile:{name,birth,sex,state:p.state||'none',customCuts:p.customCuts||null,course:'SCY',target:p.target||'B',

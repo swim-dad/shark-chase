@@ -211,3 +211,6 @@ body[data-view=swimmer] .htp-beasts button[aria-checked=true]{border-color:#fcd8
 body[data-view=swimmer] #htp-bline{color:#bcbcbc;font:18px/1.1 VT323,monospace}
 body[data-view=swimmer] #htp-go{text-transform:uppercase;animation:llBlink 1s steps(1) infinite}
 @media(prefers-reduced-motion:reduce){body[data-view=swimmer] #htp *{animation:none!important}}
+/* the road (GOAL-27): square corners and arcade type, like the ladder */
+body[data-view=swimmer] :is(.rd-sw,.rd-boss,.rd-tag,.rd-tog),body[data-view=swimmer] .rd-tog::after{border-radius:0}
+body[data-view=swimmer] .rd-tag{font:inherit;font-size:16px;line-height:1.1;padding:0 6px}

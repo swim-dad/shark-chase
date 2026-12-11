@@ -120,6 +120,7 @@ function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,s
   if(fold)L+=`<button type="button" class="rung fold" data-all="1">✓ ${fold} ${par?'made':'caught'} · show</button>`;
   else if(more)L+=`<button type="button" class="linkbtn rung-all" data-all="1">Show all cuts</button>`;
   else if(LALL&&faster.length+beaten.length>4)L+=`<button type="button" class="linkbtn rung-all" data-all="0">Show fewer</button>`;
+  if(roadOf(ev))L+=`<a class="rd-link" id="e-road" href="${roadHash(ev)}">${W('Road map ▶','See the road ›')}</a>`;   // GOAL-27
   $('e-ladder').innerHTML=L;
   // coming from the GOAT celebration or a Home card: open the sheet on that shark (GOAL-10)
   if(NEXT&&NEXT.ev===ev&&!NEXT.set){NEXT.set=1;const k=NEXT.key;setTimeout(()=>openSheet(k),80)}}
@@ -263,3 +264,47 @@ $('e-gbp').addEventListener('change',beastHint);
 
 
 $('e-fav').addEventListener('click',()=>toggleFav(EV));
+
+// ----- the road to a goal (GOAL-27, GOAL-28): one step per meet from the PR to the shark, worked out fresh each time -----
+let RDEV=null,RDB=false;   // the road's event; benchmark times start off each time the app opens (GOAL-28)
+const roadHash=ev=>'#road/'+encodeURIComponent(ev);
+// the road for an event, or null: a picked goal with a date from today on, a PR slower than the shark, and a meet by then
+function roadOf(ev){const pk=pickOf(ev),sn=sharkNow(ev),b=bestOf(good(D(),ev));
+  if(!pk||!pk.by||!sn||!b||b.s<=sn.s)return null;const end=Date.parse(pk.by),t0=Date.parse(isoToday());if(!(end>=t0))return null;
+  const ms=meetsSorted().filter(m=>m.t>=t0&&m.t<=end);if(!ms.length)return null;
+  const onDay=isoOf(ms[ms.length-1].t)===pk.by,n=ms.length+(onDay?0:1);   // the goal date is a meet, or one more step after the last meet
+  const steps=ms.map((m,i)=>({m,s:b.s-(b.s-sn.s)*(i+1)/n,goal:onDay&&i===ms.length-1}));
+  const re=sn.key==='sect'?/sectional/i:sn.key==='state'?/\bstates?\b/i:null,boss=re&&meetsSorted().find(m=>m.t>end&&re.test(m.meet));   // the meet the cut is for
+  return{ev,pk,sn,b,end,steps,onDay,boss}}
+const roadEvs=()=>ORDER.concat((S.goals||[]).map(g=>g.event).filter(e=>!ORDER.includes(e))).filter(roadOf);
+function renderRoad(){const ev=RDEV,r=ev&&roadOf(ev),evs=roadEvs(),par=PAR();
+  $('rd-back').href=ev?evHash(ev):'#home';$('rd-back').textContent=ev?`‹ ${ev} goal`:'‹ Home';
+  $('rd-sw').hidden=evs.length<2||!r;$('rd-ev').textContent=ev||'';
+  if(!r){const g=ev&&pickOf(ev),b=ev&&bestOf(good(D(),ev)),sn=ev&&sharkNow(ev),t0=Date.parse(isoToday());
+    $('h-road').textContent='Road to your goal';   // say why there's no road (GOAL-27)
+    $('rd-sub').textContent=!g||!g.by?'Give a goal a date on one of your meets, and the road shows a time to aim for at each meet before it.'
+      :!b?`Add a time in the ${ev}, and the road starts from it.`:sn&&b.s<=sn.s?`Goal made in the ${ev}.`
+      :!(Date.parse(g.by)>=t0)?'The goal date passed. Pick a new one on the event page.':'No meets on your list before the goal date. Add your meets, and each one gets a step.';
+    ['rd-boss','rd-bsw','rd-list','rd-made','rd-note'].forEach(id=>$(id).hidden=true);return}
+  const {sn,b,steps,boss,onDay,pk}=r,tm=s=>esc(fmt(s));
+  $('h-road').textContent=sn.key==='time'?'Road to your goal':`Road to ${sn.label}`;
+  $('rd-sub').textContent='One step per meet, from your PR up to the goal.';
+  $('rd-boss').hidden=!boss;if(boss)$('rd-boss').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>${esc(boss.meet)} · ${esc(shortDate(boss.t))}</b><small>Make the cut by ${esc(byName(pk))} to swim here</small></span>`;
+  // rows top to bottom, fastest first: the goal date (when it isn't a meet), the meets, latest first
+  const rows=[];if(!onDay)rows.push({k:'end',s:sn.s});
+  steps.slice().reverse().forEach((x,i)=>rows.push({k:'step',s:x.s,x,n:steps.length-i}));
+  const opts=sharkOpts(ev).filter(o=>o.key!==sn.key&&Math.abs(o.s-sn.s)>.004);
+  if(RDB){const above=opts.filter(o=>o.s<sn.s).sort((p,q)=>q.s-p.s).slice(0,2),mid=opts.filter(o=>o.s>sn.s&&o.s<b.s);
+    above.concat(mid).sort((p,q)=>q.s-p.s).forEach(o=>{let at=rows.findIndex(w=>w.s>o.s);if(at<0)at=rows.length;rows.splice(at,0,{k:'bench',s:o.s,o})})}
+  const last=boss?'Last chance':'Goal date',tag=(c,w)=>` <i class="rd-tag ${c}">${esc(w)}</i>`;
+  let L=rows.map(w=>{
+    if(w.k==='bench')return`<div class="rung rd-bench"><span class="dot" aria-hidden="true"></span><span class="rl">${esc(w.o.label)}</span><b class="rt">${esc(w.o.t)}</b></div>`;
+    if(w.k==='end')return`<div class="rung sh rd-step"><span class="dot" aria-hidden="true"></span><span class="rl"><small>${esc(shortDate(r.end))}</small>${tag('goal','Goal date')}</span><span class="rd-aim"><small>Goal</small><b class="rt">${esc(sn.t)}</b></span></div>`;
+    const x=w.x,nx=w.n===1;
+    return`<div class="rung rd-step${x.goal?' sh':''}${nx?' nx':''}"><span class="dot" aria-hidden="true">${x.goal?'':w.n}</span><span class="rl"><small>${esc(shortDate(x.m.t))}</small>${esc(x.m.meet)}${x.goal?tag('goal',last):nx?tag('nx','Next up'):''}</span><span class="rd-aim"><small>${x.goal?'Goal':'Aim for'}</small><b class="rt">${x.goal?esc(sn.t):tm(x.s)}</b></span></div>`}).join('');
+  L+=`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">${par?'PR':'You · PR'}</span><b class="rt">${tm(b.s)}</b></div>`;
+  const made=RDB&&opts.filter(o=>o.s>=b.s-.004).sort((p,q)=>p.s-q.s)[0];$('rd-made').hidden=!made;if(made)$('rd-made').textContent=`✓ Made: ${made.label} ${made.t}`;
+  $('rd-list').hidden=false;$('rd-list').innerHTML=L;$('rd-bsw').hidden=!opts.length;$('rd-b').checked=RDB;
+  $('rd-note').hidden=false;$('rd-note').textContent='The steps are worked out from your PR, so they move after every meet.'+(RDB?' Dashed lines are other cuts, for reference.':'')}
+$('rd-b').addEventListener('change',e=>{RDB=e.target.checked;renderRoad()});
+[['rd-prev',-1],['rd-next',1]].forEach(([id,d])=>$(id).addEventListener('click',()=>{const evs=roadEvs();if(!evs.length)return;const i=evs.indexOf(RDEV);location.replace(roadHash(evs[(i+d+evs.length)%evs.length]))}));
