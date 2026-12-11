@@ -132,7 +132,8 @@ app/main.js          state, routing (route() lights the tab: races → Meets, ne
                      Swimmers → Your beast (renderMyBeast(), setMyBeast(), CHASE-14)
                      ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
 app/event.js         event page (plain's List | Chart, `drawChart()`; arcade's lane is arcEvent()), "Your goal" panel: shark ladder with the dream rung, pick sheet (`#gs`), add cuts (`#acut`); meet list, goal card (printable, MEETS-08)
-                     the road to a goal (`#road/<event>`, `#v-road`, GOAL-27/28): `roadOf(ev)` works the steps out fresh from the PR, `renderRoad()`, the benchmark switch `RDB`
+                     the road to a goal (GOAL-28–30), in the goal panel under its Ladder | Road switch (`#e-gsw`, `#e-rd`, `DEV.gview`): `roadOf(ev)` works the steps out
+                     fresh from the PR, `renderRoad(r)` (arcade: LEVELs, MINI BOSS, BOSS FIGHT, `sharkHP()`), `roadNext()` the Ladder side's Next up line, the benchmark switch `RDB`
 app/strengths.js     backup reminder, install help (the Strengths view is parked: STR-L01, tag `classic`)
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot (on ⚙ on a phone), Home's sync strip
                      (`syncStrip()`), Settings' Sync card (`syncCard()`), per-phone access levels, goal-date repair
@@ -180,7 +181,7 @@ open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets
 (`sample: true` only while the sample swimmer is loaded; sample row ids start with `smp-`)
 `sharkchase.device` = `{id, name (the device's name, asked in setup and at the first Send, SYNC-21), access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze}` (per phone, never synced;
 `view` = swimmer or grown-up view (VIEW-42; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made whose "New cuts made" box parent view already closed (HOME-32; an old `parPb` key is unused);
-`sentAt` = last time this phone sent its changes, for Home's "Mom's phone is missing N swims" strip; `syncSnooze`, and `heroMin`, `favOnly`, `pbSeen` from the parked Home hero and catch cards, are no longer used)
+`gview` = the goal panel's Ladder | Road pick ('ladder', else Road, GOAL-29); `sentAt` = last time this phone sent its changes, for Home's "Mom's phone is missing N swims" strip; `syncSnooze`, and `heroMin`, `favOnly`, `pbSeen` from the parked Home hero and catch cards, are no longer used)
 `sharkchase.goats` = `{event: shark seconds}`: GOATs this phone already celebrated (per phone, never synced)
 `sharkchase.news` = `{seen, first?, firstFor?}`: the version this phone has caught up to, and when the What's new card
 for `firstFor` was first shown (per phone, never synced). Notes above `seen` in CHANGELOG order are new; order, not number,
@@ -285,8 +286,8 @@ device's clock (per device, never synced). A code (QR or text) carries only item
 - **No slow SVG filters (LOOK-27).** `per_event_beast.py` fails if feTurbulence, feDisplacementMap or feMorphology reach the page:
   the old comic aura used them and took a phone up to a second to paint.
 - Tests reading text styled with `text-transform` should use `text_content()`: `inner_text()` returns it uppercased.
-- Routing: `route()` must pass the **full** hash (`event/100%20Free`, `road/100%20Free`) to `showMain`, or reloading an event
-  page or a road lands on Home. Both light the Goals tab.
+- Routing: `route()` must pass the **full** hash (`event/100%20Free`) to `showMain`, or reloading an event page lands on Home.
+  An old `#road/<event>` link sets `DEV.gview='road'` and replaces the hash with the event page (GOAL-29); there is no road view.
 - **The PRESS START title (LAUNCH-06) is skipped in automated browsers** (`navigator.webdriver`) unless the URL has `?title`,
   so tests land on Home; `first_run.py` loads with `?title` to test it. The first-open launch still shows: tests click `#l-go`.
 - iPhone status bar (iOS 26): Safari ignores theme-color and tints the top from the html/body background (both are the

@@ -211,6 +211,39 @@ body[data-view=swimmer] .htp-beasts button[aria-checked=true]{border-color:#fcd8
 body[data-view=swimmer] #htp-bline{color:#bcbcbc;font:18px/1.1 VT323,monospace}
 body[data-view=swimmer] #htp-go{text-transform:uppercase;animation:llBlink 1s steps(1) infinite}
 @media(prefers-reduced-motion:reduce){body[data-view=swimmer] #htp *{animation:none!important}}
-/* the road (GOAL-27): square corners and arcade type, like the ladder */
+/* the road (GOAL-29): square corners and arcade type, like the ladder */
 body[data-view=swimmer] :is(.rd-sw,.rd-boss,.rd-tag,.rd-tog),body[data-view=swimmer] .rd-tog::after{border-radius:0}
 body[data-view=swimmer] .rd-tag{font:inherit;font-size:16px;line-height:1.1;padding:0 6px}
+/* the road as levels and bosses (GOAL-30): LEVEL n with a TARGET, the MINI BOSS (a small shark) at the goal meet, the BOSS FIGHT
+   (the big shark) at the meet the cut is for, START · YOU at the bottom */
+body[data-view=swimmer] .e-gsw button{font:10px/1 "Press Start 2P",monospace;border:3px solid #545454;background:#000;color:#bcbcbc;box-shadow:none}
+body[data-view=swimmer] .e-gsw{background:none;gap:6px;padding:0}
+body[data-view=swimmer] .e-gsw button[aria-pressed=true]{background:var(--ar-y);border-color:var(--ar-y);color:#000}
+body[data-view=swimmer] .rd-h{font:10px/1.6 "Press Start 2P",monospace;color:var(--ar-c);text-transform:uppercase;text-align:center}
+body[data-view=swimmer] .rd-list::before{display:none}
+body[data-view=swimmer] .rd-list{gap:8px}
+.rd-bl{font:10px/1.6 "Press Start 2P",monospace;font-style:normal;color:var(--ar-c)}
+.rd-bh{display:flex;justify-content:space-between;align-items:center;gap:8px}.rd-bh small{color:#bcbcbc;font-size:18px}
+.rd-bm{display:flex;align-items:center;gap:10px}.rd-bm .rl{flex:1;line-height:1;min-width:0}.rd-bm .rl b{display:block;font-size:24px;font-weight:400}
+.rd-bm .rl small{display:flex;align-items:center;gap:4px;color:#bcbcbc!important;font-size:18px;font-weight:400}.rd-bm .rl small svg{width:14px;height:14px;flex:none}
+.rd-shark{flex:none;height:auto;animation:ar-bob .6s steps(1) infinite}.rd-big{width:112px}.rd-small{width:56px}
+body[data-view=swimmer] .rd-boss.rd-bf{display:flex;flex-direction:column;align-items:stretch;gap:6px;border:4px double var(--ar-y);background:#1a1200;color:#fcfcfc;padding:8px 10px}
+body[data-view=swimmer] .rd-boss.rd-bf[hidden]{display:none}
+:is(.rd-bf,.rd-stage:not(.rd-mb)) .rd-bh .rd-bl{font-size:12px;color:var(--ar-y);text-shadow:2px 2px 0 var(--ar-r);animation:llBlink 1s steps(1) infinite}
+body[data-view=swimmer] .rd-list .rd-stage{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px;outline:0;border:4px double var(--ar-y);background:#1a1200;color:#fcfcfc}
+body[data-view=swimmer] .rd-list .rd-stage.rd-mb{border:3px solid var(--ar-r);background:#200800}
+.rd-mb .rd-bh .rd-bl{color:#fc7460}
+.rd-stage .rd-aim small,.rd-lv .rd-aim small{color:#bcbcbc;font-size:16px}.rd-stage .rt{font-size:32px}
+.rd-hp{display:flex;align-items:center;gap:6px}.rd-hp>small{font:8px "Press Start 2P",monospace;color:#fc7460}.rd-hp>small:last-child{font:18px VT323,monospace;color:#bcbcbc}
+.rd-hp>span{flex:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}.rd-hp i{height:8px;background:var(--ar-r)}.rd-hp i.x{background:#3a1a10}
+body[data-view=swimmer] .rd-list .rd-lv{grid-template-columns:minmax(0,1fr) auto;border:2px solid var(--deep);background:#000}
+body[data-view=swimmer] .rd-list .rd-lv.nx{border:3px solid var(--ar-y);background:var(--goldbg)}
+.rd-lv .rl{line-height:1.1}.rd-lv .rl small{display:block;color:#fcfcfc!important;font-size:20px}.rd-lv.nx .rd-bl,.rd-lv.nx .rt{color:var(--ar-y)}
+body[data-view=swimmer] .rd-lv .rd-tag.nx{font:8px/1 "Press Start 2P",monospace;padding:3px 4px;background:var(--ar-y);color:#000;vertical-align:1px;animation:llBlink 1s steps(1) infinite}
+body[data-view=swimmer] .rd-list .rd-start{grid-template-columns:minmax(0,1fr) auto}
+.rd-start .rl{display:flex;align-items:center;gap:8px}.rd-start .rd-bl{color:#fcfcfc}
+.rd-me{position:relative;height:24px;width:48px;flex:none}.rd-me .px{height:24px;width:auto}
+body[data-view=swimmer] .rd-next .rd-tag.nx{font:8px/1 "Press Start 2P",monospace;padding:3px 4px;background:var(--ar-y);color:#000}
+body[data-view=swimmer] .rd-next .rt{font:400 26px/1 VT323,monospace;color:var(--ar-y)}
+body[data-view=swimmer] .rd-next{font:20px/1.1 VT323,monospace;border-top:2px dotted #545454}
+@media(prefers-reduced-motion:reduce){.rd-shark,.rd-bl,.rd-tag{animation:none!important}}

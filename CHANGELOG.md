@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 92 · 2026-12-11 · normal
+- App: Your goal's road is right on the event page now: switch between Ladder and Road, and the ladder shows your next meet's time.
+- App: In arcade the road is a game: beat each level's target, take down the mini boss shark at your goal meet, then the boss fight at Sectionals.
+- The road moves into the goal panel under a Ladder | Road switch, remembered per device; arcade LEVELs, MINI BOSS and BOSS FIGHT (GOAL-29, GOAL-30).
+
 ## 91 · 2026-12-11 · normal
 - App: Give a goal a date on one of your meets, then tap See the road on its event page: a time to aim for at each meet on the way.
 - App: Turn on Show benchmark times to see the other cuts along the road.
