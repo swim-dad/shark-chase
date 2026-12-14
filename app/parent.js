@@ -3,7 +3,7 @@
 // same data and the same buttons but drops the game: a plain Home, plain results, a plain event page and goal sheet.
 // Access levels (SYNC-02) stay separate (VIEW-03). Swimmer view is the app as it was.
 function PAR(){return typeof DEV!=='undefined'&&DEV.view==='parent'}
-function W(sw,par){return PAR()?par:sw}                       // swimmer words, parent words (VIEW-43)
+function W(sw,par){return PAR()?par:sw}                       // swimmer words, parent words (VIEW-51)
 const poss=n=>`${n}'s`;                                       // VIEW-21: parent view names the swimmer
 const srcName=l=>l==='Your own time'?'Own time':l;            // HOME-31: where a goal comes from
 // VIEW-23: the swim-parent joke. A heat sheet with one line highlighted, and the highlighter. No ids (it repeats).
@@ -62,7 +62,7 @@ $('f-joinfile').addEventListener('click',joinWho);$('f-joingo').addEventListener
 
 // HOME-31: what kind of goal it is, from the shark's key: a USA standard, Sectionals or a state cut, your own cuts, your own time
 const gapS=g=>(Math.round(g*100)/100).toFixed(2);
-// ----- Plain Home (HOME-29–HOME-33, VIEW-43): the next meet, one notice, then a row per event swum -----
+// ----- Plain Home (HOME-29–HOME-33, VIEW-51): the next meet, one notice, then a row per event swum -----
 // HOME-30: the 8 high school events in meet order, then the rest in stroke order (Settings › Event order, per device)
 const evRank=ev=>{const i=ORDER.indexOf(ev);if(DEV.evOrder==='hs'){const h=HS_EVENTS.indexOf(ev);return h>=0?h:100+(i<0?99:i)}return i<0?99:i};
 // HOME-32: one status per event, the same colors as arcade's tags. Power up = a new best this season, not in beast mode yet.
@@ -102,7 +102,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   const row=o=>{const sn=sharkNow(o.ev),[k,word]=plainStatus(o),made=o.x.k==='goat',pk=pickOf(o.ev);
     if(!sn||o.x.k==='none')return`<li><a class="pl-g pl-gnot" href="${evHash(o.ev)}"><span class="pl-top"><b class="pl-ev">${esc(o.ev)}</b></span><span class="pl-bot">Best ${esc(fmt(o.b.s))} · no goal time for ${esc(agNow())}${can?' · tap to set one':''}</span></a></li>`;
     const kind=pk?srcName(sn.label):`${srcName(sn.label)} · default`,by=pk&&gBy(pk)?`by ${byName(pk)}`:'';
-    return`<li><a class="pl-g pl-${k}" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pl-top"><b class="pl-ev">${esc(o.ev)}</b><i class="pl-chip pc-${k}">${esc(word)}</i><b class="pl-gap">${made?'Made it':`${gapS(o.x.gap)} to go`}</b></span>
+    return`<li><a class="pl-g pl-${k}" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pl-top"><b class="pl-ev">${esc(o.ev)}</b><i class="pl-chip pc-${k}">${esc(word)}</i><b class="pl-gap">${made?'Made it':`${gapS(o.x.gap)} to go ${pctTxt(o.x.pct)}`}</b></span>
       ${meter(meterN(o),k)}<span class="pl-bot">Best ${esc(fmt(o.b.s))} · Goal ${esc(sn.t)} · ${esc([kind,by].filter(Boolean).join(' · '))}</span></a></li>`};
   const list=live.slice().sort((a,b)=>evRank(a.ev)-evRank(b.ev));
   const notSwum=ORDER.filter(ev=>!evs.includes(ev)&&sharkNow(ev)).length;
@@ -154,7 +154,7 @@ function parResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>se
 // VIEW-48: under a new PR, where the event stands now: its chip, the meter and the next step ("4.10 to go · Beast mode 0.17 away")
 function resNext(ev,rows){const a=good(rows,ev),b=bestOf(a);if(!b)return'';const x=statusOf(ev,b);if(!x.t||x.k==='none')return'';
   const o={ev,b,x,a},[k,word]=plainStatus(o),bz=Math.max(0,x.gap-x.t.s*pctFor(ev)/100);
-  return`<span class="rs-next"><span class="rs-nl"><i class="pl-chip pc-${k}">${esc(word)}</i><span>${x.k==='goat'?`Made ${esc(x.t.label)}`:`${gapS(x.gap)} to go${x.k==='beast'?'':` · Beast mode ${gapS(bz)} away`}`}</span></span>${meter(meterN(o),k)}</span>`}
+  return`<span class="rs-next"><span class="rs-nl"><i class="pl-chip pc-${k}">${esc(word)}</i><span>${x.k==='goat'?`Made ${esc(x.t.label)}`:`${gapS(x.gap)} to go ${pctTxt(x.pct)}${x.k==='beast'?'':` · Beast mode ${gapS(bz)} away`}`}</span></span>${meter(meterN(o),k)}</span>`}
 // ----- the goal sheet in parent view: no Grizzly/Orca choice, the beast % stays with a hint (VIEW-16) -----
 function parSheet(ev){const par=PAR(),n=P().name;$('e-gsave').textContent=par?'Save goal':'Start ►';$('l-av').textContent=par?'Beast for this event':'Pick your beast';
   $('e-gbp').querySelectorAll('option').forEach(o=>o.textContent=`${o.value}% of the ${par?'goal':'shark'}`);
@@ -167,7 +167,7 @@ function parGoalCard(ev,sn,x,b,can,mid){const pk=pickOf(ev);
   if(x.k==='goat'){const n=nextShark(ev,b.s);return`<p class="gm-copy"><b class="ok">✓ Made ${esc(sn.label)} ${esc(sn.t)}</b>${pk?'':' (default cut)'}</p>${n?`<p class="gm-small">Next cut: ${esc(n.label)} ${esc(n.t)} · ${gapTxt(b.s-n.s)} to go</p>`:''}${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(n?n.key:'time')}" data-mid="${esc(mid||'')}">Set the next goal ›</button>`:''}`}
   if(!pk||!gBy(pk))return'';   // the road's card says it (GOAL-36)
   const go=gapTxt(b.s-sn.s),q=goalProgress(pk,b),late=q.days!=null&&q.days<0,d=sharkTime(ev,defKey(ev));
-  return`<p class="gm-copy"><b>Goal ${esc(sn.t)}</b> (${esc(srcName(sn.label))}) by ${esc(byName(pk))} · ${go} to go</p>`
+  return`<p class="gm-copy"><b>Goal ${esc(sn.t)}</b> (${esc(srcName(sn.label))}) by ${esc(byName(pk))} · ${go} to go ${pctTxt((b.s-sn.s)/sn.s*100)}</p>`
     +`<div class="gbar" aria-hidden="true"><i style="width:${Math.round(q.prog*100)}%"></i></div><p class="gm-small">From ${esc(pk.start||fmt(q.now))}${pk.created?` on ${esc(shortDate(Date.parse(pk.created)))}`:''}${q.days!=null&&!late?` · ${daysTxt(q.days)} left`:''}</p>`
     +(can&&d?`<p class="gm-btns"><button type="button" class="linkbtn" id="e-gdef">Back to the default (${esc(d.label)} ${esc(d.t)})</button></p>`:'')}
 // HOME-30: Settings › Event order, per device (never synced)

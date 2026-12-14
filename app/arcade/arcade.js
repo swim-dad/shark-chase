@@ -15,7 +15,7 @@ function arcTag(o){if(o.x.k==='goat')return['goat','GOAT!'];if(o.x.k==='beast')r
 // VIEW-45–47: one pool lane. The hero moves up the lane as the gap closes; in beast mode the beast lunges at a dodging shark,
 // which sweats inside a third of the beast %. A GOAT rests over the flipped shark; a new GOAT plays the K.O. once (GOAT-09).
 function arcLane(o,opt={}){const k=o.x.k,p=pctFor(o.ev),t=arcTag(o),fresh=opt.fresh;
-  const gap=k==='goat'?'MADE IT':k==='none'?'NO SHARK YET':`${gapS(o.x.gap)} TO GO`;   // none: no cut for this age group
+  const gap=k==='goat'?'MADE IT':k==='none'?'NO SHARK YET':`${gapS(o.x.gap)} TO GO <small class="al-pct">${pctTxt(o.x.pct)}</small>`;   // none: no cut for this age group
   const near=k==='goat'?1:k==='none'?0:Math.max(0,Math.min(1,1-o.x.pct/12));   // 12% behind or more starts at the wall
   const hero=k==='goat'?px('goat','al-hero'):k==='beast'?px(beastFor(o.ev),'al-hero al-beast'):pxSwimmer('al-hero');
   const shark=k==='goat'?px('shark','al-shark al-ko'):k==='none'?'':px(k==='beast'&&o.x.pct<=p/3?'sweat':'shark','al-shark');

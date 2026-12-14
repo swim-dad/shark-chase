@@ -1,7 +1,7 @@
 """The shark is the goal (GOAL-07–17, GOAL-38, GOAL-36, LOOK-08/09), in arcade: the event page's goal panel and its road,
 the "Make … your goal?" sheet with the ladder of cuts and a goal meet or date (GOAL-38), back to the default, date passed,
 the dream rung (Dream bigger is parked, GOAL-L04), + Your own time or cuts."""
-import os,sys,datetime as dt;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
+import os,sys,re,datetime as dt;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 seed=open(SEED).read();bad=[]
 def check(label,ok,got=''):
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     pg.goto(URL+'#event/100%20Breast');pg.reload();pg.wait_for_timeout(900);pg.evaluate("newsDone()")
     # default shark (GOAL-36): the road with no times under one card; the bridge (GOAL-24), the event named (LOOK-09)
     check('panel is PICK YOUR SHARK (VIEW-49)',pg.text_content('#e-gh')=='Pick your shark',pg.text_content('#e-gh'))
-    check('no bridge or status line: the lane says it (GOAL-24)',pg.is_hidden('#e-bridge') and pg.is_hidden('#e-status') and 'TO GO' in pg.text_content('#e-plm .al-gap'))
+    check('no bridge or status line: the lane says it (GOAL-24)',pg.is_hidden('#e-bridge') and pg.is_hidden('#e-status') and re.search(r'TO GO \((<0\.1|[\d.]+)%\)$',pg.text_content('#e-plm .al-gap')) is not None,pg.text_content('#e-plm .al-gap'))   # VIEW-51
     check('no ladder on the page (GOAL-31)',pg.locator('#e-ladder').count()==0)
     q=pg.inner_text('#e-rd .rd-q');check('the road asks for a meet or date: "Your starting shark: USA B …"','Your starting shark: USA B ' in q and pg.is_visible('#e-rdq'),q)
     check('no separate Sectionals/States line',pg.locator('#e-hs').count()==0)
