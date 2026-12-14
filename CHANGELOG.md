@@ -23,7 +23,8 @@ on top of anything that merged meanwhile and set the date to the merge day.
 
 ## 97 · 2026-12-14 · normal
 - App: The sync reminder on Home has an × now. Tap it to hide the reminder until you next open the app.
-- Home's sync strip: × hides it until the next open (SYNC-34). Arcade's strip text is dark again (it was white on pale orange).
+- App: Settings › How it works has Play the intro: see the start screen, the title and How to play again.
+- Home's sync strip: × hides it until the next open (SYNC-34). Arcade's strip text is dark again (it was white on pale orange). Settings › Play the intro (ONB-25).
 
 ## 88 · 2026-12-14 · normal
 - App: On an iPhone, the text now follows your Text Size setting (Settings › Accessibility › Display & Text Size › Larger Text), up to twice as big.

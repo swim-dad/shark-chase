@@ -195,6 +195,7 @@ body[data-view=swimmer] .rv-v+.rv-v::before{content:"VS";position:absolute;left:
 .ll-links{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center;color:#bcbcbc}
 .ll-links button{font:inherit;color:#3cbcfc;background:none;border:0;padding:6px;text-decoration:underline;cursor:pointer;min-height:44px}
 #launch.title .ll-foot,#launch.title .ll-links{display:none}
+#launch.replay .ll-links{display:none}   /* ONB-25: the replayed launch has no setup links */
 #launch.out{transition:opacity .3s;opacity:0}
 @media(prefers-reduced-motion:reduce){#launch.alaunch *{animation:none!important}.ll-lane .ll-shark{left:62%}.ll-lane .ll-bear{left:30%}}
 

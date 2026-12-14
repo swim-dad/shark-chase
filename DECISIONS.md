@@ -96,7 +96,7 @@ replaced IDs.
 | ID | Decision | Why | Where | Test | Status | Since |
 |---|---|---|---|---|---|---|
 | ONB-23 | No walkthrough. Arcade gets one HOW TO PLAY screen after setup (the shark is your goal time, every PR powers you up, within 3% is beast mode, beat it and you're the GOAT; PICK YOUR BEAST; PRESS START). Plain gets the Get going card (HOME-33). Settings › How it works opens that one screen. | How much "How it works" is truly needed: one screen. | — | — | live | 2026-12-10 · #83 · #86 |
-| ONB-24 | Setup goes straight to Home (no "You're all set" screen). Settings › How it works opens HOW TO PLAY in either view, in that view's look, and Done returns to Settings; there is no "Replay the intro". | One screen is all the help there is; decided while building. | `htpOpen()` in `arcade.js` | `first_run.py` | live | 2026-12-10 · #86 |
+| ONB-25 | Setup goes straight to Home (no "You're all set" screen). Settings › How it works has two buttons: How it works opens HOW TO PLAY in either view, in that view's look, and Done returns to Settings; Play the intro replays the start in either view: the first-open launch (LAUNCH-05, as NEW PLAYER, without the setup links), PRESS START → the title screen with the swimmer's name and GOATs (LAUNCH-06: 2 seconds or a tap), then HOW TO PLAY, Done back to Settings. | CJ, 2026-12-14: "I'd also like to be able to see the title screen and the whole intro". The replay order and the hidden setup links decided while building. | `replayIntro()` in index_src.html, `htpOpen()` in `arcade.js` | `first_run.py` | live | 2026-12-14 · #97 |
 
 ## SETUP · Setup
 
@@ -258,7 +258,7 @@ replaced IDs.
 | MORE-05 | Under the Shark times table (on Swimmers since NAV-07): the cut times were copied by hand and can be wrong or out of date, so check the official sheet before a meet that counts. | That's where families look up cuts. | `#m-std-check` in `main.html` | `disclaimer.py` | live | 2026-12-05 · #31 |
 | MORE-06 | A backup is one file for the whole phone: every swimmer and the team's meets. The backup reminder (MORE-03) counts races across everyone. Restoring a backup goes through the same review as a sync file (SYNC-10). | One reminder and one file to keep; single-swimmer phones see no difference. | `payload({backup:true})`, `restoreFrom()`, `#m-import` → review | `team.py`, `sync_review.py` | live | 2026-12-06 · #47 |
 | MORE-07 | On a computer Settings' cards sit in two columns (Sync, View, How it works on the left; Backup, Start over, About, What's new on the right). | CJ picked it from the mockups: one 1100px column of short cards wastes the width. | `#v-more` in `main.css` | `results_sort.py` | live | 2026-12-08 · #78 |
-| MORE-08 | Settings: Arcade mode, Swimmers, This device (name, access), Event order (HOME-30), Back up and restore, Shark times table, How it works (HOW TO PLAY in arcade), What's new, Edit setup, About. Arcade calls it OPTIONS. | — | — | — | partly | 2026-12-10 · #83 |
+| MORE-08 | Settings: Arcade mode, Swimmers, This device (name, access), Event order (HOME-30), Back up and restore, Shark times table, How it works (HOW TO PLAY in arcade) and Play the intro (ONB-25), What's new, Edit setup, About. Arcade calls it OPTIONS. | — | — | — | partly | 2026-12-10 · #83 |
 
 ## DESK · Computer layout
 
@@ -388,6 +388,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 
 | ID | Old decision | Replaced by | When |
 |---|---|---|---|
+| ONB-24 | Setup goes straight to Home (no "You're all set" screen). Settings › How it works opens HOW TO PLAY in either view, in that view's look, and Done returns to Settings; there is no "Replay the intro". | ONB-25 | 2026-12-14 |
 | VIEW-43 | Plain uses the game words in chips and lines (BEAST MODE, POWER UP, GOAT!, "Beast mode 0.17 away"); both modes say "0.51 to go" ("0.51 TO GO" in arcade) and "Made it" ("MADE IT"). | VIEW-51 | 2026-12-14 |
 | MEETS-08 | The printable page of every event, best time, shark and boxes to write times at the next meets is the **goal card** ("Meet sheet" is a real thing at meets: the heats and lanes). It's a blue card with a page drawing and a yellow "Print goal card"; the printout is titled "<name>'s goal card". With no meets, or meets but no races yet, it shows as a dashed placeholder without Print that says what the card is and that it'll be ready once a meet (or races) are added. | MEETS-17 | 2026-12-14 |
 | MEETS-13 | The printable goal card (MEETS-08) stays on Meets as "Print goal card", plain style. | MEETS-18 | 2026-12-14 |
@@ -429,7 +430,7 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | VIEW-18 | The launch and walkthrough are the same for someone setting up as a grown-up. | LAUNCH-05 | 2026-12-10 · #86 |
 | ONB-06 | More → "Replay the intro" replays the launch and walkthrough without erasing anything. | ONB-23 | 2026-12-10 · #86 |
 | ONB-12 | After Get started: a three-page swipeable walkthrough, "How it works · 1 of 3" to "3 of 3": Set and track goals, Chase the shark, Pick your beast; then setup. The Meet the shark, The chase, GOAT and What you do pages are gone. | ONB-23 | 2026-12-10 · #86 |
-| ONB-17 | Settings has a "How it works" panel: a "How it works" button opens the three pages straight away (no launch screen) and Done comes back to Settings; "▶ Replay the intro" sits beside it (ONB-06). Nothing is erased. | ONB-24 | 2026-12-10 · #86 |
+| ONB-17 | Settings has a "How it works" panel: a "How it works" button opens the three pages straight away (no launch screen) and Done comes back to Settings; "▶ Replay the intro" sits beside it (ONB-06). Nothing is erased. | ONB-25 | 2026-12-10 · #86 |
 | ONB-18 | Page 1 "Set and track goals": "Shark Chase keeps your swim times and your goals in one place. Every goal is a shark. You chase it.", the shark card (The shark · Your goal · it swims your goal time and never slows down · "Meet the shark ›", ONB-21), then two groups: **Set it up** · What you do (1 Add your times, 2 Set your goals, 3 Add your meets) and **The shark chase** · What happens (Chase the shark: "Every swim shows how far behind it you are. Get close and you lock in: you go into beast mode."; Catch it), the last two marked with the shark's and the GOAT's faces instead of numbers. | ONB-23 | 2026-12-10 · #86 |
 | ONB-19 | Page 2 "Meet Maya" (kicker "How it works · 2 of 3 · Chase the shark"): "She's a 13-year-old swimmer. Her goal in the 50 Free is 28.19. That's her shark. Follow her season, one meet at a time, to see how Shark Chase works." A row of her five meets (Sep 30.40, Oct 29.30, Dec 28.95, Jan 28.40, Feb 28.10) drives it: seen meets outlined gold, the current one filled, tap any meet or the big "Maya's next meet ›" button (last meet: "Watch it again ↺"). Each meet has a comic picture (Maya calm, powering up "She PR'd: 29.30", the Hulk-style change into Honey when she locks in and goes into beast mode, the sweating shark with Honey's shadow behind it, the GOAT scene), a heading, a line about her, and the real chase lane under the words. Lanes have a light border and glow; the GOAT lane is purple with a gold edge like the app's. On a computer the words, meets and lane sit left of the picture; on a phone: title, picture, meets, words, lane. Grown-up view reads the same (it's Maya's story). The change keeps its shake, flash, GRRR… RIIIP! RAAAH! and "↻ Again", none with reduced motion. Meet 1 ends "Also, yes, the shark is pooping in the pool. Gross." | ONB-23 | 2026-12-10 · #86 |
 | ONB-20 | Next names the next page ("Chase the shark ›", "Meet the beasts ›", "Set up your swimmer ›" on a computer; "Chase ›", "Meet the beasts ›", "Set up ›" on a phone). The first time (no swimmer set up yet), Meet the beasts is dimmed and disabled, not hidden, until all five of Maya's meets have been seen, with a line under her button: "See all five of Maya's meets to meet the beasts."; the dots, swipes and arrow keys stop at page 2 too. When a swimmer is already set up nothing is locked and the last one says "Done ›". Back shows on computers. Skip hides on the last page. | ONB-23 | 2026-12-10 · #86 |
@@ -570,10 +571,14 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 
 ## Log
 
-### 2026-12-14 · Dismiss the sync reminder
+### 2026-12-14 · Dismiss the sync reminder, play the intro again
 - PR: https://github.com/swim-dad/shark-chase/pull/97
 - CJ: "I'd like to be able to dismiss the sync reminder. Fine if it pops up each time I open but I want to dismiss when I see it"
 - Added: SYNC-34 (× hides the strip until the next open); decided while building, please confirm: in memory only, the Sync button's dot stays
+- CJ: "I'd also like to be able to see the title screen and the whole intro, add this to settings near how it works"
+- Added: ONB-25 (Settings › Play the intro: launch → title → HOW TO PLAY); decided while building, please confirm: the replayed launch hides the setup links and shows NEW PLAYER
+- Replaced: ONB-24 → ONB-25
+- Changed (wording only): MORE-08 (lists Play the intro)
 
 ### 2026-12-10 · Bigger text
 - PR: https://github.com/swim-dad/shark-chase/pull/88

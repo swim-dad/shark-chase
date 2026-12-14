@@ -246,7 +246,8 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   `BEASTS`: bear, badger, orca, turtle (CHASE-15); `bestLine(k)` = "Speed: 50 Free, 100 Free".
 - First run (LAUNCH-05/06, SETUP-11/12, ONB-23/24): the arcade launch → PRESS START → one setup screen → Home. Arcade devices
   get HOW TO PLAY (`htpOpen(true)`, `#htp`, arcade.js: four rules, PICK YOUR BEAST, PRESS START → Home); plain gets the Get going
-  card (HOME-33). Settings → How it works (`#m-how`) opens `htpOpen(false)` in that view's look; Done returns to Settings.
+  card (HOME-33). Settings → How it works (`#m-how`) opens `htpOpen(false)` in that view's look; Done returns to Settings. Settings → Play the intro (`#m-intro`, ONB-25) runs `replayIntro()` (index_src.html): the launch with `#launch.replay` (no setup
+  links), PRESS START → `showTitle()`, and `closeTitle()` then calls `replayEnd()` → `htpOpen(false)`.
   Plain's "Goal made" screen is `#res.made` from parResults() (GOAT-09).
 - `sharkOpts(ev)`: every standard with a time for that event (drives "Pick your shark" chips).
 - Age group: USA standards go by age on the meet day (`agFor`, `ageAt`).
