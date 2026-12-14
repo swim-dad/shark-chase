@@ -21,6 +21,10 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 98 · 2026-12-14 · normal
+- App: How it works has a second screen, Get started: add a meet, pick a goal, add a time. Tap a step to go straight there.
+- How it works: HOW TO PLAY then Get started (ONB-26, replaces ONB-23). New plain devices get Get started after setup; View only devices skip it.
+
 ## 97 · 2026-12-14 · normal
 - App: The sync reminder on Home has an × now. Tap it to hide the reminder until you next open the app.
 - App: Settings › How it works has Play the intro: see the start screen, the title and How to play again.

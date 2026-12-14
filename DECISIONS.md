@@ -572,6 +572,12 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 
 ## Log
 
+### 2026-12-14 · Get started, How it works' second screen
+- PR: https://github.com/swim-dad/shark-chase/pull/98
+- CJ picked option C from the Get started review (three steps you can tap); yes to first run in both modes, meets → goals → times, and View only skipping it
+- Added: ONB-26; decided while building, please confirm: done steps show ✓, plain keeps the Get going card, plain's first run shows only Get started
+- Replaced: ONB-23 → ONB-26 (rows it replaced now point at ONB-26)
+
 ### 2026-12-14 · Dismiss the sync reminder, play the intro again
 - PR: https://github.com/swim-dad/shark-chase/pull/97
 - CJ: "I'd like to be able to dismiss the sync reminder. Fine if it pops up each time I open but I want to dismiss when I see it"
