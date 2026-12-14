@@ -1,6 +1,6 @@
 """First run (VIEW-L02 build 3): the arcade launch (LAUNCH-05), the title screen on later arcade opens (LAUNCH-06),
 one-screen setup with Pick a view, Arcade picked to start (SETUP-11), HOW TO PLAY after an arcade setup and from
-Settings (ONB-23), plain's Get going (HOME-33) and plain's Goal made screen (GOAT-09)."""
+Settings, then Get started (ONB-26; a new plain device gets Get started alone), plain's Get going (HOME-33) and plain's Goal made screen (GOAT-09)."""
 import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 bad=[]
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     check('launch: arcade title, 1UP NEW PLAYER, PRESS START',pg.is_visible('#launch') and pg.text_content('#l-h').split()==['SHARK','CHASE'] and pg.text_content('#l-who')=='NEW PLAYER' and pg.text_content('#l-go')=='PRESS START')
     check('launch: the shark and the Grizzly in the lane',pg.locator('#l-lane .px-shark').count()==1 and pg.locator('#l-lane .px-bear').count()==1)
     check('launch: free line, join and plain lines',pg.is_visible('.ll-foot') and pg.is_visible('#l-join') and 'Prefer it plain' in pg.text_content('.ll-links'))
-    check('no walkthrough in the page (ONB-23)',pg.locator('#onb').count()==0)
+    check('no walkthrough in the page (ONB-26)',pg.locator('#onb').count()==0)
     pg.screenshot(path=OUT+'/first_launch.png')
     pg.click('#l-join');pg.wait_for_timeout(400)
     check('Already use it? opens setup with the join box open',pg.is_hidden('#launch') and pg.evaluate("document.getElementById('join-box').open"))
@@ -36,20 +36,30 @@ with sync_playwright() as p:
     pg.click('.su-rm');pg.wait_for_timeout(200)
     pg.locator('.su-main .vpick').screenshot(path=OUT+'/first_pickview.png')
     setup(pg)
-    # ONB-23: HOW TO PLAY
+    # ONB-26: HOW TO PLAY
     check('arcade setup → HOW TO PLAY on Home',pg.evaluate("document.getElementById('htp').open") and pg.evaluate('location.hash')=='#home')
     check('four rules, four beasts, Grizzly picked to start',pg.locator('.htp-rules li').count()==4 and pg.locator('#htp-beasts [data-hb]').count()==4 and pg.get_attribute('#htp [data-hb=bear]','aria-checked')=='true')
     check('beast % from the profile',pg.text_content('#htp-pct')=='Within 3% you go beast mode.')
     pg.wait_for_timeout(300);pg.screenshot(path=OUT+'/first_htp.png')
     pg.click('#htp [data-hb=orca]');pg.wait_for_timeout(200)
     check('PICK YOUR BEAST saves Orca',pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).profile.beast")=='orca' and 'Orca' in pg.text_content('#htp-bline'))
-    check('button says Press start',pg.text_content('#htp-go')=='Press start');pg.click('#htp-go');pg.wait_for_timeout(400)
+    check('button says Next',pg.text_content('#htp-go')=='Next ›',pg.text_content('#htp-go'));pg.click('#htp-go');pg.wait_for_timeout(300)
+    # ONB-26: Get started
+    check('Next → Get started: three steps, 2 of 2, Back, Press start',pg.is_visible('#htp-p2') and pg.is_hidden('#htp-p1') and pg.locator('#htp-steps [data-gs]').count()==3
+          and pg.is_visible('#htp-n') and pg.is_visible('#htp-back') and pg.text_content('#htp-end')=='Press start' and pg.evaluate('document.activeElement.id')=='htp-h2')
+    check('steps: meet, goal, time; none done on a new device',[x.get_attribute('data-gs') for x in pg.locator('#htp-steps [data-gs]').all()]==['meet','goal','add'] and pg.locator('#htp-steps .done').count()==0)
+    pg.wait_for_timeout(300);pg.screenshot(path=OUT+'/first_get_started.png')
+    pg.click('#htp-back');pg.wait_for_timeout(200)
+    check('Back → How to play',pg.is_visible('#htp-p1') and pg.is_hidden('#htp-p2'))
+    pg.click('#htp-go');pg.wait_for_timeout(200);pg.click('#htp-end');pg.wait_for_timeout(400)
     check('PRESS START → arcade Home',not pg.evaluate("document.getElementById('htp').open") and pg.evaluate('document.body.dataset.view')=='swimmer' and pg.evaluate('location.hash')=='#home')
     pg.screenshot(path=OUT+'/first_arcade_home.png')
     # Settings › How it works opens the same screen, ends with Done
     pg.goto(URL+'#more');pg.wait_for_timeout(400);pg.click('#m-how');pg.wait_for_timeout(300)
-    check('Settings opens HOW TO PLAY, Done',pg.evaluate("document.getElementById('htp').open") and pg.text_content('#htp-go')=='Done' and pg.get_attribute('#htp [data-hb=orca]','aria-checked')=='true')
-    pg.click('#htp-go');pg.wait_for_timeout(300)
+    check('Settings opens HOW TO PLAY, Next, then Done',pg.evaluate("document.getElementById('htp').open") and pg.is_visible('#htp-p1') and pg.text_content('#htp-go')=='Next ›' and pg.get_attribute('#htp [data-hb=orca]','aria-checked')=='true')
+    pg.click('#htp-go');pg.wait_for_timeout(200)
+    check('page 2 ends with Done',pg.text_content('#htp-end')=='Done')
+    pg.click('#htp-end');pg.wait_for_timeout(300)
     check('Done: back on Settings, focus on the button',pg.evaluate('location.hash')=='#more' and pg.evaluate('document.activeElement.id')=='m-how')
     # ONB-25: Settings › Play the intro: the launch (no setup links) → PRESS START → the title → HOW TO PLAY → Done → Settings
     pg.click('#m-intro');pg.wait_for_timeout(300)
@@ -58,8 +68,8 @@ with sync_playwright() as p:
     pg.click('#l-go');pg.wait_for_timeout(500)
     check('PRESS START → the title with the swimmer\'s name',pg.is_visible('#launch') and pg.text_content('#l-who')=='SAM' and pg.is_hidden('.ll-foot'))
     pg.screenshot(path=OUT+'/intro_title.png');pg.wait_for_timeout(2500)
-    check('then HOW TO PLAY, Done',pg.is_hidden('#launch') and pg.evaluate("document.getElementById('htp').open") and pg.text_content('#htp-go')=='Done')
-    pg.click('#htp-go');pg.wait_for_timeout(300)
+    check('then HOW TO PLAY',pg.is_hidden('#launch') and pg.evaluate("document.getElementById('htp').open") and pg.is_visible('#htp-p1'))
+    pg.click('#htp-go');pg.wait_for_timeout(200);pg.click('#htp-end');pg.wait_for_timeout(300)
     check('Done: back on Settings, page scrolls again',pg.evaluate('location.hash')=='#more' and pg.evaluate('document.body.style.overflow')=='' and not pg.evaluate("document.getElementById('launch').className.includes('replay')"))
     # LAUNCH-06: the title screen on a later arcade open (automated browsers skip it unless ?title)
     pg.goto(URL);pg.reload();pg.wait_for_timeout(500)
@@ -76,12 +86,28 @@ with sync_playwright() as p:
     # plain setup: no HOW TO PLAY, Get going on Home
     q=b.new_page(viewport={'width':390,'height':844});q.on('pageerror',lambda e:errs.append(str(e)))
     q.goto(URL);q.wait_for_timeout(300);q.click('#l-go');q.wait_for_timeout(500);setup(q,'parent','Alex')
-    check('plain setup: no HOW TO PLAY, Get going on Home',not q.evaluate("document.getElementById('htp').open") and q.is_visible('#pl-gg') and q.evaluate('document.body.dataset.view')=='parent')
+    check('plain setup: Get started alone (no How to play, no Back, no 2 of 2)',q.evaluate("document.getElementById('htp').open") and q.is_hidden('#htp-p1') and q.is_visible('#htp-p2') and q.is_hidden('#htp-back') and q.is_hidden('#htp-n') and q.text_content('#htp-end')=='Press start')
+    q.wait_for_timeout(200);q.screenshot(path=OUT+'/first_get_started_plain.png')
+    q.click('#htp-steps [data-gs=meet]');q.wait_for_timeout(400)
+    check('Add a meet → Meets with the Add meet form open',not q.evaluate("document.getElementById('htp').open") and q.evaluate('location.hash')=='#meets' and q.is_visible('#mt-form'))
+    q.goto(URL+'#more');q.wait_for_timeout(300);q.click('#m-how');q.wait_for_timeout(200);q.click('#htp-go');q.wait_for_timeout(200);q.click('#htp-steps [data-gs=add]');q.wait_for_timeout(400)
+    check('Add a time → the Add tab',q.evaluate('location.hash')=='#add' and not q.evaluate("document.getElementById('htp').open"))
+    q.goto(URL+'#more');q.wait_for_timeout(300);q.click('#m-how');q.wait_for_timeout(200);q.click('#htp-go');q.wait_for_timeout(200)
+    q.click('#htp-steps [data-gs=goal]');q.wait_for_timeout(400)
+    check('Pick a goal → Goals (Home)',q.evaluate('location.hash')=='#home' and q.is_visible('#pl-gg'))
+    # View only: How to play stops at one screen
+    q.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.access='view';localStorage.setItem('sharkchase.device',JSON.stringify(d))}");q.goto(URL+'#more');q.reload();q.wait_for_timeout(500)
+    q.click('#m-how');q.wait_for_timeout(200)
+    check('View only: How to play ends with Done, no Get started',q.text_content('#htp-go')=='Done');q.click('#htp-go');q.wait_for_timeout(200)
+    check('View only: Done closes it',not q.evaluate("document.getElementById('htp').open"))
     check('plain: no beast picked',q.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).profile.beast") is None)
     q.close()
     # GOAT-09: plain's Goal made screen
     g=b.new_page(viewport={'width':390,'height':844});g.on('pageerror',lambda e:errs.append(str(e)))
     g.goto(URL);g.wait_for_timeout(300);g.click('#l-go');g.wait_for_timeout(500);g.click('#f-sample');g.wait_for_timeout(900)
+    g.goto(URL+'#more');g.wait_for_timeout(300);g.click('#m-how');g.wait_for_timeout(200);g.click('#htp-go');g.wait_for_timeout(200)
+    check('sample swimmer: all three steps ticked',g.locator('#htp-steps .done').count()==3 and g.text_content('#htp-steps [data-gs=meet] .gs-chev')=='✓',g.inner_html('#htp-steps')[:300])
+    g.wait_for_timeout(300);g.screenshot(path=OUT+'/get_started_done.png');g.click('#htp-end');g.wait_for_timeout(300)
     g.evaluate("setView('parent',true)");g.goto(URL+'#add');g.wait_for_timeout(300)
     g.fill('#a-date','2026-11-29');g.select_option('#a-ev','100 Free');g.fill('#a-time','59.00');g.fill('#a-meet','Turkey Trot');g.click('#a-add');g.wait_for_timeout(300);g.click('#a-done');g.wait_for_timeout(600)
     d=g.text_content('#res-drop')

@@ -199,7 +199,7 @@ body[data-view=swimmer] .rv-v+.rv-v::before{content:"VS";position:absolute;left:
 #launch.out{transition:opacity .3s;opacity:0}
 @media(prefers-reduced-motion:reduce){#launch.alaunch *{animation:none!important}.ll-lane .ll-shark{left:62%}.ll-lane .ll-bear{left:30%}}
 
-/* ONB-23: HOW TO PLAY in arcade */
+/* ONB-26: HOW TO PLAY in arcade */
 body[data-view=swimmer] #htp{background:#000;color:#fcfcfc;border:4px solid #fcfcfc;border-radius:0;font:1.25rem/1.2 VT323,monospace}
 body[data-view=swimmer] #htp h2{font:calc(20px*var(--art))/1.2 "Press Start 2P",monospace;color:#fcd840;text-shadow:3px 3px 0 #d82800;text-transform:uppercase;text-align:center}
 body[data-view=swimmer] .htp-rules p{font:1.25rem/1.1 VT323,monospace;color:#bcbcbc}
@@ -211,7 +211,18 @@ body[data-view=swimmer] #htp-pick h3{font:calc(11px*var(--art))/1.4 "Press Start
 body[data-view=swimmer] .htp-beasts button{background:#000;border-radius:0;border-color:#545454;color:#fcfcfc;font:calc(9px*var(--art))/1.2 "Press Start 2P",monospace;text-transform:uppercase}
 body[data-view=swimmer] .htp-beasts button[aria-checked=true]{border-color:#fcd840;box-shadow:none;background:#202020}
 body[data-view=swimmer] #htp-bline{color:#bcbcbc;font:1.125rem/1.1 VT323,monospace}
-body[data-view=swimmer] #htp-go{text-transform:uppercase;animation:llBlink 1s steps(1) infinite}
+body[data-view=swimmer] #htp-go,body[data-view=swimmer] #htp-end{text-transform:uppercase;animation:llBlink 1s steps(1) infinite}
+body[data-view=swimmer] #htp-back{text-transform:uppercase}
+/* ONB-26: Get started */
+body[data-view=swimmer] #htp .gs-k{font:calc(8px*var(--art))/1.4 "Press Start 2P",monospace;color:#fcd840;text-transform:uppercase}
+body[data-view=swimmer] #htp .gs-lead{font:1.25rem/1.1 VT323,monospace;color:#bcbcbc}
+body[data-view=swimmer] .gs-go button{background:#000;border:2px solid #545454;border-radius:0}
+body[data-view=swimmer] .gs-go button:hover{border-color:#fcd840}
+body[data-view=swimmer] .gs-ic i{font:calc(8px*var(--art))/1 "Press Start 2P",monospace;color:#fcd840}
+body[data-view=swimmer] .gs-t{font:1.2rem/1.05 VT323,monospace;color:#bcbcbc}
+body[data-view=swimmer] .gs-t b{font:calc(9px*var(--art))/1.5 "Press Start 2P",monospace;color:#fcfcfc;text-transform:uppercase}
+body[data-view=swimmer] .gs-chev{color:#fcd840;font:calc(12px*var(--art))/1 "Press Start 2P",monospace}
+body[data-view=swimmer] .gs-go .done .gs-chev{color:#80d010;font:700 1.5rem/1 Barlow,sans-serif}
 @media(prefers-reduced-motion:reduce){body[data-view=swimmer] #htp *{animation:none!important}}
 /* the road (GOAL-31): square corners and arcade type, like the ladder */
 body[data-view=swimmer] :is(.rd-sw,.rd-boss,.rd-tag,.rd-tog),body[data-view=swimmer] .rd-tog::after{border-radius:0}

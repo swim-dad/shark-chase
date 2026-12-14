@@ -350,13 +350,13 @@ $('setup').addEventListener('submit',e=>{e.preventDefault();
   if(!ok){const f=document.querySelector('#setup .err:not(:empty)');if(f){f.previousElementSibling?.focus?.();f.scrollIntoView({block:'center'})}return}
   const prev=load()||{rows:[],goals:[],schedule:[]};
   const s={...prev,v:1,profile:{name,birth,sex,state:$('f-state').value,customCuts:customCuts||prev.profile?.customCuts||null,course:'SCY',target:$('f-target').value,sharks:CS.map(c=>({id:c.id,label:c.label,cuts:{...c.cuts}})),beastPct:prev.profile?.beastPct||3,created:prev.profile?.created||new Date().toISOString(),u:Date.now()}};
-  if(prev.profile&&BEASTS.includes(prev.profile.beast))s.profile.beast=prev.profile.beast;   // Edit setup keeps the beast; a new arcade device picks it in HOW TO PLAY (ONB-23)
+  if(prev.profile&&BEASTS.includes(prev.profile.beast))s.profile.beast=prev.profile.beast;   // Edit setup keeps the beast; a new arcade device picks it in HOW TO PLAY (ONB-26)
   if(extra.length){s.sid=s.sid||newSid();const o={},order=[s.sid],col={[s.sid]:0};   // SETUP-12: everyone else waits in sharkchase.others (TEAM-02)
     extra.forEach((x,k)=>{const d={v:1,sid:newSid(),profile:{...s.profile,beast:undefined,name:x.name,birth:x.birth,sex:x.sex,sharks:s.profile.sharks.map(c=>({...c,cuts:{...c.cuts}})),beastPct:3,created:new Date().toISOString()},rows:[],goals:[],dismissed:[],tomb:{},lastBackup:null,dirty:0};o[d.sid]=d;order.push(d.sid);col[d.sid]=k+1});
     othersSave(o);teamSave({...teamGet(),order,col,next:order.length})}
   if(!save(s)){err('e-restore','This browser is blocking storage, so the setup could not be saved. Try turning off private browsing.');return}
   DEV.view=who;const dn=$('f-dev').value.trim().slice(0,24);if(dn)DEV.name=dn;saveDev();applyView();afterSetup(s);   // SYNC-21
-  if(!prev.profile&&who==='swimmer')htpOpen(true)});   // ONB-23: a new arcade device learns HOW TO PLAY and picks its beast
+  if(!prev.profile)htpOpen(true,who==='swimmer'?1:2)});   // ONB-26: a new arcade device gets HOW TO PLAY (and picks its beast), then Get started; a new plain one Get started
 // a backup, or a sync file / text from the other phone: both carry the profile and everything else
 function restoreFrom(raw){const f=normFile(raw);   // REL-18: throws 'newer' for a file from a newer format
     if(f.base)throw new Error('part');   // SYNC-29: a code with only the newest changes can't set up a device

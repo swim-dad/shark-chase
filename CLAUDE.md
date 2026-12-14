@@ -244,9 +244,11 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   other than the distance default), else the swimmer's beast `myBeast()` (`profile.beast`), else `distBeast(ev)`: 50s/100s → bear,
   longer → orca. `defaultBeast(ev)` = the last two. Goals save `...beastRec(ev, picked)` so `bown` stays right; never write `beast` alone.
   `BEASTS`: bear, badger, orca, turtle (CHASE-15); `bestLine(k)` = "Speed: 50 Free, 100 Free".
-- First run (LAUNCH-05/06, SETUP-11/12, ONB-23/24): the arcade launch → PRESS START → one setup screen → Home. Arcade devices
-  get HOW TO PLAY (`htpOpen(true)`, `#htp`, arcade.js: four rules, PICK YOUR BEAST, PRESS START → Home); plain gets the Get going
-  card (HOME-33). Settings → How it works (`#m-how`) opens `htpOpen(false)` in that view's look; Done returns to Settings. Settings → Play the intro (`#m-intro`, ONB-25) runs `replayIntro()` (index_src.html): the launch with `#launch.replay` (no setup
+- First run (LAUNCH-05/06, SETUP-11/12, ONB-25/26): the arcade launch → PRESS START → one setup screen → Home. How it works is the `#htp`
+  dialog's two screens (arcade.js): HOW TO PLAY `#htp-p1` (four rules, PICK YOUR BEAST, `#htp-go` Next ›) and Get started `#htp-p2` (`htpSteps()`:
+  three `[data-gs]` buttons that close it and go there, `htpGo()`; `#htp-back`, `#htp-end` PRESS START or Done). A new arcade device gets
+  `htpOpen(true)` (both), a new plain one `htpOpen(true,2)` (Get started alone) and the Get going card (HOME-33); View only stops after screen 1.
+  Settings → How it works (`#m-how`) opens `htpOpen(false)` in that view's look; Done returns to Settings. Settings → Play the intro (`#m-intro`, ONB-25) runs `replayIntro()` (index_src.html): the launch with `#launch.replay` (no setup
   links), PRESS START → `showTitle()`, and `closeTitle()` then calls `replayEnd()` → `htpOpen(false)`.
   Plain's "Goal made" screen is `#res.made` from parResults() (GOAT-09).
 - `sharkOpts(ev)`: every standard with a time for that event (drives "Pick your shark" chips).
@@ -271,7 +273,7 @@ device's clock (per device, never synced). A code (QR or text) carries only item
 - **Plain view (VIEW-42, `PAR()` in code; it was "grown-up view").** Plain keeps the game words in chips (BEAST MODE, POWER UP, GOAT!, VIEW-51) but has no art or
   lanes: `.sw-only` hides a block, `.par-only` shows one, or use a `PAR()` branch. The gamepad (`#ab-view`) flips Plain ↔ Arcade (arcade is `DEV.view` 'swimmer', or missing);
   the Home tab reads Goals, the Goals and Swimmers tabs are hidden in both modes (Swimmers is a row in Settings) and ⚙ lights on `#team`. Plain never marks GOATs celebrated (HOME-32); there is no big What's new
-  page in either mode (REL-22). Setup's `input[name=who]` (Pick a view, SETUP-11) starts on Arcade; tests that submit arcade setup call `htp_done(pg)` (tests/_common.py) to close HOW TO PLAY.
+  page in either mode (REL-22). Setup's `input[name=who]` (Pick a view, SETUP-11) starts on Arcade; tests that submit setup call `htp_done(pg)` (tests/_common.py) to close How it works.
 - **Sync (SYNC-33).** `#ab-sync` is in the header on every width and carries the "a device is behind" dot; Settings has no Sync card
   (`#m-scard` is hidden). Home's strip `#home-sync` sits first in `#v-home`, above the one Home notice (HOME-35, built in `renderParHome()`), in both modes.
 - **View button and device name (NAV-10, SYNC-21–23).** The app bar's `#ab-view` (phone) and the top bar's `.ab-vseg` (computer, two

@@ -13,9 +13,9 @@ ICS=str(TESTS/'fixtures'/'sample.ics')
 CHROME={'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}
 
 def htp_done(pg):
-    """An arcade setup ends on HOW TO PLAY (ONB-23): close it so the test lands on Home."""
+    """A new device's setup ends on HOW TO PLAY and Get started (arcade) or Get started (plain) (ONB-26): close it so the test lands on Home."""
     pg.wait_for_timeout(300)
-    if pg.evaluate("!!document.getElementById('htp')&&document.getElementById('htp').open"):pg.click('#htp-go');pg.wait_for_timeout(300)
+    if pg.evaluate("!!document.getElementById('htp')&&document.getElementById('htp').open"):pg.evaluate("document.getElementById('htp').close()");pg.wait_for_timeout(300)
 
 def goal_sheet(pg):
     """Open the event page's goal sheet (GOAL-38): Change goal, the road's Pick a meet or date, or Pick your next shark."""
