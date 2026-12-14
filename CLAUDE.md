@@ -99,7 +99,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+event.css+news.css+parent.css+review.css+plain.css+arcade/arcade.css / main.html / news.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+arcade/arcade.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+event.css+news.css+parent.css+review.css+plain.css+arcade/arcade.css / main.html / news.js+main.js+event.js+card.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+arcade/arcade.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
 | `__AVJS__` | avatars/avatars.js (the beasts' names and text, `beastFor()`) + sharks/custom.js |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
 | `__GBEAST__` | avatars/avatars.html (the row of four beast cards and the hint; arcade.js puts a pixel sprite on each, plain hides the row), placed under the goal date in the pick sheet (`#gs`) in main.html (GOAL-21); the beast % select is in main.html under More options |
@@ -132,11 +132,14 @@ app/main.js          state, routing (route() lights the tab: races → Meets, ne
                      Swimmers → Your beast (renderMyBeast(), setMyBeast(), CHASE-14)
                      ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
 app/event.js         event page (plain's List | Chart, `drawChart()`; arcade's lane is arcEvent()), "Your goal" panel, pick sheet (`#gs`, with the ladder of cuts `gsLadder()` and the goal meet or date, GOAL-38), add cuts (`#acut`); meet list
-                     (`mtExtra()`: events and "Cut by …" lines), the meet form's events/cut/deadline (`MTX`, `mtxOpen()`, `mtxDraw()`, `mtxVals()`, MEETS-15/16), goal card (printable, MEETS-08)
+                     (`mtExtra()`: events and "Cut by …" lines), the meet form's events/cut/deadline (`MTX`, `mtxOpen()`, `mtxDraw()`, `mtxVals()`, MEETS-15/16); the goal card is in card.js
                      meet helpers: `allMeets()`, `swimsAt(m,ev)`, `meetCut(m)` (the meet's `cut`, else a name guess), `cutDeadline(m)`, `meetNeeds(m,ev)`
                      the one road (GOAL-31–36), on every event page in the goal panel (`#e-rd`): `roadOf(ev)` works the steps out fresh from the PR
                      (`k`: go | nodate | late | caught), `renderRoad(r)` (arcade: LEVELs, MINI BOSS, BOSS FIGHT, `sharkHP()`; plain: rows and tags), `#e-chg` under it,
                      `goalMeet(g)`/`gBy(g)` (a goal follows its meet, GOAL-35), the benchmark switch `RDB`
+app/card.js          the goal card (MEETS-17/18): `cardData()` (PR, season best, goal, the last 3 meets' times, the next meets' aims), `buildSheet()`
+                     (the HTML page Print uses), `goalCardPdf()` (writes the PDF itself: Helvetica, ✓ and ★ drawn, no library), `cardButtons()`
+                     (Share goal card on a phone that can share files; Print + Download PDF otherwise)
 app/strengths.js     backup reminder, install help (the Strengths view is parked: STR-L01, tag `classic`)
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot (on ⚙ on a phone), Home's sync strip
                      (`syncStrip()`), Settings' Sync card (`syncCard()`), per-phone access levels, goal-date repair
@@ -281,6 +284,9 @@ device's clock (per device, never synced). A code (QR or text) carries only item
 - **The goal sheet (GOAL-38).** The event page has no ladder: tests open the sheet with `#e-chg` (a dated goal), `#e-rdq` (no goal
   meet or date yet, or it passed) or `.gm-pick` (a caught shark), tap rungs in `#gs-ladder` (`[data-gk]`, `#e-ladd`, `[data-all]`), and must
   pick a meet in the `#e-gm` dropdown, or its "Pick a date…" (`date`, then fill `#e-by`), before `#e-gsave`, or it says "Pick a goal meet or a date." (`goal_date(pg)` does it). Season goals use `#g-gm` (`w56`/`w84`/`date`).
+- **The goal card's PDF (MEETS-18)** is written by hand in card.js: text goes through `pdfStr()` (Windows-1252, anything else prints as ?),
+  widths come from the Helvetica tables `HW`/`HBW`, and ✓/★ are drawn because a reader may not have a font with them. `goal_card.py`
+  checks the file's structure and, where `pdftoppm` is installed, renders it to `tests/out/goal_card_pdf.png`: look at it after a change.
 - `#s-file` only lists files; `#s-check` runs them. `handleIncoming(obj)` (tests) and `#m-import` / `#s-merge` check straight away.
 - **Setup's helpers vs main.js:** setup code in index_src.html runs before `__MAIN_JS__`, and `S` is null until setup is saved,
   so setup must not call anything that reads `P()` (e.g. `newSwimmer()`); it builds the extra swimmers' docs itself.

@@ -1,4 +1,4 @@
-"""Meets tab layout (MEETS-03, MEETS-08, MEETS-09): intro (full with no meets, one line after), big Add meet that opens the form in place
+"""Meets tab layout (MEETS-03, MEETS-17, MEETS-09): intro (full with no meets, one line after), big Add meet that opens the form in place
 with One meet / Team calendar tabs and Close, the goal card (waits, dashed and without Print, until there's a meet
 and a race), then the Upcoming meets list. Goals/view phones get no Add meet."""
 import os,sys,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
@@ -49,7 +49,7 @@ with sync_playwright() as p:
         check(tag+': form closes after adding, fields cleared',pg.is_hidden('#mt-form') and pg.is_visible('#mt-open') and pg.input_value('#mt-name')=='')
         check(tag+': intro is one line now',pg.inner_text('#mt-intro').startswith('Your meets set goal dates'),pg.inner_text('#mt-intro'))
         check(tag+': sheet ready with Print',pg.is_visible('#mt-print') and 'wait' not in pg.get_attribute('#mt-sheet','class'))
-        check(tag+': it is the goal card, never "meet sheet" (MEETS-08)','Print goal card' in pg.text_content('#mt-print') and 'Goal card' in pg.text_content('#mt-sheet') and 'meet sheet' not in pg.text_content('#v-meets').lower(),pg.text_content('#mt-sheet'))
+        check(tag+': it is the goal card, never "meet sheet" (MEETS-17)','Print goal card' in pg.text_content('#mt-print') and 'Goal card' in pg.text_content('#mt-sheet') and 'meet sheet' not in pg.text_content('#v-meets').lower(),pg.text_content('#mt-sheet'))
         pg.evaluate('buildSheet()');check(tag+': printed title says goal card',"'s goal card" in pg.text_content('#print-sheet h1'),pg.text_content('#print-sheet h1'))
         check(tag+': list heading and meet shown',pg.is_visible('#mt-lh') and pg.locator('#mt-list .mt').count()==1)
         ys=pg.evaluate("['mt-intro','mt-open','mt-sheet','mt-lh','mt-list'].map(i=>document.getElementById(i).getBoundingClientRect().top)")
