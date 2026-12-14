@@ -48,7 +48,7 @@ import subprocess
 subprocess.run([sys.executable,os.path.join(A,'arcade','gen_px.py')],check=True,capture_output=True)
 PXART=json.dumps({f[3:-4]:open(os.path.join(A,'arcade',f)).read() for f in sorted(os.listdir(os.path.join(A,'arcade'))) if f.startswith('px_') and f.endswith('.svg')})
 src=src.replace('__MAIN_CSS__',rd('main.css')+rd('event.css')+rd('news.css')+rd('parent.css')+rd('review.css')+rd('plain.css')+rd('arcade','arcade.css')).replace('__MAIN_HTML__',rd('main.html').replace('__LOGO__',LOGO))
-src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('main.js')+rd('event.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js')+rd('arcade','arcade.js').replace('__PXART__',PXART)+rd('qr.js')+VENDOR)
+src=src.replace('__MAIN_JS__',rd('news.js').replace('__NOTES__',NOTES)+rd('main.js')+rd('event.js')+rd('card.js')+rd('strengths.js')+rd('sync.js')+rd('team.js')+rd('paste_team.js')+rd('review.js')+rd('sample.js')+rd('parent.js')+rd('arcade','arcade.js').replace('__PXART__',PXART)+rd('qr.js')+VENDOR)
 page=src
 # LAUNCH-05: the comic launch scene is parked (LOOK-L02); the arcade launch's styles are in arcade.css
 page=page.replace('__GBEAST__',GBEAST)

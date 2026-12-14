@@ -126,7 +126,7 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 | GOAL-L04 | The dream mapper (Dream bigger), focus chips and "How hard?" in the goal sheet | parked | E's goal screen is the ladder only (GOAL-38). Saved dreams stay in the data and show as the ladder's dashed rung. | 2026-12-10 |
 | GOAL-L05 | A big goal: one meet (Sectionals) is the shark, each event's cut for it is a goal under it, and meet times are milestones | parked | Mocked as H, J, K, I and a clickable flow on the season-plan canvas. It reworks GOAL-07 (one shark per event), so it needs CJ's call; the road (GOAL-29) was built first. | 2026-12-11 |
 | GOAL-L07 | Bigger steps at rested meets, and changing one step by hand | parked | The road uses even steps worked out fresh (GOAL-29), so nothing is saved or synced. Bring back if even steps feel wrong before a taper meet. | 2026-12-11 |
-| GOAL-L08 | Show the road's steps elsewhere: Home's next-meet targets, an "Aim for" column on the goal card, steps inside the ladder, a season table of every event × meet | idea | Mocked as C, F, J and B on the season-plan canvas. The road (GOAL-29) is the one place for now, plus one Next up line at the end of the ladder (GOAL-29). | 2026-12-11 |
+| GOAL-L08 | Show the road's steps elsewhere: Home's next-meet targets (the goal card's aim times are built: MEETS-17), steps inside the ladder, a season table of every event × meet | idea | Mocked as C, F, J and B on the season-plan canvas. The road (GOAL-29) is the one place for now, plus one Next up line at the end of the ladder (GOAL-29). | 2026-12-11 |
 | GOAL-L09 | A "Road to NY Sectionals" card above the goal panel: the next meet's aim, a step bar and "See the road ›" | parked | Mocked as plain B on the road-vs-ladder canvas; CJ picked the Ladder \| Road switch (GOAL-29). Bring back if families still miss the road. | 2026-12-11 |
 | GOAL-L10 | Arcade's road as a world map: a dotted path zigzags across a pixel pool from YOU to the boss shark | parked | Mocked as arcade B on the road-vs-ladder canvas; CJ picked the level list (GOAL-30): times stay big and easy to scan, and a long season needs no scrolling map. | 2026-12-11 |
 | GOAL-L11 | A gold pixel crown on the BOSS FIGHT shark, both sharks the same size | parked | Mocked as A2 on the road-vs-ladder canvas; CJ picked a smaller MINI BOSS shark instead (GOAL-30). | 2026-12-11 |
@@ -162,6 +162,17 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 #### SYNC-L04 · Fewer steps to sync
 - Done in #79: one chooser for Send and Get (SYNC-31), a QR code with only what changed (SYNC-29, SYNC-30), Android share into the app (SYNC-32).
 - Still to look at: count the taps today for the common case (one phone adds a meet's times, the other gets them) and cut from there. A server (SYNC-L01) is the parked alternative; iPhone can't receive files into a web app (TECH-L01).
+
+## MEETS · Meets
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| MEETS-L01 | A season tag on each meet ("Varsity HS 2026"), so the goal card's past meets are that season's only | parked | The card's season is "since Sep 1" (ADD-05, MEETS-17). Bring back if club and high school meets overlap and the wrong meets show on the card. | 2026-12-14 |
+
+#### MEETS-L01 · A season tag on each meet (parked)
+- **Shape weighed:** an optional Season field on the meet form, filled in from the last one used; the goal card asks which season to show.
+- **Costs:** every meet needs one, including swims pasted from results, which only carry a meet name (they'd be matched to a meet by name and date); the tags sync to every phone; a meet missing its tag drops off the card.
+- **Today:** the card's past meets are the swims since Sep 1, grouped by meet name and date (MEETS-17).
 
 ## LOOK · Look and voice
 

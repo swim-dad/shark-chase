@@ -193,7 +193,7 @@ const cutName=k=>CUTNAME[k]||(LEVELS.includes(k)?`USA ${k}`:/^c:/.test(k)?(csFin
 function cutDeadline(m){const all=allMeets(),mt=m.t??pdate(m.date)?.t,x=m.cutBy&&all.find(o=>o.id===m.cutBy);if(x)return{t:x.t,m:x};
   if(/^\d{4}-\d{2}-\d{2}$/.test(m.cutBy||''))return{t:Date.parse(m.cutBy),m:all.find(o=>isoOf(o.t)===m.cutBy)||null};
   const prev=all.filter(o=>o.t<mt&&o.id!==m.id).pop();return prev?{t:prev.t,m:prev}:null}
-// MEETS-03, MEETS-08, MEETS-09: the intro is full until there are meets, then one line; the goal card waits (dashed, no Print)
+// MEETS-03, MEETS-17, MEETS-09: the intro is full until there are meets, then one line; the goal card waits (dashed, no Print)
 // until there's a meet and a race; the list and its heading show once there are meets.
 const MT_INTRO='Add your season’s meets. Each one becomes a goal date, a one-tap pick when you add times, and a reminder on Home to add times after it. Your goal card is built from them too.';
 const MT_LINE='Your meets set goal dates and fill your goal card.';
@@ -206,7 +206,7 @@ function renderMeets(){const all=meetsSorted(),past=$('mt-past').checked,list=al
   $('mt-lh').hidden=$('mt-pastbox').hidden=!any;$('mt-lh').textContent=past?'All meets':'Upcoming meets';
   $('mt-list').innerHTML=list.length?list.map(m=>{const d=Math.round((m.t-T)/DAY);return`<div class="mt${m.t<T?' past':''}"><div class="mt-d"><b>${MN[new Date(m.t).getUTCMonth()]}</b>${new Date(m.t).getUTCDate()}</div>${DEV.access==='full'?`<button type="button" class="mt-b mt-e" data-id="${esc(m.id)}" aria-label="Edit ${esc(m.meet)}">`:'<div class="mt-b">'}<b>${esc(m.meet)}${PAR()?'':arcMeetTag(m)}</b><span>${esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()])}${m.start?' · '+esc(m.start):''}${m.where?' · '+esc(m.where):''}${esc(whoLine(m))}${d>=0?` · ${d===0?'today':d===1?'tomorrow':'in '+d+' days'}`:''}</span>${mtExtra(m)}${DEV.access==='full'?'</button>':'</div>'}<button type="button" class="mt-x full-only" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.meet)}">✕</button></div>`}).join('')
     :any?'<p class="hint mt-none">No upcoming meets. Turn on Show past meets to see earlier ones.</p>':'';
-  $('mt-tip').hidden=!list.length}
+  $('mt-tip').hidden=!list.length;cardButtons()}
 // MEETS-15, MEETS-16: the list's extra lines: the events each swimmer swims there, and the cut's deadline
 function mtExtra(m){const r=multi()?roster().filter(x=>!m.who||m.who.includes(x.sid)):[{sid:S.sid,p:P()}],ev=r.filter(x=>meetEvs(m,x.sid).length);
   const evl=!ev.length?'':multi()?ev.map(x=>`${x.p.name}: ${meetEvs(m,x.sid).join(', ')}`).join(' · '):meetEvs(m).join(' · ');
@@ -255,11 +255,7 @@ function icsParse(text){const lines=text.replace(/\r?\n[ \t]/g,'').split(/\r?\n/
   for(const l of lines){if(l==='BEGIN:VEVENT'){e={};continue}if(l==='END:VEVENT'){if(e)out.push(e);e=null;continue}if(!e)continue;const i=l.indexOf(':');if(i<0)continue;const k=l.slice(0,i).split(';')[0].toUpperCase(),v=l.slice(i+1);e[k]=k==='DTSTART'?v:un(v)}
   return out.map(ev=>{const m=String(ev.DTSTART||'').match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/);if(!m)return null;const hh=m[4]?+m[4]:0,mm=m[5]||'00';
     return{id:'ics-'+String(ev.UID||(m[0]+ev.SUMMARY)).slice(-50).replace(/[^A-Za-z0-9_.:@+~-]/g,'_'),date:`${MN[+m[2]-1]} ${+m[3]}, ${m[1]}`,start:m[4]&&!(hh===0&&mm==='00')?`${hh%12||12}:${mm} ${hh<12?'AM':'PM'}`:'',meet:(ev.SUMMARY||'Meet').slice(0,80),where:(ev.LOCATION||'').slice(0,80)}}).filter(Boolean)}
-function buildSheet(){const p=P(),rows=D(),evs=evsWith(rows),meets=upcomingMeets().slice(0,6),ag=agNow();
-  const cols=meets.length?meets:[{meet:'',t:null},{meet:'',t:null},{meet:'',t:null},{meet:'',t:null}];
-  const head=`<tr><th>Event</th><th>PR</th><th>Date</th>${cols.map(m=>`<th>${m.t?`${esc(m.meet)}<br><small>${shortDate(m.t)}</small>`:'Meet:<br><small>&nbsp;</small>'}</th>`).join('')}<th>Shark</th></tr>`;
-  const body=evs.map(ev=>{const b=bestOf(good(rows,ev)),t=target(ev);return`<tr><td><b>${esc(ev)}</b></td><td>${fmt(b.s)}</td><td>${esc(shortDate(b.d.t))} '${String(new Date(b.d.t).getUTCFullYear()).slice(2)}</td>${cols.map(()=>'<td class="w"></td>').join('')}<td>${t?fmt(t.s):'—'}</td></tr>`}).join('')+[1,2].map(()=>`<tr><td class="w"></td><td></td><td></td>${cols.map(()=>'<td class="w"></td>').join('')}<td></td></tr>`).join('');
-  $('print-sheet').innerHTML=`<h1>${esc(p.name)}'s goal card</h1><p>${esc(ag)} ${esc(p.sex)} · Shark = each event's goal (${esc(SHARKFALL(p))} without one) · Printed ${MN[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}</p><table>${head}${body}</table><p class="ps">Write your time in the box after each race. Circle it if you PR’d!</p>`}
+// buildSheet() is in card.js (MEETS-17)
 
 // ----- data checks -----
 function checks(){const rows=D(),out=[],dis=new Set(S.dismissed||[]);
@@ -325,7 +321,6 @@ $('mt-ics').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
   try{const evs=icsParse(await f.text());if(!evs.length){$('e-ics').textContent='No events found in that file.';return}const have=new Set((S.schedule||[]).map(x=>x.id)),upd=evs.filter(n=>have.has(n.id)).length,add=evs.length-upd;
     commit(()=>{S.schedule=S.schedule||[];evs.forEach(n=>{const o=S.schedule.find(x=>x.id===n.id);if(o)Object.assign(o,n);else S.schedule.push(n)})},`Calendar imported: ${add} added${upd?`, ${upd} updated`:''}.`,true);mtForm(false)}
   catch(x){$('e-ics').textContent='Couldn\'t read that calendar file.'}});
-$('mt-print').addEventListener('click',()=>{if(!evsWith(D()).length){toast('Add some races first.');return}buildSheet();window.print()});
 $('r-chk').addEventListener('click',()=>{CHKONLY=!CHKONLY;renderRaces()});
 
 // the line under the beast row (CHASE-14): the swimmer's beast, or one just for this event

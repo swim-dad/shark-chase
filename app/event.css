@@ -36,21 +36,25 @@
 .mt-e{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;border-radius:8px}.mt-e:hover b{text-decoration:underline}
 .mt-x{font:inherit;background:none;border:0;color:var(--mute);font-size:18px;width:44px;height:44px;cursor:pointer;border-radius:8px}.mt-x:hover{background:var(--card)}
 .tog{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:15px}.tog input{width:20px;height:20px;min-height:0}
-/* printable goal card (MEETS-08) */
+/* printable goal card (MEETS-17) */
 #print-sheet{display:none}
 @media print{
   @page{size:landscape;margin:12mm}
   body>*:not(#main),#main>*:not(#print-sheet){display:none!important}
   #main{padding:0!important;min-height:0}
-  #print-sheet{display:block;color:#000;font:12pt Arial,sans-serif}
-  #print-sheet h1{font:700 20pt Arial,sans-serif;margin:0 0 4px}#print-sheet p{margin:0 0 10px;font-size:10pt}
-  #print-sheet table{width:100%;border-collapse:collapse}
-  #print-sheet th,#print-sheet td{border:1px solid #000;padding:7px 6px;text-align:left;vertical-align:middle;font-size:11pt}
-  #print-sheet th{background:#dfe9f3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:10pt}
-  #print-sheet th small{font-weight:400}
-  #print-sheet td.w{min-width:70px;height:30px}
-  #print-sheet th:last-child,#print-sheet td:last-child{background:#f6f6f6!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #print-sheet .ps{margin-top:10px}
+  #print-sheet{display:block;color:#000;font:10pt Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-sheet .gch{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#print-sheet .gch span{font-size:9pt}
+  #print-sheet h1{font:700 20pt Arial,sans-serif;margin:0 0 2px}#print-sheet p{margin:0 0 8px;font-size:8.5pt}
+  #print-sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+  #print-sheet th,#print-sheet td{border:1px solid #000;padding:4px;text-align:left;vertical-align:top;font-size:9.5pt;overflow:hidden}
+  #print-sheet th{background:#dfe9f3!important;font-size:8pt;vertical-align:bottom}
+  #print-sheet th small,#print-sheet td small{font-weight:400;font-size:7pt}#print-sheet td small.gcb{font-weight:700}
+  #print-sheet tr.gcr th{text-align:center}#print-sheet th.gcn{border:0;background:none!important}
+  #print-sheet th.gcf{background:#f6f6f6!important}#print-sheet th.gcp{background:#eee!important}#print-sheet td.gcp{background:#f2f2f2!important}
+  #print-sheet td.gcg{background:#fff6c8!important}#print-sheet td.gcx{background:repeating-linear-gradient(45deg,#ccc 0 2px,#fff 2px 6px)!important}
+  #print-sheet .gcs{border-left:3px solid #000}
+  #print-sheet td{height:30px}
+  #print-sheet .gck{margin:8px 0 0;font-size:8pt}#print-sheet .gcm{display:block;text-align:right;font-size:8pt;color:#444;margin-top:6px;width:auto}
 }
 .sn{font-weight:600}.sn small{display:block;font-weight:400;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.lv{background:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px}.lv b{color:var(--gold)}
 /* scouting report on top of Strengths (TECH-17): a dark card like the beast page, stat bars like its stats */
@@ -72,7 +76,7 @@ body[data-access=goals] .full-only,body[data-access=view] .full-only,body[data-a
 .edbtns.one{grid-template-columns:1fr}.edbtns.one #ed-save{display:none}
 input:disabled,select:disabled{opacity:.75;background:var(--card)}
 #d-peers{margin-top:10px}
-/* Meets tab (MEETS-03, MEETS-08, MEETS-09): intro, big yellow Add meet that opens the form in place, goal card, then the list */
+/* Meets tab (MEETS-03, MEETS-17, MEETS-09): intro, big yellow Add meet that opens the form in place, goal card, then the list */
 .mt-intro{font-size:16px;line-height:1.45;margin:0 0 14px}
 .mt-addbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font-size:19px;font-weight:700;background:#ffd166;color:#06090f;border:2px solid #06090f;border-radius:12px;box-shadow:3px 3px 0 #06090f;margin:0 0 14px}
 .mt-addbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
@@ -90,6 +94,7 @@ label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
 .mt-pg{width:60px;height:80px;box-sizing:border-box;background:#fff;border:2px solid #06090f;border-radius:4px;padding:7px 6px;display:grid;gap:5px;align-content:start;transform:rotate(-4deg);box-shadow:3px 3px 0 #06090f}
 .mt-pg i{display:block;height:4px;background:#c9d6e3;border-radius:2px}.mt-pg i:nth-child(odd){background:#8fb0cf}
 .mt-print{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;background:#ffd166;color:#06090f;border:2px solid #06090f;font-weight:700}
+.mt-print+.mt-print{margin-left:8px}.mt-pdf[hidden]{display:none}
 .mt-print svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .mt-sheet.wait{background:var(--card);color:var(--ink);border:2px dashed light-dark(#8fb0cf,#3a6a92)}
 .mt-sheet.wait h3{color:var(--blue)}.mt-sheet.wait p{margin:0}.mt-sheet.wait .mt-print{display:none}
