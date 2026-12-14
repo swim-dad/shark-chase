@@ -128,7 +128,7 @@ with sync_playwright() as p:
         pg.goto(URL+'#home');pg.reload();pg.wait_for_timeout(700)
     quiet(6);check('6 days: no strip',pg.is_hidden('#home-sync'))
     quiet(9);check('9 days: Get strip',pg.is_visible('#home-sync') and "Nothing from Mom's phone in 9 days" in pg.text_content('#home-sync') and 'Get' in pg.text_content('#home-sync'),pg.text_content('#home-sync'))
-    pg.click('#home-sync');pg.wait_for_timeout(400)
+    pg.click('#home-sync-btn');pg.wait_for_timeout(400)
     check('Get asks how: scan, file or paste (SYNC-31)',pg.is_visible('#sx-scan') and pg.is_visible('#sx-paste'))
     pg.click('#sx-x');pg.wait_for_timeout(200)
     quiet(61);check('61 days: taken as gone, no strip',pg.is_hidden('#home-sync'))

@@ -57,7 +57,7 @@ with sync_playwright() as p:
     A.goto(URL+'#sync');A.wait_for_timeout(200);A.set_input_files('#s-file',OUT+'/qr_B1.json');A.wait_for_timeout(200);A.click('#s-check');A.wait_for_timeout(400);review(A)
     # Mom adds a swim; Home's strip ("Sam's phone is missing 1 swim") → Send asks how (SYNC-31)
     A.goto(URL+'#add');A.wait_for_timeout(200);A.fill('#a-date','2026-12-06');A.select_option('#a-ev','50 Free');A.fill('#a-time','24.10');A.fill('#a-meet','QR Invite');A.click('#a-add');A.wait_for_timeout(300)
-    A.goto(URL+'#home');A.wait_for_timeout(400);A.click('#home-sync');A.wait_for_timeout(200)
+    A.goto(URL+'#home');A.wait_for_timeout(400);A.click('#home-sync-btn');A.wait_for_timeout(200)
     check('Send opens the chooser: code, file, text',A.is_visible('#sx-qr') and A.is_visible('#sx-file') and A.is_visible('#sx-copy') and A.is_hidden('#sx-scan'))
     check("chooser says who it's for","To Sam's phone." in A.text_content('#sx-sub'),A.text_content('#sx-sub'))
     A.screenshot(path=OUT+'/qr_sheet_send.png')

@@ -1,5 +1,5 @@
 """Sync out of the phone's app bar (SYNC-33–26) on a phone with several swimmers (the sample team, made up):
-Home's strip sends straight away even before the Sync screen was ever opened, ticks only the devices it names,
+Home's strip has an × that hides it until the next open (SYNC-34), sends straight away even before the Sync screen was ever opened, ticks only the devices it names,
 and leaves alone a device silent for 60 days; the Settings card lists each device."""
 import os,sys,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
@@ -24,10 +24,19 @@ with sync_playwright() as p:
     check('strip names the two devices, not the old iPad',"Mom's phone and Dad's phone are missing 1 swim" in t and 'Old iPad' not in t,t)
     check('several swimmers: Sync button in the bar with the dot (SYNC-33)',pg.is_visible('#ab-sync') and pg.is_visible('#ab-dot') and pg.evaluate("document.body.classList.contains('multi')"))
     pg.screenshot(path=OUT+'/sync_strip_home.png')
+    # SYNC-34: × hides it for now; Home redrawn keeps it hidden, the next open shows it again
+    pg.click('#home-sync-x');pg.wait_for_timeout(200)
+    check('× hides the strip',pg.is_hidden('#home-sync'))
+    pg.goto(URL+'#more');pg.wait_for_timeout(300);pg.goto(URL+'#home');pg.wait_for_timeout(400)
+    check('still hidden after moving between tabs',pg.is_hidden('#home-sync'))
+    pg.reload();pg.wait_for_timeout(900)
+    check('back on the next open',pg.is_visible('#home-sync'))
+    pg.set_viewport_size({'width':1280,'height':860});pg.wait_for_timeout(300);pg.screenshot(path=OUT+'/sync_strip_home_computer.png')
+    pg.set_viewport_size({'width':390,'height':844})
     # only Mom ends up behind → the strip names only her, and Send ticks only her
     pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.peers.f.ack=Date.now()+1e6;localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
     pg.reload();pg.wait_for_timeout(900)
-    pg.click('#home-sync');pg.wait_for_timeout(200)
+    pg.click('#home-sync-btn');pg.wait_for_timeout(200)
     check('the strip asks how to send (SYNC-31)',pg.is_visible('#sx-qr') and pg.is_visible('#sx-file') and "To Mom's phone." in pg.text_content('#sx-sub'),pg.text_content('#sx-sub'))
     pg.screenshot(path=OUT+'/sync_strip_sheet.png')
     with pg.expect_download() as d:pg.click('#sx-file')
