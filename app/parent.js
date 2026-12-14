@@ -101,7 +101,7 @@ function renderParHome(){const rows=D(),p=P(),evs=evsWith(rows),box=$('par-home'
   // the goals: one row per event swum in the last year, its picked goal or the default (HOME-29), in event order (HOME-30)
   const row=o=>{const sn=sharkNow(o.ev),[k,word]=plainStatus(o),made=o.x.k==='goat',pk=pickOf(o.ev);
     if(!sn||o.x.k==='none')return`<li><a class="pl-g pl-gnot" href="${evHash(o.ev)}"><span class="pl-top"><b class="pl-ev">${esc(o.ev)}</b></span><span class="pl-bot">Best ${esc(fmt(o.b.s))} · no goal time for ${esc(agNow())}${can?' · tap to set one':''}</span></a></li>`;
-    const kind=pk?srcName(sn.label):`${srcName(sn.label)} · default`,by=pk&&pk.by?`by ${byName(pk)}`:'';
+    const kind=pk?srcName(sn.label):`${srcName(sn.label)} · default`,by=pk&&gBy(pk)?`by ${byName(pk)}`:'';
     return`<li><a class="pl-g pl-${k}" data-ev="${esc(o.ev)}" href="${evHash(o.ev)}"><span class="pl-top"><b class="pl-ev">${esc(o.ev)}</b><i class="pl-chip pc-${k}">${esc(word)}</i><b class="pl-gap">${made?'Made it':`${gapS(o.x.gap)} to go`}</b></span>
       ${meter(meterN(o),k)}<span class="pl-bot">Best ${esc(fmt(o.b.s))} · Goal ${esc(sn.t)} · ${esc([kind,by].filter(Boolean).join(' · '))}</span></a></li>`};
   const list=live.slice().sort((a,b)=>evRank(a.ev)-evRank(b.ev));
@@ -161,17 +161,15 @@ function parSheet(ev){const par=PAR(),n=P().name;$('e-gsave').textContent=par?'S
   $('gbp-par').textContent=`On ${poss(n)} device, beast mode starts this close to the goal.`}
 applyView();
 
-// the plain goal card on the event page (GOAL-22): "Goal 1:00.29 (USA BB) by Jan 14 · 0.51 to go"
-function parGoalCard(ev,sn,x,b,can){const pk=pickOf(ev);
+// the plain goal card on the event page (GOAL-22): "Goal 1:00.29 (USA BB) by League Champs · 0.51 to go", above the road (GOAL-31)
+function parGoalCard(ev,sn,x,b,can,mid){const pk=pickOf(ev);
   if(!sn)return`<p class="gm-copy">No cut for the ${esc(ev)} in this age group.${can?' Set an own-time goal.':''}</p>${can?'<button type="button" class="btn pri gm-pick" data-pick="time">Set a goal</button>':''}`;
-  if(x.k==='goat'){const n=nextShark(ev,b.s);return`<p class="gm-copy"><b class="ok">✓ Made ${esc(sn.label)} ${esc(sn.t)}</b>${pk?'':' (default cut)'}</p>${n?`<p class="gm-small">Next cut: ${esc(n.label)} ${esc(n.t)} · ${gapTxt(b.s-n.s)} to go</p>`:''}${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(n?n.key:'time')}">Set the next goal ›</button>`:''}`}
-  const go=gapTxt(b.s-sn.s);
-  if(!pk)return`<p class="gm-copy">No goal yet. Default cut: <b>${esc(sn.label)} ${esc(sn.t)}</b> · ${go} to go</p>${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(pickKey(ev))}">Set a goal</button>`:''}`;
-  const q=goalProgress(pk,b),late=q.days!=null&&q.days<0,dk=defKey(ev),d=sharkTime(ev,dk);
-  return`<p class="gm-copy"><b>Goal ${esc(sn.t)}</b> (${esc(srcName(sn.label))})${pk.by?` by ${esc(byName(pk))}`:''} · ${go} to go</p>`
-    +(late?`<p class="gm-late">The goal date passed.${can?` <label>New date? <input type="date" id="e-newby" aria-label="New goal date"></label>`:''}</p>`:'')
+  if(x.k==='goat'){const n=nextShark(ev,b.s);return`<p class="gm-copy"><b class="ok">✓ Made ${esc(sn.label)} ${esc(sn.t)}</b>${pk?'':' (default cut)'}</p>${n?`<p class="gm-small">Next cut: ${esc(n.label)} ${esc(n.t)} · ${gapTxt(b.s-n.s)} to go</p>`:''}${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(n?n.key:'time')}" data-mid="${esc(mid||'')}">Set the next goal ›</button>`:''}`}
+  if(!pk||!gBy(pk))return'';   // the road's card says it (GOAL-36)
+  const go=gapTxt(b.s-sn.s),q=goalProgress(pk,b),late=q.days!=null&&q.days<0,d=sharkTime(ev,defKey(ev));
+  return`<p class="gm-copy"><b>Goal ${esc(sn.t)}</b> (${esc(srcName(sn.label))}) by ${esc(byName(pk))} · ${go} to go</p>`
     +`<div class="gbar" aria-hidden="true"><i style="width:${Math.round(q.prog*100)}%"></i></div><p class="gm-small">From ${esc(pk.start||fmt(q.now))}${pk.created?` on ${esc(shortDate(Date.parse(pk.created)))}`:''}${q.days!=null&&!late?` · ${daysTxt(q.days)} left`:''}</p>`
-    +(can?`<p class="gm-btns"><button type="button" class="linkbtn" data-pick="${esc(sn.key)}">⚙ Change</button>${d?`<button type="button" class="linkbtn" id="e-gdef">Back to the default (${esc(d.label)} ${esc(d.t)})</button>`:''}</p>`:'')}
+    +(can&&d?`<p class="gm-btns"><button type="button" class="linkbtn" id="e-gdef">Back to the default (${esc(d.label)} ${esc(d.t)})</button></p>`:'')}
 // HOME-30: Settings › Event order, per device (never synced)
 function orderUI(){const hs=DEV.evOrder==='hs';$('mo-std').setAttribute('aria-pressed',String(!hs));$('mo-hs').setAttribute('aria-pressed',String(hs))}
 [['mo-std',''],['mo-hs','hs']].forEach(([id,v])=>$(id).addEventListener('click',()=>{if(v)DEV.evOrder=v;else delete DEV.evOrder;saveDev();orderUI()}));

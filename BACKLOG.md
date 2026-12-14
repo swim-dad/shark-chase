@@ -123,9 +123,8 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 |---|---|---|---|---|
 | GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
 | GOAL-L02 | Add a time from the goal | idea | Decided 2026-12-10 as ADD-09; moves to Built when built. From CJ's list ("Add time at goal"). An Add a time button on the goal (event page's goal panel, maybe the catch cards) so a swim goes in where you're looking at the goal, with the event already filled in. | 2026-12-08 |
-| GOAL-L04 | The dream mapper (Dream bigger), focus chips and "How hard?" in the goal sheet | parked | E's goal screen is the ladder only (GOAL-23). Saved dreams stay in the data and show as the ladder's dashed rung. | 2026-12-10 |
+| GOAL-L04 | The dream mapper (Dream bigger), focus chips and "How hard?" in the goal sheet | parked | E's goal screen is the ladder only (GOAL-32). Saved dreams stay in the data and show as the ladder's dashed rung. | 2026-12-10 |
 | GOAL-L05 | A big goal: one meet (Sectionals) is the shark, each event's cut for it is a goal under it, and meet times are milestones | parked | Mocked as H, J, K, I and a clickable flow on the season-plan canvas. It reworks GOAL-07 (one shark per event), so it needs CJ's call; the road (GOAL-29) was built first. | 2026-12-11 |
-| GOAL-L06 | Pick which events the swimmer swims at each meet, so the road skips a meet for that event | parked | The road counts every meet (GOAL-29). Bring back if families swim only some events at dual meets and the steps look off. | 2026-12-11 |
 | GOAL-L07 | Bigger steps at rested meets, and changing one step by hand | parked | The road uses even steps worked out fresh (GOAL-29), so nothing is saved or synced. Bring back if even steps feel wrong before a taper meet. | 2026-12-11 |
 | GOAL-L08 | Show the road's steps elsewhere: Home's next-meet targets, an "Aim for" column on the goal card, steps inside the ladder, a season table of every event × meet | idea | Mocked as C, F, J and B on the season-plan canvas. The road (GOAL-29) is the one place for now, plus one Next up line at the end of the ladder (GOAL-29). | 2026-12-11 |
 | GOAL-L09 | A "Road to NY Sectionals" card above the goal panel: the next meet's aim, a step bar and "See the road ›" | parked | Mocked as plain B on the road-vs-ladder canvas; CJ picked the Ladder \| Road switch (GOAL-29). Bring back if families still miss the road. | 2026-12-11 |
@@ -226,7 +225,8 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 
 | ID | Idea | Became | When |
 |---|---|---|---|
-| GOAL-L03 | Plan a goal meet by meet, visually | GOAL-29, GOAL-28 (built in #91; the road moved into the goal panel as GOAL-29) | 2026-12-11 |
+| GOAL-L06 | Pick which events the swimmer swims at each meet, so the road skips a meet for that event | MEETS-15, GOAL-31 (built in #93) | 2026-12-14 |
+| GOAL-L03 | Plan a goal meet by meet, visually | GOAL-31, GOAL-28 (built in #91; the road moved into the goal panel in #92, and became the one road in #93) | 2026-12-11 |
 | VIEW-L02 | A much simpler app: a handful of game features, one Plain / Arcade switch instead of two views | VIEW-42–VIEW-50, NAV-09, NAV-10, HOME-29–HOME-35, GOAL-22–GOAL-26, LAUNCH-05, LAUNCH-06, SETUP-11, SETUP-12, ONB-23, ONB-24, LOOK-25–LOOK-27 (built in #84–#87) | 2026-12-10 |
 | ADD-L01 | Append new meet results as CJ sends them (paste from SwimCloud into Add → Paste) | ADD-03, ADD-07 | 2026-12-08 (recorded) |
 

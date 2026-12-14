@@ -1,6 +1,6 @@
 """Swimmer view and plain view (VIEW-42–05, VIEW-42, VIEW-43): setup asks who uses the device, the switch in Settings / Sync / sample bar /
 the header gamepad (NAV-10), plain Home (HOME-29–HOME-32: the goals list with chips and meters, event order HOME-30), the plain event page with
-List | Chart (GOAL-22), the plain goal sheet (GOAL-23), + Add time from an event page (ADD-09), plain results (VIEW-48), and the computer layout (DESK-06)."""
+List | Chart (GOAL-22), the plain goal sheet (GOAL-32), + Add time from an event page (ADD-09), plain results (VIEW-48), and the computer layout (DESK-06)."""
 import os,sys,json,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 bad=[]
@@ -73,15 +73,15 @@ with sync_playwright() as p:
     gm=pg.inner_text('#e-gmeta')
     check('plain goal card',re.search(r'Goal 1:00\.29 \(USA BB\) by .+ · [\d.]+s to go',gm) is not None and 'Focus:' not in gm,gm)
     check('goal heading names the swimmer (VIEW-21)',pg.inner_text('#e-gh')=="Nitro's 100 Free goal",pg.inner_text('#e-gh'))
-    check('no Dream bigger in plain (GOAL-23)',pg.locator('#e-dlink').count()==0)
-    # the sheet: the ladder, no beast picker, no focus or How hard (GOAL-23); the beast % stays (VIEW-16)
-    pg.click('#e-gmeta [data-pick]');pg.wait_for_timeout(300);pg.click('#e-more summary');pg.wait_for_timeout(150)
+    check('no Dream bigger in plain (GOAL-32)',pg.locator('#e-dlink').count()==0)
+    # the sheet: the ladder, no beast picker, no focus or How hard (GOAL-32); the beast % stays (VIEW-16)
+    goal_sheet(pg);pg.click('#e-more summary');pg.wait_for_timeout(150)
     check('no Grizzly/Orca choice',not pg.is_visible('#gs .avpick'))
     check('no focus chips or How hard',pg.locator('#gs-focus').count()==0 and pg.locator('#gs-rate').count()==0)
     check('beast % stays with the hint',pg.is_visible('#e-gbp') and "On Nitro's device, beast mode starts this close to the goal." in pg.inner_text('#gbp-par') and '% of the goal' in pg.inner_text('#e-gbp'))
     check('Save goal button',pg.inner_text('#e-gsave')=='Save goal')
     pg.locator('#gs').screenshot(path=OUT+'/pv_sheet.png')
-    pg.select_option('#e-gbp','4');pg.click('#e-gsave');pg.wait_for_timeout(300)
+    pg.select_option('#e-gbp','4');goal_date(pg);pg.click('#e-gsave');pg.wait_for_timeout(300)
     g=pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).goals.find(g=>g.event==='100 Free')")
     check('beast % saved, beast kept',g['beastPct']==4 and g['beast'] in ('bear','orca'),g)
     # + Add time from the event page fills in the event (ADD-09)

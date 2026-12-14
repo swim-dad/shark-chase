@@ -104,18 +104,16 @@
       <h3 class="sh" id="e-gh">Your goal</h3>
       <p class="bridge" id="e-bridge"></p>
       <div id="e-gmeta"></div>
-      <div class="seg2 e-gsw" id="e-gsw" role="group" aria-label="Show the goal as" hidden><button type="button" id="e-gswl" aria-pressed="true">Ladder</button><button type="button" id="e-gswr" aria-pressed="false">Road</button></div>
-      <div class="ladder" id="e-ladder"></div>
-      <!-- THE ROAD TO A GOAL (GOAL-28–30): the Road side of the switch -->
+      <!-- THE ROAD (GOAL-31): every event, from the PR up to the goal meet or date -->
       <div class="e-rd" id="e-rd" hidden>
         <h4 class="rd-h" id="h-road">Road to your goal</h4>
         <p class="rd-sub" id="rd-sub"></p>
-        <div class="rd-boss" id="rd-boss" hidden></div>
         <div class="ladder rd-list" id="rd-list"></div>
         <p class="rd-made" id="rd-made" hidden></p>
         <label class="rd-bsw" id="rd-bsw"><span><b>Show benchmark times</b><small>Other cuts, for reference</small></span><input type="checkbox" role="switch" id="rd-b"><i class="rd-tog" aria-hidden="true"></i></label>
         <p class="fine" id="rd-note"></p>
       </div>
+      <button type="button" class="btn e-chg" id="e-chg" hidden>Change goal</button>
     </div>
 
     </div>
@@ -136,7 +134,7 @@
       <h3 class="sh" id="g-season-h" tabindex="-1">Set your season goals</h3>
       <p class="bridge sw-only">Your goal is the shark. Catch it and you're the GOAT.</p>
       <p class="hint">Each event starts with the closest cut faster than your PR. Change any of them, untick the ones to skip, then save them all at once.</p>
-      <div class="field"><span class="legend">Goal date</span><div class="chips" id="g-dates"></div><input id="g-by" type="date" aria-label="Goal date"></div>
+      <div class="field"><span class="legend">Goal meet or date</span><div class="chips" id="g-dates"></div><input id="g-by" type="date" aria-label="Goal date"></div>
       <div id="g-rows"></div>
       <div class="bkbtns"><button class="btn pri" type="button" id="g-save">Save all</button><button class="btn" type="button" id="g-cancel">Cancel</button></div>
     </div>
@@ -160,6 +158,9 @@
         <div class="row2"><div class="field"><label for="mt-date">Date</label><input id="mt-date" type="date"></div><div class="field"><label for="mt-name">Meet</label><input id="mt-name" autocomplete="off" placeholder="e.g. Sectionals"></div></div>
         <div class="field"><label for="mt-where">Where <span class="opt">(optional)</span></label><input id="mt-where" autocomplete="off"></div>
         <div class="field" id="mt-whobox" hidden><span class="legend">Who's swimming</span><div class="wchks" id="mt-who"></div></div>
+        <div class="field mt-evbox" id="mt-evbox"><span class="legend">Events <span class="opt">(optional)</span></span><div id="mt-evs"></div></div>
+        <div class="field"><label for="mt-cut">Cut to get in</label><select id="mt-cut"></select><p class="hint" id="mt-cuthint"></p></div>
+        <div class="field" id="mt-bybox" hidden><span class="legend">Make the cut by</span><div class="chips" id="mt-bys"></div><input type="date" id="mt-by" aria-label="Make the cut by" hidden></div>
         <button class="btn pri" type="button" id="mt-add">Add meet</button>
       </div>
       <div id="mt-p2" role="tabpanel" aria-labelledby="mt-t2" hidden>
@@ -374,7 +375,7 @@
       <button class="btn bad" type="button" id="ed-del" style="margin-top:14px">Delete this race</button>
     </form>
   </dialog>
-  <!-- pick a shark: "Make USA A (51.99) your 100 Free goal?" (GOAL-10) -->
+  <!-- the goal sheet: "Make USA A (51.99) your 100 Free goal?", the ladder, a goal meet or date (GOAL-10, GOAL-32) -->
   <dialog id="gs" aria-labelledby="gs-h">
     <form id="gs-f" method="dialog" novalidate>
       <h3 id="gs-h" class="gs-h" tabindex="-1"></h3>
@@ -383,7 +384,8 @@
         <div class="field"><label for="e-gtime">Your own time</label><input id="e-gtime" inputmode="decimal" autocomplete="off" placeholder="e.g. 1:02.50"></div>
         <div class="field"><span class="legend">Suggested times</span><div class="picks" id="e-picks"></div></div>
       </div>
-      <div class="field"><span class="legend">Goal date <span class="opt">(optional)</span></span><div class="chips" id="e-dates"></div><input id="e-by" type="date" aria-label="Goal date"></div>
+      <div class="ladder gs-ladder" id="gs-ladder" role="group" aria-label="Goal time"></div>
+      <div class="field"><span class="legend">Goal meet or date</span><div class="chips" id="e-dates"></div><input id="e-by" type="date" aria-label="Goal date" hidden><p class="gs-cut" id="gs-cut" hidden></p></div>
 __GBEAST__
       <details class="moreopt" id="e-more"><summary id="e-more-s">More options: beast mode</summary>
         <div class="field" style="margin:12px 0 0"><label for="e-gbp">Beast mode starts within</label><select id="e-gbp"><option value="2">2% of the shark</option><option value="3" selected>3% of the shark</option><option value="4">4% of the shark</option><option value="5">5% of the shark</option></select></div>
@@ -464,6 +466,9 @@ __GBEAST__
       <div class="field"><label for="mted-name">Meet</label><input id="mted-name" autocomplete="off" maxlength="80"></div>
       <div class="field"><label for="mted-where">Where <span class="opt">(optional)</span></label><input id="mted-where" autocomplete="off" maxlength="80"><p class="err" id="e-mted" role="alert"></p></div>
       <div class="field" id="mted-whobox" hidden><span class="legend">Who's swimming</span><div class="wchks" id="mted-who"></div></div>
+      <div class="field mt-evbox" id="mted-evbox"><span class="legend">Events <span class="opt">(optional)</span></span><div id="mted-evs"></div></div>
+      <div class="field"><label for="mted-cut">Cut to get in</label><select id="mted-cut"></select><p class="hint" id="mted-cuthint"></p></div>
+      <div class="field" id="mted-bybox" hidden><span class="legend">Make the cut by</span><div class="chips" id="mted-bys"></div><input type="date" id="mted-by" aria-label="Make the cut by" hidden></div>
       <p class="hint" id="mted-ics" hidden>This meet came from your team calendar. Importing that calendar again will replace these changes.</p>
       <div class="edbtns"><button class="btn pri" value="save" id="mted-save">Save</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div>
       <button class="btn bad" type="button" id="mted-del" style="margin-top:14px">Delete this meet</button>

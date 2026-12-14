@@ -28,7 +28,7 @@ let ECHART=false,ECHEV=null;   // GOAL-22: plain's List | Chart switch on the ev
 [['e-lcl',false],['e-lcc',true]].forEach(([id,v])=>$(id).addEventListener('click',()=>{ECHART=v;renderEvent()}));
 function drawChart(){const svg=$('e-svg'),tip=$('e-tip'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const ev=EV,pts=good(D(),ev).sort((a,b)=>a.d.t-b.d.t),best=bestOf(pts),t=target(ev),narrow=W<520,M={l:narrow?50:60,r:narrow?16:110,t:20,b:34};
-  const gs=(S.goals||[]).filter(g=>g.event===ev).map(g=>({s:secs(g.target),t:Date.parse(g.by)})).filter(g=>g.s&&g.t);
+  const gs=(S.goals||[]).filter(g=>g.event===ev).map(g=>({s:secs(g.target),t:Date.parse(gBy(g))})).filter(g=>g.s&&g.t);
   if(!pts.length){svg.innerHTML='';return}
   let lo=Math.min(...pts.map(p=>p.s)),hi=Math.max(...pts.map(p=>p.s));const span0=Math.max(hi-lo,1);gs.forEach(g=>lo=Math.min(lo,g.s));
   let far=null;if(t){if(t.s>=lo-span0*.7)lo=Math.min(lo,t.s);else far=t}
@@ -68,99 +68,104 @@ const RN=['Comfortable','Realistic','Stretch','Very ambitious'];
 // ----- your goal: the shark ladder (GOAL-07–17). The shark is the goal; "goal" on paper, "shark" in the water (LOOK-08). -----
 const goalFor=ev=>pickOf(ev);  // a goal the family picked; events without one chase the default shark
 function goalProgress(g,b){const s0=secs(g.start),st=(target(g.event)?.s)||secs(g.target),now=b?b.s:s0;
-  return{now,st,prog:Math.max(0,Math.min(1,(s0-now)/((s0-st)||1))),hit:now<=st,days:g.by&&Date.parse(g.by)?Math.round((Date.parse(g.by)-T)/DAY):null}}
+  return{now,st,prog:Math.max(0,Math.min(1,(s0-now)/((s0-st)||1))),hit:now<=st,days:gBy(g)&&Date.parse(gBy(g))?Math.round((Date.parse(gBy(g))-T)/DAY):null}}
 const daysTxt=d=>d===0?'today':d===1?'1 day':`${d} days`;
 // "Champs" when a scheduled meet is on the goal date, else "Feb 14"
-function byName(g){if(!g.by)return'';const m=meetsSorted().find(x=>isoOf(x.t)===g.by);return m?m.meet:shortDate(Date.parse(g.by))}
-// the cut the Pick button starts on (GOAL-10, GOAL-12): on a default shark not caught yet, the next cut faster than it;
+function byName(g){const by=gBy(g);if(!by)return'';const m=goalMeet(g);return m?m.meet:shortDate(Date.parse(by))}
+// the cut the Pick button starts on (GOAL-10, GOAL-36): on a default shark not caught yet, the next cut faster than it;
 // otherwise the closest cut faster than your best; your own time when there's none
 function pickKey(ev){const b=bestOf(good(D(),ev));if(!b)return'time';const sn=sharkNow(ev),x=statusOf(ev,b);
   if(x.k!=='goat'&&sn&&!sn.picked){const f=sharkOpts(ev).filter(o=>o.s<sn.s-.004).sort((a,c)=>c.s-a.s)[0];if(f)return f.key}
   const n=nextShark(ev,b.s);return n?n.key:'time'}
 // when the dream could happen, from the projection of past times (the dream rung, GOAL-26; the dream mapper is parked, GOAL-L04)
 function dreamWhen(a,s){const{paths}=project(a),r=paths[1].find(x=>x.s<=s)||paths[2].find(x=>x.s<=s);return r?`around ${MN[new Date(r.t).getUTCMonth()]} ${new Date(r.t).getUTCFullYear()}`:'a long way off'}
-let LALL=false,LADD=false,LEV=null;
-function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,sn=sharkNow(ev),x=statusOf(ev,b),g=goalOf(ev),pk=pickOf(ev),can=DEV.access!=='view',caught=x.k==='goat';
-  const par=PAR(),nm=P().name;$('e-gh').textContent=par?`${poss(nm)} ${ev} goal`:'Pick your shark';/* VIEW-49 */$('e-bridge').hidden=par;
+let LALL=false,LADD=false,LEV=null,GMID='',GBYD=false,GCUTSW='',GPRE=null;   // the sheet's ladder (show all, + add) and its goal meet or date (GOAL-32)
+// the goal panel (GOAL-31): a short card on top (the goal and its progress, or the GOAT), then the road, then Change goal
+function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,sn=sharkNow(ev),x=statusOf(ev,b),pk=pickOf(ev),can=DEV.access!=='view',caught=x.k==='goat';
+  const par=PAR(),nm=P().name;$('e-gh').textContent=par?`${poss(nm)} ${ev} goal`:'Pick your shark';/* VIEW-49 */$('e-gh').hidden=!par;$('e-bridge').hidden=par;
   $('e-bridge').textContent=`Your goal is the ${ev} shark. Catch it and you're the GOAT.`;  // GOAL-24
-  // the card above the ladder: default (GOAL-12), picked (date, progress, back to the default), caught (GOAL-13)
+  const r=roadOf(ev),gm=r&&r.gm,mid=caught&&gm&&gm.t>=Date.parse(isoToday())?gm.id:'';   // GOAL-34: the next shark keeps the meet
   let m;
-  if(par)m=parGoalCard(ev,sn,x,b,can);
+  if(par)m=parGoalCard(ev,sn,x,b,can,mid);
   else if(!sn)m=`<p class="gm-copy">There's no cut for the ${esc(ev)} in this age group yet.${can?' Pick your own time as your shark.':''}</p>${can?`<button type="button" class="btn pri gm-pick" data-pick="time">Pick your shark</button>`:''}`;
-  else if(caught){const n=nextShark(ev,b.s);m=`<div class="gm-caught"><p><b>You caught the ${esc(ev)} shark</b> · You're the GOAT</p></div>${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(n?n.key:'time')}">Pick your next shark ›</button>`:''}${n?`<p class="gm-small">Next up: ${esc(n.label)} ${esc(n.t)} · ${gapTxt(b.s-n.s)} to go</p>`:''}`}
-  else if(!sn.picked){const f=sharkOpts(ev).filter(o=>o.s<sn.s-.004).sort((p,q)=>q.s-p.s)[0];
-    m=`<p class="gm-copy">${esc(sn.label)} is your starting ${esc(ev)} shark. ${f?`Ready for a faster one? ${esc(f.label)} is ${gapTxt(b.s-f.s)} away.`:'Ready to pick your own?'}</p>${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(pickKey(ev))}">Pick your shark</button>`:''}`}
+  else if(caught){const n=nextShark(ev,b.s);m=`<div class="gm-caught"><p><b>You caught the ${esc(ev)} shark</b> · You're the GOAT</p></div>${can?`<button type="button" class="btn pri gm-pick" data-pick="${esc(n?n.key:'time')}" data-mid="${esc(mid)}">Pick your next shark ›</button>`:''}${n?`<p class="gm-small">Next up: ${esc(n.label)} ${esc(n.t)} · ${gapTxt(b.s-n.s)} to go</p>`:''}`}
+  else if(!pk||!gBy(pk))m='';   // the road's card says it (GOAL-36)
   else{const q=goalProgress(pk,b),late=q.days!=null&&q.days<0;
     m=(q.days!=null&&!late?`<p class="gm-by"><b>by ${esc(byName(pk))}</b> · ${daysTxt(q.days)}</p>`:'')
-      +(late?`<p class="gm-late">The date passed. Every race still counts.${can?` <label>New date? <input type="date" id="e-newby" aria-label="New goal date"></label>`:''}</p>`:'')
       +`<div class="gbar" aria-hidden="true"><i style="width:${Math.round(q.prog*100)}%"></i></div><p class="gm-small">From ${esc(pk.start||fmt(q.now))}${pk.created?` on ${esc(shortDate(Date.parse(pk.created)))}`:''}</p>`;
     // GOAL-15: a picked USA shark just after moving up an age group
     if(LEVELS.includes(pk.shark)&&agFor(ageAt(P().birth,T-30*DAY))!==agNow()){const u=sharkTime(ev,pk.shark);if(u)m+=`<p class="gm-age">New age group: USA ${esc(pk.shark)} is now ${esc(u.t)}</p>`}
-    if(can){const dk=defKey(ev),d=sharkTime(ev,dk);m+=`<p class="gm-btns"><button type="button" class="linkbtn" data-pick="${esc(sn.key)}">⚙ Change</button>${d?`<button type="button" class="linkbtn" id="e-gdef">Back to the default (${esc(d.label)} ${esc(d.t)})</button>`:''}</p>`}}
+    if(can){const d=sharkTime(ev,defKey(ev));if(d)m+=`<p class="gm-btns"><button type="button" class="linkbtn" id="e-gdef">Back to the default (${esc(d.label)} ${esc(d.t)})</button></p>`}}
   $('e-gmeta').innerHTML=m;
-  if($('e-newby'))$('e-newby').onchange=e=>{const v=e.target.value;if(!v||Date.parse(v)<=T){toast('Pick a date in the future.');return}commit(()=>{pk.by=v},`New ${ev} goal date: ${normDate(v)}.`,true)};
   if($('e-gdef'))$('e-gdef').onclick=()=>{const d=sharkTime(ev,defKey(ev));
-    commit(()=>{const r=goalOf(ev);if(r&&r.dream)Object.assign(r,{shark:'def',sharkLabel:'',target:'',by:'',start:'',focus:''});else S.goals=S.goals.filter(z=>z.event!==ev)},`Back to the default ${ev} ${W('shark','cut')}: ${d.label} ${d.t}.`,true)};
-  // the ladder (GOAL-09): + Add a shark, the dream, the next faster cuts, the shark, you, the caught cuts folded
-  const opts=sharkOpts(ev).map(o=>({...o}));if(sn&&sn.key==='time')opts.push({key:'time',s:sn.s,t:sn.t,label:'Your own time'});
-  const isSh=o=>sn&&o.key===sn.key,done=o=>o.s>=b.s-.004,asc=(p,q)=>p.s-q.s;
-  const faster=opts.filter(o=>!done(o)).sort(asc),beaten=opts.filter(done).sort(asc);
-  let showF=LALL?faster:faster.slice(-3);const shF=faster.find(isSh);if(shF&&!showF.includes(shF))showF=[shF,...showF];
-  const shB=beaten.find(isSh),showB=LALL?beaten:shB?[shB]:[],fold=beaten.length-showB.length,more=faster.length-showF.length;
-  const tag=(el,cls,inner,attrs='')=>can&&el==='button'?`<button type="button" class="${cls}" ${attrs}>${inner}</button>`:`<div class="${cls}">${inner}</div>`;
-  const rung=o=>{const sh=isSh(o),dn=done(o);
-    return tag('button',`rung${sh?' sh':''}${dn?' done':''}`,`<span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}${esc(o.label)}${sh&&!sn.picked?' <i class="tag">default</i>':''}${sh?`<small> · ${dn?(par?'made':'caught'):gapTxt(b.s-o.s)+' to go'}</small>`:''}</span><b class="rt">${esc(o.t)}</b>`,
-      `data-key="${esc(o.key)}"${sh?' aria-current="true"':''} aria-label="${esc(o.label)} ${esc(o.t)}${sh?(par?', the goal':', your shark'):''}"`)};
-  let L='';
-  if(can)L+=`<button type="button" class="rung add" id="e-ladd" aria-expanded="${LADD}"><span class="dot" aria-hidden="true">+</span><span class="rl">${par?'Add a goal':'Add a shark'}</span></button>`
-    +(LADD?`<div class="rung-add"><button type="button" class="btn" data-pick="time">My own time</button><button type="button" class="btn" id="e-acut">Cuts from a club or state</button></div>`:'');
-  if(g&&g.dream){const ds=secs(g.dream),dn=ds&&b.s<=ds;L+=tag('div',`rung dream${dn?' done':''}`,`<span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}Dream<small> · ${dn?'caught':esc(dreamWhen(a,ds))}</small></span><b class="rt">${esc(g.dream)}</b>`)}
-  L+=showF.map(rung).join('')+`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">${par?'PR':`You · PR${caught?' · GOAT':''}`}</span><b class="rt">${esc(fmt(b.s))}</b></div>`
-    +showB.map(rung).join('');
-  if(fold)L+=`<button type="button" class="rung fold" data-all="1">✓ ${fold} ${par?'made':'caught'} · show</button>`;
-  else if(more)L+=`<button type="button" class="linkbtn rung-all" data-all="1">Show all cuts</button>`;
-  else if(LALL&&faster.length+beaten.length>4)L+=`<button type="button" class="linkbtn rung-all" data-all="0">Show fewer</button>`;
-  // GOAL-29: an event with a road gets the Ladder | Road switch; the Ladder side ends on the next meet's time
-  const r=roadOf(ev),rd=roadOn(r);$('e-gsw').hidden=!r;
-  if(r){$('e-gswl').textContent=par?'Ladder':'LADDER';$('e-gswr').textContent=par?`Road · ${r.steps.length} meet${r.steps.length>1?'s':''}`:'ROAD MAP';
-    $('e-gswl').setAttribute('aria-pressed',String(!rd));$('e-gswr').setAttribute('aria-pressed',String(rd));if(!rd)L+=roadNext(r)}
-  $('e-ladder').innerHTML=L;$('e-ladder').hidden=rd;$('e-rd').hidden=!rd;if(rd)renderRoad(r);
-  if($('e-rnext'))$('e-rnext').onclick=()=>{setGview('road');$('e-gswr').focus()};
-  // no road for a picked goal yet: say how to get one (GOAL-29)
-  if(!r&&pk&&!caught&&b){const by=pk.by&&Date.parse(pk.by),t0=Date.parse(isoToday());const why=!pk.by?'Give this goal a date on one of your meets to see the road: a time to aim for at each meet.'
-      :by>=t0&&!meetsSorted().some(m=>m.t>=t0&&m.t<=by)?'Add your meets before the goal date to see the road: a time to aim for at each meet.':'';
-    if(why)$('e-ladder').insertAdjacentHTML('beforeend',`<p class="fine rd-why" id="e-rdwhy">${why}</p>`)}
+    commit(()=>{const g=goalOf(ev);if(g&&g.dream)Object.assign(g,{shark:'def',sharkLabel:'',target:'',by:'',start:'',focus:''});else S.goals=S.goals.filter(z=>z.event!==ev);const o=goalOf(ev);if(o)delete o.mid},`Back to the default ${ev} ${W('shark','cut')}: ${d.label} ${d.t}.`,true)};
+  // the road (GOAL-31), and under it Change goal (PICK YOUR SHARK ▶ in arcade), unless the road's card already asks
+  $('e-rd').hidden=!r;if(r)renderRoad(r);
+  const chg=$('e-chg');chg.hidden=!r||!can||caught||r.k==='nodate'||r.k==='late';chg.textContent=par?'Change goal':'PICK YOUR SHARK ▶';if(sn)chg.dataset.pick=pk?sn.key:pickKey(ev);
   // coming from the GOAT celebration or a Home card: open the sheet on that shark (GOAL-10)
-  if(NEXT&&NEXT.ev===ev&&!NEXT.set){NEXT.set=1;const k=NEXT.key;setTimeout(()=>openSheet(k),80)}}
+  if(NEXT&&NEXT.ev===ev&&!NEXT.set){NEXT.set=1;const k=NEXT.key,nm2=NEXT.mid;setTimeout(()=>openSheet(k,nm2?{mid:nm2}:{}),80)}}
 
-// the sheet: "Make USA A (51.99) your 100 Free goal?" with an optional goal date (GOAL-10, GOAL-25)
-function openSheet(key,pre={}){if(DEV.access==='view')return;LADD=false;const ev=EV,pk=pickOf(ev),o=key==='time'?null:sharkOpts(ev).find(x=>x.key===key);if(key!=='time'&&!o)key='time';
+// the goal sheet (GOAL-10, GOAL-32): "Make USA A (51.99) your 100 Free goal?", the ladder of cuts, and a goal meet or date
+function openSheet(key,pre={}){if(DEV.access==='view')return;LADD=false;LALL=false;GCUTSW='';GPRE=null;const ev=EV,pk=pickOf(ev),o=key==='time'?null:sharkOpts(ev).find(x=>x.key===key);if(key!=='time'&&!o)key='time';
   GSHARK=key;GSEL=pre.s!=null?pre.s:o?o.s:pk&&(pk.shark||'time')==='time'?secs(pk.target):null;
   $('e-gtime').value=key==='time'&&GSEL?fmt(GSEL):'';GFOCUS=pk?.focus||'';
-  $('e-by').value=pre.by!=null?pre.by:pk&&pk.by&&Date.parse(pk.by)>T?pk.by:'';
+  // starts on the goal's meet or date while it's still ahead, else nothing (Save waits for one)
+  const t0=Date.parse(isoToday()),rg=pk&&!pk.mid&&roadOf(ev),gm=pre.mid?allMeets().find(m=>m.id===pre.mid):rg&&rg.gm&&rg.dl?rg.gm:pk&&gBy(pk)&&Date.parse(gBy(pk))>=t0?goalMeet(pk):null,by=pk&&gBy(pk)&&Date.parse(gBy(pk))>=t0?gBy(pk):'';
+  GMID=gm&&gm.t>=t0?gm.id:'';GBYD=!GMID&&!!by;$('e-by').value=GBYD?by:'';
   setAvatar(beastFor(ev));parSheet(ev);$('e-gbp').value=String(pctFor(ev));$('f-avatar').dataset.ev=ev;beastHint();$('e-more').open=false;$('e-gs').textContent='';
   sheet();$('gs').showModal();$('gs-h').focus()}
-function sheet(){const ev=EV,a=good(D(),ev),b=bestOf(a),pk=pickOf(ev),o=GSHARK==='time'?null:sharkOpts(ev).find(x=>x.key===GSHARK);
+// the goal meets on offer: upcoming meets this swimmer swims the event at (MEETS-15)
+const goalMeets=ev=>meetsSorted().filter(m=>m.t>=Date.parse(isoToday())&&swimsAt(m,ev));
+// the cut a goal meet needs for this event: {s,t,label,key,dl} or null (MEETS-16)
+function meetNeeds(m,ev){const k=m&&meetCut(m),c=k&&sharkTime(ev,k),dl=c&&cutDeadline(m);return dl?{...c,key:k,dl}:null}
+function sheet(){const ev=EV,a=good(D(),ev),b=bestOf(a);
+  // another meet or a date after the switch to a cut: back to what was picked before it (GOAL-32)
+  if(GPRE&&GCUTSW&&GCUTSW!==GMID){GSHARK=GPRE.k;GSEL=GPRE.s;$('e-gtime').value=GPRE.v;GCUTSW='';GPRE=null}
   const n=normTime($('e-gtime').value);if(GSHARK==='time')GSEL=n.ok&&n.t?secs(n.t):null;
+  // GOAL-32: a goal slower than the goal meet's cut becomes the cut
+  const gm=GMID&&allMeets().find(m=>m.id===GMID),need=gm&&meetNeeds(gm,ev);let o=GSHARK==='time'?null:sharkOpts(ev).find(x=>x.key===GSHARK);
+  if(need){const s0=o?o.s:GSEL;if(s0!=null&&s0>need.s+.004&&sharkOpts(ev).some(x=>x.key===need.key)){GPRE={k:GSHARK,s:GSEL,v:$('e-gtime').value};GSHARK=need.key;o=sharkOpts(ev).find(x=>x.key===need.key);GSEL=o.s;$('e-gtime').value='';GCUTSW=gm.id}}
   const yr=PAR()?`${poss(P().name)} ${ev} goal`:`your ${ev} goal`;$('gs-h').textContent=o?`Make ${o.label} (${o.t}) ${yr}?`:`Make ${GSEL?fmt(GSEL):W('your own time','an own time')} ${yr}?`;
   const s=o?o.s:GSEL,cur=sharkNow(ev),same=cur&&cur.picked&&cur.key===GSHARK&&(GSHARK!=='time'||Math.abs(cur.s-(s||0))<.006);
   $('gs-sub').textContent=`PR now: ${fmt(b.s)}.`+(s?s<b.s-.004?` That's ${gapTxt(b.s-s)} to cut.`:' You\'ve already beaten that time.':'')
     +(cur&&!same?` This replaces your ${cur.picked?'':'default '}${cur.label==='Your own time'?'own time':cur.label} (${cur.t}).`:'');
   $('e-own').hidden=GSHARK!=='time';
-  const opts=[['No date',''],['4 weeks',isoOf(T+28*DAY)],['8 weeks',isoOf(T+56*DAY)],['12 weeks',isoOf(T+84*DAY)]];
-  upcomingMeets().filter(m=>m.t>T+6*DAY).slice(0,4).forEach(m=>opts.push([`${m.meet} · ${shortDate(m.t)}`,isoOf(m.t)]));
-  const by=$('e-by').value;$('e-dates').innerHTML=opts.map(([l,v])=>`<button type="button" class="chip pick-date" data-v="${v}" aria-pressed="${by===v}">${esc(l)}</button>`).join('');
-  const byT=by?Date.parse(by):0,pl=plan(a,byT>T?byT:T+56*DAY);
+  gsLadder(ev,a,b,s);
+  // the goal meet or date (GOAL-32): this event's upcoming meets, a cut meet marked, and Pick a date
+  $('e-dates').innerHTML=goalMeets(ev).slice(0,8).map(m=>`<button type="button" class="chip pick-date" data-mid="${esc(m.id)}" aria-pressed="${GMID===m.id}">${esc(m.meet)} · ${esc(shortDate(m.t))}${meetCut(m)?' · cut':''}</button>`).join('')
+    +`<button type="button" class="chip pick-date" data-mid="" aria-pressed="${GBYD}">Pick a date</button>`;
+  $('e-by').hidden=!GBYD;
+  $('gs-cut').hidden=!need;if(need)$('gs-cut').textContent=GCUTSW===GMID&&Math.abs((s||0)-need.s)<.006?`${gm.meet} needs ${need.t} to get in, so that's the goal.`
+    :`${gm.meet} needs a cut to get in: ${need.t} by ${need.dl.m?`${need.dl.m.meet} (${shortDate(need.dl.t)})`:shortDate(need.dl.t)}.`;
+  const byT=GBYD&&$('e-by').value?Date.parse($('e-by').value):gm?gm.t:0,pl=plan(a,byT>T?byT:T+56*DAY);
   if(GSHARK==='time'){const picks=pl.times.map((x,i)=>({label:RN[i],s:x}));
     $('e-picks').innerHTML=picks.map((q,i)=>`<button type="button" class="pick" data-s="${Math.round(q.s*100)/100}" aria-pressed="${GSEL!=null&&Math.abs(GSEL-q.s)<.006}"><span>${esc(q.label)}</span><b>${fmt(q.s)}</b><span>cut ${gapTxt(b.s-q.s)}</span></button>`).join('')}}
-function saveSheet(){const ev=EV,b=bestOf(good(D(),ev)),by=$('e-by').value,o=GSHARK==='time'?null:sharkOpts(ev).find(x=>x.key===GSHARK);
+// the sheet's ladder (GOAL-32, once on the page): + Your own time or cuts, the dream, the cuts faster than the PR,
+// the picked one, You · PR, the made cuts folded. A tap picks a rung.
+function gsLadder(ev,a,b,s){const par=PAR(),g=goalOf(ev),opts=sharkOpts(ev).map(o=>({...o}));if(GSHARK==='time'&&GSEL)opts.push({key:'time',s:GSEL,t:fmt(GSEL),label:'Your own time'});
+  const isSh=o=>o.key===GSHARK,done=o=>o.s>=b.s-.004,asc=(p,q)=>p.s-q.s,dk=!pickOf(ev)&&defKey(ev);
+  const faster=opts.filter(o=>!done(o)).sort(asc),beaten=opts.filter(done).sort(asc);
+  let showF=LALL?faster:faster.slice(-3);const shF=faster.find(isSh);if(shF&&!showF.includes(shF))showF=[shF,...showF];
+  const shB=beaten.find(isSh),showB=LALL?beaten:shB?[shB]:[],fold=beaten.length-showB.length,more=faster.length-showF.length;
+  const rung=o=>{const sh=isSh(o),dn=done(o);
+    return`<button type="button" class="rung${sh?' sh':''}${dn?' done':''}" data-gk="${esc(o.key)}" aria-pressed="${sh}" aria-label="${esc(o.label)} ${esc(o.t)}"><span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}${esc(o.label)}${o.key===dk?' <i class="tag">default</i>':''}${sh&&!dn?`<small> · ${gapTxt(b.s-o.s)} to go</small>`:''}</span><b class="rt">${esc(o.t)}</b></button>`};
+  let L=`<button type="button" class="rung add" id="e-ladd" aria-expanded="${LADD}"><span class="dot" aria-hidden="true">+</span><span class="rl">Your own time or cuts</span></button>`
+    +(LADD?`<div class="rung-add"><button type="button" class="btn" data-gk="time">My own time</button><button type="button" class="btn" id="e-acut">Cuts from a club or state</button></div>`:'');
+  if(g&&g.dream){const ds=secs(g.dream),dn=ds&&b.s<=ds;L+=`<div class="rung dream${dn?' done':''}"><span class="dot" aria-hidden="true"></span><span class="rl">${dn?'✓ ':''}Dream<small> · ${dn?'caught':esc(dreamWhen(a,ds))}</small></span><b class="rt">${esc(g.dream)}</b></div>`}
+  L+=showF.map(rung).join('')+`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">${par?'PR':'You · PR'}</span><b class="rt">${esc(fmt(b.s))}</b></div>`+showB.map(rung).join('');
+  if(fold)L+=`<button type="button" class="rung fold" data-all="1">✓ ${fold} ${par?'made':'caught'} · show</button>`;
+  else if(more)L+=`<button type="button" class="linkbtn rung-all" data-all="1">Show all cuts</button>`;
+  else if(LALL&&faster.length+beaten.length>4)L+=`<button type="button" class="linkbtn rung-all" data-all="0">Show fewer</button>`;
+  $('gs-ladder').innerHTML=L}
+function saveSheet(){const ev=EV,b=bestOf(good(D(),ev)),gm=GMID&&allMeets().find(m=>m.id===GMID),by=gm?isoOf(gm.t):GBYD?$('e-by').value:'',o=GSHARK==='time'?null:sharkOpts(ev).find(x=>x.key===GSHARK);
   const n=normTime($('e-gtime').value),t=o?o.t:n.ok&&n.t?n.t:'';
   if(!t){$('e-gs').textContent='Type your own time or pick a suggested one.';$('e-gtime').focus();return}
-  if(by&&Date.parse(by)<=T){$('e-gs').textContent='Pick a date in the future, or No date.';return}
+  if(!by){$('e-gs').textContent='Pick a goal meet or a date.';return}   // GOAL-32
+  if(!gm&&Date.parse(by)<=T){$('e-gs').textContent='Pick a date in the future.';return}
   const sk=o?GSHARK:'time',lab=o?o.label:'Your own time',old=goalOf(ev),cur=pickOf(ev),same=cur&&(cur.shark||'time')===sk&&cur.target===t;
   $('gs').close();NEXT=null;
   commit(()=>{S.goals=(S.goals||[]).filter(g=>g.event!==ev);
-    S.goals.push({id:uid(),event:ev,shark:sk,sharkLabel:lab,target:t,by,start:same?cur.start:fmt(b.s),focus:GFOCUS,...beastRec(ev,$('f-avatar').value),beastPct:+$('e-gbp').value,created:same?cur.created:isoToday(),...(old&&old.dream?{dream:old.dream}:{})})},
+    S.goals.push({id:uid(),event:ev,shark:sk,sharkLabel:lab,target:t,by,...(gm?{mid:gm.id}:{}),start:same?cur.start:fmt(b.s),focus:GFOCUS,...beastRec(ev,$('f-avatar').value),beastPct:+$('e-gbp').value,created:same?cur.created:isoToday(),...(old&&old.dream?{dream:old.dream}:{})})},
     same?W(`Saved your ${ev} goal.`,`Saved the ${ev} goal.`):`New ${ev} ${W('shark','goal')}: ${o?lab+' '+t:W('your own time ','own time ')+t}.`,true)}
 function openCuts(){$('ac-name').value='';$('ac-paste').value='';$('ac-msg').textContent='';$('e-ac').textContent='';$('acut').showModal();$('acut-h').focus()}
 
@@ -172,6 +177,20 @@ function project(a){const p=bestOf(a),own=ownRate(a),out=[[],[],[]];
 // ----- meets -----
 function meetsSorted(){return(S.schedule||[]).filter(meetFor).map(m=>({...m,t:pdate(m.date)?.t})).filter(m=>m.t!=null).sort((a,b)=>a.t-b.t)}
 const upcomingMeets=()=>meetsSorted().filter(m=>m.t>=T);
+// every meet on the list with its time, whoever swims it (cut deadlines, MEETS-16)
+const allMeets=()=>(S.schedule||[]).map(m=>({...m,t:pdate(m.date)?.t})).filter(m=>m.t!=null).sort((a,b)=>a.t-b.t);
+// MEETS-15: the events a swimmer swims at a meet (m.evs = {sid: [events]}); none picked = every event counts
+const meetEvs=(m,sid=S.sid)=>(m.evs&&m.evs[sid])||[];
+const swimsAt=(m,ev,sid=S.sid)=>{const e=meetEvs(m,sid);return!e.length||e.includes(ev)};
+// MEETS-16: the cuts a meet needs to get in ('' = none). Meets saved before keep the name guess until edited.
+const cutGuess=n=>/sectional/i.test(n||'')?'sect':/\bstates?\b/i.test(n||'')?'state':'';
+const meetCut=m=>m.cut!=null?m.cut:/sectional|state champ/i.test(m.meet||'')?cutGuess(m.meet):'';
+const CUTNAME={sect:'Sectionals cuts',state:'State cuts'};
+const cutName=k=>CUTNAME[k]||(LEVELS.includes(k)?`USA ${k}`:/^c:/.test(k)?(csFind(P().sharks,k)||{}).label||'Your own cuts':'');
+// the meet or date a meet's cut must be made by: its cutBy (a meet id or a date), else the last meet before it
+function cutDeadline(m){const all=allMeets(),mt=m.t??pdate(m.date)?.t,x=m.cutBy&&all.find(o=>o.id===m.cutBy);if(x)return{t:x.t,m:x};
+  if(/^\d{4}-\d{2}-\d{2}$/.test(m.cutBy||''))return{t:Date.parse(m.cutBy),m:all.find(o=>isoOf(o.t)===m.cutBy)||null};
+  const prev=all.filter(o=>o.t<mt&&o.id!==m.id).pop();return prev?{t:prev.t,m:prev}:null}
 // MEETS-03, MEETS-08, MEETS-09: the intro is full until there are meets, then one line; the goal card waits (dashed, no Print)
 // until there's a meet and a race; the list and its heading show once there are meets.
 const MT_INTRO='Add your season’s meets. Each one becomes a goal date, a one-tap pick when you add times, and a reminder on Home to add times after it. Your goal card is built from them too.';
@@ -183,9 +202,49 @@ function renderMeets(){const all=meetsSorted(),past=$('mt-past').checked,list=al
     :!races?'Add some races and your goal card will be ready here: every event, your PR, the shark to beat, and space to write times at each meet.'
     :'Every event, your PR, the shark to beat, and space to write times at each meet.';
   $('mt-lh').hidden=$('mt-pastbox').hidden=!any;$('mt-lh').textContent=past?'All meets':'Upcoming meets';
-  $('mt-list').innerHTML=list.length?list.map(m=>{const d=Math.round((m.t-T)/DAY);return`<div class="mt${m.t<T?' past':''}"><div class="mt-d"><b>${MN[new Date(m.t).getUTCMonth()]}</b>${new Date(m.t).getUTCDate()}</div>${DEV.access==='full'?`<button type="button" class="mt-b mt-e" data-id="${esc(m.id)}" aria-label="Edit ${esc(m.meet)}">`:'<div class="mt-b">'}<b>${esc(m.meet)}${PAR()?'':arcMeetTag(m)}</b><span>${esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()])}${m.start?' · '+esc(m.start):''}${m.where?' · '+esc(m.where):''}${esc(whoLine(m))}${d>=0?` · ${d===0?'today':d===1?'tomorrow':'in '+d+' days'}`:''}</span>${DEV.access==='full'?'</button>':'</div>'}<button type="button" class="mt-x full-only" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.meet)}">✕</button></div>`}).join('')
+  $('mt-list').innerHTML=list.length?list.map(m=>{const d=Math.round((m.t-T)/DAY);return`<div class="mt${m.t<T?' past':''}"><div class="mt-d"><b>${MN[new Date(m.t).getUTCMonth()]}</b>${new Date(m.t).getUTCDate()}</div>${DEV.access==='full'?`<button type="button" class="mt-b mt-e" data-id="${esc(m.id)}" aria-label="Edit ${esc(m.meet)}">`:'<div class="mt-b">'}<b>${esc(m.meet)}${PAR()?'':arcMeetTag(m)}</b><span>${esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(m.t).getUTCDay()])}${m.start?' · '+esc(m.start):''}${m.where?' · '+esc(m.where):''}${esc(whoLine(m))}${d>=0?` · ${d===0?'today':d===1?'tomorrow':'in '+d+' days'}`:''}</span>${mtExtra(m)}${DEV.access==='full'?'</button>':'</div>'}<button type="button" class="mt-x full-only" data-id="${esc(m.id)}" aria-label="Remove ${esc(m.meet)}">✕</button></div>`}).join('')
     :any?'<p class="hint mt-none">No upcoming meets. Turn on Show past meets to see earlier ones.</p>':'';
   $('mt-tip').hidden=!list.length}
+// MEETS-15, MEETS-16: the list's extra lines: the events each swimmer swims there, and the cut's deadline
+function mtExtra(m){const r=multi()?roster().filter(x=>!m.who||m.who.includes(x.sid)):[{sid:S.sid,p:P()}],ev=r.filter(x=>meetEvs(m,x.sid).length);
+  const evl=!ev.length?'':multi()?ev.map(x=>`${x.p.name}: ${meetEvs(m,x.sid).join(', ')}`).join(' · '):meetEvs(m).join(' · ');
+  const k=meetCut(m),dl=k&&cutDeadline(m);
+  return(evl?`<span class="mt-evl">${esc(evl)}</span>`:'')+(dl?`<span class="mt-cutl">Cut by ${esc(dl.m?`${dl.m.meet}, ${shortDate(dl.t)}`:shortDate(dl.t))}</span>`:'')}
+// the meet forms' events, cut and deadline (Add: pfx 'mt', Edit: pfx 'mted'). MTX[pfx] = {evs:{sid:[...]}, more:{sid:1}, cut, by, touched}
+const MTX={};
+const docOf=sid=>sid===S.sid?S:othersGet()[sid]||{rows:[],goals:[]};
+const evsOfDoc=d=>ORDER.filter(e=>(d.rows||[]).some(r=>r.event===e)||(d.goals||[]).some(g=>g.event===e&&g.shark!=='def'));
+function mtxOpen(pfx,m){const x=MTX[pfx]={evs:JSON.parse(JSON.stringify((m&&m.evs)||{})),more:{},cut:m?meetCut(m):'',by:m&&m.cutBy||'',touched:!!(m&&m.cut!=null),id:m&&m.id};$(pfx+'-by').value=/^\d{4}-\d{2}-\d{2}$/.test(x.by)?x.by:'';mtxDraw(pfx)}
+function mtxDraw(pfx){const x=MTX[pfx];if(!x)return;const multiSw=multi(),r=multiSw?roster():[{sid:S.sid,p:P()}];
+  $(pfx+'-evs').innerHTML=r.map(w=>{const on=x.evs[w.sid]||[],base=evsOfDoc(docOf(w.sid)),list=x.more[w.sid]?ORDER:ORDER.filter(e=>base.includes(e)||on.includes(e));
+    return`<div class="mt-evg">${multiSw?`<b class="mt-evn">${esc(w.p.name)}</b>`:''}<div class="chips">${list.map(e=>`<button type="button" class="chip mt-ev" data-sid="${esc(w.sid)}" data-ev="${esc(e)}" aria-pressed="${on.includes(e)}">${esc(e)}</button>`).join('')}${x.more[w.sid]?'':`<button type="button" class="linkbtn mt-more" data-sid="${esc(w.sid)}">+ more events</button>`}</div>`
+      +`<p class="hint">${on.length?'Only these events get this meet on their road.':'None picked: every event counts this meet.'}</p></div>`}).join('');
+  const p=P(),opts=[['','No cut needed'],...(p.state==='ny'||x.cut==='sect'?[['sect','Sectionals cuts']]:[]),...(p.state!=='none'||x.cut==='state'?[['state','State cuts']]:[]),...LEVELS.map(l=>[l,`USA ${l}`]),...(p.sharks||[]).map(c=>['c:'+c.id,c.label])];
+  if(x.cut&&!opts.some(o=>o[0]===x.cut))opts.push([x.cut,cutName(x.cut)]);
+  $(pfx+'-cut').innerHTML=opts.map(([v,l])=>`<option value="${esc(v)}"${v===x.cut?' selected':''}>${esc(l)}</option>`).join('');
+  $(pfx+'-cuthint').textContent=x.cut&&!x.touched?'Filled in from the meet’s name. Change it if it’s wrong.':'';
+  $(pfx+'-bybox').hidden=!x.cut;if(!x.cut)return;
+  const d=$(pfx+'-date').value,mt=d?Date.parse(d):Infinity,prev=allMeets().filter(o=>o.t<mt&&o.id!==x.id);
+  if(!x.by&&prev.length){x.by=prev[prev.length-1].id;x.autoBy=true}   // starts on the last meet before it (MEETS-16)
+  const isDate=x.by==='date'||/^\d{4}-\d{2}-\d{2}$/.test(x.by)||!prev.length;
+  $(pfx+'-bys').innerHTML=prev.slice(-3).map(o=>`<button type="button" class="chip mt-byc" data-v="${esc(o.id)}" aria-pressed="${x.by===o.id}">${esc(o.meet)} · ${esc(shortDate(o.t))}</button>`).join('')
+    +`<button type="button" class="chip mt-byc" data-v="date" aria-pressed="${isDate}">Pick a date</button>`;
+  $(pfx+'-by').hidden=!isDate;if(isDate&&/^\d{4}-\d{2}-\d{2}$/.test(x.by))$(pfx+'-by').value=x.by}
+// what the form saves: evs (only swimmers with picks; the ticked ones on a multi phone), cut, cutBy
+function mtxVals(pfx,who){const x=MTX[pfx],evs={},here=new Set(multi()?roster().map(w=>w.sid):[S.sid]);   // swimmers on other phones keep theirs
+  Object.entries(x.evs).forEach(([sid,a])=>{if(a.length&&(!here.has(sid)||!who||who.includes(sid)))evs[sid]=a});
+  const by=x.cut?(x.by==='date'?'':x.by):'';return{evs,cut:x.cut,cutBy:by,auto:!x.touched,autoBy:!!x.autoBy}}
+['mt','mted'].forEach(pfx=>{
+  $(pfx+'-evs').addEventListener('click',e=>{const x=MTX[pfx],b=e.target.closest('button');if(!x||!b)return;const sid=b.dataset.sid;
+    if(b.classList.contains('mt-more')){x.more[sid]=1;mtxDraw(pfx);return}
+    const a=x.evs[sid]=x.evs[sid]||[],ev=b.dataset.ev,i=a.indexOf(ev);if(i<0)a.push(ev);else a.splice(i,1);x.evs[sid]=ORDER.filter(o=>a.includes(o));mtxDraw(pfx);
+    const f=$(pfx+'-evs').querySelector(`[data-sid="${CSS.escape(sid)}"][data-ev="${CSS.escape(ev)}"]`);if(f)f.focus()});
+  $(pfx+'-cut').addEventListener('change',e=>{const x=MTX[pfx];x.cut=e.target.value;x.touched=true;mtxDraw(pfx)});
+  $(pfx+'-bys').addEventListener('click',e=>{const x=MTX[pfx],b=e.target.closest('.mt-byc');if(!x||!b)return;x.by=b.dataset.v==='date'?($(pfx+'-by').value||'date'):b.dataset.v;x.autoBy=false;mtxDraw(pfx);if(b.dataset.v==='date')$(pfx+'-by').focus()});
+  $(pfx+'-by').addEventListener('change',e=>{const x=MTX[pfx];if(x){x.by=e.target.value||'date';x.autoBy=false;mtxDraw(pfx)}});
+  $(pfx+'-date').addEventListener('change',()=>{const x=MTX[pfx];if(x&&!/^\d{4}-\d{2}-\d{2}$/.test(x.by))x.by='';mtxDraw(pfx)})});
+// a new meet's name fills in its cuts until the cut is picked by hand (MEETS-16)
+$('mt-name').addEventListener('input',e=>{const x=MTX.mt;if(x&&!x.touched){x.cut=cutGuess(e.target.value);mtxDraw('mt')}});
 // the Add meet form opens in place under the button (MEETS-03)
 function mtForm(open,tab){$('mt-form').hidden=!open;$('mt-open').hidden=open;$('mt-open').setAttribute('aria-expanded',open);
   if(tab!=null){[1,2].forEach(i=>{$('mt-t'+i).setAttribute('aria-selected',i===tab);$('mt-p'+i).hidden=i!==tab})}
@@ -215,46 +274,49 @@ let CHKONLY=false;
 
 // ----- wiring -----
 $('e-list').addEventListener('click',e=>{const b=e.target.closest('.race');if(b)openEdit(b.dataset.id)});
-$('e-dates').addEventListener('click',e=>{const b=e.target.closest('.pick-date');if(!b)return;$('e-by').value=b.dataset.v;sheet()});
+$('e-dates').addEventListener('click',e=>{const b=e.target.closest('.pick-date');if(!b)return;GMID=b.dataset.mid;GBYD=!GMID;sheet();if(GBYD)$('e-by').focus()});
 $('e-by').addEventListener('change',sheet);$('e-gtime').addEventListener('input',sheet);
 $('e-gtime').addEventListener('blur',()=>{const n=normTime($('e-gtime').value);if(n.ok&&n.t)$('e-gtime').value=n.t});
 $('e-picks').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;$('e-gtime').value=fmt(+b.dataset.s);sheet()});
 $('e-gsave').addEventListener('click',saveSheet);
 $('gs').addEventListener('close',()=>{NEXT=null});
-// the goal panel: pick buttons, ladder rungs, + Add a shark, show all
-$('e-goalbox').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||DEV.access==='view')return;
-  if(t.dataset.pick)openSheet(t.dataset.pick);
-  else if(t.dataset.key)openSheet(t.dataset.key);
-  else if(t.dataset.all){LALL=t.dataset.all==='1';renderEvent()}
-  else if(t.id==='e-ladd'){LADD=!LADD;renderEvent();$('e-ladd').focus()}
-  else if(t.id==='e-acut')openCuts();
-});
+// the goal panel: the GOAT's next shark, the road's card and Change goal open the sheet (GOAL-10)
+$('e-goalbox').addEventListener('click',e=>{const t=e.target.closest('button[data-pick]');if(!t||DEV.access==='view')return;openSheet(t.dataset.pick,t.dataset.mid?{mid:t.dataset.mid}:{})});
+// the sheet's ladder: tap a rung, + Your own time or cuts, show all (GOAL-32)
+$('gs-ladder').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.gk){const was=GSHARK;GSHARK=t.dataset.gk;GCUTSW='';GPRE=null;const o=sharkOpts(EV).find(x=>x.key===GSHARK);GSEL=o?o.s:null;if(GSHARK==='time'){LADD=false;if(was!=='time'||t.closest('.rung-add')){GSEL=null;$('e-gtime').value=''}}sheet();if(GSHARK==='time')$('e-gtime').focus();else{const f=$('gs-ladder').querySelector(`[data-gk="${CSS.escape(GSHARK)}"]`);if(f)f.focus()}}
+  else if(t.dataset.all){LALL=t.dataset.all==='1';sheet()}
+  else if(t.id==='e-ladd'){LADD=!LADD;sheet();$('e-ladd').focus()}
+  else if(t.id==='e-acut')openCuts()});
 // GOAL-16: a set of cuts pasted from the ladder joins the profile's own cuts (same reader as setup)
 $('ac-paste').addEventListener('input',()=>{const r=csParse($('ac-paste').value),n=Object.keys(r.cuts).length;$('ac-msg').textContent=n?`Found ${n} event${n>1?'s':''}${r.cuts[EV]?`, including the ${EV} (${r.cuts[EV]})`:''}.`:''});
 $('ac-save').addEventListener('click',()=>{const label=$('ac-name').value.trim(),r=csParse($('ac-paste').value),n=Object.keys(r.cuts).length;
   if(!label){$('e-ac').textContent='Give these cuts a name.';$('ac-name').focus();return}if(!n){$('e-ac').textContent='No times found. Try one event per line, like "50 Free 23.19".';return}
   $('acut').close();const id=uid();S.profile.sharks=[...(S.profile.sharks||[]),{id,label,cuts:r.cuts}];S.profile.u=Date.now();LADD=false;
-  commit(()=>{},`Added ${label}: ${n} event${n>1?'s':''}.${r.cuts[EV]?'':` No ${EV} cut in it.`}`)});
+  commit(()=>{},`Added ${label}: ${n} event${n>1?'s':''}.${r.cuts[EV]?'':` No ${EV} cut in it.`}`);if($('gs').open)sheet()});
 $('mt-past').addEventListener('change',renderMeets);
-$('mt-open').addEventListener('click',()=>{$('e-ics').textContent='';mtForm(true,1)});$('mt-close').addEventListener('click',()=>mtForm(false));
+$('mt-open').addEventListener('click',()=>{$('e-ics').textContent='';mtxOpen('mt',null);mtForm(true,1)});$('mt-close').addEventListener('click',()=>mtForm(false));
 $('mt-t1').addEventListener('click',()=>mtForm(true,1));$('mt-t2').addEventListener('click',()=>mtForm(true,2));
 $('mt-list').addEventListener('click',e=>{const ed=e.target.closest('.mt-e');if(ed){openMeet(ed.dataset.id);return}const b=e.target.closest('.mt-x');if(!b)return;const m=(S.schedule||[]).find(x=>x.id===b.dataset.id);commit(()=>{S.schedule=S.schedule.filter(x=>x!==m)},`Removed ${m.meet}.`,true)});
 $('mt-add').addEventListener('click',()=>{const d=$('mt-date').value,n=$('mt-name').value.trim();if(!d||!n){toast('Add a date and a meet name.');return}
   const w=whoPicked('mt-who');if(!w.ok){toast('Tick at least one swimmer.');return}   // MEETS-07
-  commit(()=>{(S.schedule=S.schedule||[]).push({id:uid(),date:normDate(d),meet:n,where:$('mt-where').value.trim(),start:'',...(w.who?{who:w.who}:{})})},`Added ${n}.`,true);$('mt-date').value=$('mt-name').value=$('mt-where').value='';whoBoxes();mtForm(false)});
+  const v=mtxVals('mt',w.who);if(v.cut&&!v.cutBy){toast('Pick the meet or date to make the cut by.');return}
+  commit(()=>{(S.schedule=S.schedule||[]).push({id:uid(),date:normDate(d),meet:n,where:$('mt-where').value.trim(),start:'',...(w.who?{who:w.who}:{}),...(Object.keys(v.evs).length?{evs:v.evs}:{}),cut:v.cut,...(v.cutBy?{cutBy:v.cutBy}:{})})},`Added ${n}.`,true);$('mt-date').value=$('mt-name').value=$('mt-where').value='';whoBoxes();mtxOpen('mt',null);mtForm(false)});
 // edit a meet: same pattern as the race dialog. Start times are stored like "4:30 PM".
 let MTED=null;
 const to24=s=>{const m=String(s||'').match(/^(\d{1,2}):(\d{2})\s*([AP])M$/i);if(!m)return'';const h=+m[1]%12+(/p/i.test(m[3])?12:0);return`${String(h).padStart(2,'0')}:${m[2]}`};
 const from24=s=>{const m=String(s||'').match(/^(\d{2}):(\d{2})/);if(!m)return'';const h=+m[1];return`${h%12||12}:${m[2]} ${h<12?'AM':'PM'}`};
 function openMeet(id){const m=(S.schedule||[]).find(x=>x.id===id);if(!m||DEV.access!=='full')return;MTED=id;
   $('mted-date').value=txtToIso(m.date);$('mted-start').value=to24(m.start);$('mted-name').value=m.meet;$('mted-where').value=m.where||'';
-  whoBoxes(m.who||null);$('e-mted').textContent='';$('mted-ics').hidden=!String(id).startsWith('ics-');$('mted').showModal();$('mted-h').focus()}
+  whoBoxes(m.who||null);mtxOpen('mted',m);$('e-mted').textContent='';$('mted-ics').hidden=!String(id).startsWith('ics-');$('mted').showModal();$('mted-h').focus()}
 $('mted-f').addEventListener('submit',e=>{if(e.submitter&&e.submitter.value!=='save')return;const d=$('mted-date').value,n=$('mted-name').value.trim();
   if(!d||!n){e.preventDefault();$('e-mted').textContent='Date and meet name are needed.';return}
   const id=MTED,st=$('mted-start').value,w=whoPicked('mted-who');if(!w.ok){e.preventDefault();$('e-mted').textContent='Tick at least one swimmer.';return}
+  const v=mtxVals('mted',multi()?(w.who||roster().map(x=>x.sid)):null);if(v.cut&&!v.cutBy){e.preventDefault();$('e-mted').textContent='Pick the meet or date to make the cut by.';return}
   commit(()=>{const m=(S.schedule||[]).find(x=>x.id===id);if(!m)return;
     // keep the original text when a field wasn't changed (date ranges like "Feb 12–14", start times the picker can't show)
-    Object.assign(m,{date:d===txtToIso(m.date)?m.date:normDate(d),start:st?(st===to24(m.start)?m.start:from24(st)):(to24(m.start)?'':m.start||''),meet:n,where:$('mted-where').value.trim()});if(multi()){if(w.who)m.who=w.who;else delete m.who}},`Updated ${n}.`,true);
+    Object.assign(m,{date:d===txtToIso(m.date)?m.date:normDate(d),start:st?(st===to24(m.start)?m.start:from24(st)):(to24(m.start)?'':m.start||''),meet:n,where:$('mted-where').value.trim()});if(!(v.auto&&m.cut==null))m.cut=v.cut;if(multi()){if(w.who)m.who=w.who;else delete m.who}
+    if(Object.keys(v.evs).length)m.evs=v.evs;else delete m.evs;if(v.cutBy&&!(v.autoBy&&m.cutBy==null))m.cutBy=v.cutBy;else if(!v.cutBy)delete m.cutBy},`Updated ${n}.`,true);
   setTimeout(()=>{const b=document.querySelector(`.mt-e[data-id="${CSS.escape(id)}"]`);if(b)b.focus()},30)});
 $('mted-del').addEventListener('click',()=>{const id=MTED,m=(S.schedule||[]).find(x=>x.id===id);$('mted').close();if(!m)return;commit(()=>{S.schedule=S.schedule.filter(x=>x.id!==id)},`Removed ${m.meet}.`,true)});
 $('mt-ics').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';$('e-ics').textContent='';if(!f)return;
@@ -273,57 +335,75 @@ $('e-gbp').addEventListener('change',beastHint);
 
 $('e-fav').addEventListener('click',()=>toggleFav(EV));
 
-// ----- the road to a goal (GOAL-28, GOAL-29, GOAL-30): one step per meet from the PR to the shark, worked out fresh
-// each time, shown in the goal panel when its Ladder | Road switch is on Road -----
+// ----- the one road (GOAL-28, GOAL-31–36): one row per meet the swimmer swims the event at, from the PR up to the goal,
+// worked out fresh each time (never saved or synced). Every event shows it. -----
 let RDB=false;   // benchmark times start off each time the app opens (GOAL-28)
-// the road for an event, or null: a picked goal with a date from today on, a PR slower than the shark, and a meet by then
-function roadOf(ev){const pk=pickOf(ev),sn=sharkNow(ev),b=bestOf(good(D(),ev));
-  if(!pk||!pk.by||!sn||!b||b.s<=sn.s)return null;const end=Date.parse(pk.by),t0=Date.parse(isoToday());if(!(end>=t0))return null;
-  const ms=meetsSorted().filter(m=>m.t>=t0&&m.t<=end);if(!ms.length)return null;
-  const onDay=isoOf(ms[ms.length-1].t)===pk.by,n=ms.length+(onDay?0:1);   // the goal date is a meet, or one more step after the last meet
-  const steps=ms.map((m,i)=>({m,s:b.s-(b.s-sn.s)*(i+1)/n,goal:onDay&&i===ms.length-1}));
-  const re=sn.key==='sect'?/sectional/i:sn.key==='state'?/\bstates?\b/i:null,boss=re&&meetsSorted().find(m=>m.t>end&&re.test(m.meet));   // the meet the cut is for
-  return{ev,pk,sn,b,end,steps,onDay,boss}}
-// the goal panel's switch (GOAL-29): Road when the event has one, unless this device last picked Ladder
-const roadOn=r=>!!r&&DEV.gview!=='ladder';
-function setGview(v){DEV.gview=v;saveDev();renderEvent()}
-$('e-gswl').addEventListener('click',()=>setGview('ladder'));$('e-gswr').addEventListener('click',()=>setGview('road'));
-// the Ladder side's one line: the next meet and its time (GOAL-29); tapping it opens the road
-function roadNext(r){const x=r.steps[0],par=PAR();
-  const lv=x.goal?(r.boss?'MINI BOSS':'BOSS FIGHT'):'LEVEL 1';   // arcade names the meet as the road does (GOAL-30)
-  return`<button type="button" class="rd-next" id="e-rnext"><span>${par?'<i class="rd-tag nx">Next up</i>':`<i class="rd-tag nx">${lv}</i>`} ${esc(x.m.meet)} · ${esc(shortDate(x.m.t))}</span><span class="rd-aim"><small>${x.goal?(par?'Goal':'BEAT'):(par?'Aim for':'TARGET')}</small><b class="rt">${esc(x.goal?r.sn.t:fmt(x.s))}</b></span></button>`}
-// the shark's HP in arcade (GOAL-30): 10 blocks for the seconds left since the goal was set, at least one until it's caught
+// GOAL-35: a goal picked on a meet (mid) follows it; goals saved before find their meet by date
+function goalMeet(g){if(!g)return null;const all=allMeets();return(g.mid&&all.find(m=>m.id===g.mid))||(g.by&&all.find(m=>isoOf(m.t)===g.by))||null}
+function gBy(g){if(!g)return'';const m=g.mid&&allMeets().find(x=>x.id===g.mid);return m?isoOf(m.t):(g.by||'')}
+// k: 'go' (targets per meet), 'nodate' (no goal meet or date yet, GOAL-36), 'late' (the date or cut deadline passed, GOAL-34),
+// 'caught'. rows run in time order (the first is next): lv (a meet, s = its aim), mini (the cut deadline), boss (the goal meet or date)
+function roadOf(ev){const pk=pickOf(ev),sn=sharkNow(ev),b=bestOf(good(D(),ev));if(!sn||!b)return null;
+  const t0=Date.parse(isoToday()),mine=meetsSorted().filter(m=>swimsAt(m,ev)),up=mine.filter(m=>m.t>=t0),by=pk?gBy(pk):'',end=by?Date.parse(by):NaN;
+  let gm=pk&&by?goalMeet(pk):null,dl=null,cut=null;
+  // an old goal on the cut of a later meet that needs it: that meet is the goal meet and the goal date its deadline (GOAL-35)
+  if(pk&&!pk.mid&&by){const lm=mine.find(m=>m.t>end&&meetCut(m)===sn.key);if(lm){dl={t:end,m:gm};gm=lm}}
+  const gEnd=gm?gm.t:end;
+  if(gm){const c=sharkTime(ev,meetCut(gm));if(c){cut=c;dl=dl||cutDeadline(gm)}if(!dl)cut=null}
+  const r={ev,pk,sn,b,gm,cut,dl,end:gEnd,rows:[]};
+  if(!pk||!by)return{...r,k:'nodate',rows:up.slice(0,6).map(m=>({k:'lv',m,t:m.t,s:null}))};
+  const caught=b.s<=sn.s,sharkCut=cut&&Math.abs(cut.s-sn.s)<.006,made=cut&&b.s<=cut.s;
+  const boss={k:'boss',m:gm,t:gEnd,s:sharkCut?null:sn.s,shark:!sharkCut};
+  if(caught){r.k='caught';r.rows=cut?[{k:'mini',m:dl.m,t:dl.t,s:cut.s,clear:1},{...boss,open:1,clear:!sharkCut}]:[{...boss,clear:1}];return r}
+  if(gEnd<t0||cut&&!made&&dl.t<t0)return{...r,k:'late',cutLate:!!(cut&&!made&&dl.t<t0&&gEnd>=t0),rows:up.slice(0,6).map(m=>({k:'lv',m,t:m.t,s:null}))};
+  // even steps from s0 to s1 over the meets ms, ending on the meet `last` if it's among them, else one more step after them
+  const spread=(ms,s0,s1,last)=>{const on=!!last&&ms.some(m=>m.id===last.id),rest=on?ms.filter(m=>m.id!==last.id):ms,n=rest.length+1;return{on,lv:rest.map((m,i)=>({k:'lv',m,t:m.t,s:s0-(s0-s1)*(i+1)/n}))}};
+  r.k='go';
+  if(cut&&!made){const a=spread(up.filter(m=>m.t<=dl.t&&m.id!==gm.id),b.s,cut.s,dl.m),mini={k:'mini',m:dl.m,t:dl.t,s:cut.s,shark:sharkCut};
+    const after=sharkCut?[]:spread(up.filter(m=>m.t>dl.t&&m.t<gm.t),cut.s,sn.s,null).lv;
+    r.rows=[...a.lv,mini,...after,{...boss,locked:1}]}
+  else if(cut){const a=spread(up.filter(m=>m.t<gm.t&&(!dl.m||m.id!==dl.m.id)),b.s,sn.s,null);r.rows=[{k:'mini',m:dl.m,t:dl.t,s:cut.s,clear:1},...a.lv,{...boss,open:1}].sort((p,q)=>p.t-q.t)}   // cut made, a faster goal (GOAL-34)
+  else{const a=spread(up.filter(m=>m.t<=gEnd),b.s,sn.s,gm);r.rows=[...a.lv,boss]}
+  return r}
+// the shark's HP in arcade (GOAL-33): 10 blocks for the seconds left since the goal was set, at least one until it's caught
 function sharkHP(r){const s0=secs(r.pk.start)??r.b.s,f=s0>r.sn.s?Math.max(0,Math.min(1,(s0-r.b.s)/(s0-r.sn.s))):0;return Math.max(1,10-Math.floor(f*10))}   // no start time: a full bar
-function renderRoad(r){const par=PAR(),{sn,b,steps,boss,onDay,pk}=r,ev=r.ev,tm=s=>esc(fmt(s));
-  $('h-road').textContent=sn.key==='time'?'Road to your goal':`Road to ${sn.label}`;
-  $('rd-sub').textContent=par?'One step per meet, from your PR up to the goal.':'One level per meet. Beat each target to reach the shark.';
+function renderRoad(r){const par=PAR(),{sn,b,pk,ev}=r,tm=s=>esc(fmt(s)),can=DEV.access!=='view',dt=t=>esc(shortDate(t));
+  const title=r.k==='nodate'||r.k==='late'?(sn.key==='time'?'your goal':sn.label):r.gm?r.gm.meet:shortDate(r.end);
+  $('h-road').textContent=`Road to ${title}`;
+  $('rd-sub').hidden=r.k!=='go';$('rd-sub').textContent=par?'One step per meet, from your PR up to the goal.':'One level per meet. Beat each target to reach the shark.';
   const lock='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-  $('rd-boss').hidden=!boss;$('rd-boss').classList.toggle('rd-bf',!par);
-  // arcade (GOAL-30): the meet the cut is for is the BOSS FIGHT, the big shark, locked until the cut is made
-  if(boss)$('rd-boss').innerHTML=par?`${lock}<span><b>${esc(boss.meet)} · ${esc(shortDate(boss.t))}</b><small>Make the cut by ${esc(byName(pk))} to swim here</small></span>`
-    :`<span class="rd-bh"><b class="rd-bl">BOSS FIGHT</b><small>${esc(shortDate(boss.t))}</small></span><span class="rd-bm">${px('shark','rd-shark rd-big')}<span class="rl"><b>${esc(boss.meet)}</b><small>${lock}LOCKED · BEAT THE MINI BOSS TO GET IN</small></span></span>`;
-  // rows top to bottom, fastest first: the goal date (when it isn't a meet), the meets, latest first
-  const rows=[];if(!onDay)rows.push({k:'end',s:sn.s});
-  steps.slice().reverse().forEach((x,i)=>rows.push({k:'step',s:x.s,x,n:steps.length-i}));
-  const opts=sharkOpts(ev).filter(o=>o.key!==sn.key&&Math.abs(o.s-sn.s)>.004);
-  if(RDB){const above=opts.filter(o=>o.s<sn.s).sort((p,q)=>q.s-p.s).slice(0,2),mid=opts.filter(o=>o.s>sn.s&&o.s<b.s);
-    above.concat(mid).sort((p,q)=>q.s-p.s).forEach(o=>{let at=rows.findIndex(w=>w.s>o.s);if(at<0)at=rows.length;rows.splice(at,0,{k:'bench',s:o.s,o})})}
-  const last=boss?'Last chance':'Goal date',tag=(c,w)=>` <i class="rd-tag ${c}">${esc(w)}</i>`,hp=sharkHP(r);
-  // arcade: the goal's row is the shark's stage: the MINI BOSS (a smaller shark) before a BOSS FIGHT, else the BOSS FIGHT itself
-  const stage=(name,date)=>`<div class="rung rd-step sh rd-stage${boss?' rd-mb':''}"><span class="rd-bh"><b class="rd-bl">${boss?'MINI BOSS':'BOSS FIGHT'}</b><small>${esc(date)}${boss?' · LAST CHANCE':''}</small></span>`
-    +`<span class="rd-bm">${px('shark','rd-shark'+(boss?' rd-small':' rd-big'))}<span class="rl"><b>${esc(name)}</b><small>${boss?'MAKE THE CUT':'CATCH THE SHARK'}</small></span><span class="rd-aim"><small>BEAT</small><b class="rt">${esc(sn.t)}</b></span></span>`
-    +`<span class="rd-hp"><small>SHARK HP</small><span aria-hidden="true">${'<i></i>'.repeat(hp)}${'<i class="x"></i>'.repeat(10-hp)}</span><small>${esc(gapTxt(b.s-sn.s))}</small></span></div>`;
-  let L=rows.map(w=>{
-    if(w.k==='bench')return`<div class="rung rd-bench"><span class="dot" aria-hidden="true"></span><span class="rl">${esc(w.o.label)}</span><b class="rt">${esc(w.o.t)}</b></div>`;
-    if(w.k==='end')return par?`<div class="rung sh rd-step"><span class="dot" aria-hidden="true"></span><span class="rl"><small>${esc(shortDate(r.end))}</small>${tag('goal','Goal date')}</span><span class="rd-aim"><small>Goal</small><b class="rt">${esc(sn.t)}</b></span></div>`
-      :stage('GOAL DATE',shortDate(r.end));
-    const x=w.x,nx=w.n===1;
-    if(!par)return x.goal?stage(x.m.meet,shortDate(x.m.t))
-      :`<div class="rung rd-step rd-lv${nx?' nx':''}"><span class="rl"><b class="rd-bl">LEVEL ${w.n}</b>${nx?' <i class="rd-tag nx">▶ NEXT</i>':''}<small>${esc(x.m.meet)} · ${esc(shortDate(x.m.t))}</small></span><span class="rd-aim"><small>TARGET</small><b class="rt">${tm(x.s)}</b></span></div>`;
-    return`<div class="rung rd-step${x.goal?' sh':''}${nx?' nx':''}"><span class="dot" aria-hidden="true">${x.goal?'':w.n}</span><span class="rl"><small>${esc(shortDate(x.m.t))}</small>${esc(x.m.meet)}${x.goal?tag('goal',last):nx?tag('nx','Next up'):''}</span><span class="rd-aim"><small>${x.goal?'Goal':'Aim for'}</small><b class="rt">${x.goal?esc(sn.t):tm(x.s)}</b></span></div>`}).join('');
+  const tag=(c,w)=>` <i class="rd-tag ${c}">${esc(w)}</i>`,hp=r.k==='go'?sharkHP(r):0,levels=r.rows.filter(x=>x.k==='lv');
+  const nm=x=>x.m?x.m.meet:x.k==='mini'?'Cut deadline':'Goal date',deadline=r.dl&&(r.dl.m?r.dl.m.meet:shortDate(r.dl.t));
+  // top to bottom: latest first; levels count up from the next meet
+  const rows=r.rows.slice().reverse().map(x=>({...x,n:x.k==='lv'?levels.indexOf(x)+1:0}));
+  const opts=sharkOpts(ev).filter(o=>o.key!==sn.key&&(!r.cut||Math.abs(o.s-r.cut.s)>.004)&&Math.abs(o.s-sn.s)>.004);
+  if(RDB&&r.k==='go'){const above=opts.filter(o=>o.s<sn.s).sort((p,q)=>q.s-p.s).slice(0,2),mid=opts.filter(o=>o.s>sn.s&&o.s<b.s);
+    above.concat(mid).sort((p,q)=>q.s-p.s).forEach(o=>{let at=rows.findIndex(w=>w.s!=null&&w.s>o.s);if(at<0)at=rows.length;rows.splice(at,0,{k:'bench',s:o.s,o})})}
+  // arcade's boss rows (GOAL-33): the BOSS FIGHT (big shark), the MINI BOSS (small shark); the row that holds the shark has the HP bar
+  const stage=x=>{const mini=x.k==='mini',big=!mini,hold=x.shark&&r.k==='go';
+    const sub=x.clear?(mini?'CLEAR ★':'CLEAR ★ · GOAT'):x.open?'YOU’RE IN':x.locked?`${lock}LOCKED · BEAT THE MINI BOSS TO GET IN`:mini?'MAKE THE CUT':'CATCH THE SHARK';
+    return`<div class="rung rd-step rd-stage${mini?' rd-mb':''}${x.clear||x.open?' rd-clr':''}"><span class="rd-bh"><b class="rd-bl">${mini?'MINI BOSS':'BOSS FIGHT'}</b><small>${dt(x.t)}${mini&&!x.clear?' · LAST CHANCE':''}</small></span>`
+      +`<span class="rd-bm">${px('shark','rd-shark'+(big?' rd-big':' rd-small'))}<span class="rl"><b>${esc(nm(x).toUpperCase())}</b><small>${sub}</small></span>${x.s!=null?`<span class="rd-aim"><small>BEAT</small><b class="rt">${tm(x.s)}</b></span>`:''}</span>`
+      +(hold?`<span class="rd-hp"><small>SHARK HP</small><span aria-hidden="true">${'<i></i>'.repeat(hp)}${'<i class="x"></i>'.repeat(10-hp)}</span><small>${esc(gapTxt(b.s-sn.s))}</small></span>`:'')+'</div>'};
+  // plain's boss rows (GOAL-31): the goal meet (locked until the cut is made), the cut deadline tagged Make the cut
+  const prow=x=>{if(x.k==='boss'&&x.locked&&x.s==null)return`<div class="rd-boss">${lock}<span><b>${esc(nm(x))} · ${dt(x.t)}</b><small>Make the cut by ${esc(deadline)} to swim here</small></span></div>`;
+    if(x.k==='boss'&&x.open&&x.s==null)return`<div class="rd-boss rd-in"><span><b>${esc(nm(x))} · ${dt(x.t)}</b><small>✓ You're in</small></span></div>`;
+    const mini=x.k==='mini',w=mini?(x.clear?'✓ Made the cut':'Make the cut'):x.clear?'✓ Made it':x.m?'Goal meet':'Goal date',aim=mini&&!x.shark?'Cut':'Goal';
+    return`<div class="rung rd-step${x.shark||mini&&!x.clear?' sh':''}"><span class="dot" aria-hidden="true">${x.locked?lock:''}</span><span class="rl"><small>${dt(x.t)}</small>${x.m?esc(x.m.meet):''}${tag(x.clear?'ok':'goal',w)}${x.locked?`<small>Make the cut by ${esc(deadline)} to swim here</small>`:''}</span><span class="rd-aim"><small>${aim}</small><b class="rt">${tm(x.s??sn.s)}</b></span></div>`};
+  let L='';
+  // no goal meet or date yet, or it passed: one card that asks for one (GOAL-36, GOAL-34)
+  if(r.k==='late'||r.k==='nodate'&&b.s>sn.s){const why=r.k==='late'?(r.cutLate?'The cut deadline passed.':'The date passed.')+' Every race still counts. Pick a new goal meet or date.'
+      :`${pk?'Your goal':'Your starting shark'}: ${sn.label==='Your own time'?'your own time':sn.label} ${sn.t}. Pick a meet or date to get a time for each meet.`;
+    L+=`<div class="rd-q">${par?'':`<span class="rd-bm">${px('shark','rd-shark rd-small')}<b class="rd-bl">BOSS ?</b></span>`}<p>${esc(why)}</p>${can?`<button type="button" class="btn pri" id="e-rdq" data-pick="${esc(pk?sn.key:pickKey(ev))}">${par?'Pick a meet or date':'PICK A MEET OR DATE ▶'}</button>`:''}</div>`}
+  L+=rows.map(x=>{
+    if(x.k==='bench')return`<div class="rung rd-bench"><span class="dot" aria-hidden="true"></span><span class="rl">${esc(x.o.label)}</span><b class="rt">${esc(x.o.t)}</b></div>`;
+    if(x.k!=='lv')return par?prow(x):stage(x);
+    const nx=x.n===1,aim=x.s==null?(par?'<b class="rt rd-none">–</b>':'<b class="rt rd-none">--.--</b>'):`<b class="rt">${tm(x.s)}</b>`;
+    if(!par)return`<div class="rung rd-step rd-lv${nx?' nx':''}"><span class="rl"><b class="rd-bl">LEVEL ${x.n}</b>${nx?' <i class="rd-tag nx">▶ NEXT</i>':''}<small>${esc(x.m.meet)} · ${dt(x.t)}</small></span><span class="rd-aim">${x.s==null?'':'<small>TARGET</small>'}${aim}</span></div>`;
+    return`<div class="rung rd-step${nx?' nx':''}"><span class="dot" aria-hidden="true">${x.n}</span><span class="rl"><small>${dt(x.t)}</small>${esc(x.m.meet)}${nx?tag('nx','Next up'):''}</span><span class="rd-aim">${x.s==null?'':'<small>Aim for</small>'}${aim}</span></div>`}).join('');
   L+=par?`<div class="rung you"><span class="dot" aria-hidden="true"></span><span class="rl">PR</span><b class="rt">${tm(b.s)}</b></div>`
     :`<div class="rung you rd-start"><span class="rl">${pxSwimmer('rd-me')}<b class="rd-bl">START · YOU</b></span><b class="rt">${tm(b.s)}</b></div>`;
-  const made=RDB&&opts.filter(o=>o.s>=b.s-.004).sort((p,q)=>p.s-q.s)[0];$('rd-made').hidden=!made;if(made)$('rd-made').textContent=`✓ Made: ${made.label} ${made.t}`;
-  $('rd-list').innerHTML=L;$('rd-bsw').hidden=!opts.length;$('rd-b').checked=RDB;
-  $('rd-note').textContent='The steps are worked out from your PR, so they move after every meet.'+(RDB?' Dashed lines are other cuts, for reference.':'')}
+  const made=RDB&&r.k==='go'&&opts.filter(o=>o.s>=b.s-.004).sort((p,q)=>p.s-q.s)[0];$('rd-made').hidden=!made;if(made)$('rd-made').textContent=`✓ Made: ${made.label} ${made.t}`;
+  $('rd-list').innerHTML=L;$('rd-bsw').hidden=r.k!=='go'||!opts.length;$('rd-b').checked=RDB;
+  $('rd-note').textContent=r.k!=='go'?'':'The steps are worked out from your PR, so they move after every meet.'+(RDB?' Dashed lines are other cuts, for reference.':'')}
 $('rd-b').addEventListener('change',e=>{RDB=e.target.checked;const r=roadOf(EV);if(r)renderRoad(r)});

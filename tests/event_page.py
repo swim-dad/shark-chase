@@ -20,10 +20,10 @@ with sync_playwright() as p:
     assert pg.is_hidden('#e-chart') and pg.locator('#e-dlink').count()==0
     assert pg.text_content('#e-gh')=='Pick your shark'
     pg.screenshot(path=OUT+'/e_event1.png',full_page=True)
-    pg.click('#e-ladd');pg.click('.rung-add [data-pick=time]');pg.wait_for_timeout(200)
+    goal_sheet(pg);own_time(pg)
     assert pg.text_content('#l-av')=='Pick your beast' and pg.text_content('#e-gsave')=='Start ►'
     assert pg.locator('#gs .avcard .avpx').first.is_visible() and pg.locator('#gs .avcard .avthumb').first.is_hidden()
-    pg.locator('#e-dates .chip',has_text='8 weeks').click();pg.locator('.pick').nth(1).click();pg.wait_for_timeout(100)
+    goal_date(pg);pg.locator('.pick').nth(1).click();pg.wait_for_timeout(100)
     pg.click('#e-gsave');pg.wait_for_timeout(300);print('goal',pg.inner_text('#e-gmeta')[:80])
     pg.screenshot(path=OUT+'/e_event2.png',full_page=True)
     pg.goto(url+'#meets');pg.wait_for_timeout(300)

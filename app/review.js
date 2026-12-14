@@ -62,7 +62,7 @@ function mergeVs(vs){const base=vs[0].x,o={...base,fu:{...(base.fu||{})}};
   return o}
 
 // ----- words for the review -----
-const goalTxt=g=>`${g.target||'—'}${g.sharkLabel?` · ${srcName(g.sharkLabel)}`:''}${g.by?` by ${shortDate(Date.parse(g.by))}`:''}`;
+const goalTxt=g=>`${g.target||'—'}${g.sharkLabel?` · ${srcName(g.sharkLabel)}`:''}${gBy(g)?` by ${shortDate(Date.parse(gBy(g)))}`:''}`;
 function itemName(coll,x){return coll==='rows'?`${x.event} at ${x.meet||'a meet'}${x.date?`, ${x.date}`:''}`:coll==='goals'?`${x.event} goal`:`${x.meet||'Meet'}${x.date?`, ${x.date}`:''}`}
 function fieldTxt(coll,k,x){const v=x[k];
   if(coll==='goals'&&['shark','target','sharkLabel','by'].includes(k))return goalTxt(x);
@@ -98,7 +98,8 @@ function buildPlan(files){
     planDupes(P,sc);planGoals(P,sc);planProfile(P,sc)});
   // team meets (MEETS-07): who lists use this phone's ids; a meet only for swimmers not here stays out
   if(files.some(f=>f.schedule.length||Object.keys(f.mtomb).length)){const tm={sid:'team',doc:S,ops:[],srcs:[]};
-    const srcs=files.map(f=>({f,tomb:f.mtomb,pdel:f.mpdel,items:f.schedule.map(m=>{if(!m.who)return m;const w=m.who.map(x=>sidMap[x]||(docs[x]?x:null)).filter(Boolean);return w.length?{...m,who:w}:null}).filter(Boolean)}));
+    const srcs=files.map(f=>({f,tomb:f.mtomb,pdel:f.mpdel,items:f.schedule.map(m=>{if(m.evs)m={...m,evs:Object.fromEntries(Object.entries(m.evs).map(([x,a])=>[sidMap[x]||x,a]))};   // a meet's events by swimmer (MEETS-15)
+      if(!m.who)return m;const w=m.who.map(x=>sidMap[x]||(docs[x]?x:null)).filter(Boolean);return w.length?{...m,who:w}:null}).filter(Boolean)}));
     planColl(P,tm,'schedule',S.schedule||[],S.tomb||{},srcs);if(tm.ops.length)P.scopes.team=tm}
   P.calls.forEach((c,i)=>{c.i=i;c.def=defPick(c);c.pick=c.def});
   P.gap=files.filter(f=>gapOf(f,files));   // SYNC-29: a code with only the newest changes, from a device this one missed earlier changes from

@@ -28,6 +28,11 @@
 .mt.past{opacity:.55}
 .mt-d{width:52px;flex:none;text-align:center;background:var(--card);border-radius:10px;padding:6px 0;font:700 24px/1 "Barlow Condensed",sans-serif}.mt-d b{display:block;font-size:13px;color:var(--err);text-transform:uppercase;letter-spacing:.06em}
 .mt-b{flex:1;min-width:0}.mt-b b{display:block}.mt-b span{font-size:14px;color:var(--mute)}
+/* MEETS-15, MEETS-16: the events each swimmer swims at a meet, and the cut's deadline */
+.mt-b .mt-evl,.mt-b .mt-cutl{display:block}.mt-b .mt-cutl{color:var(--ink);font-weight:600}
+.mt-evg{margin:0 0 6px}.mt-evg .chips{margin:4px 0 0;gap:6px}.mt-evg .chip{min-height:36px;padding:4px 12px}.mt-evg .hint{margin:2px 0 0;font-size:13px}
+.mt-evn{display:block;font-size:15px}.mt-more{min-height:36px;font-size:14px;padding:0 6px}
+.mt-evbox+.field select{width:100%}
 .mt-e{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;border-radius:8px}.mt-e:hover b{text-decoration:underline}
 .mt-x{font:inherit;background:none;border:0;color:var(--mute);font-size:18px;width:44px;height:44px;cursor:pointer;border-radius:8px}.mt-x:hover{background:var(--card)}
 .tog{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:15px}.tog input{width:20px;height:20px;min-height:0}
@@ -91,7 +96,7 @@ label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
 .mt-sheet.wait .mt-pg{opacity:.45;box-shadow:none;border-color:#8fb0cf}
 .mt-lh{margin:6px 0 2px}
 .mt-addbtn[hidden],.mt-lh[hidden],.tog[hidden]{display:none}
-/* ---- your goal: the shark ladder (GOAL-09), the pick sheet (GOAL-10) ---- */
+/* ---- your goal: the pick sheet and its ladder (GOAL-10, GOAL-32) ---- */
 .bridge{margin:-2px 0 12px;font-size:15px;color:var(--mute)}
 #v-goals>.bridge{margin:4px 0 12px}
 .gm-copy{margin:0 0 10px}.gm-pick{margin:0 0 12px}.gm-small{font-size:14px;color:var(--mute);margin:4px 0 10px}
@@ -117,12 +122,9 @@ button.rung.sh:hover{background:light-dark(#dcebf8,#12324f)}
 .rung-all{align-self:flex-start;margin-left:30px;font-size:14px}
 .gs-h{font:700 24px/1.15 "Barlow Condensed",sans-serif;margin:0 0 6px;outline:none}#gs-sub{margin:0 0 14px}
 dialog#gs{max-height:calc(100dvh - 32px);overflow:auto}
-/* the road to a goal (GOAL-28, GOAL-29): the goal panel's Ladder | Road switch and the road under it */
-.e-gsw{margin:12px 0 8px}.e-gsw[hidden],.ladder[hidden],.e-rd[hidden]{display:none}
-@media(min-width:1024px){#v-event .e-gsw:not([hidden]){display:grid}}
+/* the road to a goal (GOAL-28, GOAL-31): the one road in the goal panel */
+.ladder[hidden],.e-rd[hidden]{display:none}
 .rd-h{font:700 20px/1.15 "Barlow Condensed",sans-serif;margin:8px 0 0}
-.rd-next{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:8px 12px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
-.rd-next .rt{font:700 22px/1 "Barlow Condensed",sans-serif}
 .rd-sub{margin:4px 0 12px;color:var(--mute)}
 .rd-bsw{position:relative;display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;cursor:pointer}
 .rd-bsw>span{flex:1}.rd-bsw b{display:block;font-size:15px}.rd-bsw small{display:block;font-size:13px;color:var(--mute)}
@@ -148,6 +150,18 @@ dialog#gs{max-height:calc(100dvh - 32px);overflow:auto}
 .rd-bench .dot{width:12px;height:12px;justify-self:center;background:var(--bg)}
 .rd-bench .rl{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}.rd-bench .rl::after{content:"";flex:1;border-top:1px dashed var(--line)}
 .rd-bench .rt{font-size:18px;color:var(--ink)}
+/* GOAL-31–36: the one road's extras: the card when there's no goal meet or date, Change goal, a row with no time yet,
+   the goal meet once in; and the goal sheet's ladder and cut line (GOAL-32) */
+.rd-q{display:flex;flex-direction:column;gap:10px;border:2px dashed var(--deep);border-radius:12px;padding:12px;margin:4px 0 8px;background:var(--bg)}
+.rd-q p{margin:0}.rd-q .btn{align-self:stretch}
+.rd-none{color:var(--mute)!important}
+.rd-in{border-style:solid;color:var(--ok)}.rd-in b{color:var(--ink)}
+.rd-tag.ok{background:var(--ok);color:#fff}
+.rd-list .rd-boss{margin:0}
+.e-chg{display:block;width:100%;margin-top:8px}.e-chg[hidden]{display:none}
+.gs-ladder{margin:0 0 14px}.gs-ladder .rung[aria-pressed=true]{background:light-dark(#eaf3fb,#0d2740);outline:2px solid var(--deep);outline-offset:-2px}
+.gs-cut{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#eef3fb,#10263a);font-size:14px}.gs-cut[hidden]{display:none}
+#e-by[hidden]{display:none}
 .rd-list .rung.you{position:relative}
 .rd-made{margin:6px 0 0 54px;color:var(--ok);font-weight:600;font-size:14px}
 .rd-bsw[hidden],.rd-boss[hidden],.rd-list[hidden],.rd-made[hidden]{display:none}
