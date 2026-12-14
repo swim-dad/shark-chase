@@ -18,15 +18,15 @@ def htp_done(pg):
     if pg.evaluate("!!document.getElementById('htp')&&document.getElementById('htp').open"):pg.click('#htp-go');pg.wait_for_timeout(300)
 
 def goal_sheet(pg):
-    """Open the event page's goal sheet (GOAL-32): Change goal, the road's Pick a meet or date, or Pick your next shark."""
+    """Open the event page's goal sheet (GOAL-38): Change goal, the road's Pick a meet or date, or Pick your next shark."""
     pg.locator('#e-rdq,.gm-pick,#e-chg:not([hidden])').first.click();pg.wait_for_timeout(300)
 
 def goal_date(pg,days=56):
-    """Give the open goal sheet a goal meet (the first offered), else a date `days` ahead (GOAL-32: Save waits for one)."""
+    """Give the open goal sheet a goal meet (the first offered), else a date `days` ahead (GOAL-38: Save waits for one)."""
     import datetime as dt
-    m=pg.locator('#e-dates .chip[data-mid]:not([data-mid=""])')
-    if m.count():m.first.click()
-    else:pg.locator('#e-dates .chip[data-mid=""]').click();pg.fill('#e-by',(dt.date.today()+dt.timedelta(days=days)).isoformat());pg.dispatch_event('#e-by','change')
+    v=pg.eval_on_selector('#e-gm',"s=>[...s.options].map(o=>o.value).filter(v=>v&&v!=='date')")
+    if v:pg.select_option('#e-gm',v[0])
+    else:pg.select_option('#e-gm','date');pg.fill('#e-by',(dt.date.today()+dt.timedelta(days=days)).isoformat());pg.dispatch_event('#e-by','change')
     pg.wait_for_timeout(100)
 
 def own_time(pg):

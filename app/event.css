@@ -96,7 +96,7 @@ label.btn{display:flex;align-items:center;justify-content:center;cursor:pointer}
 .mt-sheet.wait .mt-pg{opacity:.45;box-shadow:none;border-color:#8fb0cf}
 .mt-lh{margin:6px 0 2px}
 .mt-addbtn[hidden],.mt-lh[hidden],.tog[hidden]{display:none}
-/* ---- your goal: the pick sheet and its ladder (GOAL-10, GOAL-32) ---- */
+/* ---- your goal: the pick sheet and its ladder (GOAL-10, GOAL-38) ---- */
 .bridge{margin:-2px 0 12px;font-size:15px;color:var(--mute)}
 #v-goals>.bridge{margin:4px 0 12px}
 .gm-copy{margin:0 0 10px}.gm-pick{margin:0 0 12px}.gm-small{font-size:14px;color:var(--mute);margin:4px 0 10px}
@@ -151,7 +151,7 @@ dialog#gs{max-height:calc(100dvh - 32px);overflow:auto}
 .rd-bench .rl{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}.rd-bench .rl::after{content:"";flex:1;border-top:1px dashed var(--line)}
 .rd-bench .rt{font-size:18px;color:var(--ink)}
 /* GOAL-31–36: the one road's extras: the card when there's no goal meet or date, Change goal, a row with no time yet,
-   the goal meet once in; and the goal sheet's ladder and cut line (GOAL-32) */
+   the goal meet once in; and the goal sheet's ladder and cut line (GOAL-38) */
 .rd-q{display:flex;flex-direction:column;gap:10px;border:2px dashed var(--deep);border-radius:12px;padding:12px;margin:4px 0 8px;background:var(--bg)}
 .rd-q p{margin:0}.rd-q .btn{align-self:stretch}
 .rd-none{color:var(--mute)!important}

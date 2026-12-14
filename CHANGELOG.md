@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 94 · 2026-12-14 · silent
+- The goal meet and season goals pickers are one dropdown with every upcoming meet (GOAL-38, GOAL-39); the chips stopped at 8.
+
 ## 93 · 2026-12-14 · normal
 - App: Add the events you're swimming to each meet, and whether a meet needs a cut to get in.
 - App: Every event now has one road to your goal. If your goal meet needs a cut, making it by the deadline is the mini boss.

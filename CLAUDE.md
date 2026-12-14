@@ -131,7 +131,7 @@ CHANGELOG.md         one entry per PR; the build turns it into the app's version
 app/main.js          state, routing (route() lights the tab: races → Meets, news → Settings), Home (`renderHome()` → renderParHome()), showResults() (→ parResults()/arcResults()), Settings, target()/sharkTime()/sharkOpts()/statusOf(), commit/undo,
                      Swimmers → Your beast (renderMyBeast(), setMyBeast(), CHASE-14)
                      ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
-app/event.js         event page (plain's List | Chart, `drawChart()`; arcade's lane is arcEvent()), "Your goal" panel, pick sheet (`#gs`, with the ladder of cuts `gsLadder()` and the goal meet or date, GOAL-32), add cuts (`#acut`); meet list
+app/event.js         event page (plain's List | Chart, `drawChart()`; arcade's lane is arcEvent()), "Your goal" panel, pick sheet (`#gs`, with the ladder of cuts `gsLadder()` and the goal meet or date, GOAL-38), add cuts (`#acut`); meet list
                      (`mtExtra()`: events and "Cut by …" lines), the meet form's events/cut/deadline (`MTX`, `mtxOpen()`, `mtxDraw()`, `mtxVals()`, MEETS-15/16), goal card (printable, MEETS-08)
                      meet helpers: `allMeets()`, `swimsAt(m,ev)`, `meetCut(m)` (the meet's `cut`, else a name guess), `cutDeadline(m)`, `meetNeeds(m,ev)`
                      the one road (GOAL-31–36), on every event page in the goal panel (`#e-rd`): `roadOf(ev)` works the steps out fresh from the PR
@@ -205,7 +205,7 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   (`B..AAAA | sect | state | c:<id>`), `sharks: [{id,label,cuts:{event:time}}]` (your own cuts),
   `beastPct` (default 3), `beast` (the swimmer's beast, CHASE-14; missing = none picked), `bguess` (birth month guessed from pasted results, ADD-08; Edit setup shows it empty), `favs` (favorite events), `u` (last change: the whole profile syncs newest-wins), `avatar` (legacy, unused).
 - **rows** (races): `{id, date, event, meet, type, time, note, relay?...}`; times are text like `1:05.20`.
-- **goals**, one per event: `{id, event, shark, sharkLabel, target, by (YYYY-MM-DD goal date; '' only on goals saved before GOAL-32), mid? (the goal meet's id, GOAL-35: read the date through `gBy(g)`), start,
+- **goals**, one per event: `{id, event, shark, sharkLabel, target, by (YYYY-MM-DD goal date; '' only on goals saved before GOAL-38), mid? (the goal meet's id, GOAL-35: read the date through `gBy(g)`), start,
   focus, beast: bear|badger|orca|turtle, bown (1 = picked for this event, 0 = follows the swimmer's beast; missing on older goals), beastPct, created, dream?}`. `shark` is a standard key, `'time'` (own time) or `'def'`: a record
   that only keeps a dream (and beast settings) while the event chases its default shark. `target` is the time string at save.
   Goals without `shark` (older) count as own time. `goalOf(ev)` = any record, `pickOf(ev)`/`goalFor(ev)` = a picked goal.
@@ -278,9 +278,9 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   want a download click `#sx-file` after it (or `#s-send` on the Sync screen, which still shares/downloads straight away). A QR code's
   parts can be read in a test with `libJsQR()` on `#qr-c`; `qr_sync.py` scans with Chromium's fake camera (a .y4m it writes from the
   code). The share target needs the service worker, so that part of the test runs on a local http server, not file://.
-- **The goal sheet (GOAL-32).** The event page has no ladder: tests open the sheet with `#e-chg` (a dated goal), `#e-rdq` (no goal
+- **The goal sheet (GOAL-38).** The event page has no ladder: tests open the sheet with `#e-chg` (a dated goal), `#e-rdq` (no goal
   meet or date yet, or it passed) or `.gm-pick` (a caught shark), tap rungs in `#gs-ladder` (`[data-gk]`, `#e-ladd`, `[data-all]`), and must
-  pick a meet chip or "Pick a date" in `#e-dates` (then fill `#e-by`) before `#e-gsave`, or it says "Pick a goal meet or a date.".
+  pick a meet in the `#e-gm` dropdown, or its "Pick a date…" (`date`, then fill `#e-by`), before `#e-gsave`, or it says "Pick a goal meet or a date." (`goal_date(pg)` does it). Season goals use `#g-gm` (`w56`/`w84`/`date`).
 - `#s-file` only lists files; `#s-check` runs them. `handleIncoming(obj)` (tests) and `#m-import` / `#s-merge` check straight away.
 - **Setup's helpers vs main.js:** setup code in index_src.html runs before `__MAIN_JS__`, and `S` is null until setup is saved,
   so setup must not call anything that reads `P()` (e.g. `newSwimmer()`); it builds the extra swimmers' docs itself.
