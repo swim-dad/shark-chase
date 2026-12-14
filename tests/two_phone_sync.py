@@ -48,7 +48,7 @@ with sync_playwright() as p:
     print('B dialog:',B.inner_text('#ed-h'),'| time disabled:',B.is_disabled('#ed-time'),'| note enabled:',B.is_enabled('#ed-note'),'| delete visible:',B.is_visible('#ed-del'))
     B.fill('#ed-note','felt strong, fast turns');B.click('#ed-save');B.wait_for_timeout(250)
     edit(B,W['id'],note="Sam's note")
-    B.goto(URL+'#event/200%20IM');B.wait_for_timeout(400);B.click('#e-ladd');B.click('.rung-add [data-pick=time]');B.wait_for_timeout(150);B.locator('.pick').nth(1).click();B.click('#e-gsave');B.wait_for_timeout(250);print('B goals:',[(g['event'],g['target']) for g in goals(B)])
+    B.goto(URL+'#event/200%20IM');B.wait_for_timeout(400);goal_sheet(B);own_time(B);goal_date(B);B.locator('.pick').nth(1).click();B.click('#e-gsave');B.wait_for_timeout(250);print('B goals:',[(g['event'],g['target']) for g in goals(B)])
     # meanwhile Mom: fix X's time, delete Y, add Z, also edit W's note (a real conflict, but later than Sam)
     edit(A,X['id'],time='1:09.20')
     A.goto(URL+'#races');A.wait_for_timeout(300);A.click(f'.race[data-id="{Y["id"]}"]');A.click('#ed-del');A.wait_for_timeout(200)

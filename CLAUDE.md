@@ -107,7 +107,7 @@ This repo is public: never commit real swimmer data, names, schools or meet sche
 
 | Placeholder | Filled with |
 |---|---|
-| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+event.css+news.css+parent.css+review.css+plain.css+arcade/arcade.css / main.html / news.js+main.js+event.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+arcade/arcade.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
+| `__MAIN_CSS__` / `__MAIN_HTML__` / `__MAIN_JS__` | main.css+event.css+news.css+parent.css+review.css+plain.css+arcade/arcade.css / main.html / news.js+main.js+event.js+card.js+strengths.js+sync.js+team.js+paste_team.js+review.js+sample.js+parent.js+arcade/arcade.js+qr.js, then the vendored QR libraries (app/vendor/, each wrapped in `libQR()`/`libJsQR()` so it only runs on first use, and fenced off from the lint) |
 | `__AVJS__` | avatars/avatars.js (the beasts' names and text, `beastFor()`) + sharks/custom.js |
 | `__CSFIELD__` | sharks/custom.html (Default shark select + "add your own cuts" editor) |
 | `__GBEAST__` | avatars/avatars.html (the row of four beast cards and the hint; arcade.js puts a pixel sprite on each, plain hides the row), placed under the goal date in the pick sheet (`#gs`) in main.html (GOAL-21); the beast % select is in main.html under More options |
@@ -139,7 +139,15 @@ CHANGELOG.md         one entry per PR; the build turns it into the app's version
 app/main.js          state, routing (route() lights the tab: races → Meets, news → Settings), Home (`renderHome()` → renderParHome()), showResults() (→ parResults()/arcResults()), Settings, target()/sharkTime()/sharkOpts()/statusOf(), commit/undo,
                      Swimmers → Your beast (renderMyBeast(), setMyBeast(), CHASE-14)
                      ABOUT: the disclaimer, written once, filled into Settings → About and setup's "Read more" (MORE-04)
-app/event.js         event page (plain's List | Chart, `drawChart()`; arcade's lane is arcEvent()), "Your goal" panel: shark ladder with the dream rung, pick sheet (`#gs`), add cuts (`#acut`); meet list, goal card (printable, MEETS-08)
+app/event.js         event page (plain's List | Chart, `drawChart()`; arcade's lane is arcEvent()), "Your goal" panel, pick sheet (`#gs`, with the ladder of cuts `gsLadder()` and the goal meet or date, GOAL-38), add cuts (`#acut`); meet list
+                     (`mtExtra()`: events and "Cut by …" lines), the meet form's events/cut/deadline (`MTX`, `mtxOpen()`, `mtxDraw()`, `mtxVals()`, MEETS-15/16); the goal card is in card.js
+                     meet helpers: `allMeets()`, `swimsAt(m,ev)`, `meetCut(m)` (the meet's `cut`, else a name guess), `cutDeadline(m)`, `meetNeeds(m,ev)`
+                     the one road (GOAL-31–36), on every event page in the goal panel (`#e-rd`): `roadOf(ev)` works the steps out fresh from the PR
+                     (`k`: go | nodate | late | caught), `renderRoad(r)` (arcade: LEVELs, MINI BOSS, BOSS FIGHT, `sharkHP()`; plain: rows and tags), `#e-chg` under it,
+                     `goalMeet(g)`/`gBy(g)` (a goal follows its meet, GOAL-35), the benchmark switch `RDB`
+app/card.js          the goal card (MEETS-17/18): `cardData()` (PR, season best, goal, the last 3 meets' times, the next meets' aims), `buildSheet()`
+                     (the HTML page Print uses), `goalCardPdf()` (writes the PDF itself: Helvetica, ✓ and ★ drawn, no library), `cardButtons()`
+                     (Share goal card on a phone that can share files; Print + Download PDF otherwise)
 app/strengths.js     backup reminder, install help (the Strengths view is parked: STR-L01, tag `classic`)
 app/sync.js          stamps (stamp/snapCols), Send and Get changes buttons, codes, the Sync dot (on ⚙ on a phone), Home's sync strip
                      (`syncStrip()`), Settings' Sync card (`syncCard()`), per-phone access levels, goal-date repair
@@ -187,7 +195,7 @@ open (MEETS-07: a meet's `who: [sid]` limits it, no `who` = everyone; read meets
 (`sample: true` only while the sample swimmer is loaded; sample row ids start with `smp-`)
 `sharkchase.device` = `{id, name (the device's name, asked in setup and at the first Send, SYNC-21), access: full|goals|view, view: swimmer|parent, parIntro, parGoat, peers, sentAt, syncSnooze}` (per phone, never synced;
 `view` = swimmer or grown-up view (VIEW-42; stored as 'parent', missing = swimmer); `parIntro` 1 = show parent view's one-time line, 2 = closed; `parGoat` = cuts made whose "New cuts made" box parent view already closed (HOME-32; an old `parPb` key is unused);
-`sentAt` = last time this phone sent its changes, for Home's "Mom's phone is missing N swims" strip; `syncSnooze`, and `heroMin`, `favOnly`, `pbSeen` from the parked Home hero and catch cards, are no longer used)
+`gview` from the old Ladder | Road switch is no longer used; `sentAt` = last time this phone sent its changes, for Home's "Mom's phone is missing N swims" strip; `syncSnooze`, and `heroMin`, `favOnly`, `pbSeen` from the parked Home hero and catch cards, are no longer used)
 `sharkchase.goats` = `{event: shark seconds}`: GOATs this phone already celebrated (per phone, never synced)
 `sharkchase.news` = `{seen, first?, firstFor?}`: the version this phone has caught up to, and when the What's new card
 for `firstFor` was first shown (per phone, never synced). Notes above `seen` in CHANGELOG order are new; order, not number,
@@ -208,11 +216,13 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   (`B..AAAA | sect | state | c:<id>`), `sharks: [{id,label,cuts:{event:time}}]` (your own cuts),
   `beastPct` (default 3), `beast` (the swimmer's beast, CHASE-14; missing = none picked), `bguess` (birth month guessed from pasted results, ADD-08; Edit setup shows it empty), `favs` (favorite events), `u` (last change: the whole profile syncs newest-wins), `avatar` (legacy, unused).
 - **rows** (races): `{id, date, event, meet, type, time, note, relay?...}`; times are text like `1:05.20`.
-- **goals**, one per event: `{id, event, shark, sharkLabel, target, by (YYYY-MM-DD goal date, or '' for no date), start,
+- **goals**, one per event: `{id, event, shark, sharkLabel, target, by (YYYY-MM-DD goal date; '' only on goals saved before GOAL-38), mid? (the goal meet's id, GOAL-35: read the date through `gBy(g)`), start,
   focus, beast: bear|badger|orca|turtle, bown (1 = picked for this event, 0 = follows the swimmer's beast; missing on older goals), beastPct, created, dream?}`. `shark` is a standard key, `'time'` (own time) or `'def'`: a record
   that only keeps a dream (and beast settings) while the event chases its default shark. `target` is the time string at save.
   Goals without `shark` (older) count as own time. `goalOf(ev)` = any record, `pickOf(ev)`/`goalFor(ev)` = a picked goal.
-- **schedule** (meets): `{id, date, start, meet, type, where, home, url}`.
+- **schedule** (meets): `{id, date, start, meet, type, where, home, url, evs?, cut?, cutBy?}`. `evs` = `{sid: [events]}` the swimmers swim there
+  (MEETS-15; a swimmer missing = every event), `cut` = the cut to get in (`'sect'`, `'state'`, a USA level, `'c:<id>'`, or `''` for none;
+  missing = guessed from the name), `cutBy` = a meet id or a YYYY-MM-DD date to make it by (missing = the meet before it), MEETS-16.
 - Sync stamps on every item: `u` (updated), `fu` (per-field update times), `c` (created), `dev` (phone id).
   **Never use the name `by` for sync metadata**: `goal.by` is the goal date (that collision was a real bug;
   `fixGoalDates()` in sync.js repairs damaged goals on load).
@@ -255,9 +265,9 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   `#r-list.one` = one event picked (plain list + Date/Time sort, `RSORT`, MEETS-12), otherwise meet cards on a computer (MEETS-14).
 - **Tabs (NAV-09):** the swimmer's details (`#m-facts`, `#m-edit`, team name) and the Shark times table (`#m-std`) live on
   Swimmers (`#tm-me` in `#v-team`), not Settings; `renderTeam()` calls `renderMore()` to fill them. The name chip (`#ab-team`)
-  is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. It shows with one swimmer too (TEAM-20): there is no
-  `#m-who` name line any more; tests read the name from `#ab-team` and the age group from the menu's `[aria-current] small`. Tests that need What's new out of the way call `newsDone()`.
-- **Plain view (VIEW-42, `PAR()` in code; it was "grown-up view").** Plain keeps the game words in chips (BEAST MODE, POWER UP, GOAT!, VIEW-43) but has no art or
+  is a button that opens `#ab-menu` (`abMenu()` in team.js), not a link. It shows only with 2 or more swimmers (TEAM-22); with one, Swimmers is reached from Settings and there is no
+  name in the header. Tests read the name from `#ab-team` (`text_content` works while hidden) and the age group from the menu's `[aria-current] small`. Tests that need What's new out of the way call `newsDone()`.
+- **Plain view (VIEW-42, `PAR()` in code; it was "grown-up view").** Plain keeps the game words in chips (BEAST MODE, POWER UP, GOAT!, VIEW-51) but has no art or
   lanes: `.sw-only` hides a block, `.par-only` shows one, or use a `PAR()` branch. The gamepad (`#ab-view`) flips Plain ↔ Arcade (arcade is `DEV.view` 'swimmer', or missing);
   the Home tab reads Goals, the Goals and Swimmers tabs are hidden in both modes (Swimmers is a row in Settings) and ⚙ lights on `#team`. Plain never marks GOATs celebrated (HOME-32); there is no big What's new
   page in either mode (REL-22). Setup's `input[name=who]` (Pick a view, SETUP-11) starts on Arcade; tests that submit arcade setup call `htp_done(pg)` (tests/_common.py) to close HOW TO PLAY.
@@ -279,6 +289,12 @@ device's clock (per device, never synced). A code (QR or text) carries only item
   want a download click `#sx-file` after it (or `#s-send` on the Sync screen, which still shares/downloads straight away). A QR code's
   parts can be read in a test with `libJsQR()` on `#qr-c`; `qr_sync.py` scans with Chromium's fake camera (a .y4m it writes from the
   code). The share target needs the service worker, so that part of the test runs on a local http server, not file://.
+- **The goal sheet (GOAL-38).** The event page has no ladder: tests open the sheet with `#e-chg` (a dated goal), `#e-rdq` (no goal
+  meet or date yet, or it passed) or `.gm-pick` (a caught shark), tap rungs in `#gs-ladder` (`[data-gk]`, `#e-ladd`, `[data-all]`), and must
+  pick a meet in the `#e-gm` dropdown, or its "Pick a date…" (`date`, then fill `#e-by`), before `#e-gsave`, or it says "Pick a goal meet or a date." (`goal_date(pg)` does it). Season goals use `#g-gm` (`w56`/`w84`/`date`).
+- **The goal card's PDF (MEETS-18)** is written by hand in card.js: text goes through `pdfStr()` (Windows-1252, anything else prints as ?),
+  widths come from the Helvetica tables `HW`/`HBW`, and ✓/★ are drawn because a reader may not have a font with them. `goal_card.py`
+  checks the file's structure and, where `pdftoppm` is installed, renders it to `tests/out/goal_card_pdf.png`: look at it after a change.
 - `#s-file` only lists files; `#s-check` runs them. `handleIncoming(obj)` (tests) and `#m-import` / `#s-merge` check straight away.
 - **Setup's helpers vs main.js:** setup code in index_src.html runs before `__MAIN_JS__`, and `S` is null until setup is saved,
   so setup must not call anything that reads `P()` (e.g. `newSwimmer()`); it builds the extra swimmers' docs itself.
@@ -292,8 +308,8 @@ device's clock (per device, never synced). A code (QR or text) carries only item
 - **No slow SVG filters (LOOK-27).** `per_event_beast.py` fails if feTurbulence, feDisplacementMap or feMorphology reach the page:
   the old comic aura used them and took a phone up to a second to paint.
 - Tests reading text styled with `text-transform` should use `text_content()`: `inner_text()` returns it uppercased.
-- Routing: `route()` must pass the **full** hash (`event/100%20Free`) to `showMain`, or reloading an event page
-  lands on Home.
+- Routing: `route()` must pass the **full** hash (`event/100%20Free`) to `showMain`, or reloading an event page lands on Home.
+  An old `#road/<event>` link replaces the hash with the event page (GOAL-31); there is no road view.
 - **The PRESS START title (LAUNCH-06) is skipped in automated browsers** (`navigator.webdriver`) unless the URL has `?title`,
   so tests land on Home; `first_run.py` loads with `?title` to test it. The first-open launch still shows: tests click `#l-go`.
 - iPhone status bar (iOS 26): Safari ignores theme-color and tints the top from the html/body background (both are the

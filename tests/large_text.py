@@ -18,7 +18,8 @@ def walk(pg,view,tag):
     check(f'{tag}: {view} view is on',pg.evaluate('document.body.dataset.view')==view)
     # LOOK-29: the chip shows just the initial, and the letter still fits inside its circle
     tav=pg.evaluate("(()=>{const t=document.querySelector('#ab-team .tav'),c=getComputedStyle(t);return [t.getBoundingClientRect().width,parseFloat(c.fontSize),getComputedStyle(document.querySelector('#ab-team span')).display]})()")
-    check(f'{tag} {view}: name chip is the initial in a circle that fits it',tav[0]>=tav[1]*1.5 and tav[2]=='none',tav)
+    # with one swimmer the chip is hidden (TEAM-22); when it shows, it's the initial in a circle
+    check(f'{tag} {view}: name chip is hidden, or the initial in a circle that fits it',tav[2]=='none' and (tav[0]==0 and pg.is_hidden('#ab-team') or tav[0]>=tav[1]*1.5),tav)
     for name,hash in [('home','#home'),('event','#event/200%20IM'),('add','#add'),('meets','#meets'),('races','#races'),('more','#more')]:
         pg.goto(URL+hash);pg.reload();pg.wait_for_timeout(500);pg.evaluate("document.getElementById('toast').hidden=true")
         r=pg.evaluate(AUDIT);check(f'{tag} {view} {name}: no overlap or overflow at 2x',not r,json.dumps(r))

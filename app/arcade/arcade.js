@@ -15,7 +15,7 @@ function arcTag(o){if(o.x.k==='goat')return['goat','GOAT!'];if(o.x.k==='beast')r
 // VIEW-45–47: one pool lane. The hero moves up the lane as the gap closes; in beast mode the beast lunges at a dodging shark,
 // which sweats inside a third of the beast %. A GOAT rests over the flipped shark; a new GOAT plays the K.O. once (GOAT-09).
 function arcLane(o,opt={}){const k=o.x.k,p=pctFor(o.ev),t=arcTag(o),fresh=opt.fresh;
-  const gap=k==='goat'?'MADE IT':k==='none'?'NO SHARK YET':`${gapS(o.x.gap)} TO GO`;   // none: no cut for this age group
+  const gap=k==='goat'?'MADE IT':k==='none'?'NO SHARK YET':`${gapS(o.x.gap)} TO GO <small class="al-pct">${pctTxt(o.x.pct)}</small>`;   // none: no cut for this age group
   const near=k==='goat'?1:k==='none'?0:Math.max(0,Math.min(1,1-o.x.pct/12));   // 12% behind or more starts at the wall
   const hero=k==='goat'?px('goat','al-hero'):k==='beast'?px(beastFor(o.ev),'al-hero al-beast'):pxSwimmer('al-hero');
   const shark=k==='goat'?px('shark','al-shark al-ko'):k==='none'?'':px(k==='beast'&&o.x.pct<=p/3?'sweat':'shark','al-shark');
@@ -60,15 +60,15 @@ function arcResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>se
     try{localStorage.setItem(GKEY,JSON.stringify(s2))}catch(x){}}
   res.showModal();$('res-h').focus()}
 
-// PICK YOUR BEAST (GOAL-23): pixel sprites on the goal sheet's beast cards, shown in arcade only (arcade.css)
+// PICK YOUR BEAST (GOAL-38): pixel sprites on the goal sheet's beast cards, shown in arcade only (arcade.css)
 document.querySelectorAll('#gs .avcard').forEach(c=>c.insertAdjacentHTML('afterbegin',px(c.dataset.av,'avpx')));
 
 // LEVEL SELECT (VIEW-49): Sectionals is the BOSS; a past meet is CLEAR with a star per PR swum there
 // swims at a meet: same name, or dates that overlap the meet's (day 2, or a pasted name that differs), as meetDue() matches
 function atMeet(m,rows){const d=pdate(m.date);return rows.filter(r=>r.d&&(r.meet===m.meet||d&&r.d.lo<=d.hi&&d.lo<=r.d.hi))}
 function meetPRs(m,at){const rows=D();return(at||atMeet(m,rows)).filter(r=>r.s!=null&&!r.relay).filter(r=>!good(rows,r.event).some(o=>o.id!==r.id&&o.d.t<r.d.t&&o.s<=r.s)).length}
-// CLEAR only once the swimmer has times there; an upcoming (or today's, not yet swum) Sectionals or States is the BOSS
-function arcMeetTag(m){const at=atMeet(m,D());if(!at.length)return isoOf(m.t)>=isoToday()&&/sectional|state champ/i.test(m.meet)?' <i class="mt-tag mt-boss">BOSS</i>':'';
+// CLEAR only once the swimmer has times there; an upcoming (or today's, not yet swum) meet that needs a cut is the BOSS
+function arcMeetTag(m){const at=atMeet(m,D());if(!at.length)return isoOf(m.t)>=isoToday()&&meetCut(m)?' <i class="mt-tag mt-boss">BOSS</i>':'';   // MEETS-16: a meet that needs a cut
   const n=meetPRs(m,at);return` <i class="mt-tag mt-clear">CLEAR${n?` <b>${'★'.repeat(Math.min(n,5))}</b>`:''}</i>`}
 
 // ----- HOW TO PLAY (ONB-23): the one How it works screen. First run: after an arcade device's setup (PRESS START → Home);

@@ -25,27 +25,29 @@ with sync_playwright() as p:
     v=pg.evaluate(V1);SAM=v.get('sid')
     check('older swimmer gets a permanent id',bool(SAM) and SAM.startswith('s'),SAM)
     check('rows untouched',len(v['rows'])==len(seed['rows']))
-    # TEAM-20: one swimmer gets the same chip a family gets; the Sync button is in the bar on a phone too (SYNC-33)
-    check('one swimmer: chip with the name, Sync button',pg.is_visible('#ab-team') and 'Sam' in pg.text_content('#ab-team') and pg.is_visible('#ab-sync'),pg.text_content('#ab-team'))
-    tb,ib,vb=[pg.locator(s).bounding_box() for s in ('#ab-team','.ab-name','#ab-view')]
-    check('one swimmer: chip sits right after the title, before the view button',ib['x']+ib['width']<=tb['x'] and tb['x']+tb['width']<=vb['x'],(ib,tb,vb))
+    # TEAM-22: one swimmer gets no chip; the Sync button is in the bar on a phone too (SYNC-33); Swimmers is under Settings (NAV-09)
+    check('one swimmer: no chip, Sync button and gear',pg.is_hidden('#ab-team') and pg.is_visible('#ab-sync') and pg.is_visible('#ab-set'))
     pg.screenshot(path=OUT+'/team_one_header_390.png',clip={'x':0,'y':0,'width':390,'height':120})
-    pg.click('#ab-team');pg.wait_for_timeout(150)
-    mt=pg.inner_text('#ab-menu')
-    check('one swimmer menu: name with age group, Swimmer details, Add a swimmer','Sam' in mt and 'Swimmer details' in mt and 'Add a swimmer' in mt and 'All swimmers' not in mt and '✓' not in mt,mt)
-    check('one swimmer menu: age group and sex on the open swimmer',pg.locator('#ab-menu [aria-current] small').count()==1 and 'boys' in pg.text_content('#ab-menu [aria-current] small'),pg.text_content('#ab-menu [aria-current]'))
-    pg.screenshot(path=OUT+'/team_one_menu_390.png',clip={'x':0,'y':0,'width':390,'height':320})
-    pg.click('#ab-menu .ab-madd');pg.wait_for_timeout(400)
-    check('+ Add a swimmer opens the form on Swimmers',pg.url.endswith('#team') and pg.is_visible('#tm-form'))
-    pg.click('#tm-close');pg.wait_for_timeout(200);pg.goto(URL+'#home');pg.wait_for_timeout(300)
     for w in (360,320):
         pg.set_viewport_size({'width':w,'height':844});pg.wait_for_timeout(150)
-        tb,vb,gb=[pg.locator(s).bounding_box() for s in ('#ab-team','#ab-view','#ab-set')]
-        check(f'one swimmer at {w}px: chip, view button and gear on one row, no overlap',tb['x']+tb['width']<=vb['x'] and vb['x']+vb['width']<=gb['x'] and abs(tb['y']+tb['height']/2-vb['y']-vb['height']/2)<4 and gb['x']+gb['width']<=w,(tb,vb,gb))
+        ib,vb,gb=[pg.locator(s).bounding_box() for s in ('.ab-name','#ab-view','#ab-set')]
+        check(f'one swimmer at {w}px: title, view button and gear on one row, no overlap',ib['x']+ib['width']<=vb['x'] and vb['x']+vb['width']<=gb['x'] and gb['x']+gb['width']<=w,(ib,vb,gb))
         pg.screenshot(path=OUT+f'/team_one_header_{w}.png',clip={'x':0,'y':0,'width':w,'height':120})
     pg.set_viewport_size({'width':1280,'height':800});pg.wait_for_timeout(200)
-    cb,sb=[pg.locator(x).bounding_box() for x in ('#ab-team','#ab-sync')]
-    check('computer, one swimmer: chip in the top bar, Sync icon only, level with it, just before it (TEAM-20, SYNC-28, DESK-04)',pg.is_visible('#ab-team') and pg.is_hidden('#ab-sync span') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and sb['x']+sb['width']<cb['x'],(cb,sb))
+    check('computer, one swimmer: no chip, Sync icon only (TEAM-22, SYNC-28, DESK-04)',pg.is_hidden('#ab-team') and pg.is_visible('#ab-sync svg') and pg.is_hidden('#ab-sync span'))
+    # NAV-11: the title is the same size in arcade and plain: 13px on a phone (11px at 374px and narrower), 16px on a computer
+    FS="getComputedStyle(document.querySelector('.ab-name')).fontSize"
+    def setv(v):
+        pg.evaluate("v=>{const d=JSON.parse(localStorage.getItem('sharkchase.device')||'{}');d.view=v;d.parIntro=2;localStorage.setItem('sharkchase.device',JSON.stringify(d))}",v);pg.reload();pg.wait_for_timeout(600)
+    sz={}
+    for v in ('parent','swimmer'):
+        setv(v)
+        for w in (1280,390,360):
+            pg.set_viewport_size({'width':w,'height':844});pg.wait_for_timeout(100);sz[(v,w)]=pg.evaluate(FS)
+            if w==390:pg.screenshot(path=OUT+f'/team_one_title_{v}_390.png',clip={'x':0,'y':0,'width':390,'height':80})
+    check('one swimmer: title 16px on a computer, 13px on a phone, 11px small phone, in both views (NAV-11)',all(sz[(v,1280)]=='16px' and sz[(v,390)]=='13px' and sz[(v,360)]=='11px' for v in ('parent','swimmer')),sz)
+    pg.set_viewport_size({'width':1280,'height':800});pg.wait_for_timeout(100)
+    pg.screenshot(path=OUT+'/team_one_header_1280.png',clip={'x':0,'y':0,'width':1280,'height':80})
     pg.set_viewport_size({'width':390,'height':844})
     # NAV-09 / MORE-08: Swimmers is a row in Settings, with one swimmer too
     pg.goto(URL+'#more');pg.wait_for_timeout(300)
@@ -70,16 +72,16 @@ with sync_playwright() as p:
     check('meets moved with the open swimmer',[m['id'] for m in v['schedule']]==['m1'])
     check('team order and colors',pg.evaluate(TEAM)['order']==[SAM,ALEX])
 
-    # header chip (TEAM-20); Sync is its own header button (SYNC-33)
+    # header chip (TEAM-22); Sync is its own header button (SYNC-33)
     check('chip shows Alex',pg.is_visible('#ab-team') and 'Alex' in pg.text_content('#ab-team'))
     check('Sync button in the phone bar',pg.is_visible('#ab-sync'))
     pg.click('#ab-team');pg.wait_for_timeout(150);mt=pg.inner_text('#ab-menu')
-    check('family menu: All swimmers, Add a swimmer, ✓ on the open one (TEAM-20)','All swimmers' in mt and 'Add a swimmer' in mt and '✓' in mt and 'Swimmer details' not in mt,mt)
+    check('family menu: All swimmers, Add a swimmer, ✓ on the open one (TEAM-22)','All swimmers' in mt and 'Add a swimmer' in mt and '✓' in mt and 'Swimmer details' not in mt,mt)
     pg.keyboard.press('Escape')
     pg.goto(URL+'#home');pg.wait_for_timeout(500);pg.screenshot(path=OUT+'/team_header_390.png')
 
     # the Team screen switches (TEAM-09: swimmer view shows the switcher)
-    # TEAM-20: the chip opens a short switch menu; the Swimmers tab lists everyone
+    # TEAM-22: the chip opens a short switch menu; the Swimmers tab lists everyone
     pg.click('#ab-team');pg.wait_for_timeout(300)
     check('chip opens the switch menu',pg.is_visible('#ab-menu') and pg.locator('#ab-menu [data-sid]').count()==2 and pg.locator('#ab-menu [aria-current]').inner_text().startswith('A'))
     pg.click('#ab-menu a[href="#team"]');pg.wait_for_timeout(300)
@@ -99,7 +101,7 @@ with sync_playwright() as p:
     check("Alex has none of Sam's",pg.evaluate("localStorage.getItem('sharkchase.goats')") is None)
     pg.evaluate(f"switchTo('{SAM}','home')");pg.wait_for_timeout(500)
 
-    # switching from the chip menu stays on the same screen (TEAM-20)
+    # switching from the chip menu stays on the same screen (TEAM-22)
     pg.goto(URL+'#goals');pg.wait_for_timeout(300);pg.click('#ab-team');pg.click(f'#ab-menu [data-sid="{ALEX}"]');pg.wait_for_timeout(600)
     check('menu switch keeps the screen',pg.evaluate(V1)['sid']==ALEX and pg.url.endswith('#goals'))
     pg.evaluate(f"switchTo('{SAM}','home')");pg.wait_for_timeout(500)
@@ -165,7 +167,7 @@ with sync_playwright() as p:
     pg.click(f'.tm-x[data-sid="{ALEX}"]');pg.wait_for_timeout(500)
     check('Alex is off this phone',ALEX not in pg.evaluate(OTH) and pg.evaluate(V1)['sid']==SAM)
     check('remembered as removed',ALEX in pg.evaluate(TEAM).get('removed',{}))
-    check('back to one swimmer: the chip stays, menu says Swimmer details (TEAM-20)',pg.is_visible('#ab-team') and 'Swimmer details' in (pg.click('#ab-team') or pg.inner_text('#ab-menu')));pg.keyboard.press('Escape')
+    check('back to one swimmer: the chip goes (TEAM-22)',pg.is_hidden('#ab-team') and pg.is_hidden('#ab-menu'))
     pg.goto(URL+'#sync');pg.wait_for_timeout(200)
     pg.evaluate("f=>handleIncoming(f)",alexFile);pg.wait_for_timeout(400)
     check('a later file for her is skipped','Skipped Alex' in pg.inner_text('#s-result') and pg.evaluate(V1)['sid']==SAM,pg.inner_text('#s-result'))
@@ -197,7 +199,7 @@ with sync_playwright() as p:
     bx=pc.locator('#ab-team').bounding_box();sb=pc.locator('#ab-sync').bounding_box()
     check('computer: Sync stays in the top bar (SYNC-33), icon only (SYNC-28)',pc.is_visible('#ab-sync svg') and pc.is_hidden('#ab-sync span'))
     cb,sb=[pc.locator(x).bounding_box() for x in ('#ab-team','#ab-sync')]
-    check('computer: Sync level with the chip, just before it (TEAM-20, SYNC-28, DESK-04)',pc.is_visible('#ab-team') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and sb['x']+sb['width']<cb['x'],(cb,sb))
+    check('computer: Sync level with the chip, just before it (TEAM-22, SYNC-28, DESK-04)',pc.is_visible('#ab-team') and abs(cb['y']+cb['height']/2-sb['y']-sb['height']/2)<3 and sb['x']+sb['width']<cb['x'],(cb,sb))
     pc.screenshot(path=OUT+'/team_view_1280.png')
 
     # grown-up view with 2+ swimmers: nothing in the bar overlaps: the view button on a phone, the view icons on a computer (NAV-10, DESK-04)
@@ -209,6 +211,7 @@ with sync_playwright() as p:
         pgx.goto(URL+'#home');pgx.reload();pgx.wait_for_timeout(800)
         check(f'{w}: the view shows as plain (the gamepad, NAV-10)',pgx.is_visible('#ab-view .ab-vpar svg') and pgx.get_attribute('#ab-view','aria-pressed')=='false')
         ok,r=nolap(pgx);check(f'{w}: title, view, chip, Sync, Settings and Add clear of each other',ok,r)
+        check(f'{w}: family title {"16px" if w>1000 else "10px"} so the chip keeps its name (NAV-11)',pgx.evaluate(FS)==('16px' if w>1000 else '10px'),pgx.evaluate(FS))
         pgx.screenshot(path=OUT+f'/team_parent_{w}.png')
     # SYNC-23: the swimmers in the file follow the devices ticked; SYNC-22: each device lists its swimmers
     pg.evaluate("""()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));const t=JSON.parse(localStorage.getItem('sharkchase.team'));d.view='swimmer';

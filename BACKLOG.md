@@ -123,8 +123,18 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 |---|---|---|---|---|
 | GOAL-L01 | Edit a set of your own cuts from the goal planner | parked | Adding a set works from the planner (GOAL-16); editing one stays in setup. Bring back if families fix typos in pasted cuts mid-season. | 2026-12-05 |
 | GOAL-L02 | Add a time from the goal | idea | Decided 2026-12-10 as ADD-09; moves to Built when built. From CJ's list ("Add time at goal"). An Add a time button on the goal (event page's goal panel, maybe the catch cards) so a swim goes in where you're looking at the goal, with the event already filled in. | 2026-12-08 |
-| GOAL-L03 | Plan a goal meet by meet, visually | idea | From CJ: "going to Sectionals by Feb, what's realistic at each meet before then?" Steps per meet on the way to the shark. | 2026-12-09 |
-| GOAL-L04 | The dream mapper (Dream bigger), focus chips and "How hard?" in the goal sheet | parked | E's goal screen is the ladder only (GOAL-23). Saved dreams stay in the data and show as the ladder's dashed rung. | 2026-12-10 |
+| GOAL-L04 | The dream mapper (Dream bigger), focus chips and "How hard?" in the goal sheet | parked | E's goal screen is the ladder only (GOAL-38). Saved dreams stay in the data and show as the ladder's dashed rung. | 2026-12-10 |
+| GOAL-L05 | A big goal: one meet (Sectionals) is the shark, each event's cut for it is a goal under it, and meet times are milestones | parked | Mocked as H, J, K, I and a clickable flow on the season-plan canvas. It reworks GOAL-07 (one shark per event), so it needs CJ's call; the road (GOAL-29) was built first. | 2026-12-11 |
+| GOAL-L07 | Bigger steps at rested meets, and changing one step by hand | parked | The road uses even steps worked out fresh (GOAL-29), so nothing is saved or synced. Bring back if even steps feel wrong before a taper meet. | 2026-12-11 |
+| GOAL-L08 | Show the road's steps elsewhere: Home's next-meet targets (the goal card's aim times are built: MEETS-17), steps inside the ladder, a season table of every event × meet | idea | Mocked as C, F, J and B on the season-plan canvas. The road (GOAL-29) is the one place for now, plus one Next up line at the end of the ladder (GOAL-29). | 2026-12-11 |
+| GOAL-L09 | A "Road to NY Sectionals" card above the goal panel: the next meet's aim, a step bar and "See the road ›" | parked | Mocked as plain B on the road-vs-ladder canvas; CJ picked the Ladder \| Road switch (GOAL-29). Bring back if families still miss the road. | 2026-12-11 |
+| GOAL-L10 | Arcade's road as a world map: a dotted path zigzags across a pixel pool from YOU to the boss shark | parked | Mocked as arcade B on the road-vs-ladder canvas; CJ picked the level list (GOAL-30): times stay big and easy to scan, and a long season needs no scrolling map. | 2026-12-11 |
+| GOAL-L11 | A gold pixel crown on the BOSS FIGHT shark, both sharks the same size | parked | Mocked as A2 on the road-vs-ladder canvas; CJ picked a smaller MINI BOSS shark instead (GOAL-30). | 2026-12-11 |
+
+#### GOAL-L05 · A big goal with milestones (parked)
+- **Shape mocked:** Set a big goal (pick the meet, cuts due by the last meet before it, tick the events, Start the chase) → a plan screen with the meets and each event's milestone time → after each meet, hit or short, and the rest worked out again → "You swim 3 events at Sectionals!" → set the next big goal. Home's card shows the next stop's milestones. Arcade: BOSS with one block per cut, a WORLD MAP of levels.
+- **Why parked:** it makes the shark a meet instead of an event's time (GOAL-07, LOOK-08/09, the arcade lane). The road (GOAL-29) gives the meet-by-meet view without that rework.
+- **Open when picked up:** one big goal at a time or more; does one cut mean "you're in" for every meet; where the meet's cuts come from (the built-in sets, or a paste at the meet pick, CUTS-05).
 
 #### GOAL-L03 · Meet-by-meet plan to a goal
 - **CJ's idea:** help the swimmer see how to get to a cut by a date: with a goal of Sectionals by a date, what's a realistic time at each meet leading up to it.
@@ -152,6 +162,17 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 #### SYNC-L04 · Fewer steps to sync
 - Done in #79: one chooser for Send and Get (SYNC-31), a QR code with only what changed (SYNC-29, SYNC-30), Android share into the app (SYNC-32).
 - Still to look at: count the taps today for the common case (one phone adds a meet's times, the other gets them) and cut from there. A server (SYNC-L01) is the parked alternative; iPhone can't receive files into a web app (TECH-L01).
+
+## MEETS · Meets
+
+| ID | Idea | Status | Why / bring back when | Since |
+|---|---|---|---|---|
+| MEETS-L01 | A season tag on each meet ("Varsity HS 2026"), so the goal card's past meets are that season's only | parked | The card's season is "since Sep 1" (ADD-05, MEETS-17). Bring back if club and high school meets overlap and the wrong meets show on the card. | 2026-12-14 |
+
+#### MEETS-L01 · A season tag on each meet (parked)
+- **Shape weighed:** an optional Season field on the meet form, filled in from the last one used; the goal card asks which season to show.
+- **Costs:** every meet needs one, including swims pasted from results, which only carry a meet name (they'd be matched to a meet by name and date); the tags sync to every phone; a meet missing its tag drops off the card.
+- **Today:** the card's past meets are the swims since Sep 1, grouped by meet name and date (MEETS-17).
 
 ## LOOK · Look and voice
 
@@ -217,6 +238,8 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 
 | ID | Idea | Became | When |
 |---|---|---|---|
+| GOAL-L06 | Pick which events the swimmer swims at each meet, so the road skips a meet for that event | MEETS-15, GOAL-31 (built in #93) | 2026-12-14 |
+| GOAL-L03 | Plan a goal meet by meet, visually | GOAL-31, GOAL-28 (built in #91; the road moved into the goal panel in #92, and became the one road in #93) | 2026-12-11 |
 | VIEW-L02 | A much simpler app: a handful of game features, one Plain / Arcade switch instead of two views | VIEW-42–VIEW-50, NAV-09, NAV-10, HOME-29–HOME-35, GOAL-22–GOAL-26, LAUNCH-05, LAUNCH-06, SETUP-11, SETUP-12, ONB-23, ONB-24, LOOK-25–LOOK-27 (built in #84–#87) | 2026-12-10 |
 | ADD-L01 | Append new meet results as CJ sends them (paste from SwimCloud into Add → Paste) | ADD-03, ADD-07 | 2026-12-08 (recorded) |
 

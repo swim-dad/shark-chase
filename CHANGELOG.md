@@ -21,9 +21,41 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
-## 88 · 2026-12-10 · normal
+## 88 · 2026-12-14 · normal
 - App: On an iPhone, the text now follows your Text Size setting (Settings › Accessibility › Display & Text Size › Larger Text), up to twice as big.
 - Bigger text (LOOK-28, LOOK-29, TECH-18): font sizes are relative, read from Safari's `-apple-system-body`; pixel art type at most 1.4×; large-text layout fixes; new `large_text.py`.
+
+## 96 · 2026-12-14 · normal
+- App: Each goal now shows how close you are as a percentage too, like "0.51 to go (0.8%)".
+
+## 95 · 2026-12-14 · normal
+- App: Share your goal card as a PDF from your phone: text it, email it or print it.
+- App: The goal card now shows your times from the last 3 meets this season, your season best, and the date it was made.
+
+## 94 · 2026-12-14 · silent
+- The goal meet and season goals pickers are one dropdown with every upcoming meet (GOAL-38, GOAL-39); the chips stopped at 8.
+
+## 93 · 2026-12-14 · normal
+- App: Add the events you're swimming to each meet, and whether a meet needs a cut to get in.
+- App: Every event now has one road to your goal. If your goal meet needs a cut, making it by the deadline is the mini boss.
+- App: A goal now goes with a meet or a date.
+- Meets carry `evs`, `cut`, `cutBy`; goals carry `mid`. One road per event (GOAL-31–37, MEETS-15/16); the ladder moved into the goal sheet.
+
+## 92 · 2026-12-11 · normal
+- App: Your goal's road is right on the event page now: switch between Ladder and Road, and the ladder shows your next meet's time.
+- App: In arcade the road is a game: beat each level's target, take down the mini boss shark at your goal meet, then the boss fight at Sectionals.
+- The road moves into the goal panel under a Ladder | Road switch, remembered per device; arcade LEVELs, MINI BOSS and BOSS FIGHT (GOAL-29, GOAL-30).
+
+## 91 · 2026-12-11 · normal
+- App: Give a goal a date on one of your meets, then tap See the road on its event page: a time to aim for at each meet on the way.
+- App: Turn on Show benchmark times to see the other cuts along the road.
+- The road to a goal at `#road/<event>`, linked from the ladder, with a benchmark switch that starts off (GOAL-27, GOAL-28).
+
+## 90 · 2026-12-10 · silent
+- The SHARK CHASE title in the header is bigger and the same size in arcade and plain (NAV-11).
+
+## 89 · 2026-12-10 · silent
+- The swimmer chip in the header shows only with 2 or more swimmers on the device (TEAM-22).
 
 ## 87 · 2026-12-10 · silent
 - Cleanup (VIEW-L02 build 4 of 4): the parked comic art, its generators and the screens nobody could reach are out of the app and the repo (tag `classic` keeps them). The page is 869 KB instead of 1592 KB.

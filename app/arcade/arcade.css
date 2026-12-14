@@ -15,7 +15,7 @@ body[data-view=swimmer] .chip,body[data-view=swimmer] .seg2,body[data-view=swimm
 body[data-view=swimmer] a{color:var(--ar-c)}
 /* the header (NAV-10): the chip reads 1UP NITRO, the gamepad is lit while the game is on */
 body[data-view=swimmer] .ab-team span{font-family:"Press Start 2P",monospace;font-size:calc(10px*var(--art));text-transform:uppercase}
-@media(max-width:1023px){body[data-view=swimmer] .ab-team{max-width:none;flex:0 1 auto}body[data-view=swimmer] .ab-team span{font-size:calc(8px*var(--art))}body[data-view=swimmer] .ab-name{font-size:calc(9px*var(--art))}}
+@media(max-width:1023px){body[data-view=swimmer] .ab-team{max-width:none;flex:0 1 auto}body[data-view=swimmer] .ab-team span{font-size:calc(8px*var(--art))}}
 body[data-view=swimmer] .ab-team span::before{content:"1UP ";color:var(--ar-y)}
 @media(min-width:1024px){body[data-view=swimmer] .ab-team{max-width:220px}}
 body[data-view=swimmer] .ab-view{background:var(--ar-y);border-color:var(--ar-y);color:#000;border-radius:0}
@@ -47,10 +47,11 @@ body[data-view=swimmer] .pl-chip{border-radius:0;font:calc(8px*var(--art))/1 "Pr
 .al-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .al{display:block;padding:8px 10px 8px;border:3px solid var(--deep);background:#000;color:#fcfcfc;text-decoration:none}
 a.al:focus-visible{outline:3px solid var(--ar-y);outline-offset:2px}
-.al-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:24px}   /* wraps with large text, LOOK-28 */
+.al-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:24px}
 .al-ev{white-space:nowrap;font:calc(10px*var(--art))/1 "Press Start 2P",monospace;text-transform:uppercase;color:#fcfcfc}
-.al-gap{margin-left:auto;font:400 calc(22px*var(--art))/1 "VT323",monospace;color:var(--ar-y);white-space:nowrap}
+.al-gap{margin-left:auto;font:400 calc(22px*var(--art))/1 "VT323",monospace;color:var(--ar-y);white-space:nowrap;flex-shrink:0}
 .al-goat .al-gap{color:#b4a4fc}
+.al-pct{font-size:calc(17px*var(--art))}   /* VIEW-51 */
 /* the lane: deep water with a red and white rope along the bottom */
 .al-pool{position:relative;display:block;height:46px;margin-top:6px;overflow:hidden;
   background:linear-gradient(90deg,#f83800 0 8px,#fcfcfc 8px 16px) 0 100%/16px 4px repeat-x,#0a2a8c}
@@ -113,7 +114,7 @@ body[data-view=swimmer] #e-list .race:first-child .hs-n{color:var(--ar-y)}
 body[data-view=swimmer] #e-list .tm{font:400 calc(24px*var(--art))/1 "VT323",monospace}
 body[data-view=swimmer] #e-list .tag{border-radius:0;background:var(--ar-y);color:#000;font:calc(8px*var(--art))/1 "Press Start 2P",monospace;padding:4px}
 
-/* ---------- PICK YOUR SHARK (GOAL-23) ---------- */
+/* ---------- PICK YOUR SHARK (GOAL-38) ---------- */
 body[data-view=swimmer] #gs{background:#000;color:#fcfcfc;border:4px solid var(--deep);border-radius:0}
 body[data-view=swimmer] #gs .gs-h{font-size:calc(12px*var(--art));line-height:1.5;color:var(--ar-y)}
 body[data-view=swimmer] .ladder>*{border-radius:0}
@@ -138,7 +139,7 @@ body[data-view=swimmer] .ladder>*{border-radius:0}
 .sc-tally span{display:flex;justify-content:space-between}.sc-tally b{font:400 calc(24px*var(--art))/1 "VT323",monospace;color:var(--ar-y)}
 @media (prefers-reduced-motion:reduce){.res.arc *{animation:none!important}}
 body[data-view=swimmer] .rung .rl small{color:var(--ar-c)}
-/* PICK YOUR BEAST (GOAL-23) */
+/* PICK YOUR BEAST (GOAL-38) */
 .avpx{display:none}
 body[data-view=swimmer] .avcard .avpx{display:block;width:56px;height:48px;object-fit:contain;margin:6px auto 2px}
 body[data-view=swimmer] .avcard .avcheck{display:none}
@@ -211,3 +212,40 @@ body[data-view=swimmer] .htp-beasts button[aria-checked=true]{border-color:#fcd8
 body[data-view=swimmer] #htp-bline{color:#bcbcbc;font:1.125rem/1.1 VT323,monospace}
 body[data-view=swimmer] #htp-go{text-transform:uppercase;animation:llBlink 1s steps(1) infinite}
 @media(prefers-reduced-motion:reduce){body[data-view=swimmer] #htp *{animation:none!important}}
+/* the road (GOAL-31): square corners and arcade type, like the ladder */
+body[data-view=swimmer] :is(.rd-sw,.rd-boss,.rd-tag,.rd-tog),body[data-view=swimmer] .rd-tog::after{border-radius:0}
+body[data-view=swimmer] .rd-tag{font:inherit;font-size:calc(16px*var(--art));line-height:1.1;padding:0 6px}
+/* the road as levels and bosses (GOAL-33): LEVEL n with a TARGET, the MINI BOSS (a small shark) at the cut deadline, the BOSS FIGHT
+   (the big shark) at the goal meet, START · YOU at the bottom */
+body[data-view=swimmer] .rd-h{font:calc(10px*var(--art))/1.6 "Press Start 2P",monospace;color:var(--ar-c);text-transform:uppercase;text-align:center}
+body[data-view=swimmer] .rd-list::before{display:none}
+body[data-view=swimmer] .rd-list{gap:8px}
+.rd-bl{font:calc(10px*var(--art))/1.6 "Press Start 2P",monospace;font-style:normal;color:var(--ar-c)}
+.rd-bh{display:flex;justify-content:space-between;align-items:center;gap:8px}.rd-bh small{color:#bcbcbc;font-size:calc(18px*var(--art))}
+.rd-bm{display:flex;align-items:center;gap:10px}.rd-bm .rl{flex:1;line-height:1;min-width:0}.rd-bm .rl b{display:block;font-size:calc(24px*var(--art));font-weight:400}
+.rd-bm .rl small{display:flex;align-items:center;gap:4px;color:#bcbcbc!important;font-size:calc(18px*var(--art));font-weight:400}.rd-bm .rl small svg{width:14px;height:14px;flex:none}
+.rd-shark{flex:none;height:auto;animation:ar-bob .6s steps(1) infinite}.rd-big{width:112px}.rd-small{width:56px}
+.rd-stage:not(.rd-mb) .rd-bh .rd-bl{font-size:calc(12px*var(--art));color:var(--ar-y);text-shadow:2px 2px 0 var(--ar-r);animation:llBlink 1s steps(1) infinite}
+body[data-view=swimmer] .rd-list .rd-stage{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px;outline:0;border:4px double var(--ar-y);background:#1a1200;color:#fcfcfc}
+body[data-view=swimmer] .rd-list .rd-stage.rd-mb{border:3px solid var(--ar-r);background:#200800}
+.rd-mb .rd-bh .rd-bl{color:#fc7460}
+.rd-stage .rd-aim small,.rd-lv .rd-aim small{color:#bcbcbc;font-size:calc(16px*var(--art))}.rd-stage .rt{font-size:calc(32px*var(--art))}
+.rd-hp{display:flex;align-items:center;gap:6px}.rd-hp>small{font:calc(8px*var(--art)) "Press Start 2P",monospace;color:#fc7460}.rd-hp>small:last-child{font:calc(18px*var(--art)) VT323,monospace;color:#bcbcbc}
+.rd-hp>span{flex:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}.rd-hp i{height:8px;background:var(--ar-r)}.rd-hp i.x{background:#3a1a10}
+body[data-view=swimmer] .rd-list .rd-lv{grid-template-columns:minmax(0,1fr) auto;border:2px solid var(--deep);background:#000}
+body[data-view=swimmer] .rd-list .rd-lv.nx{border:3px solid var(--ar-y);background:var(--goldbg)}
+.rd-lv .rl{line-height:1.1}.rd-lv .rl small{display:block;color:#fcfcfc!important;font-size:calc(20px*var(--art))}.rd-lv.nx .rd-bl,.rd-lv.nx .rt{color:var(--ar-y)}
+body[data-view=swimmer] .rd-lv .rd-tag.nx{font:calc(8px*var(--art))/1 "Press Start 2P",monospace;padding:3px 4px;background:var(--ar-y);color:#000;vertical-align:1px;animation:llBlink 1s steps(1) infinite}
+body[data-view=swimmer] .rd-list .rd-start{grid-template-columns:minmax(0,1fr) auto}
+.rd-start .rl{display:flex;align-items:center;gap:8px}.rd-start .rd-bl{color:#fcfcfc}
+.rd-me{position:relative;height:24px;width:48px;flex:none}.rd-me .px{height:24px;width:auto}
+/* GOAL-36: BOSS ? with no goal meet or date yet; a level with no time; a cleared boss; PICK YOUR SHARK ▶ under the road */
+body[data-view=swimmer] .rd-q{border:3px dashed var(--ar-y);border-radius:0;background:#000;font:calc(20px*var(--art))/1.1 VT323,monospace}
+.rd-q .rd-bm .rd-bl{font-size:calc(10px*var(--art));color:var(--ar-y)}.rd-q .rd-shark{opacity:.6;animation:none}
+body[data-view=swimmer] .rd-q .btn,body[data-view=swimmer] .e-chg{font:calc(10px*var(--art))/1 "Press Start 2P",monospace;border-radius:0}
+body[data-view=swimmer] .e-chg{background:#000;color:var(--ar-c);border:0;border-top:2px dotted #545454;box-shadow:none;min-height:44px}
+body[data-view=swimmer] .rd-none{color:#545454!important}
+.rd-clr .rd-shark{transform:scaleY(-1);animation:none}.rd-clr .rd-bm .rl small{color:var(--ar-y)!important}
+body[data-view=swimmer] .gs-cut{border-radius:0;background:#0c1638;color:#fcfcfc;font:calc(20px*var(--art))/1.1 VT323,monospace}
+body[data-view=swimmer] .gs-ladder .rung[aria-pressed=true]{background:#2c2608;outline-color:var(--ar-y)}
+@media(prefers-reduced-motion:reduce){.rd-shark,.rd-bl,.rd-tag{animation:none!important}}

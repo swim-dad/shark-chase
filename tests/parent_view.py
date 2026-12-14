@@ -1,6 +1,6 @@
-"""Swimmer view and plain view (VIEW-42–05, VIEW-42, VIEW-43): setup asks who uses the device, the switch in Settings / Sync / sample bar /
+"""Swimmer view and plain view (VIEW-42–05, VIEW-42, VIEW-51): setup asks who uses the device, the switch in Settings / Sync / sample bar /
 the header gamepad (NAV-10), plain Home (HOME-29–HOME-32: the goals list with chips and meters, event order HOME-30), the plain event page with
-List | Chart (GOAL-22), the plain goal sheet (GOAL-23), + Add time from an event page (ADD-09), plain results (VIEW-48), and the computer layout (DESK-06)."""
+List | Chart (GOAL-22), the plain goal sheet (GOAL-38), + Add time from an event page (ADD-09), plain results (VIEW-48), and the computer layout (DESK-06)."""
 import os,sys,json,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 bad=[]
@@ -44,9 +44,9 @@ with sync_playwright() as p:
     check('goals in standard event order (HOME-30)',evs[:4]==['50 Free','100 Free','200 Free','500 Free'] and evs.index('200 IM')==len(evs)-1,evs)
     check('every row has a chip and a 10-block meter (HOME-31, HOME-32)',all(r[1] in ('GOAT!','Beast mode','Power up','Chasing') and r[3]==10 for r in rows),rows)
     r100=next(r for r in rows if r[0]=='100 Free')
-    check('a row: chip, to go, best and goal',r100[1]=='Beast mode' and r100[2]=='0.51 to go' and r100[4].startswith('Best 1:00.80 · Goal 1:00.29 · USA BB'),r100)
+    check('a row: chip, to go, best and goal',r100[1]=='Beast mode' and r100[2]=='0.51 to go (0.8%)' and r100[4].startswith('Best 1:00.80 · Goal 1:00.29 · USA BB'),r100)
     r50=next(r for r in rows if r[0]=='50 Free')
-    check('a made goal says GOAT! and Made it (VIEW-43)',r50[1]=='GOAT!' and r50[2]=='Made it',r50)
+    check('a made goal says GOAT! and Made it (VIEW-51)',r50[1]=='GOAT!' and r50[2]=='Made it',r50)
     check('default goals say so (HOME-29)',any(r[4].endswith('· default') for r in rows),rows)
     check('events never swum sit behind Set goals (HOME-29)',re.search(r'\d+ events? not swum yet',pg.inner_text('#par-home')) is not None and pg.is_visible('.pl-more'))
     check('new cuts not marked celebrated in plain view',pg.evaluate("localStorage.getItem('sharkchase.goats')")==goats0)
@@ -71,17 +71,17 @@ with sync_playwright() as p:
     pg.click('#e-lcl');pg.wait_for_timeout(200)
     check('…and back to the list',pg.is_visible('#e-list .race') and not pg.is_visible('#e-svg'))
     gm=pg.inner_text('#e-gmeta')
-    check('plain goal card',re.search(r'Goal 1:00\.29 \(USA BB\) by .+ · [\d.]+s to go',gm) is not None and 'Focus:' not in gm,gm)
+    check('plain goal card',re.search(r'Goal 1:00\.29 \(USA BB\) by .+ · [\d.]+s to go \([\d.]+%\)',gm) is not None and 'Focus:' not in gm,gm)
     check('goal heading names the swimmer (VIEW-21)',pg.inner_text('#e-gh')=="Nitro's 100 Free goal",pg.inner_text('#e-gh'))
-    check('no Dream bigger in plain (GOAL-23)',pg.locator('#e-dlink').count()==0)
-    # the sheet: the ladder, no beast picker, no focus or How hard (GOAL-23); the beast % stays (VIEW-16)
-    pg.click('#e-gmeta [data-pick]');pg.wait_for_timeout(300);pg.click('#e-more summary');pg.wait_for_timeout(150)
+    check('no Dream bigger in plain (GOAL-38)',pg.locator('#e-dlink').count()==0)
+    # the sheet: the ladder, no beast picker, no focus or How hard (GOAL-38); the beast % stays (VIEW-16)
+    goal_sheet(pg);pg.click('#e-more summary');pg.wait_for_timeout(150)
     check('no Grizzly/Orca choice',not pg.is_visible('#gs .avpick'))
     check('no focus chips or How hard',pg.locator('#gs-focus').count()==0 and pg.locator('#gs-rate').count()==0)
     check('beast % stays with the hint',pg.is_visible('#e-gbp') and "On Nitro's device, beast mode starts this close to the goal." in pg.inner_text('#gbp-par') and '% of the goal' in pg.inner_text('#e-gbp'))
     check('Save goal button',pg.inner_text('#e-gsave')=='Save goal')
     pg.locator('#gs').screenshot(path=OUT+'/pv_sheet.png')
-    pg.select_option('#e-gbp','4');pg.click('#e-gsave');pg.wait_for_timeout(300)
+    pg.select_option('#e-gbp','4');goal_date(pg);pg.click('#e-gsave');pg.wait_for_timeout(300)
     g=pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).goals.find(g=>g.event==='100 Free')")
     check('beast % saved, beast kept',g['beastPct']==4 and g['beast'] in ('bear','orca'),g)
     # + Add time from the event page fills in the event (ADD-09)
@@ -93,6 +93,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(500)
     check('plain results screen',pg.is_visible('#res') and pg.evaluate("document.getElementById('res').classList.contains('plain')") and not pg.is_visible('#res-hero') and pg.locator('#res-goat').count()==0)
     check('results: New PR, then the chip and meter (VIEW-48)',pg.evaluate("document.getElementById('res-h').textContent")=='1 swim added' and 'New PR' in pg.text_content('#res-list') and pg.is_visible('#res-list .rs-next .pl-chip') and pg.locator('#res-list .rs-next .pm i').count()==10)
+    nx=pg.text_content('#res-list .rs-next');check('results: the time to go has its % (VIEW-51)','Made' in nx or re.search(r'to go \((<0\.1|[\d.]+)%\)',nx) is not None,nx)
     pg.locator('#res').screenshot(path=OUT+'/pv_results.png');pg.click('#res-ok');pg.wait_for_timeout(200)
     # What's new in plain view: never the big page (REL-22)
     pg.evaluate("localStorage.setItem('sharkchase.news',JSON.stringify({seen:29}))");pg.goto(URL+'#home');pg.reload();pg.wait_for_timeout(900)
