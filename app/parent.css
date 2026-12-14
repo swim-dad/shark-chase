@@ -35,9 +35,6 @@ body[data-view=parent] #v-event #e-chart:not([hidden]){display:block!important}
 /* DESK-06: two columns on a computer */
 
 /* NAV-10/23: the switch at the top of More */
-.mv-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.mv-joke{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:0.875rem;line-height:1.35;color:var(--ink)}
-.mv-joke .heat-ic svg{width:34px;height:34px}
 /* VIEW-16: the pick sheet keeps the beast % only */
 body[data-view=parent] #gs .avpick,body[data-view=parent] #gs #av-hint,body[data-view=parent] #gs #l-av{display:none!important}
 

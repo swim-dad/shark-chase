@@ -6,7 +6,7 @@ function PAR(){return typeof DEV!=='undefined'&&DEV.view==='parent'}
 function W(sw,par){return PAR()?par:sw}                       // swimmer words, parent words (VIEW-51)
 const poss=n=>`${n}'s`;                                       // VIEW-21: parent view names the swimmer
 const srcName=l=>l==='Your own time'?'Own time':l;            // HOME-31: where a goal comes from
-// VIEW-23: the swim-parent joke. A heat sheet with one line highlighted, and the highlighter. No ids (it repeats).
+// VIEW-23: the heat sheet icon. A heat sheet with one line highlighted, and the highlighter. No ids (it repeats).
 const HEAT='<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="17" height="23" rx="1.5" fill="#fff" stroke="#06090f" stroke-width="2"/><path d="M8 9h11M8 13h11M8 21h11" stroke="#9aa6b2" stroke-width="1.6"/><rect x="7" y="15.3" width="13" height="3.4" fill="#f7f13a"/><path d="M8 17h11" stroke="#06090f" stroke-width="1.6"/><g transform="rotate(35 24 18)"><rect x="21" y="8" width="6" height="16" rx="1" fill="#f7f13a" stroke="#06090f" stroke-width="2"/><path d="M21 24l1.5 4h3l1.5-4" fill="#d8d000" stroke="#06090f" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="8" width="6" height="4" fill="#06090f"/></g></svg>';
 document.querySelectorAll('.heat-ic').forEach(i=>i.innerHTML=HEAT);
 // NAV-10: the swimmer-view icon, a freestyle swimmer (cap, goggles, arm over the water). No ids (it repeats).
@@ -16,7 +16,6 @@ document.querySelectorAll('.sw-ic').forEach(i=>i.innerHTML=SWIMI);
 
 // ----- switching (NAV-10, VIEW-42) -----
 function applyView(){const par=PAR();if($('main').hidden)delete document.body.dataset.view;else document.body.dataset.view=par?'parent':'swimmer';   // setup keeps its own look
-  $('mv-sw').setAttribute('aria-pressed',!par);$('mv-par').setAttribute('aria-pressed',par);
   document.querySelectorAll('input[name=dview]').forEach(r=>r.checked=r.value===(par?'parent':'swimmer'));
   $('d-view').textContent=`This device: ${par?'Plain':'Arcade'} view. Views don't affect syncing.`;   // VIEW-07
   $('ab-view').setAttribute('aria-label',par?'Arcade mode: off. Turn it on':'Arcade mode: on. Switch to plain');$('ab-view').removeAttribute('aria-haspopup');$('ab-view').setAttribute('aria-pressed',String(!par));   // NAV-10: the Arcade switch, one tap
@@ -30,8 +29,6 @@ function setView(v,quiet){v=v==='parent'?'parent':'swimmer';if(v===(DEV.view||'s
   DEV.view=v;saveDev();applyView();renderAll();   // no one-time line any more (VIEW-42); the toast says how to switch back
   if(!quiet)toast(v==='parent'?`Plain view is on. Switch back ${switchWhere()}.`:'Arcade mode is on.')}
 const switchWhere=()=>matchMedia('(min-width:1024px)').matches?'with the swimmer icon at the top':'with the gamepad at the top';
-$('mv-sw').addEventListener('click',()=>setView('swimmer'));
-$('mv-par').addEventListener('click',()=>setView('parent'));
 document.addEventListener('change',e=>{if(e.target.name==='dview')setView(e.target.value)});
 $('sb-view').addEventListener('click',()=>{setView(PAR()?'swimmer':'parent');location.hash='home'});
 // NAV-10: the view button in the app bar shows the view this device is in; its menu switches and names the device.

@@ -49,7 +49,7 @@ with sync_playwright() as p:
     pg.set_viewport_size({'width':1280,'height':800});pg.wait_for_timeout(100)
     pg.screenshot(path=OUT+'/team_one_header_1280.png',clip={'x':0,'y':0,'width':1280,'height':80})
     pg.set_viewport_size({'width':390,'height':844})
-    # NAV-09 / MORE-08: Swimmers is a row in Settings, with one swimmer too
+    # NAV-09 / MORE-09: Swimmers is a row in Settings, with one swimmer too
     pg.goto(URL+'#more');pg.wait_for_timeout(300)
     check('Swimmers row in Settings with one swimmer',pg.is_visible('#m-swim a[href="#team"]') and pg.is_hidden('.tabbar a[href="#team"]'))
     pg.click('#m-swim a');pg.wait_for_timeout(300)

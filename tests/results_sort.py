@@ -70,7 +70,7 @@ with sync_playwright() as p:
     l,s=box(pg,'#mt-list'),box(pg,'#mt-sheet')
     check('Meets: list on the left, goal card on the right (MEETS-10)',l['x']==280 and s['x']+s['width']==1000 and l['x']+l['width']<s['x'],(l,s))
     pg.evaluate("location.hash='#more'");pg.wait_for_timeout(400)
-    a,k=box(pg,'#m-view'),box(pg,'#m-about')
+    a,k=box(pg,'#m-howp'),box(pg,'#m-about')
     check('Settings: cards in two columns (MORE-07)',a['x']==280 and k['x']>600 and k['x']+k['width']<=1001,(a,k))
     pg.screenshot(path=OUT+'/settings_two_cols.png')
     # phone: the same list and buttons, no cards
