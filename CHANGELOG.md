@@ -21,6 +21,12 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 93 · 2026-12-14 · normal
+- App: Add the events you're swimming to each meet, and whether a meet needs a cut to get in.
+- App: Every event now has one road to your goal. If your goal meet needs a cut, making it by the deadline is the mini boss.
+- App: A goal now goes with a meet or a date.
+- Meets carry `evs`, `cut`, `cutBy`; goals carry `mid`. One road per event (GOAL-31–37, MEETS-15/16); the ladder moved into the goal sheet.
+
 ## 92 · 2026-12-11 · normal
 - App: Your goal's road is right on the event page now: switch between Ladder and Road, and the ladder shows your next meet's time.
 - App: In arcade the road is a game: beat each level's target, take down the mini boss shark at your goal meet, then the boss fight at Sectionals.

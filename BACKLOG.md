@@ -225,8 +225,8 @@ here. Before suggesting a new idea, check this file: if it's here, start from it
 
 | ID | Idea | Became | When |
 |---|---|---|---|
-| GOAL-L06 | Pick which events the swimmer swims at each meet, so the road skips a meet for that event | MEETS-15, GOAL-31 (built in #PRNUM) | 2026-12-14 |
-| GOAL-L03 | Plan a goal meet by meet, visually | GOAL-31, GOAL-28 (built in #91; the road moved into the goal panel in #92, and became the one road in #PRNUM) | 2026-12-11 |
+| GOAL-L06 | Pick which events the swimmer swims at each meet, so the road skips a meet for that event | MEETS-15, GOAL-31 (built in #93) | 2026-12-14 |
+| GOAL-L03 | Plan a goal meet by meet, visually | GOAL-31, GOAL-28 (built in #91; the road moved into the goal panel in #92, and became the one road in #93) | 2026-12-11 |
 | VIEW-L02 | A much simpler app: a handful of game features, one Plain / Arcade switch instead of two views | VIEW-42–VIEW-50, NAV-09, NAV-10, HOME-29–HOME-35, GOAL-22–GOAL-26, LAUNCH-05, LAUNCH-06, SETUP-11, SETUP-12, ONB-23, ONB-24, LOOK-25–LOOK-27 (built in #84–#87) | 2026-12-10 |
 | ADD-L01 | Append new meet results as CJ sends them (paste from SwimCloud into Add → Paste) | ADD-03, ADD-07 | 2026-12-08 (recorded) |
 
