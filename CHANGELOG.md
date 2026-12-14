@@ -21,6 +21,10 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 95 · 2026-12-14 · normal
+- App: Share your goal card as a PDF from your phone: text it, email it or print it.
+- App: The goal card now shows your times from the last 3 meets this season, your season best, and the date it was made.
+
 ## 94 · 2026-12-14 · silent
 - The goal meet and season goals pickers are one dropdown with every upcoming meet (GOAL-38, GOAL-39); the chips stopped at 8.
 
