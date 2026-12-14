@@ -100,15 +100,18 @@ function markSent(){const ids=[...document.querySelectorAll('#s-phones input:che
 function syncDot(){const L=peerList().filter(x=>x.n&&live(x.p)),on=!!L.length&&DEV.access!=='view',u=unsent(),t=on?(u?unsentTxt(u):`${andList(L.map(x=>phName(x.p.name)))} ${L.length>1?'are':'is'} behind.`):'';
   $('ab-dot').hidden=$('ab-setdot').hidden=!on;$('ab-sync').setAttribute('aria-label','Sync with another device'+(t?'. '+t:''));$('ab-set').setAttribute('aria-label','Settings'+(t?'. '+t:''));
   syncStrip();syncCard()}
-// SYNC-33: Home's sync strip, under the app bar, until it's done (no Later): swims a device is missing (Send), else a device
+// SYNC-33: Home's sync strip, under the app bar, until it's done: swims a device is missing (Send), else a device
 // that has sent files here before but nothing for 7 days (Get). A device silent for 60 days is taken as gone and not asked about.
 const QUIET=7*DAY,GONE=60*DAY,cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 const live=p=>!p.mergedAt||Date.now()-p.mergedAt<GONE;   // a device silent for 60 days: no strip or dot for it
 const quietPeers=()=>{const now=Date.now();return Object.values(DEV.peers).filter(p=>p.mergedAt&&now-p.mergedAt>=QUIET&&now-p.mergedAt<GONE)};
-function syncStrip(){const b=$('home-sync'),u=DEV.access==='view'?null:unsent(),q=u?[]:quietPeers();b.hidden=!u&&!q.length;if(b.hidden)return;b.dataset.go=u?'send':'get';
+// SYNC-34: × hides it until the app is next opened (kept in memory only, so a reload or a fresh open shows it again)
+let syncHid=false;
+function syncStrip(){const b=$('home-sync'),u=DEV.access==='view'?null:unsent(),q=u?[]:quietPeers();b.hidden=syncHid||!u&&!q.length;if(b.hidden)return;b.dataset.go=u?'send':'get';
   if(u){$('home-sync-t').textContent=cap1(`${andList(u.peers)} ${u.peers.length>1?'are':'is'} missing ${u.n} swim${u.n>1?'s':''}`);$('home-sync-go').textContent='Send ›'}
   else{const d=Math.floor((Date.now()-Math.max(...q.map(p=>p.mergedAt)))/DAY);$('home-sync-t').textContent=`Nothing from ${andList(q.map(p=>phName(p.name||'Another device')))} in ${d} days`;$('home-sync-go').textContent='Get ›'}}
-$('home-sync').addEventListener('click',()=>{if($('home-sync').dataset.go==='send')sendTo(x=>x.swims&&live(x.p));else sxOpen('get')});
+$('home-sync-x').addEventListener('click',()=>{syncHid=true;$('home-sync').hidden=true});
+$('home-sync-btn').addEventListener('click',()=>{if($('home-sync').dataset.go==='send')sendTo(x=>x.swims&&live(x.p));else sxOpen('get')});
 // Send from Home or Settings: draw the Sync screen's lists first (they may not exist yet), tick the devices this is for, then ask how (SYNC-31)
 function tickFor(want){renderPhones();renderSendWho();const L=peerList();document.querySelectorAll('#s-phones input').forEach(i=>{const x=L.find(y=>y.id===i.value);i.checked=!!x&&!!want(x)});swFromDevices(true)}
 function sendTo(want){tickFor(want);sxOpen('send')}

@@ -387,13 +387,21 @@ if(!s){L.hidden=false;document.body.style.overflow='hidden'}
 else if(!PAR()&&!PREVIEW&&(!navigator.webdriver||/[?&]title\b/.test(location.search)))showTitle();
 function showTitle(){L.classList.add('title');$('l-who').textContent=String(P().name||'').toUpperCase();$('l-goats').textContent=Object.keys(goatsSeen()).length;
   L.hidden=false;TITLE_T=setTimeout(closeTitle,2000)}
-function closeTitle(){clearTimeout(TITLE_T);if(L.hidden)return;L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out','title')},RM()?0:300)}
+function closeTitle(){clearTimeout(TITLE_T);if(L.hidden)return;L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out','title');if(REPLAY)replayEnd()},RM()?0:300)}
+// ONB-25: Settings › Play the intro: the first-open launch (as a new player, no setup links), PRESS START → the title
+// with the swimmer's name (2 seconds or a tap, as LAUNCH-06), then HOW TO PLAY in this view's look; Done returns to Settings
+let REPLAY=0;
+function replayIntro(){clearTimeout(TITLE_T);REPLAY=1;L.classList.remove('title','out');L.classList.add('replay');$('l-who').textContent='NEW PLAYER';$('l-goats').textContent='0';
+  L.hidden=false;document.body.style.overflow='hidden';$('l-go').focus({preventScroll:true})}
+function replayEnd(){REPLAY=0;L.classList.remove('replay');document.body.style.overflow='';htpOpen(false)}
+$('m-intro').addEventListener('click',replayIntro);
 function enterApp(){L.hidden=true;document.body.style.overflow='';window.scrollTo(0,0);$('f-name').focus({preventScroll:true});if(PREVIEW)backToLaunch()}
 // preview only: a way back to the launch screen after tapping PRESS START
 function backToLaunch(){if(document.getElementById('pv-back'))return;const b=document.createElement('button');b.id='pv-back';b.type='button';b.textContent='↻ Back to the launch screen';
   b.style.cssText='position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;font:600 1rem/1 Barlow,system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#0b1d2c;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap';
   b.onclick=()=>location.reload();document.body.appendChild(b)}
 $('l-go').addEventListener('click',()=>{if(L.classList.contains('title'))return closeTitle();
+  if(REPLAY){const go=()=>{L.classList.remove('out');showTitle();$('l-go').focus({preventScroll:true})};if(RM())return go();L.classList.add('out');setTimeout(go,300);return}
   if(RM())return enterApp();L.classList.add('out');setTimeout(()=>{enterApp();L.classList.remove('out')},300)});
 $('l-join').addEventListener('click',()=>{enterApp();const j=$('join-box');j.open=true;j.scrollIntoView({block:'start'})});
 }

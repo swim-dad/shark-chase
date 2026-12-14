@@ -21,6 +21,11 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 97 · 2026-12-14 · normal
+- App: The sync reminder on Home has an × now. Tap it to hide the reminder until you next open the app.
+- App: Settings › How it works has Play the intro: see the start screen, the title and How to play again.
+- Home's sync strip: × hides it until the next open (SYNC-34). Arcade's strip text is dark again (it was white on pale orange). Settings › Play the intro (ONB-25).
+
 ## 88 · 2026-12-14 · normal
 - App: On an iPhone, the text now follows your Text Size setting (Settings › Accessibility › Display & Text Size › Larger Text), up to twice as big.
 - Bigger text (LOOK-28, LOOK-29, TECH-18): font sizes are relative, read from Safari's `-apple-system-body`; pixel art type at most 1.4×; large-text layout fixes; new `large_text.py`.
