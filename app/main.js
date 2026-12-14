@@ -167,7 +167,7 @@ function openSeason(){location.hash='goals';$('g-season').hidden=false;$('g-seas
   renderGoals();setTimeout(()=>{$('g-season').scrollIntoView({block:'start'});$('g-season-h').focus({preventScroll:true})},30)}
 $('g-open').addEventListener('click',openSeason);
 $('g-cancel').addEventListener('click',()=>{$('g-season').hidden=true;renderGoals()});
-$('g-gm').addEventListener('change',e=>{$('g-by').hidden=e.target.value!=='date';if(e.target.value==='date')$('g-by').focus()});
+$('g-gm').addEventListener('change',e=>{$('g-by').hidden=e.target.value!=='date'});
 $('g-save').addEventListener('click',()=>{const v=$('g-gm').value,gm=/^(w\d+|date|)$/.test(v)?null:allMeets().find(m=>m.id===v),by=gm?isoOf(gm.t):v==='date'?$('g-by').value:/^w\d+$/.test(v)?isoOf(T+(+v.slice(1))*DAY):'';
   if(!by){toast('Pick a goal meet or date.');return}if(!gm&&Date.parse(by)<=T){toast('Pick a goal date in the future.');return}   // GOAL-39
   const rows=D(),picks=[...$('g-rows').querySelectorAll('.sgr')].filter(r=>r.querySelector('input:checked')).map(r=>{const ev=r.dataset.ev,key=r.querySelector('select').value,need=gm&&swimsAt(gm,ev)&&meetNeeds(gm,ev);let o=sharkOpts(ev).find(x=>x.key===key);

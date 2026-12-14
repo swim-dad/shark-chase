@@ -276,7 +276,7 @@ let CHKONLY=false;
 
 // ----- wiring -----
 $('e-list').addEventListener('click',e=>{const b=e.target.closest('.race');if(b)openEdit(b.dataset.id)});
-$('e-gm').addEventListener('change',e=>{const v=e.target.value;GBYD=v==='date';GMID=GBYD?'':v;sheet();if(GBYD)$('e-by').focus()});
+$('e-gm').addEventListener('change',e=>{const v=e.target.value;GBYD=v==='date';GMID=GBYD?'':v;sheet()});   // the date box shows; focus stays on the dropdown (arrow keys fire change)
 $('e-by').addEventListener('change',sheet);$('e-gtime').addEventListener('input',sheet);
 $('e-gtime').addEventListener('blur',()=>{const n=normTime($('e-gtime').value);if(n.ok&&n.t)$('e-gtime').value=n.t});
 $('e-picks').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;$('e-gtime').value=fmt(+b.dataset.s);sheet()});
