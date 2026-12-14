@@ -1,4 +1,4 @@
-"""Tabs (NAV-09, NAV-08, TEAM-22, MORE-08): Goals · + Add time · Meets in both modes, one swimmer or three (arcade says
+"""Tabs (NAV-09, NAV-08, TEAM-22, MORE-09): Goals · + Add time · Meets in both modes, one swimmer or three (arcade says
 + Time); Results sits inside Meets (Coming up | Results); ⚙ opens Settings (OPTIONS in arcade, VIEW-49), with a Swimmers
 row that holds the list, the open swimmer's details and the Shark times table; the name chip opens a short switch menu.
 Made-up swimmers only (the sample team and Sam)."""
@@ -47,7 +47,7 @@ with sync_playwright() as p:
         # Settings
         pg.click('#ab-set')
         pg.wait_for_timeout(400)
-        check(f'{w}: Settings: view, backup, about; no swimmer panel',pg.evaluate("location.hash")=='#more' and pg.text_content('#h-more')=='Options' and pg.is_visible('#m-view') and pg.is_visible('#m-export') and pg.is_visible('#m-about') and pg.locator('#v-more #m-facts').count()==0)
+        check(f'{w}: Settings: how it works, backup, about; no swimmer details',pg.evaluate("location.hash")=='#more' and pg.text_content('#h-more')=='Options' and pg.is_visible('#m-howp') and pg.is_visible('#m-export') and pg.is_visible('#m-about') and pg.locator('#v-more #m-facts').count()==0)
         check(f'{w}: ⚙ lit on Settings, no tab lit',pg.get_attribute('#ab-set','aria-current') is not None and pg.evaluate(CUR) is None)
         # chip menu
         pg.goto(URL+'#home');pg.wait_for_timeout(400);pg.evaluate("document.getElementById('toast').hidden=true")

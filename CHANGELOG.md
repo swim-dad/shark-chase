@@ -21,6 +21,9 @@ Picture: <big updates only, optional: a repo path, e.g. docs/screens/goal_planne
 The PR check fails without an entry for the PR's number (REL-15). Put the entry on top; when merging, keep it
 on top of anything that merged meanwhile and set the date to the merge day.
 
+## 99 · 2026-12-14 · silent
+- Settings: How it works first, then a Swimmer info section; the View card is gone, the header's Arcade switch does it (MORE-09).
+
 ## 98 · 2026-12-14 · normal
 - App: How it works has a second screen, Get started: add a meet, pick a goal, add a time. Tap a step to go straight there.
 - How it works: HOW TO PLAY then Get started (ONB-26, replaces ONB-23). New plain devices get Get started after setup; View only devices skip it.

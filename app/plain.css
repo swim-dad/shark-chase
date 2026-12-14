@@ -73,7 +73,7 @@ body[data-view] .tabbar a[data-v=goals],body[data-view] .tabbar a[data-v=team]{d
 .pl-more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--blue);font-weight:700;font-size:0.9375rem;text-decoration:none}
 .pl-more span{color:var(--mute);font-weight:600}
 
-/* MORE-08 / SYNC-33: plain Settings has a Swimmers row and no Sync card (Sync is the header button) */
+/* MORE-09 / SYNC-33: plain Settings has a Swimmers row and no Sync card (Sync is the header button) */
 body[data-view] #m-scard{display:none}   /* SYNC-33: Sync is the header button, both modes */
 .m-row{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}.m-row b{font-size:1rem}.m-row span{flex:1;color:var(--mute,#5b6b7a);font-size:0.875rem}.m-row i{font-style:normal;font-size:1.25rem;color:var(--mute,#5b6b7a)}
 /* the computer's add tab: the label already starts with + */
