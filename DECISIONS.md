@@ -217,6 +217,7 @@ replaced IDs.
 | SYNC-31 | Send changes and Get changes (Settings' Sync card), Home's sync strip, the results screen's "Send them" and "Send to …" after a review open a chooser. Send: Show a code (first, highlighted), Share a file (AirDrop, Messages or email), Copy as text; a device with no name names itself there. Get: Scan a code (first), Open a file (checked straight away), Paste text (reads what's copied; with nothing copied it opens the Sync screen's paste box). The Sync screen keeps every way (Show a code and Scan a code first), and its Load pasted changes reads what's copied when the box is empty. Decided while building. | One tap to the way that fits, and fewer steps on the device getting the changes. | `sxOpen()`, `#sx` in qr.js | `qr_sync.py`, `sync_strip.py`, `workflow.py` | live | 2026-12-08 · #79 |
 | SYNC-32 | On Android, the installed app is in the share sheet: a changes file or code shared to Shark Chase opens the app and loads it. iPhone doesn't let a web app receive files or AirDrop (Apple allows that only for App Store apps, TECH-L01), so iPhones use a code or Open a file. Decided while building. | Quick Share and Messages attachments go straight in on Android. | `share_target` in `manifest.webmanifest`, `sw_src.js`, `shareIn()` | `qr_sync.py` | live | 2026-12-08 · #79 |
 | SYNC-33 | A Sync button in the header on phones and computers opens Sync in one tap; the "a device is behind" dot sits on it. Settings has no Sync row. | CJ, 2026-12-10: one click to sync phones. | — | — | live | 2026-12-10 · #83 · #85 |
+| SYNC-34 | Home's sync strip has an × at its right end that hides it until the app is next opened (kept in memory only: moving between tabs keeps it hidden, a fresh open or reload shows it again if a device is still behind). The Sync button's dot stays. | CJ, 2026-12-14: "I want to dismiss when I see it"; fine if it comes back each open. | `syncHid`, `#home-sync-x` in sync.js | `sync_strip.py` | live | 2026-12-14 · #97 |
 
 ## SAMPLE · Sample swimmer
 
@@ -568,6 +569,11 @@ Questions still to settle. Q-01 and Q-03–Q-08 (found in the code) were kept as
 | LOOK-13 | Beast cards, beast pages and results art show the beasts swimming: Grizzly freestyle, Honey butterfly, Orca backstroke, Turtle head-on underwater. They wear only a swim cap (no goggles, no clothes). Beast mode shows as thin white wisps of light around the beast, focus lines and glowing locked-in eyes (Honey keeps her lightning). | LOOK-27 | 2026-12-07 |
 
 ## Log
+
+### 2026-12-14 · Dismiss the sync reminder
+- PR: https://github.com/swim-dad/shark-chase/pull/97
+- CJ: "I'd like to be able to dismiss the sync reminder. Fine if it pops up each time I open but I want to dismiss when I see it"
+- Added: SYNC-34 (× hides the strip until the next open); decided while building, please confirm: in memory only, the Sync button's dot stays
 
 ### 2026-12-10 · Bigger text
 - PR: https://github.com/swim-dad/shark-chase/pull/88
