@@ -5,6 +5,7 @@ const VIEWS=['home','add','races','meets','more','event','goals','sync','news','
 const secs=t=>{const m=String(t??'').trim().match(/^(?:(\d+):)?(\d{1,2}\.\d{2})$/);return m?(m[1]?+m[1]*60:0)+ +m[2]:null};
 const fmt=s=>{if(s==null)return'—';s=Math.round(s*100)/100;const m=Math.floor(s/60),r=(s-m*60).toFixed(2);return m?m+':'+r.padStart(5,'0'):r};
 const gapTxt=s=>(Math.round(Math.abs(s)*100)/100).toFixed(2)+'s';
+const pctTxt=p=>`(${p<.05?'<0.1':p.toFixed(1)}%)`;   // VIEW-51: the gap as a share of the goal time, after "to go"
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // MORE-04 / SETUP-07 / LOOK-10: the full disclaimer, written once, shown in More → About and setup's "Read more"
 const ABOUT=`<p>Built by a swim dad, not a swim coach, with help from Claude, an AI. It's for setting goals and tracking progress.</p>

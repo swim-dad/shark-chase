@@ -80,7 +80,7 @@ body[data-view] #m-scard{display:none}   /* SYNC-33: Sync is the header button, 
 @media (min-width:1024px){body[data-view] .tabbar a[data-v=add] svg{display:none}}
 /* DESK-06: on a computer each goal row spreads into three columns: event · chip, meter and line · to go */
 @media (min-width:1024px){
-  .pl-g:not(.pl-gnot){display:grid;grid-template-columns:170px 1fr 120px;column-gap:24px;row-gap:6px;align-items:center}
+  .pl-g:not(.pl-gnot){display:grid;grid-template-columns:170px 1fr 160px;column-gap:24px;row-gap:6px;align-items:center}
   .pl-g:not(.pl-gnot) .pl-top{display:contents}
   .pl-g:not(.pl-gnot) .pl-ev{grid-column:1;grid-row:1/4}
   .pl-g:not(.pl-gnot) .pl-chip{grid-column:2;grid-row:1;justify-self:start}
