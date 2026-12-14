@@ -79,7 +79,7 @@ function pickKey(ev){const b=bestOf(good(D(),ev));if(!b)return'time';const sn=sh
   const n=nextShark(ev,b.s);return n?n.key:'time'}
 // when the dream could happen, from the projection of past times (the dream rung, GOAL-26; the dream mapper is parked, GOAL-L04)
 function dreamWhen(a,s){const{paths}=project(a),r=paths[1].find(x=>x.s<=s)||paths[2].find(x=>x.s<=s);return r?`around ${MN[new Date(r.t).getUTCMonth()]} ${new Date(r.t).getUTCFullYear()}`:'a long way off'}
-let LALL=false,LADD=false,LEV=null,GMID='',GBYD=false,GCUTSW='',GPRE=null;   // the sheet's ladder (show all, + add) and its goal meet or date (GOAL-32)
+let LALL=false,LADD=false,LEV=null,GMID='',GBYD=false,GCUTSW='',GPRE=null;   // the sheet's ladder (show all, + add) and its goal meet or date (GOAL-38)
 // the goal panel (GOAL-31): a short card on top (the goal and its progress, or the GOAT), then the road, then Change goal
 function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,sn=sharkNow(ev),x=statusOf(ev,b),pk=pickOf(ev),can=DEV.access!=='view',caught=x.k==='goat';
   const par=PAR(),nm=P().name;$('e-gh').textContent=par?`${poss(nm)} ${ev} goal`:'Pick your shark';/* VIEW-49 */$('e-gh').hidden=!par;$('e-bridge').hidden=par;
@@ -105,13 +105,16 @@ function renderGoal(a,b){if(LEV!==EV){LEV=EV;LALL=false;LADD=false}const ev=EV,s
   // coming from the GOAT celebration or a Home card: open the sheet on that shark (GOAL-10)
   if(NEXT&&NEXT.ev===ev&&!NEXT.set){NEXT.set=1;const k=NEXT.key,nm2=NEXT.mid;setTimeout(()=>openSheet(k,nm2?{mid:nm2}:{}),80)}}
 
-// the goal sheet (GOAL-10, GOAL-32): "Make USA A (51.99) your 100 Free goal?", the ladder of cuts, and a goal meet or date
+// the goal sheet (GOAL-10, GOAL-38): "Make USA A (51.99) your 100 Free goal?", the ladder of cuts, and a goal meet or date
 function openSheet(key,pre={}){if(DEV.access==='view')return;LADD=false;LALL=false;GCUTSW='';GPRE=null;const ev=EV,pk=pickOf(ev),o=key==='time'?null:sharkOpts(ev).find(x=>x.key===key);if(key!=='time'&&!o)key='time';
   GSHARK=key;GSEL=pre.s!=null?pre.s:o?o.s:pk&&(pk.shark||'time')==='time'?secs(pk.target):null;
   $('e-gtime').value=key==='time'&&GSEL?fmt(GSEL):'';GFOCUS=pk?.focus||'';
   // starts on the goal's meet or date while it's still ahead, else nothing (Save waits for one)
   const t0=Date.parse(isoToday()),rg=pk&&!pk.mid&&roadOf(ev),gm=pre.mid?allMeets().find(m=>m.id===pre.mid):rg&&rg.gm&&rg.dl?rg.gm:pk&&gBy(pk)&&Date.parse(gBy(pk))>=t0?goalMeet(pk):null,by=pk&&gBy(pk)&&Date.parse(gBy(pk))>=t0?gBy(pk):'';
   GMID=gm&&gm.t>=t0?gm.id:'';GBYD=!GMID&&!!by;$('e-by').value=GBYD?by:'';
+  // GOAL-38: every upcoming meet this swimmer swims the event at, soonest first, then Pick a date
+  const gl=goalMeets(ev),cur=GMID&&!gl.some(m=>m.id===GMID)&&allMeets().find(m=>m.id===GMID);if(cur)gl.push(cur);gl.sort((p,q)=>p.t-q.t);   // the goal's own meet always shows
+  $('e-gm').innerHTML=`<option value="">Choose a meet…</option>`+gl.map(m=>`<option value="${esc(m.id)}">${esc(m.meet)} · ${esc(shortDate(m.t))}${meetCut(m)?' · cut':''}</option>`).join('')+`<option value="date">Pick a date…</option>`;
   setAvatar(beastFor(ev));parSheet(ev);$('e-gbp').value=String(pctFor(ev));$('f-avatar').dataset.ev=ev;beastHint();$('e-more').open=false;$('e-gs').textContent='';
   sheet();$('gs').showModal();$('gs-h').focus()}
 // the goal meets on offer: upcoming meets this swimmer swims the event at (MEETS-15)
@@ -119,10 +122,10 @@ const goalMeets=ev=>meetsSorted().filter(m=>m.t>=Date.parse(isoToday())&&swimsAt
 // the cut a goal meet needs for this event: {s,t,label,key,dl} or null (MEETS-16)
 function meetNeeds(m,ev){const k=m&&meetCut(m),c=k&&sharkTime(ev,k),dl=c&&cutDeadline(m);return dl?{...c,key:k,dl}:null}
 function sheet(){const ev=EV,a=good(D(),ev),b=bestOf(a);
-  // another meet or a date after the switch to a cut: back to what was picked before it (GOAL-32)
+  // another meet or a date after the switch to a cut: back to what was picked before it (GOAL-38)
   if(GPRE&&GCUTSW&&GCUTSW!==GMID){GSHARK=GPRE.k;GSEL=GPRE.s;$('e-gtime').value=GPRE.v;GCUTSW='';GPRE=null}
   const n=normTime($('e-gtime').value);if(GSHARK==='time')GSEL=n.ok&&n.t?secs(n.t):null;
-  // GOAL-32: a goal slower than the goal meet's cut becomes the cut
+  // GOAL-38: a goal slower than the goal meet's cut becomes the cut
   const gm=GMID&&allMeets().find(m=>m.id===GMID),need=gm&&meetNeeds(gm,ev);let o=GSHARK==='time'?null:sharkOpts(ev).find(x=>x.key===GSHARK);
   if(need){const s0=o?o.s:GSEL;if(s0!=null&&s0>need.s+.004&&sharkOpts(ev).some(x=>x.key===need.key)){GPRE={k:GSHARK,s:GSEL,v:$('e-gtime').value};GSHARK=need.key;o=sharkOpts(ev).find(x=>x.key===need.key);GSEL=o.s;$('e-gtime').value='';GCUTSW=gm.id}}
   const yr=PAR()?`${poss(P().name)} ${ev} goal`:`your ${ev} goal`;$('gs-h').textContent=o?`Make ${o.label} (${o.t}) ${yr}?`:`Make ${GSEL?fmt(GSEL):W('your own time','an own time')} ${yr}?`;
@@ -131,16 +134,15 @@ function sheet(){const ev=EV,a=good(D(),ev),b=bestOf(a);
     +(cur&&!same?` This replaces your ${cur.picked?'':'default '}${cur.label==='Your own time'?'own time':cur.label} (${cur.t}).`:'');
   $('e-own').hidden=GSHARK!=='time';
   gsLadder(ev,a,b,s);
-  // the goal meet or date (GOAL-32): this event's upcoming meets, a cut meet marked, and Pick a date
-  $('e-dates').innerHTML=goalMeets(ev).slice(0,8).map(m=>`<button type="button" class="chip pick-date" data-mid="${esc(m.id)}" aria-pressed="${GMID===m.id}">${esc(m.meet)} · ${esc(shortDate(m.t))}${meetCut(m)?' · cut':''}</button>`).join('')
-    +`<button type="button" class="chip pick-date" data-mid="" aria-pressed="${GBYD}">Pick a date</button>`;
+  // the goal meet or date (GOAL-38): the dropdown shows the pick; Pick a date opens the date box
+  $('e-gm').value=GMID||(GBYD?'date':'');
   $('e-by').hidden=!GBYD;
   $('gs-cut').hidden=!need;if(need)$('gs-cut').textContent=GCUTSW===GMID&&Math.abs((s||0)-need.s)<.006?`${gm.meet} needs ${need.t} to get in, so that's the goal.`
     :`${gm.meet} needs a cut to get in: ${need.t} by ${need.dl.m?`${need.dl.m.meet} (${shortDate(need.dl.t)})`:shortDate(need.dl.t)}.`;
   const byT=GBYD&&$('e-by').value?Date.parse($('e-by').value):gm?gm.t:0,pl=plan(a,byT>T?byT:T+56*DAY);
   if(GSHARK==='time'){const picks=pl.times.map((x,i)=>({label:RN[i],s:x}));
     $('e-picks').innerHTML=picks.map((q,i)=>`<button type="button" class="pick" data-s="${Math.round(q.s*100)/100}" aria-pressed="${GSEL!=null&&Math.abs(GSEL-q.s)<.006}"><span>${esc(q.label)}</span><b>${fmt(q.s)}</b><span>cut ${gapTxt(b.s-q.s)}</span></button>`).join('')}}
-// the sheet's ladder (GOAL-32, once on the page): + Your own time or cuts, the dream, the cuts faster than the PR,
+// the sheet's ladder (GOAL-38, once on the page): + Your own time or cuts, the dream, the cuts faster than the PR,
 // the picked one, You · PR, the made cuts folded. A tap picks a rung.
 function gsLadder(ev,a,b,s){const par=PAR(),g=goalOf(ev),opts=sharkOpts(ev).map(o=>({...o}));if(GSHARK==='time'&&GSEL)opts.push({key:'time',s:GSEL,t:fmt(GSEL),label:'Your own time'});
   const isSh=o=>o.key===GSHARK,done=o=>o.s>=b.s-.004,asc=(p,q)=>p.s-q.s,dk=!pickOf(ev)&&defKey(ev);
@@ -160,7 +162,7 @@ function gsLadder(ev,a,b,s){const par=PAR(),g=goalOf(ev),opts=sharkOpts(ev).map(
 function saveSheet(){const ev=EV,b=bestOf(good(D(),ev)),gm=GMID&&allMeets().find(m=>m.id===GMID),by=gm?isoOf(gm.t):GBYD?$('e-by').value:'',o=GSHARK==='time'?null:sharkOpts(ev).find(x=>x.key===GSHARK);
   const n=normTime($('e-gtime').value),t=o?o.t:n.ok&&n.t?n.t:'';
   if(!t){$('e-gs').textContent='Type your own time or pick a suggested one.';$('e-gtime').focus();return}
-  if(!by){$('e-gs').textContent='Pick a goal meet or a date.';return}   // GOAL-32
+  if(!by){$('e-gs').textContent='Pick a goal meet or a date.';return}   // GOAL-38
   if(!gm&&Date.parse(by)<=T){$('e-gs').textContent='Pick a date in the future.';return}
   const sk=o?GSHARK:'time',lab=o?o.label:'Your own time',old=goalOf(ev),cur=pickOf(ev),same=cur&&(cur.shark||'time')===sk&&cur.target===t;
   $('gs').close();NEXT=null;
@@ -274,7 +276,7 @@ let CHKONLY=false;
 
 // ----- wiring -----
 $('e-list').addEventListener('click',e=>{const b=e.target.closest('.race');if(b)openEdit(b.dataset.id)});
-$('e-dates').addEventListener('click',e=>{const b=e.target.closest('.pick-date');if(!b)return;GMID=b.dataset.mid;GBYD=!GMID;sheet();if(GBYD)$('e-by').focus()});
+$('e-gm').addEventListener('change',e=>{const v=e.target.value;GBYD=v==='date';GMID=GBYD?'':v;sheet();if(GBYD)$('e-by').focus()});
 $('e-by').addEventListener('change',sheet);$('e-gtime').addEventListener('input',sheet);
 $('e-gtime').addEventListener('blur',()=>{const n=normTime($('e-gtime').value);if(n.ok&&n.t)$('e-gtime').value=n.t});
 $('e-picks').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;$('e-gtime').value=fmt(+b.dataset.s);sheet()});
@@ -282,7 +284,7 @@ $('e-gsave').addEventListener('click',saveSheet);
 $('gs').addEventListener('close',()=>{NEXT=null});
 // the goal panel: the GOAT's next shark, the road's card and Change goal open the sheet (GOAL-10)
 $('e-goalbox').addEventListener('click',e=>{const t=e.target.closest('button[data-pick]');if(!t||DEV.access==='view')return;openSheet(t.dataset.pick,t.dataset.mid?{mid:t.dataset.mid}:{})});
-// the sheet's ladder: tap a rung, + Your own time or cuts, show all (GOAL-32)
+// the sheet's ladder: tap a rung, + Your own time or cuts, show all (GOAL-38)
 $('gs-ladder').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.gk){const was=GSHARK;GSHARK=t.dataset.gk;GCUTSW='';GPRE=null;const o=sharkOpts(EV).find(x=>x.key===GSHARK);GSEL=o?o.s:null;if(GSHARK==='time'){LADD=false;if(was!=='time'||t.closest('.rung-add')){GSEL=null;$('e-gtime').value=''}}sheet();if(GSHARK==='time')$('e-gtime').focus();else{const f=$('gs-ladder').querySelector(`[data-gk="${CSS.escape(GSHARK)}"]`);if(f)f.focus()}}
   else if(t.dataset.all){LALL=t.dataset.all==='1';sheet()}

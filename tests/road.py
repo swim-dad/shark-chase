@@ -1,7 +1,7 @@
 """The one road (GOAL-31–36, GOAL-28): every event's goal panel shows the road, no Ladder | Road switch. Its meets are the
 ones the swimmer swims the event at (MEETS-15); a goal meet that needs a cut (MEETS-16) puts the cut deadline below it as the
 MINI BOSS, the goal meet on top as the BOSS FIGHT (locked until the cut is made); no cut, no MINI BOSS. No goal date yet:
-the meets with no times under one card. The goal sheet holds the ladder and needs a goal meet or date (GOAL-32)."""
+the meets with no times under one card. The goal sheet holds the ladder and needs a goal meet or date (GOAL-38)."""
 import os,sys,datetime as dt;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 seed=open(SEED).read();bad=[]
@@ -45,24 +45,24 @@ with sync_playwright() as p:
     ts=[secs(x) for x in pg.locator('#rd-list .rung .rt').all_text_contents()]
     check('benchmarks on: other cuts, every row in time order',pg.locator('#rd-list .rd-bench').count()>0 and ts==sorted(ts),ts)
     pg.click('#rd-bsw');pg.wait_for_timeout(200)
-    # the sheet (GOAL-32): the ladder, a goal meet or date needed, the cut line, a slower goal becomes the cut
+    # the sheet (GOAL-38): the ladder, a goal meet or date needed, the cut line, a slower goal becomes the cut
     pg.click('#e-chg');pg.wait_for_timeout(250)
     check('Change goal opens the sheet with the ladder',pg.is_visible('#gs') and pg.locator('#gs-ladder .rung[data-gk]').count()>0)
-    check('the sheet starts on the goal meet, with its cut line',pg.get_attribute('#e-dates [data-mid=m4]','aria-pressed')=='true' and 'needs a cut to get in' in pg.text_content('#gs-cut') and 'League Champs' in pg.text_content('#gs-cut'),pg.text_content('#gs-cut'))
-    dates=pg.locator('#e-dates .chip').all_text_contents()
-    check('goal meets: this event\'s upcoming meets, the cut meet marked, Pick a date',not any('County' in x for x in dates) and any(x.endswith('· cut') and 'Sectionals' in x for x in dates) and dates[-1]=='Pick a date',dates)
+    check('the sheet starts on the goal meet, with its cut line',pg.input_value('#e-gm')=='m4' and 'needs a cut to get in' in pg.text_content('#gs-cut') and 'League Champs' in pg.text_content('#gs-cut'),pg.text_content('#gs-cut'))
+    dates=[o.strip() for o in pg.locator('#e-gm option').all_text_contents()][1:]
+    check('goal meets: this event\'s upcoming meets, the cut meet marked, Pick a date',not any('County' in x for x in dates) and any(x.endswith('· cut') and 'Sectionals' in x for x in dates) and dates[-1]=='Pick a date…',dates)
     slow=pg.evaluate("sharkOpts('100 Free').filter(o=>o.s>sharkTime('100 Free','sect').s+.01).map(o=>o.key)")
     if slow:
         if pg.locator('#gs-ladder [data-all="1"]').count():pg.click('#gs-ladder [data-all="1"]');pg.wait_for_timeout(150)
         pg.click(f'#gs-ladder [data-gk="{slow[0]}"]');pg.wait_for_timeout(200)
         check('a goal slower than the cut switches to the cut','so that\'s the goal' in pg.text_content('#gs-cut') and pg.get_attribute('#gs-ladder [data-gk=sect]','aria-pressed')=='true',pg.text_content('#gs-cut'))
     pg.locator('#gs').screenshot(path=OUT+'/road_sheet.png')
-    pg.click('#e-dates .chip >> text=Pick a date');pg.wait_for_timeout(150)
+    pg.select_option('#e-gm','date');pg.wait_for_timeout(150)
     check('Pick a date shows the date box',pg.is_visible('#e-by') and pg.is_hidden('#gs-cut'))
     if slow:check('away from the cut meet, the pick before the switch comes back',pg.get_attribute(f'#gs-ladder [data-gk="{slow[0]}"]','aria-pressed')=='true')
     pg.click('#e-gsave');pg.wait_for_timeout(150)
     check('Save waits for a goal meet or date',pg.is_visible('#gs') and 'goal meet or a date' in pg.text_content('#e-gs'),pg.text_content('#e-gs'))
-    pg.click('#gs-ladder [data-gk=sect]');pg.click('#e-dates [data-mid=m3]');pg.wait_for_timeout(150);pg.click('#e-gsave');pg.wait_for_timeout(400)
+    pg.click('#gs-ladder [data-gk=sect]');pg.select_option('#e-gm','m3');pg.wait_for_timeout(150);pg.click('#e-gsave');pg.wait_for_timeout(400)
     g=pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).goals.find(g=>g.event==='100 Free')")
     check('saved on the meet: mid and its date',g['mid']=='m3' and g['by']==iso(D(50)),g)
     # League Champs needs no cut: no MINI BOSS, the goal meet holds the goal
@@ -77,7 +77,7 @@ with sync_playwright() as p:
     setup(pg,'parent',goal=GOAL.replace(",mid:'m4'",'').replace(iso(D(70)),iso(D(50))))
     check('older goal: the later cut meet is the boss','Sectionals' in rows(pg).first.inner_text() and 'Make the cut' in rows(pg).nth(1).inner_text(),rows(pg).first.inner_text())
     pg.click('#e-chg');pg.wait_for_timeout(300)
-    check('older goal: the sheet opens on that meet, so saving keeps it',pg.get_attribute('#e-dates [data-mid=m4]','aria-pressed')=='true',pg.locator('#e-dates .chip[aria-pressed=true]').all_text_contents())
+    check('older goal: the sheet opens on that meet, so saving keeps it',pg.input_value('#e-gm')=='m4',pg.input_value('#e-gm'))
     pg.click('#gs [value=cancel]');pg.wait_for_timeout(150)
     # another meet on the goal meet's day, sorted after it: the goal meet is never also a level
     setup(pg,'parent',goal=GOAL.replace(",mid:'m4'",",mid:'m3'").replace(iso(D(70)),iso(D(50))),extra=f"s.schedule.push({{id:'m5',date:'{txt(D(50))}',meet:'Zeta Diving'}});")

@@ -1,6 +1,6 @@
 """Swimmer view and plain view (VIEW-42–05, VIEW-42, VIEW-43): setup asks who uses the device, the switch in Settings / Sync / sample bar /
 the header gamepad (NAV-10), plain Home (HOME-29–HOME-32: the goals list with chips and meters, event order HOME-30), the plain event page with
-List | Chart (GOAL-22), the plain goal sheet (GOAL-32), + Add time from an event page (ADD-09), plain results (VIEW-48), and the computer layout (DESK-06)."""
+List | Chart (GOAL-22), the plain goal sheet (GOAL-38), + Add time from an event page (ADD-09), plain results (VIEW-48), and the computer layout (DESK-06)."""
 import os,sys,json,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
 bad=[]
@@ -73,8 +73,8 @@ with sync_playwright() as p:
     gm=pg.inner_text('#e-gmeta')
     check('plain goal card',re.search(r'Goal 1:00\.29 \(USA BB\) by .+ · [\d.]+s to go',gm) is not None and 'Focus:' not in gm,gm)
     check('goal heading names the swimmer (VIEW-21)',pg.inner_text('#e-gh')=="Nitro's 100 Free goal",pg.inner_text('#e-gh'))
-    check('no Dream bigger in plain (GOAL-32)',pg.locator('#e-dlink').count()==0)
-    # the sheet: the ladder, no beast picker, no focus or How hard (GOAL-32); the beast % stays (VIEW-16)
+    check('no Dream bigger in plain (GOAL-38)',pg.locator('#e-dlink').count()==0)
+    # the sheet: the ladder, no beast picker, no focus or How hard (GOAL-38); the beast % stays (VIEW-16)
     goal_sheet(pg);pg.click('#e-more summary');pg.wait_for_timeout(150)
     check('no Grizzly/Orca choice',not pg.is_visible('#gs .avpick'))
     check('no focus chips or How hard',pg.locator('#gs-focus').count()==0 and pg.locator('#gs-rate').count()==0)

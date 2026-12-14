@@ -60,7 +60,7 @@ function arcResults(ids){const rows=D(),set=new Set(ids),added=rows.filter(r=>se
     try{localStorage.setItem(GKEY,JSON.stringify(s2))}catch(x){}}
   res.showModal();$('res-h').focus()}
 
-// PICK YOUR BEAST (GOAL-32): pixel sprites on the goal sheet's beast cards, shown in arcade only (arcade.css)
+// PICK YOUR BEAST (GOAL-38): pixel sprites on the goal sheet's beast cards, shown in arcade only (arcade.css)
 document.querySelectorAll('#gs .avcard').forEach(c=>c.insertAdjacentHTML('afterbegin',px(c.dataset.av,'avpx')));
 
 // LEVEL SELECT (VIEW-49): Sectionals is the BOSS; a past meet is CLEAR with a star per PR swum there

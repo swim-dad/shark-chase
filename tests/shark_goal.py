@@ -1,5 +1,5 @@
-"""The shark is the goal (GOAL-07–17, GOAL-32, GOAL-36, LOOK-08/09), in arcade: the event page's goal panel and its road,
-the "Make … your goal?" sheet with the ladder of cuts and a goal meet or date (GOAL-32), back to the default, date passed,
+"""The shark is the goal (GOAL-07–17, GOAL-38, GOAL-36, LOOK-08/09), in arcade: the event page's goal panel and its road,
+the "Make … your goal?" sheet with the ladder of cuts and a goal meet or date (GOAL-38), back to the default, date passed,
 the dream rung (Dream bigger is parked, GOAL-L04), + Your own time or cuts."""
 import os,sys,datetime as dt;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from _common import *
 from playwright.sync_api import sync_playwright
@@ -24,7 +24,7 @@ with sync_playwright() as p:
     q=pg.inner_text('#e-rd .rd-q');check('the road asks for a meet or date: "Your starting shark: USA B …"','Your starting shark: USA B ' in q and pg.is_visible('#e-rdq'),q)
     check('no separate Sectionals/States line',pg.locator('#e-hs').count()==0)
     box(pg,'sg_default.png')
-    # the sheet (GOAL-10, GOAL-32): starts on a faster cut, holds the ladder, needs a meet or date
+    # the sheet (GOAL-10, GOAL-38): starts on a faster cut, holds the ladder, needs a meet or date
     pg.click('#e-rdq');pg.wait_for_timeout(300)
     h=pg.text_content('#gs-h');check('sheet asks "Make … your 100 Breast goal?"',h.startswith('Make ') and h.endswith(' your 100 Breast goal?') and 'USA B (' not in h,h)
     check('sheet says what it replaces',' This replaces your default USA B ' in pg.inner_text('#gs-sub'),pg.inner_text('#gs-sub'))
@@ -32,12 +32,13 @@ with sync_playwright() as p:
     check('the default rung is tagged default',pg.locator(L+' .rung',has_text='USA B').count()>=1 and 'DEFAULT' in pg.inner_text(L).upper(),pg.inner_text(L))
     check('your PR is a rung',pg.locator(L+' .rung.you').count()==1)
     check('a window of faster cuts, made cuts folded',pg.locator(L+' .rung[data-gk]:not(.done)').count()<=4 and pg.locator(L+' [data-all="1"]').count()==1)
-    check('nothing picked for the meet or date yet',pg.locator('#e-dates .chip[aria-pressed=true]').count()==0)
-    check('meets and Pick a date offered',[c.strip() for c in pg.locator('#e-dates .chip').all_text_contents()]==['Winter Classic · '+D(20).strftime('%b ')+str(D(20).day),'League Champs · '+D(50).strftime('%b ')+str(D(50).day),'Pick a date'],pg.locator('#e-dates .chip').all_text_contents())
-    check('no "How hard?" (GOAL-32)',pg.locator('#gs-rate').count()==0)
+    check('nothing picked for the meet or date yet',pg.input_value('#e-gm')=='')
+    opts=[o.strip() for o in pg.locator('#e-gm option').all_text_contents()]
+    check('a dropdown: Choose a meet…, the meets, Pick a date… (GOAL-38)',opts==['Choose a meet…','Winter Classic · '+D(20).strftime('%b ')+str(D(20).day),'League Champs · '+D(50).strftime('%b ')+str(D(50).day),'Pick a date…'],opts)
+    check('no "How hard?" (GOAL-38)',pg.locator('#gs-rate').count()==0)
     pg.click('#e-gsave');pg.wait_for_timeout(300)
     check('Save waits for a meet or date',pg.text_content('#e-gs')=='Pick a goal meet or a date.' and goals(pg)==[] and pg.is_visible('#gs'),pg.text_content('#e-gs'))
-    pg.locator('#e-dates .chip',has_text='League Champs').click();pg.wait_for_timeout(100)
+    pg.select_option('#e-gm','m1');pg.wait_for_timeout(100)
     pg.screenshot(path=OUT+'/sg_sheet.png')
     pg.click('#e-gsave');pg.wait_for_timeout(500)
     g=goals(pg);check('goal saved on the meet',len(g)==1 and g[0]['by']==D(50).isoformat() and g[0].get('mid')=='m1' and g[0]['shark'] not in ('time','def'),g)
@@ -47,8 +48,9 @@ with sync_playwright() as p:
     check('the road leads to it, PICK YOUR SHARK ▶ under it',pg.text_content('#h-road').upper()=='ROAD TO LEAGUE CHAMPS' and pg.text_content('#e-chg')=='PICK YOUR SHARK ▶',pg.text_content('#h-road'))
     # change it: a date this time
     pg.click('#e-chg');pg.wait_for_timeout(300)
-    check('the sheet starts on the goal meet',pg.locator('#e-dates .chip[aria-pressed=true]').text_content().startswith('League Champs'))
-    pg.locator('#e-dates .chip',has_text='Pick a date').click();pg.fill('#e-by',D(28).isoformat());pg.click('#e-gsave');pg.wait_for_timeout(500)
+    check('the sheet starts on the goal meet',pg.input_value('#e-gm')=='m1')
+    check('the date box shows only for Pick a date…',pg.is_hidden('#e-by'))
+    pg.select_option('#e-gm','date');pg.fill('#e-by',D(28).isoformat());pg.click('#e-gsave');pg.wait_for_timeout(500)
     check('same shark, new date: "Saved your 100 Breast goal."',pg.inner_text('#t-msg')=='Saved your 100 Breast goal.',pg.inner_text('#t-msg'))
     g=goals(pg);check('a plain date: no meet on the goal',g[0]['by']==D(28).isoformat() and not g[0].get('mid'),g)
     check('countdown "… · 28 days"',pg.locator('.gm-by').count()==1 and pg.inner_text('.gm-by').endswith('· 28 days'),pg.locator('.gm-by').all_inner_texts())
@@ -58,14 +60,14 @@ with sync_playwright() as p:
     check('date passed: the shark stays, pick a new meet or date',"The date passed. Every race still counts." in pg.inner_text('#e-rd') and pg.is_visible('#e-rdq') and pg.is_hidden('#e-chg'))
     # own time from + Your own time or cuts (GOAL-16)
     pg.click('#e-rdq');pg.wait_for_timeout(300)
-    check('the sheet does not start on a past date',pg.locator('#e-dates .chip[aria-pressed=true]').count()==0)
+    check('the sheet does not start on a past date',pg.input_value('#e-gm')=='')
     pg.click('#e-ladd');pg.wait_for_timeout(200)
     check('+ Your own time or cuts: own time or club/state cuts',pg.is_visible('.rung-add [data-gk=time]') and pg.is_visible('#e-acut'))
     pg.click('.rung-add [data-gk=time]');pg.wait_for_timeout(300)
     check('own time: suggestions shown',pg.is_visible('#e-own') and pg.locator('#e-picks .pick').count()==3)
     pg.locator('#e-picks .pick').nth(1).click();pg.wait_for_timeout(100)
     check('heading shows the typed time',pg.text_content('#gs-h').startswith('Make 1:'),pg.text_content('#gs-h'))
-    pg.locator('#e-dates .chip',has_text='Winter Classic').click();pg.click('#e-gsave');pg.wait_for_timeout(500)
+    pg.select_option('#e-gm','m0');pg.click('#e-gsave');pg.wait_for_timeout(500)
     g=goals(pg);check('own time saved',g[0]['shark']=='time' and g[0]['target'] and g[0].get('mid')=='m0',g)
     # the dream (GOAL-26): a saved dream shows as a dashed rung in the sheet; Dream bigger is parked (GOAL-L04)
     check('no Dream bigger link',pg.locator('#e-dlink').count()==0)
@@ -88,7 +90,7 @@ with sync_playwright() as p:
     check('the new cut is on the ladder',pg.locator(L+' .rung',has_text='Club champs').count()==1,pg.inner_text(L))
     # beast settings live in the sheet's More options (GOAL-10)
     pg.locator(L+' .rung',has_text='Club champs').click();pg.wait_for_timeout(200)
-    pg.locator('#e-dates .chip',has_text='League Champs').click()
+    pg.select_option('#e-gm','m1')
     pg.click('#e-more summary');pg.select_option('#e-gbp','5');pg.wait_for_timeout(100)
     pg.click('#e-gsave');pg.wait_for_timeout(500);g=goals(pg)
     check('club cut picked with beast % 5',g[0]['shark'].startswith('c:') and g[0]['beastPct']==5,g)
@@ -97,6 +99,11 @@ with sync_playwright() as p:
     m=pg.inner_text('#e-gmeta');check('caught: GOAT wording, no "Goal hit"',m.startswith("You caught the 50 Free shark · You're the GOAT") and 'Goal hit' not in m,m)
     check('caught: Pick your next shark',pg.locator('.gm-pick').text_content()=='Pick your next shark ›')
     box(pg,'sg_caught.png')
+    # a full season: every upcoming meet is offered, none cut off (GOAL-38)
+    edit(pg,"for(let i=0;i<14;i++)s.schedule.push({id:'x'+i,date:'%s'.replace('DD',String(i+1)),meet:'Dual '+(i+1)})"%(D(200).strftime('%b DD, %Y')))
+    pg.goto(URL+'#event/100%20Breast');pg.reload();pg.wait_for_timeout(800);goal_sheet(pg)
+    n=pg.locator('#e-gm option').count();check('16 meets all in the dropdown',n==16+2,n)
+    pg.click('#gs [value=cancel]');pg.wait_for_timeout(200)
     # view only: the road shows, nothing to tap
     pg.evaluate("()=>{const d=JSON.parse(localStorage.getItem('sharkchase.device'));d.access='view';localStorage.setItem('sharkchase.device',JSON.stringify(d))}")
     pg.goto(URL+'#event/100%20Breast');pg.reload();pg.wait_for_timeout(800)

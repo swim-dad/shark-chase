@@ -36,6 +36,6 @@ with sync_playwright() as p:
         # MORE-05: the Shark times table is on Swimmers now (NAV-09)
         pg.goto(URL+'#team');pg.wait_for_timeout(400)
         check(f'{w}: cut-sheet line under Shark times',pg.is_visible('#m-std-check') and 'official sheet' in pg.inner_text('#m-std-check'))
-        # the focus chips and Dream bigger, with their notes, are parked (GOAL-32, GOAL-L04)
+        # the focus chips and Dream bigger, with their notes, are parked (GOAL-38, GOAL-L04)
         pg.close()
     print('bad',bad);print(errs+bad)

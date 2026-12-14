@@ -154,14 +154,12 @@ function renderGoals(){$('h-goals').textContent=W('Your goals',`${poss(P().name)
     `<div class="empty"><p><b>No goals yet.</b> ${W('Every event chases its default shark until you pick one.','Every event uses its default cut until you pick a goal.')} Set them all at once below, or one at a time on any event.</p></div>`;
   $('g-open').hidden=!$('g-season').hidden||!evsWith(rows).length;$('g-open').textContent=gs.length?'Set season goals for more events':W('Set your season goals','Set season goals')}
 function champMeet(){const up=upcomingMeets().filter(m=>m.t>T+13*DAY&&m.t<T+200*DAY);return up.filter(m=>/champ|sectional|state|final|conference|league meet/i.test(m.meet)).pop()||up.filter(m=>m.t<T+120*DAY).pop()||null}
-// GOAL-37: one goal meet or date for the season, starting on the first meet that needs a cut, else the championship meet; no "No date"
-let GSMID='';
-function openSeason(){location.hash='goals';$('g-season').hidden=false;$('g-season-h').textContent=W('Set your season goals',`Set ${poss(P().name)} season goals`);const opts=[],t0=Date.parse(isoToday()),cm=upcomingMeets().find(m=>m.t>T+13*DAY&&meetCut(m)&&(cutDeadline(m)||{t:0}).t>=t0)||champMeet();   // a cut meet whose deadline hasn't passed (GOAL-37)
-  if(cm)opts.push([`${cm.meet} · ${shortDate(cm.t)}${meetCut(cm)?' · cut':''}`,isoOf(cm.t),cm.id]);
-  upcomingMeets().filter(m=>m.t>T+13*DAY&&(!cm||m.id!==cm.id)).slice(0,2).forEach(m=>opts.push([`${m.meet} · ${shortDate(m.t)}${meetCut(m)?' · cut':''}`,isoOf(m.t),m.id]));
-  [['8 weeks',56],['12 weeks',84]].forEach(([l,d])=>opts.push([l,isoOf(T+d*DAY),'']));
-  const first=cm?opts[0]:null;$('g-by').value=first?first[1]:'';GSMID=first?first[2]:'';
-  $('g-dates').innerHTML=opts.map(([l,v,id],i)=>`<button type="button" class="chip" data-v="${v}" data-mid="${esc(id)}" aria-pressed="${!!first&&i===0}">${esc(l)}</button>`).join('');
+// GOAL-39: one goal meet or date for the season, starting on the first meet that needs a cut, else the championship meet; no "No date"
+function openSeason(){location.hash='goals';$('g-season').hidden=false;$('g-season-h').textContent=W('Set your season goals',`Set ${poss(P().name)} season goals`);const t0=Date.parse(isoToday()),cm=upcomingMeets().find(m=>m.t>T+13*DAY&&meetCut(m)&&(cutDeadline(m)||{t:0}).t>=t0)||champMeet();   // a cut meet whose deadline hasn't passed (GOAL-39)
+  // GOAL-39: one dropdown: every upcoming meet, In 8 weeks, In 12 weeks, Pick a date; starts on the cut or championship meet
+  $('g-gm').innerHTML=`<option value="">Choose a meet…</option>`+meetsSorted().filter(m=>m.t>=t0).map(m=>`<option value="${esc(m.id)}">${esc(m.meet)} · ${esc(shortDate(m.t))}${meetCut(m)?' · cut':''}</option>`).join('')
+    +'<option value="w56">In 8 weeks</option><option value="w84">In 12 weeks</option><option value="date">Pick a date…</option>';
+  $('g-gm').value=cm?cm.id:'';$('g-by').value='';$('g-by').hidden=true;
   const rows=D();$('g-rows').innerHTML=evsWith(rows).filter(ev=>latestOf(good(rows,ev)).d.t>=T-365*DAY).map(ev=>{const b=bestOf(good(rows,ev)),g=goalFor(ev),fast=sharkOpts(ev).filter(o=>o.s<b.s-.004).sort((a,c)=>c.s-a.s),n=fast[0];
     const has=g&&!goalProgress(g,b).hit;
     return`<div class="sgr${n?'':' none'}" data-ev="${esc(ev)}"><label class="sg-l"><input type="checkbox"${n&&!has?' checked':''}${n?'':' disabled'}><span><b>${esc(ev)}</b><small>PR ${esc(fmt(b.s))}${has?` · goal now ${esc(g.target)}`:''}</small></span></label>
@@ -169,12 +167,11 @@ function openSeason(){location.hash='goals';$('g-season').hidden=false;$('g-seas
   renderGoals();setTimeout(()=>{$('g-season').scrollIntoView({block:'start'});$('g-season-h').focus({preventScroll:true})},30)}
 $('g-open').addEventListener('click',openSeason);
 $('g-cancel').addEventListener('click',()=>{$('g-season').hidden=true;renderGoals()});
-$('g-dates').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('g-by').value=b.dataset.v;GSMID=b.dataset.mid||'';$('g-dates').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('g-by').addEventListener('change',()=>{GSMID='';$('g-dates').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',!x.dataset.mid&&x.dataset.v===$('g-by').value))});
-$('g-save').addEventListener('click',()=>{const gm=GSMID&&allMeets().find(m=>m.id===GSMID),by=gm?isoOf(gm.t):$('g-by').value;
-  if(!by){toast('Pick a goal meet or date.');return}if(!gm&&Date.parse(by)<=T){toast('Pick a goal date in the future.');return}   // GOAL-37
+$('g-gm').addEventListener('change',e=>{$('g-by').hidden=e.target.value!=='date';if(e.target.value==='date')$('g-by').focus()});
+$('g-save').addEventListener('click',()=>{const v=$('g-gm').value,gm=/^(w\d+|date|)$/.test(v)?null:allMeets().find(m=>m.id===v),by=gm?isoOf(gm.t):v==='date'?$('g-by').value:/^w\d+$/.test(v)?isoOf(T+(+v.slice(1))*DAY):'';
+  if(!by){toast('Pick a goal meet or date.');return}if(!gm&&Date.parse(by)<=T){toast('Pick a goal date in the future.');return}   // GOAL-39
   const rows=D(),picks=[...$('g-rows').querySelectorAll('.sgr')].filter(r=>r.querySelector('input:checked')).map(r=>{const ev=r.dataset.ev,key=r.querySelector('select').value,need=gm&&swimsAt(gm,ev)&&meetNeeds(gm,ev);let o=sharkOpts(ev).find(x=>x.key===key);
-    if(o&&need&&o.s>need.s+.004)o=sharkOpts(ev).find(x=>x.key===need.key)||o;return o&&{ev,o}}).filter(Boolean);   // slower than the meet's cut: the cut (GOAL-32)
+    if(o&&need&&o.s>need.s+.004)o=sharkOpts(ev).find(x=>x.key===need.key)||o;return o&&{ev,o}}).filter(Boolean);   // slower than the meet's cut: the cut (GOAL-38)
   if(!picks.length){toast('Tick at least one event.');return}
   $('g-season').hidden=true;
   commit(()=>{S.goals=S.goals||[];picks.forEach(({ev,o})=>{const old=goalFor(ev),rec=goalOf(ev),br=beastRec(ev);S.goals=S.goals.filter(g=>g.event!==ev);
