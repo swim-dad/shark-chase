@@ -71,21 +71,35 @@ function meetPRs(m,at){const rows=D();return(at||atMeet(m,rows)).filter(r=>r.s!=
 function arcMeetTag(m){const at=atMeet(m,D());if(!at.length)return isoOf(m.t)>=isoToday()&&meetCut(m)?' <i class="mt-tag mt-boss">BOSS</i>':'';   // MEETS-16: a meet that needs a cut
   const n=meetPRs(m,at);return` <i class="mt-tag mt-clear">CLEAR${n?` <b>${'★'.repeat(Math.min(n,5))}</b>`:''}</i>`}
 
-// ----- HOW TO PLAY (ONB-23): the one How it works screen. First run: after an arcade device's setup (PRESS START → Home);
+// ----- HOW TO PLAY (ONB-26): How it works, screen 1. First run: after an arcade device's setup (Next → Get started → PRESS START → Home);
 // Settings › How it works opens it in either mode (Done). PICK YOUR BEAST saves the swimmer's beast (CHASE-14). -----
-let HTP_FIRST=false;
-function htpOpen(first){HTP_FIRST=!!first;const can=DEV.access!=='view',mine=myBeast()||(first?'bear':null),p=(S.profile&&S.profile.beastPct)||3;
+// ONB-26: then Get started (#htp-p2): add a meet, pick a goal, add a time, each a button that closes the screen and goes there.
+// A View only device stops after How to play; a new plain device opens straight on Get started (page 2, no Back).
+let HTP_FIRST=false,HTP_GO='';
+function htpOpen(first,page){const can=DEV.access!=='view';if(page===2&&!can)return;HTP_FIRST=!!first;HTP_GO='';
+  const mine=myBeast()||(first?'bear':null),p=(S.profile&&S.profile.beastPct)||3;
   $('htp-pct').textContent=`Within ${p}% you go beast mode.`;
   document.querySelectorAll('#htp .htp-art').forEach(a=>{const k=a.dataset.px;a.innerHTML=k==='swim'?pxSwimmer():px(k==='beast'?(mine||'bear'):k)});
   $('htp-pick').hidden=!can;
   $('htp-beasts').innerHTML=BEASTS.map(k=>`<button type="button" role="radio" data-hb="${k}" aria-checked="${k===mine}">${px(k)}<b>${AV[k].name}</b></button>`).join('');
-  htpLine(mine);$('htp-go').textContent=first?'Press start':'Done';
-  if(first&&can&&!myBeast())setMyBeast('bear');   // the Grizzly until they pick
-  const d=$('htp');if(!d.open)d.showModal();$('htp-h').focus()}
+  htpLine(mine);const end=first?'Press start':'Done';$('htp-go').textContent=can?'Next ›':end;$('htp-end').textContent=end;
+  if(first&&can&&page!==2&&!myBeast())setMyBeast('bear');   // the Grizzly until they pick (arcade's first run)
+  htpSteps();const d=$('htp');if(!d.open)d.showModal();htpPage(page===2?2:1,page===2)}
+const GS_IC={meet:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',goal:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',add:'<path d="M12 5v14M5 12h14"/>'};
+function htpSteps(){const evs=new Set((S.rows||[]).map(r=>r.event)),done={meet:!!meetsSorted().length,goal:(S.goals||[]).some(g=>g.shark&&g.shark!=='def'),add:!!evs.size};
+  const L=[['meet','Add a meet','Its name, date, and the cut it needs.'],['goal','Pick a goal','Tap an event, pick the shark and the meet.'],['add','Add a time','Type a swim, or paste the results page.']];
+  $('htp-steps').innerHTML=L.map(([k,t,s],i)=>`<li><button type="button" data-gs="${k}"${done[k]?' class="done"':''}><span class="htp-art gs-ic"><i>${i+1}</i><svg viewBox="0 0 24 24" aria-hidden="true">${GS_IC[k]}</svg></span><span class="gs-t"><b>${t}</b>${s}</span><span class="gs-chev" aria-hidden="true">${done[k]?'✓':'›'}</span>${done[k]?'<span class="sr"> (done)</span>':''}</button></li>`).join('')}
+function htpPage(n,alone){$('htp-p1').hidden=n!==1;$('htp-p2').hidden=n!==2;$('htp-back').hidden=$('htp-n').hidden=!!alone;$('htp-btns').classList.toggle('one',!!alone);
+  $('htp').setAttribute('aria-labelledby',n===1?'htp-h':'htp-h2');$(n===1?'htp-h':'htp-h2').focus()}
+// a step's button: close, then go there (Meets opens its Add meet form; Goals is Home)
+function htpGo(k){if(k==='meet'){location.hash='meets';setTimeout(()=>{if($('mt-form').hidden)$('mt-open').click()},60)}else location.hash=k==='add'?'add':'home';window.scrollTo(0,0)}
+$('htp-steps').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b)return;HTP_GO=b.dataset.gs;$('htp').close()});
+$('htp-back').addEventListener('click',()=>htpPage(1));$('htp-end').addEventListener('click',()=>$('htp').close());
 function htpLine(k){$('htp-bline').textContent=k?`${AV[k].name}: ${AV[k].kind}. ${AV[k].tag}`:'Your beast shows up in every lane in beast mode.'}
 $('htp-beasts').addEventListener('click',e=>{const b=e.target.closest('[data-hb]');if(!b||DEV.access==='view')return;const k=b.dataset.hb;
   $('htp-beasts').querySelectorAll('[data-hb]').forEach(x=>x.setAttribute('aria-checked',x===b));setMyBeast(k);htpLine(k);
   $('htp').querySelector('.htp-fx').innerHTML=px(k)});
-$('htp-go').addEventListener('click',()=>{$('htp').close()});
-$('htp').addEventListener('close',()=>{if(HTP_FIRST){HTP_FIRST=false;location.hash='home'}else{const b=$('m-how');b&&b.focus({preventScroll:true})}});
+$('htp-go').addEventListener('click',()=>{if(DEV.access!=='view')htpPage(2);else $('htp').close()});
+$('htp').addEventListener('close',()=>{const g=HTP_GO,first=HTP_FIRST;HTP_GO='';HTP_FIRST=false;if(g)return htpGo(g);
+  if(first)location.hash='home';else{const b=$('m-how');b&&b.focus({preventScroll:true})}});
 $('m-how').addEventListener('click',()=>htpOpen(false));

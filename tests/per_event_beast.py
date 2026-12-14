@@ -42,7 +42,7 @@ with sync_playwright() as p:
     g=[x for x in goals() if x['event']=='50 Free'][0];chk('saved following your beast (bown 0)',g.get('bown')==0,g)
     pg.goto(URL+'#team');pg.wait_for_timeout(500);pg.click('#m-bpick [data-mb=turtle]');pg.wait_for_timeout(300)
     chk('changing your beast moves it',pg.evaluate("[beastFor('50 Free'),beastFor('100 Free')]")==['turtle','orca'])
-    # HOW TO PLAY's PICK YOUR BEAST saves straight away (ONB-23); a view-only phone can't change it
+    # HOW TO PLAY's PICK YOUR BEAST saves straight away (ONB-26); a view-only phone can't change it
     pg.evaluate("htpOpen(false)");pg.wait_for_timeout(200);pg.click('#htp [data-hb=bear]');pg.wait_for_timeout(200)
     chk('HOW TO PLAY: a pick saves straight away',pg.evaluate("JSON.parse(localStorage.getItem('sharkchase.v1')).profile.beast")=='bear' and pg.evaluate("beastFor('50 Free')")=='bear')
     pg.click('#htp-go');pg.wait_for_timeout(200)
